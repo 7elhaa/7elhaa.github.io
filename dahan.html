@@ -180,6 +180,11 @@
         <div class="w-48 sm:w-64 h-[2px] bg-white/10 rounded-full overflow-hidden">
             <div class="w-full h-full bg-gradient-to-r from-gold/40 via-goldLight to-gold/40 animate-progress"></div>
         </div>
+
+        <!-- Instant Skip Button & Tap-Anywhere Hint -->
+        <button id="skipIntroBtn" type="button" class="intro-fade-3 mt-7 px-5 py-2 rounded-full text-xs text-muted hover:text-goldLight border border-white/10 hover:border-gold/40 bg-charcoal/70 transition-colors cursor-pointer">
+            تخطي المقدمة &larr;
+        </button>
     </div>
 
     <!-- ========================================== -->
@@ -678,13 +683,45 @@
         document.addEventListener('DOMContentLoaded', () => {
             
             /* --------------------------------------------------
-             * 1. CINEMATIC PRELOADER EXIT
+             * 1. CINEMATIC PRELOADER EXIT (FAIL-SAFE)
              * -------------------------------------------------- */
             const preloader = document.getElementById('preloader');
-            setTimeout(() => {
+            const skipIntroBtn = document.getElementById('skipIntroBtn');
+            let isIntroDismissed = false;
+
+            function dismissPreloader() {
+                if (isIntroDismissed || !preloader) return;
+                isIntroDismissed = true;
                 preloader.classList.add('preloader-hidden');
-                setTimeout(() => preloader.remove(), 950);
-            }, 2000);
+                setTimeout(() => {
+                    if (preloader && preloader.parentNode) {
+                        preloader.remove();
+                    }
+                }, 900);
+            }
+
+            if (preloader) {
+                // Allow clicking/tapping anywhere on the preloader or skip button to enter immediately
+                preloader.addEventListener('click', dismissPreloader);
+                if (skipIntroBtn) {
+                    skipIntroBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        dismissPreloader();
+                    });
+                }
+            }
+
+            // Primary fast timeout (1200ms) so it never waits on slow external assets
+            const introTimer = setTimeout(dismissPreloader, 1200);
+
+            // Also ensure dismissal once full window load completes (after short beat)
+            window.addEventListener('load', () => {
+                clearTimeout(introTimer);
+                setTimeout(dismissPreloader, 600);
+            });
+
+            // Hard safety fallback in case anything delays execution
+            setTimeout(dismissPreloader, 2500);
 
             /* --------------------------------------------------
              * 2. LIGHTWEIGHT 60FPS EMBER PARTICLES CANVAS
