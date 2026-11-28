@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahmoud | Automation & Digital Solutions</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+    .hero {
+      text-align: center;
+      padding: 48px 0 64px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 {
+      margin-bottom: 8px;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    section.legal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    section.legal h2 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    section.legal p, section.legal li {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    section.legal ul { padding-left: 20px; }
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="#" class="logo">Mahmoud.</a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#data-deletion">Data Deletion</a>
+        <a href="#terms">Terms</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Workflow Automation & Integrations</span>
+      <h1>Mahmoud Digital Solutions</h1>
+      <p>
+        Personal workspace and automation hub built by Mahmoud to manage API integrations,
+        automated messaging workflows, and business productivity tools.
+      </p>
+    </section>
+
+    <section id="services" class="grid">
+      <div class="card">
+        <h3>Workflow Automation</h3>
+        <p>Connecting apps and automating daily tasks using modern webhook and API workflows.</p>
+      </div>
+      <div class="card">
+        <h3>Messaging Integrations</h3>
+        <p>Automated customer communication and notification routing via official platform APIs.</p>
+      </div>
+      <div class="card">
+        <h3>Data Sync</h3>
+        <p>Secure, real-time synchronization between forms, spreadsheets, and messaging channels.</p>
+      </div>
+    </section>
+
+    <section id="privacy" class="legal">
+      <h2>Privacy Policy</h2>
+      <p><strong>Effective Date:</strong> November 2026</p>
+      <p>
+        Mahmoud Digital Solutions ("we", "our") respects your privacy. This application is used to
+        automate workflows and process messages or webhook events authorized by the account owner.
+      </p>
+      <ul>
+        <li><strong>Information Collected:</strong> Only data explicitly sent through authorized webhooks or messaging APIs (such as sender ID, message text, or basic profile name) is processed.</li>
+        <li><strong>How We Use Data:</strong> Data is strictly used to execute automated responses and workflow tasks. We do not sell, rent, or share user data with third parties.</li>
+        <li><strong>Data Security:</strong> All connections use HTTPS encryption and official Meta Platform APIs.</li>
+      </ul>
+    </section>
+
+    <section id="data-deletion" class="legal">
+      <h2>User Data Deletion Instructions</h2>
+      <p>
+        If you have interacted with our automated service and wish to request the deletion of any
+        associated data, please follow these steps:
+      </p>
+      <ul>
+        <li>Send an email to <strong>contact@mahmoud-automation.com</strong> with the subject line <em>"Data Deletion Request"</em>.</li>
+        <li>Include your name or account ID used during the interaction.</li>
+        <li>All associated logs and records will be permanently deleted within 48 hours.</li>
+      </ul>
+    </section>
+
+    <section id="terms" class="legal">
+      <h2>Terms of Service</h2>
+      <p>
+        By using this website or interacting with our connected automation tools, you agree that the
+        service is provided "as is" for legitimate communication and workflow automation purposes
+        in compliance with Meta Platform Policies.
+      </p>
+    </section>
+
+    <section id="contact" class="legal">
+      <h2>Contact</h2>
+      <p>Owner: <strong>Mahmoud</strong></p>
+      <p>Email: <strong>contact@mahmoud-automation.com</strong></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mahmoud. All rights reserved. |
+      <a href="#privacy">Privacy Policy</a> &middot;
+      <a href="#data-deletion">Data Deletion</a> &middot;
+      <a href="#terms">Terms</a>
+    </p>
+  </footer>
+
+</body>
+</html>
