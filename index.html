@@ -8,28 +8,23 @@
   <meta name="description" content="solution with Mahmoud so easy" />
   <meta name="keywords" content="Mahmoud for solutions, محمود فور سوليوشن, محمود للحلول, Workflow Automation, Digital Solutions" />
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS & RESET
+       1. DESIGN TOKENS & BASE STYLES
        ========================================================================== */
     :root {
       --bg-void: #030712;
-      --bg-navy: #0b1120;
-      --bg-card: rgba(15, 23, 42, 0.58);
-      --border-subtle: rgba(148, 163, 184, 0.14);
-      --border-glow: rgba(56, 189, 248, 0.45);
+      --bg-surface: #0b1120;
+      --bg-card: rgba(15, 23, 42, 0.62);
+      --border-subtle: rgba(148, 163, 184, 0.16);
       --cyan: #38bdf8;
       --violet: #818cf8;
       --emerald: #10b981;
+      --pink: #ec4899;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     *, *::before, *::after {
@@ -67,34 +62,35 @@
       color: inherit;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: var(--bg-void); }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
 
     /* ==========================================================================
-       2. CINEMATIC 3-PHASE MOTION-GRAPHICS INTRO OVERLAY
+       2. CINEMATIC MOTION-GRAPHICS INTRO OVERLAY (4.8s)
        ========================================================================== */
     #intro-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at center, #09132a 0%, #030712 72%);
+      background: radial-gradient(circle at center, #0a1633 0%, #030712 72%);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                  filter 0.85s ease,
-                  visibility 0.85s;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.8s ease,
+                  visibility 0.8s ease;
     }
 
     #intro-overlay.intro-exit {
       opacity: 0;
-      transform: scale(1.12);
-      filter: blur(18px);
+      transform: scale(1.1);
+      filter: blur(16px);
       visibility: hidden;
       pointer-events: none;
     }
@@ -105,45 +101,49 @@
       width: 100%;
       height: 100%;
       z-index: 1;
+      display: block;
     }
 
-    /* Subtle Scanlines & Vignette */
     .intro-vignette {
       position: absolute;
       inset: 0;
       z-index: 2;
-      background: radial-gradient(circle at center, transparent 35%, rgba(3, 7, 18, 0.85) 100%);
+      background: radial-gradient(circle at center, transparent 32%, rgba(3, 7, 18, 0.88) 100%);
       pointer-events: none;
     }
 
-    /* Skip Button */
+    /* Skip Intro Button */
     #skip-intro-btn {
       position: absolute;
-      top: 24px;
-      right: 24px;
-      z-index: 30;
-      padding: 8px 16px;
+      top: 22px;
+      right: 22px;
+      z-index: 50;
+      padding: 9px 18px;
       border-radius: 999px;
       font-family: var(--font-mono);
       font-size: 12px;
+      font-weight: 600;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      backdrop-filter: blur(10px);
-      transition: all 0.25s ease;
-    }
-    #skip-intro-btn:hover {
-      color: #fff;
-      border-color: var(--cyan);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.22s ease;
     }
 
-    /* Intro Stage Container */
+    #skip-intro-btn:hover {
+      color: #ffffff;
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Intro Stage */
     .intro-stage {
       position: relative;
       z-index: 10;
-      width: min(92vw, 820px);
+      width: min(94vw, 840px);
       height: min(86vh, 560px);
       display: flex;
       flex-direction: column;
@@ -151,129 +151,7 @@
       justify-content: center;
     }
 
-    /* Phase 1 & 2 Central Core */
-    .intro-core-wrap {
-      position: relative;
-      width: 260px;
-      height: 260px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-    }
-
-    .intro-core-wrap.phase2-shift {
-      transform: scale(0.86) translateY(-18px);
-    }
-
-    .intro-core-wrap.phase3-lift {
-      transform: scale(0.74) translateY(-64px);
-    }
-
-    /* Rotating Holographic SVG Rings */
-    .holo-rings {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      transform: scale(0.5);
-      transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .holo-rings.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-    .ring-cw {
-      transform-origin: 130px 130px;
-      animation: spinCW 10s linear infinite;
-    }
-    .ring-ccw {
-      transform-origin: 130px 130px;
-      animation: spinCCW 7s linear infinite;
-    }
-    .ring-fast {
-      transform-origin: 130px 130px;
-      animation: spinCW 4.5s linear infinite;
-    }
-    @keyframes spinCW { to { transform: rotate(360deg); } }
-    @keyframes spinCCW { to { transform: rotate(-360deg); } }
-
-    /* Central Glowing Emblem */
-    .intro-emblem {
-      position: relative;
-      width: 104px;
-      height: 104px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.25), rgba(15, 23, 42, 0.95));
-      border: 2px solid rgba(56, 189, 248, 0.7);
-      box-shadow: 0 0 35px rgba(56, 189, 248, 0.5), inset 0 0 24px rgba(129, 140, 248, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      opacity: 0;
-      transform: scale(0.4);
-      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .intro-emblem.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-    .intro-emblem img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .emblem-fallback {
-      display: none;
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      background: linear-gradient(135deg, #ffffff, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .intro-emblem.fallback-mode .emblem-fallback {
-      display: block;
-    }
-    .intro-emblem.fallback-mode img {
-      display: none;
-    }
-
-    /* Phase 1 Orbiting Micro-Tags */
-    .micro-tag {
-      position: absolute;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      color: var(--cyan);
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
-      opacity: 0;
-      transform: scale(0.6);
-      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      white-space: nowrap;
-    }
-    .micro-tag.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-    .micro-tag.fade-out {
-      opacity: 0;
-      transform: scale(0.8);
-    }
-    .tag-1 { top: -12px; left: -55px; }
-    .tag-2 { top: -12px; right: -55px; color: var(--violet); border-color: rgba(129, 140, 248, 0.5); }
-    .tag-3 { bottom: -12px; left: -55px; color: var(--emerald); border-color: rgba(16, 185, 129, 0.5); }
-    .tag-4 { bottom: -12px; right: -55px; }
-
-    /* Phase 2: 4 Glowing App Nodes & Neon Beams SVG */
+    /* Neon Laser Beams SVG */
     .intro-beams-svg {
       position: absolute;
       inset: 0;
@@ -283,220 +161,260 @@
       opacity: 0;
       transition: opacity 0.45s ease;
     }
+
     .intro-beams-svg.active {
       opacity: 1;
     }
-    .beam-line {
+
+    .beam-path {
       fill: none;
-      stroke-width: 2;
-      stroke-dasharray: 280;
-      stroke-dashoffset: 280;
-      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      stroke-width: 2.2;
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .intro-beams-svg.fire .beam-line {
+
+    .intro-beams-svg.fire .beam-path {
       stroke-dashoffset: 0;
     }
 
-    .intro-app-node {
+    /* Orbiting App Nodes */
+    .intro-node {
       position: absolute;
       display: flex;
       align-items: center;
       gap: 8px;
       padding: 8px 14px;
       border-radius: 14px;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
       backdrop-filter: blur(12px);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: #f8fafc;
       opacity: 0;
-      transform: scale(0.75);
+      transform: scale(0.72);
       transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
-    .intro-app-node.active {
+
+    .intro-node.active {
       opacity: 1;
       transform: scale(1);
     }
-    .intro-app-node.fade-out {
+
+    .intro-node.fade-out {
       opacity: 0;
       transform: scale(0.85);
     }
-    .node-dot {
+
+    .intro-node-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
     }
-    .app-wa { top: 14%; left: 6%; border-color: rgba(16, 185, 129, 0.5); box-shadow: 0 0 24px rgba(16, 185, 129, 0.22); }
-    .app-ig { top: 14%; right: 6%; border-color: rgba(236, 72, 153, 0.5); box-shadow: 0 0 24px rgba(236, 72, 153, 0.22); }
-    .app-crm { bottom: 20%; left: 6%; border-color: rgba(56, 189, 248, 0.5); box-shadow: 0 0 24px rgba(56, 189, 248, 0.22); }
-    .app-ai { bottom: 20%; right: 6%; border-color: rgba(129, 140, 248, 0.55); box-shadow: 0 0 24px rgba(129, 140, 248, 0.25); }
 
-    /* Phase 2 Kinetic Typography */
-    .intro-kinetic-wrap {
-      position: absolute;
-      bottom: 84px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      pointer-events: none;
-    }
-    .kinetic-line {
-      position: absolute;
-      left: 0;
-      right: 0;
-      font-size: clamp(20px, 4.2vw, 38px);
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0;
-      transform: translateY(18px) scale(0.95);
-      filter: blur(8px);
-      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .kinetic-line.show {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0);
-    }
-    .kinetic-line.exit {
-      opacity: 0;
-      transform: translateY(-18px) scale(1.04);
-      filter: blur(8px);
-    }
-    .kinetic-cyan {
-      background: linear-gradient(90deg, #e2e8f0, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 32px rgba(56, 189, 248, 0.35);
-    }
+    .node-wa { top: 13%; left: 5%; border-color: rgba(16, 185, 129, 0.55); box-shadow: 0 0 24px rgba(16, 185, 129, 0.25); }
+    .node-ig { top: 13%; right: 5%; border-color: rgba(236, 72, 153, 0.55); box-shadow: 0 0 24px rgba(236, 72, 153, 0.25); }
+    .node-ai { bottom: 22%; left: 5%; border-color: rgba(129, 140, 248, 0.55); box-shadow: 0 0 24px rgba(129, 140, 248, 0.28); }
+    .node-crm { bottom: 22%; right: 5%; border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 0 24px rgba(56, 189, 248, 0.28); }
 
-    /* Phase 3 Grand Brand Reveal */
-    .intro-brand-reveal {
-      position: absolute;
-      bottom: 42px;
-      left: 0;
-      right: 0;
+    /* Centerpiece Hologram Hub */
+    .intro-hub {
+      position: relative;
+      width: 240px;
+      height: 240px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      text-align: center;
+      justify-content: center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-hub.lift {
+      transform: translateY(-58px) scale(0.82);
+    }
+
+    .holo-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       opacity: 0;
-      transform: translateY(20px);
+      transform: scale(0.55);
+      transition: opacity 0.65s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .holo-svg.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .ring-cw { transform-origin: 120px 120px; animation: spinCW 9s linear infinite; }
+    .ring-ccw { transform-origin: 120px 120px; animation: spinCCW 6.5s linear infinite; }
+    .ring-fast { transform-origin: 120px 120px; animation: spinCW 4s linear infinite; }
+
+    @keyframes spinCW { to { transform: rotate(360deg); } }
+    @keyframes spinCCW { to { transform: rotate(-360deg); } }
+
+    /* Glowing Central Logo / MS Monogram */
+    .intro-emblem {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.28), rgba(15, 23, 42, 0.96));
+      border: 2px solid rgba(56, 189, 248, 0.8);
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.55), inset 0 0 24px rgba(129, 140, 248, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.45);
       transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .intro-brand-reveal.show {
+
+    .intro-emblem.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .intro-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .emblem-ms {
+      display: none;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #ffffff, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .intro-emblem.fallback-mode img { display: none; }
+    .intro-emblem.fallback-mode .emblem-ms { display: block; }
+
+    /* Kinetic Title Reveal */
+    .intro-title-block {
+      position: absolute;
+      bottom: 62px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 0 16px;
+    }
+
+    .intro-title-block.show {
       opacity: 1;
       transform: translateY(0);
     }
-    .brand-title-sheen {
-      font-size: clamp(22px, 4.6vw, 44px);
+
+    .intro-main-title {
+      font-size: clamp(22px, 4.8vw, 44px);
       font-weight: 900;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      background: linear-gradient(110deg, #94a3b8 0%, #ffffff 35%, #38bdf8 50%, #ffffff 65%, #818cf8 100%);
-      background-size: 240% auto;
+      background: linear-gradient(110deg, #94a3b8 0%, #ffffff 30%, #38bdf8 50%, #ffffff 70%, #818cf8 100%);
+      background-size: 220% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: metallicSweep 2.4s linear infinite;
-    }
-    @keyframes metallicSweep {
-      0% { background-position: 200% center; }
-      100% { background-position: -40% center; }
-    }
-    .brand-subtitle {
-      font-family: var(--font-mono);
-      font-size: clamp(11px, 1.8vw, 14px);
-      letter-spacing: 0.28em;
-      color: var(--cyan);
-      margin-top: 6px;
-      text-transform: uppercase;
+      animation: sheenSweep 2.4s linear infinite;
     }
 
-    /* Futuristic Progress Bar at Bottom of Intro */
-    .intro-progress-box {
+    @keyframes sheenSweep {
+      0% { background-position: 200% center; }
+      100% { background-position: -20% center; }
+    }
+
+    .intro-sub-title {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 2vw, 15px);
+      letter-spacing: 0.16em;
+      color: var(--cyan);
+    }
+
+    /* Bottom Progress Bar */
+    .intro-progress-wrap {
       position: absolute;
       bottom: 24px;
-      width: min(82vw, 340px);
+      width: min(84vw, 380px);
       z-index: 20;
     }
-    .intro-progress-meta {
+
+    .intro-progress-header {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    #intro-status-label.online {
+
+    #intro-status.ready {
       color: var(--emerald);
-      text-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+      text-shadow: 0 0 12px rgba(16, 185, 129, 0.65);
     }
-    .intro-bar-track {
+
+    .intro-track {
       width: 100%;
-      height: 4px;
+      height: 5px;
       border-radius: 999px;
-      background: rgba(30, 41, 59, 0.85);
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.18);
       overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.15);
     }
-    #intro-bar-fill {
+
+    #intro-bar {
       width: 0%;
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald));
       box-shadow: 0 0 16px var(--cyan);
-      transition: width 0.2s linear;
+      transition: width 0.08s linear;
     }
 
     /* ==========================================================================
-       3. MAIN WEBSITE AMBIENT BACKGROUNDS
+       3. MAIN WEBSITE AMBIENT BACKGROUND
        ========================================================================== */
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.55;
-    }
-
-    .bg-grid-pattern {
+    .ambient-grid {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
       background-size: 32px 32px;
-      mask-image: radial-gradient(ellipse at top, black 20%, transparent 80%);
+      mask-image: radial-gradient(ellipse at top, black 25%, transparent 80%);
     }
 
-    .aurora {
+    .ambient-glow {
       position: fixed;
       border-radius: 50%;
       filter: blur(130px);
       opacity: 0.16;
       pointer-events: none;
       z-index: 0;
-      animation: auroraFloat 14s ease-in-out infinite alternate;
-    }
-    .aurora-1 { width: 460px; height: 460px; background: var(--cyan); top: -140px; left: -120px; }
-    .aurora-2 { width: 500px; height: 500px; background: var(--violet); bottom: 5%; right: -160px; animation-delay: -5s; }
-    .aurora-3 { width: 360px; height: 360px; background: var(--emerald); top: 45%; left: 38%; opacity: 0.1; animation-delay: -9s; }
-    @keyframes auroraFloat {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, -30px) scale(1.1); }
     }
 
+    .glow-1 { width: 460px; height: 460px; background: var(--cyan); top: -140px; left: -120px; }
+    .glow-2 { width: 500px; height: 500px; background: var(--violet); bottom: 0; right: -160px; }
+
     /* ==========================================================================
-       4. LAYOUT & SHARED COMPONENTS
+       4. SHARED LAYOUT & UTILITIES
        ========================================================================== */
     .container {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 20px;
       position: relative;
@@ -515,10 +433,7 @@
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: shimmerText 6s linear infinite;
-    }
-    @keyframes shimmerText {
-      to { background-position: 200% center; }
+      animation: sheenSweep 6s linear infinite;
     }
 
     /* ==========================================================================
@@ -528,7 +443,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(3, 7, 18, 0.78);
+      background: rgba(3, 7, 18, 0.8);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(148, 163, 184, 0.12);
@@ -542,17 +457,16 @@
       gap: 16px;
     }
 
-    .brand-link {
+    .brand {
       display: flex;
       align-items: center;
       gap: 12px;
       font-weight: 800;
       font-size: 16px;
-      letter-spacing: -0.02em;
-      color: #fff;
+      color: #ffffff;
     }
 
-    .brand-avatar {
+    .brand-logo {
       width: 38px;
       height: 38px;
       border-radius: 12px;
@@ -564,31 +478,32 @@
       overflow: hidden;
       flex-shrink: 0;
     }
-    .brand-avatar img {
+
+    .brand-logo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    .brand-avatar .avatar-fallback {
+
+    .brand-logo .logo-ms {
       display: none;
       font-size: 14px;
       font-weight: 900;
       color: var(--cyan);
     }
-    .brand-avatar.fallback-mode img { display: none; }
-    .brand-avatar.fallback-mode .avatar-fallback { display: block; }
+
+    .brand-logo.fallback-mode img { display: none; }
+    .brand-logo.fallback-mode .logo-ms { display: block; }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       font-size: 14px;
       font-weight: 500;
       color: var(--text-muted);
     }
-    .nav-links a {
-      transition: color 0.2s ease;
-    }
+
     .nav-links a:hover {
       color: var(--cyan);
     }
@@ -605,69 +520,66 @@
       gap: 6px;
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 12px;
       font-family: var(--font-mono);
+      font-size: 12px;
       color: var(--text-muted);
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      transition: all 0.25s ease;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      transition: all 0.22s ease;
     }
+
     .btn-replay:hover {
       color: var(--cyan);
-      border-color: rgba(56, 189, 248, 0.5);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
     }
 
     .connect-wrap {
       position: relative;
     }
+
     .btn-connect {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       padding: 9px 18px;
       border-radius: 999px;
       font-size: 14px;
       font-weight: 600;
-      color: #fff;
+      color: #ffffff;
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
       box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
       transition: transform 0.2s ease, filter 0.2s ease;
     }
+
     .btn-connect:hover {
       filter: brightness(1.1);
       transform: translateY(-1px);
     }
-    .btn-connect svg {
-      transition: transform 0.25s ease;
-    }
-    .connect-wrap.open .btn-connect svg {
-      transform: rotate(180deg);
-    }
 
-    .connect-dropdown {
+    .connect-menu {
       position: absolute;
       top: calc(100% + 10px);
       right: 0;
-      width: 250px;
+      width: 245px;
       border-radius: 18px;
       padding: 8px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      opacity: 0;
-      transform: translateY(-8px) scale(0.97);
-      pointer-events: none;
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       background: rgba(11, 17, 32, 0.96);
-      backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      pointer-events: none;
+      transition: all 0.22s ease;
     }
-    .connect-wrap.open .connect-dropdown {
+
+    .connect-wrap.open .connect-menu {
       opacity: 1;
       transform: translateY(0) scale(1);
       pointer-events: auto;
     }
 
-    .dropdown-item {
+    .connect-item {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -675,10 +587,12 @@
       border-radius: 12px;
       transition: background 0.2s ease;
     }
-    .dropdown-item:hover {
+
+    .connect-item:hover {
       background: rgba(56, 189, 248, 0.12);
     }
-    .dd-badge {
+
+    .ci-badge {
       width: 34px;
       height: 34px;
       border-radius: 10px;
@@ -690,13 +604,14 @@
       font-weight: 700;
       flex-shrink: 0;
     }
-    .dd-wa { background: rgba(16, 185, 129, 0.18); color: var(--emerald); }
-    .dd-ig { background: rgba(236, 72, 153, 0.18); color: #f472b6; }
-    .dd-ph { background: rgba(56, 189, 248, 0.18); color: var(--cyan); }
-    .dd-title { font-size: 13px; font-weight: 600; color: #fff; }
-    .dd-sub { font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); }
 
-    .mobile-toggle {
+    .ci-wa { background: rgba(16, 185, 129, 0.18); color: var(--emerald); }
+    .ci-ig { background: rgba(236, 72, 153, 0.18); color: #f472b6; }
+    .ci-ph { background: rgba(56, 189, 248, 0.18); color: var(--cyan); }
+    .ci-title { font-size: 13px; font-weight: 600; color: #fff; }
+    .ci-sub { font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); }
+
+    .mobile-btn {
       display: none;
       width: 40px;
       height: 40px;
@@ -704,10 +619,9 @@
       border: 1px solid rgba(148, 163, 184, 0.22);
       align-items: center;
       justify-content: center;
-      color: var(--text-main);
     }
 
-    .mobile-drawer {
+    .mobile-menu {
       display: none;
       flex-direction: column;
       gap: 6px;
@@ -715,29 +629,25 @@
       border-top: 1px solid rgba(148, 163, 184, 0.12);
       background: rgba(3, 7, 18, 0.96);
     }
-    .mobile-drawer.open {
-      display: flex;
-    }
-    .mobile-drawer a {
+
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 14px;
       color: var(--text-muted);
     }
-    .mobile-drawer a:hover {
-      background: rgba(30, 41, 59, 0.6);
-      color: var(--cyan);
-    }
+    .mobile-menu a:hover { background: rgba(30, 41, 59, 0.65); color: var(--cyan); }
 
     /* ==========================================================================
-       6. HERO SECTION + LIVE AUTOMATION ENGINE
+       6. HERO SECTION + LIVE WORKFLOW DIAGRAM
        ========================================================================== */
     .hero {
-      padding: 72px 0 56px;
+      padding: 68px 0 56px;
       text-align: center;
     }
 
-    .hero-pill {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -748,33 +658,34 @@
       color: #7dd3fc;
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.3);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.15);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
+
     .pulse-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--emerald);
       box-shadow: 0 0 12px var(--emerald);
-      animation: pulseGlow 1.8s infinite;
+      animation: pulse 1.8s infinite;
     }
-    @keyframes pulseGlow {
+
+    @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.45); opacity: 0.5; }
     }
 
     .hero h1 {
-      font-size: clamp(36px, 6.2vw, 72px);
+      font-size: clamp(36px, 6.2vw, 70px);
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.08;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero-sub {
-      max-width: 680px;
-      margin: 0 auto 34px;
+      max-width: 700px;
+      margin: 0 auto 32px;
       font-size: clamp(15px, 2vw, 18px);
       color: var(--text-muted);
       line-height: 1.7;
@@ -786,52 +697,51 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      margin-bottom: 56px;
+      margin-bottom: 52px;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 10px;
       padding: 15px 30px;
       border-radius: 16px;
       font-size: 15px;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
       background: linear-gradient(135deg, #0ea5e9, #6366f1, #10b981);
       background-size: 180% auto;
-      box-shadow: 0 0 32px rgba(56, 189, 248, 0.38);
-      transition: all 0.28s ease;
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.36);
+      transition: all 0.25s ease;
     }
+
     .btn-primary:hover {
       background-position: right center;
       transform: translateY(-2px);
-      box-shadow: 0 10px 38px rgba(56, 189, 248, 0.5);
+      box-shadow: 0 10px 38px rgba(56, 189, 248, 0.48);
     }
 
     .btn-secondary {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
       padding: 15px 28px;
       border-radius: 16px;
       font-size: 15px;
       font-weight: 600;
       color: var(--text-main);
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.24);
       transition: all 0.25s ease;
     }
+
     .btn-secondary:hover {
       border-color: var(--cyan);
-      background: rgba(15, 23, 42, 0.9);
       transform: translateY(-2px);
     }
 
-    /* Live Automation Engine Showcase Card */
-    .engine-card {
+    /* Live Interactive Workflow Diagram */
+    .workflow-card {
       max-width: 1020px;
       margin: 0 auto;
       border-radius: 26px;
@@ -841,39 +751,38 @@
       text-align: left;
     }
 
-    .engine-topbar {
+    .wf-topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 14px 22px;
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(11, 17, 32, 0.94);
       border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
 
-    .window-dots {
+    .wf-dots {
       display: flex;
       align-items: center;
       gap: 8px;
     }
+
     .w-dot { width: 11px; height: 11px; border-radius: 50%; }
-    .w-red { background: #f43f5e; }
-    .w-amber { background: #fbbf24; }
-    .w-green { background: #10b981; }
-    .engine-path {
-      margin-left: 10px;
+    .wf-label {
+      margin-left: 8px;
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text-muted);
     }
 
-    .engine-controls {
+    .wf-controls {
       display: flex;
       align-items: center;
       gap: 12px;
     }
-    .live-badge {
+
+    .wf-live-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -886,10 +795,7 @@
       border-radius: 999px;
     }
 
-    #trigger-test-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    #trigger-btn {
       padding: 7px 14px;
       border-radius: 10px;
       font-size: 12px;
@@ -899,18 +805,19 @@
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
       transition: all 0.2s ease;
     }
-    #trigger-test-btn:hover {
+
+    #trigger-btn:hover {
       background: #7dd3fc;
       transform: translateY(-1px);
     }
 
-    .engine-stage {
+    .wf-stage {
       position: relative;
-      padding: 36px 28px;
+      padding: 36px 26px;
       background: linear-gradient(180deg, rgba(3, 7, 18, 0.72), rgba(11, 17, 32, 0.55));
     }
 
-    .pipeline-svg {
+    .wf-svg {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -918,152 +825,119 @@
       pointer-events: none;
       z-index: 1;
     }
-    .pipe-bg {
+
+    .pipe-base {
       fill: none;
       stroke: rgba(148, 163, 184, 0.2);
       stroke-width: 2;
     }
-    .pipe-dash {
+
+    .pipe-flow {
       fill: none;
       stroke-width: 2.2;
       stroke-dasharray: 6 10;
-      animation: flowDash 1.8s linear infinite;
-      opacity: 0.55;
+      animation: flowDash 1.6s linear infinite;
+      opacity: 0.6;
     }
+
     @keyframes flowDash {
       to { stroke-dashoffset: -32; }
     }
 
-    .pipeline-grid {
+    .wf-grid {
       position: relative;
       z-index: 2;
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 28px;
+      gap: 26px;
       align-items: center;
-      min-height: 290px;
+      min-height: 280px;
     }
 
-    .pipe-col-right {
+    .wf-col {
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
     .wf-node {
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(11, 17, 32, 0.94);
       border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 18px;
       padding: 16px;
-      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .wf-node.glow-cyan {
-      border-color: var(--cyan);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.4), inset 0 0 14px rgba(56, 189, 248, 0.15);
-      transform: translateY(-2px) scale(1.02);
-    }
-    .wf-node.glow-violet {
-      border-color: var(--violet);
-      box-shadow: 0 0 28px rgba(129, 140, 248, 0.4), inset 0 0 14px rgba(129, 140, 248, 0.15);
-      transform: translateY(-2px) scale(1.02);
-    }
-    .wf-node.glow-emerald {
-      border-color: var(--emerald);
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.4), inset 0 0 14px rgba(16, 185, 129, 0.15);
-      transform: translateY(-2px) scale(1.02);
+      transition: all 0.3s ease;
     }
 
-    .wf-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
+    .wf-node.active-cyan {
+      border-color: var(--cyan);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.4);
+      transform: scale(1.02);
     }
-    .wf-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+
+    .wf-node.active-violet {
+      border-color: var(--violet);
+      box-shadow: 0 0 28px rgba(129, 140, 248, 0.4);
+      transform: scale(1.02);
     }
+
+    .wf-node.active-emerald {
+      border-color: var(--emerald);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.4);
+      transform: scale(1.02);
+    }
+
     .wf-tag {
+      display: inline-block;
       font-family: var(--font-mono);
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       padding: 3px 8px;
       border-radius: 999px;
+      margin-bottom: 8px;
     }
+
     .wf-node h3 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 3px; }
     .wf-node p { font-size: 12px; color: var(--text-muted); }
 
-    .engine-terminal {
-      padding: 13px 22px;
+    /* Live Stats Bar inside Workflow Card */
+    .wf-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 14px 22px;
       background: rgba(3, 7, 18, 0.94);
       border-top: 1px solid rgba(148, 163, 184, 0.12);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
       font-family: var(--font-mono);
       font-size: 12px;
     }
-    .term-left {
+
+    .wf-stat-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      color: #cbd5e1;
-      overflow: hidden;
-    }
-    .term-prompt { color: var(--cyan); font-weight: 700; }
-    .term-latency { color: var(--emerald); }
-
-    /* ==========================================================================
-       7. IMPACT METRICS STRIP
-       ========================================================================== */
-    .metrics-section {
-      padding: 28px 0 64px;
-    }
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-    .metric-card {
-      border-radius: 20px;
-      padding: 26px 20px;
-      text-align: center;
-      transition: border-color 0.3s ease, transform 0.3s ease;
-    }
-    .metric-card:hover {
-      border-color: rgba(56, 189, 248, 0.4);
-      transform: translateY(-3px);
-    }
-    .metric-val {
-      font-size: clamp(28px, 3.6vw, 40px);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-    .metric-label {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 500;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.12);
     }
 
+    .wf-stat-label { color: var(--text-muted); }
+    .wf-stat-val { color: var(--cyan); font-weight: 700; }
+
     /* ==========================================================================
-       8. SERVICES SECTION (SPOTLIGHT CARDS)
+       7. SERVICES SECTION
        ========================================================================== */
     .section {
       padding: 72px 0;
     }
+
     .section-header {
       text-align: center;
       max-width: 640px;
-      margin: 0 auto 48px;
+      margin: 0 auto 46px;
     }
+
     .section-eyebrow {
       font-family: var(--font-mono);
       font-size: 12px;
@@ -1073,13 +947,14 @@
       display: block;
       margin-bottom: 10px;
     }
+
     .section-title {
-      font-size: clamp(28px, 4vw, 42px);
+      font-size: clamp(28px, 4vw, 40px);
       font-weight: 800;
-      letter-spacing: -0.02em;
       color: #fff;
       margin-bottom: 12px;
     }
+
     .section-desc {
       font-size: 15px;
       color: var(--text-muted);
@@ -1094,26 +969,14 @@
     .service-card {
       position: relative;
       border-radius: 24px;
-      padding: 32px 28px;
-      overflow: hidden;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+      padding: 32px 26px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .service-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.16), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
-    }
-    .service-card:hover::before {
-      opacity: 1;
-    }
+
     .service-card:hover {
       transform: translateY(-6px);
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 20px 50px -15px rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 20px 50px -15px rgba(56, 189, 248, 0.25);
     }
 
     .service-icon {
@@ -1123,14 +986,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
+
     .service-card h3 {
       font-size: 20px;
       font-weight: 700;
       color: #fff;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
+
     .service-card p {
       font-size: 14px;
       color: var(--text-muted);
@@ -1138,7 +1003,7 @@
     }
 
     /* ==========================================================================
-       9. COMPLIANCE / LEGAL TABBED CARD
+       8. LEGAL / COMPLIANCE TABS
        ========================================================================== */
     .legal-card {
       max-width: 920px;
@@ -1146,36 +1011,37 @@
       border-radius: 24px;
       padding: 32px;
     }
+
     .legal-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 22px;
+      padding-bottom: 20px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
+
     .legal-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
+
     .legal-tab {
       padding: 9px 16px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
       color: var(--text-muted);
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.18);
       transition: all 0.2s ease;
     }
-    .legal-tab:hover {
-      color: #fff;
-    }
+
     .legal-tab.active {
       color: var(--cyan);
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.15);
       border-color: rgba(56, 189, 248, 0.45);
     }
 
@@ -1185,32 +1051,26 @@
       color: #cbd5e1;
       line-height: 1.75;
     }
+
     .legal-panel { display: none; }
     .legal-panel.active { display: block; }
-    .legal-panel h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 12px;
-    }
+    .legal-panel h3 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 10px; }
     .legal-panel p { margin-bottom: 12px; }
-    .legal-panel ol {
-      padding-left: 20px;
-      margin-bottom: 12px;
-    }
+    .legal-panel ol { padding-left: 20px; margin-bottom: 12px; }
     .legal-panel li { margin-bottom: 6px; }
     .legal-panel a { color: var(--cyan); text-decoration: underline; }
 
     /* ==========================================================================
-       10. FOOTER
+       9. FOOTER
        ========================================================================== */
     footer {
       border-top: 1px solid rgba(148, 163, 184, 0.12);
-      background: rgba(3, 7, 18, 0.85);
+      background: rgba(3, 7, 18, 0.88);
       padding: 36px 0;
       position: relative;
       z-index: 2;
     }
+
     .footer-inner {
       display: flex;
       flex-wrap: wrap;
@@ -1220,59 +1080,40 @@
       font-size: 13px;
       color: var(--text-muted);
     }
+
     .footer-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 20px;
     }
-    .footer-links a:hover {
-      color: var(--cyan);
-    }
 
-    /* Scroll Reveal Utility */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .footer-links a:hover { color: var(--cyan); }
 
     /* ==========================================================================
-       11. RESPONSIVE BREAKPOINTS
+       10. RESPONSIVE DESIGN
        ========================================================================== */
     @media (max-width: 900px) {
       .nav-links { display: none; }
-      .mobile-toggle { display: inline-flex; }
+      .mobile-btn { display: inline-flex; }
       .services-grid { grid-template-columns: 1fr; }
-      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-      .pipeline-grid { grid-template-columns: 1fr; gap: 16px; }
-      .pipeline-svg { display: none; }
-      .app-wa { top: 10%; left: 4%; }
-      .app-ig { top: 10%; right: 4%; }
-      .app-crm { bottom: 24%; left: 4%; }
-      .app-ai { bottom: 24%; right: 4%; }
+      .wf-grid { grid-template-columns: 1fr; gap: 16px; }
+      .wf-svg { display: none; }
+      .wf-stats { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
       .btn-replay span { display: none; }
-      .engine-path { display: none; }
+      .wf-label { display: none; }
       .legal-card { padding: 22px 18px; }
-      .tag-1 { left: -10px; }
-      .tag-2 { right: -10px; }
-      .tag-3 { left: -10px; }
-      .tag-4 { right: -10px; }
-      .intro-app-node { padding: 6px 10px; font-size: 11px; }
+      .intro-node { padding: 6px 10px; font-size: 11px; }
     }
   </style>
 </head>
 <body>
 
   <!-- ======================================================================
-       1. CINEMATIC 3-PHASE MOTION-GRAPHICS INTRO OVERLAY
+       1. CINEMATIC MOTION-GRAPHICS INTRO OVERLAY
        ====================================================================== -->
   <div id="intro-overlay" role="dialog" aria-label="Cinematic Intro">
     <canvas id="intro-canvas"></canvas>
@@ -1281,121 +1122,106 @@
     <button id="skip-intro-btn" type="button">Skip Intro &rarr;</button>
 
     <div class="intro-stage">
-      <!-- Phase 2 Neon Beams SVG -->
-      <svg id="intro-beams-svg" class="intro-beams-svg" viewBox="0 0 820 560" preserveAspectRatio="none">
+      <!-- Neon Laser Data Beams -->
+      <svg id="intro-beams" class="intro-beams-svg" viewBox="0 0 840 560" preserveAspectRatio="none">
         <defs>
-          <filter id="neon-glow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
+          <filter id="beam-glow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3.5" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
         </defs>
-        <g filter="url(#neon-glow)">
-          <path class="beam-line" d="M 110 110 Q 250 160 410 262" stroke="#10b981" />
-          <path class="beam-line" d="M 710 110 Q 570 160 410 262" stroke="#ec4899" />
-          <path class="beam-line" d="M 110 420 Q 250 360 410 262" stroke="#38bdf8" />
-          <path class="beam-line" d="M 710 420 Q 570 360 410 262" stroke="#818cf8" />
+        <g filter="url(#beam-glow)">
+          <path class="beam-path" d="M 110 105 Q 260 155 420 265" stroke="#10b981" />
+          <path class="beam-path" d="M 730 105 Q 580 155 420 265" stroke="#ec4899" />
+          <path class="beam-path" d="M 110 410 Q 260 355 420 265" stroke="#818cf8" />
+          <path class="beam-path" d="M 730 410 Q 580 355 420 265" stroke="#38bdf8" />
         </g>
       </svg>
 
-      <!-- Phase 2 App Nodes -->
-      <div class="intro-app-node app-wa" id="intro-node-1">
-        <span class="node-dot" style="background:#10b981; box-shadow:0 0 10px #10b981;"></span>
+      <!-- 4 Orbiting App Nodes -->
+      <div class="intro-node node-wa" id="in-wa">
+        <span class="intro-node-dot" style="background:#10b981; box-shadow:0 0 10px #10b981;"></span>
         WhatsApp
       </div>
-      <div class="intro-app-node app-ig" id="intro-node-2">
-        <span class="node-dot" style="background:#ec4899; box-shadow:0 0 10px #ec4899;"></span>
+      <div class="intro-node node-ig" id="in-ig">
+        <span class="intro-node-dot" style="background:#ec4899; box-shadow:0 0 10px #ec4899;"></span>
         Instagram
       </div>
-      <div class="intro-app-node app-crm" id="intro-node-3">
-        <span class="node-dot" style="background:#38bdf8; box-shadow:0 0 10px #38bdf8;"></span>
-        CRM Sync
-      </div>
-      <div class="intro-app-node app-ai" id="intro-node-4">
-        <span class="node-dot" style="background:#818cf8; box-shadow:0 0 10px #818cf8;"></span>
+      <div class="intro-node node-ai" id="in-ai">
+        <span class="intro-node-dot" style="background:#818cf8; box-shadow:0 0 10px #818cf8;"></span>
         AI Core
       </div>
+      <div class="intro-node node-crm" id="in-crm">
+        <span class="intro-node-dot" style="background:#38bdf8; box-shadow:0 0 10px #38bdf8;"></span>
+        CRM
+      </div>
 
-      <!-- Central Holographic Hub -->
-      <div id="intro-core-wrap" class="intro-core-wrap">
-        <!-- Rotating Holographic Tech Arcs -->
-        <svg id="holo-rings" class="holo-rings" viewBox="0 0 260 260">
-          <circle class="ring-cw" cx="130" cy="130" r="118" fill="none" stroke="rgba(56,189,248,0.4)" stroke-width="1.5" stroke-dasharray="44 18 10 18" />
-          <circle class="ring-ccw" cx="130" cy="130" r="98" fill="none" stroke="rgba(129,140,248,0.55)" stroke-width="2" stroke-dasharray="60 24 14 24" />
-          <circle class="ring-fast" cx="130" cy="130" r="78" fill="none" stroke="rgba(16,185,129,0.5)" stroke-width="1.5" stroke-dasharray="24 30" />
+      <!-- Central Hologram Hub -->
+      <div id="intro-hub" class="intro-hub">
+        <svg id="holo-svg" class="holo-svg" viewBox="0 0 240 240">
+          <circle class="ring-cw" cx="120" cy="120" r="110" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="1.6" stroke-dasharray="40 16 10 16" />
+          <circle class="ring-ccw" cx="120" cy="120" r="90" fill="none" stroke="rgba(129,140,248,0.6)" stroke-width="2" stroke-dasharray="55 22 14 22" />
+          <circle class="ring-fast" cx="120" cy="120" r="70" fill="none" stroke="rgba(16,185,129,0.55)" stroke-width="1.5" stroke-dasharray="22 28" />
         </svg>
 
-        <!-- Central Glowing Emblem with graceful fallback -->
         <div id="intro-emblem" class="intro-emblem">
           <img src="logo.png.jfif" alt="Mahmoud for solutions Logo" onerror="this.parentElement.classList.add('fallback-mode')" />
-          <span class="emblem-fallback">MS</span>
+          <span class="emblem-ms">MS</span>
         </div>
-
-        <!-- Phase 1 Orbiting Micro-Tags -->
-        <div class="micro-tag tag-1" id="mtag-1">WEBHOOKS</div>
-        <div class="micro-tag tag-2" id="mtag-2">AI AGENTS</div>
-        <div class="micro-tag tag-3" id="mtag-3">API SYNC</div>
-        <div class="micro-tag tag-4" id="mtag-4">24/7 OPS</div>
       </div>
 
-      <!-- Phase 2 Kinetic Typography -->
-      <div class="intro-kinetic-wrap">
-        <div id="kinetic-1" class="kinetic-line kinetic-cyan">MANUAL WORK ENDS HERE.</div>
-        <div id="kinetic-2" class="kinetic-line kinetic-cyan">AUTOMATE EVERYTHING.</div>
-      </div>
-
-      <!-- Phase 3 Grand Brand Reveal -->
-      <div id="intro-brand-reveal" class="intro-brand-reveal">
-        <div class="brand-title-sheen">MAHMOUD FOR SOLUTIONS</div>
-        <div class="brand-subtitle">SOLUTIONS MADE EFFORTLESS</div>
+      <!-- Kinetic Brand Reveal -->
+      <div id="intro-title-block" class="intro-title-block">
+        <div class="intro-main-title">MAHMOUD FOR SOLUTIONS</div>
+        <div class="intro-sub-title">solution with Mahmoud so easy</div>
       </div>
     </div>
 
-    <!-- Bottom Futuristic Progress Bar -->
-    <div class="intro-progress-box">
-      <div class="intro-progress-meta">
-        <span id="intro-status-label">INITIALIZING CORE</span>
-        <span id="intro-percent">0%</span>
+    <!-- Bottom Progress Bar -->
+    <div class="intro-progress-wrap">
+      <div class="intro-progress-header">
+        <span id="intro-status">INITIALIZING CORE</span>
+        <span id="intro-pct">0%</span>
       </div>
-      <div class="intro-bar-track">
-        <div id="intro-bar-fill"></div>
+      <div class="intro-track">
+        <div id="intro-bar"></div>
       </div>
     </div>
   </div>
 
   <!-- ======================================================================
-       2. AMBIENT MAIN SITE BACKGROUNDS
+       2. AMBIENT BACKGROUNDS
        ====================================================================== -->
-  <canvas id="bg-canvas"></canvas>
-  <div class="bg-grid-pattern"></div>
-  <div class="aurora aurora-1"></div>
-  <div class="aurora aurora-2"></div>
-  <div class="aurora aurora-3"></div>
+  <div class="ambient-grid"></div>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
 
   <!-- ======================================================================
        3. STICKY GLASSMORPHIC NAVBAR
        ====================================================================== -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand-link">
-        <div class="brand-avatar">
+      <a href="#top" class="brand">
+        <div class="brand-logo">
           <img src="logo.png.jfif" alt="Logo" onerror="this.parentElement.classList.add('fallback-mode')" />
-          <span class="avatar-fallback">MS</span>
+          <span class="logo-ms">MS</span>
         </div>
         <span>Mahmoud for solutions</span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#services">Services</a>
+        <a href="#workflow">Workflow</a>
         <a href="#privacy" onclick="openLegalTab('privacy')">Privacy Policy</a>
         <a href="#data-deletion" onclick="openLegalTab('data-deletion')">Data Deletion</a>
         <a href="#terms" onclick="openLegalTab('terms')">Terms</a>
       </nav>
 
       <div class="nav-actions">
-        <button id="replay-intro-btn" class="btn-replay" type="button" title="Replay Cinematic Intro">
+        <button id="replay-intro-btn" class="btn-replay" type="button" title="Replay Intro">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M8 5v14l11-7z" />
           </svg>
@@ -1410,32 +1236,32 @@
             </svg>
           </button>
 
-          <div class="connect-dropdown" id="connect-dropdown">
-            <a href="https://wa.me/201280805489" target="_blank" rel="noopener noreferrer" class="dropdown-item">
-              <span class="dd-badge dd-wa">WA</span>
+          <div class="connect-menu">
+            <a href="https://wa.me/201280805489" target="_blank" rel="noopener noreferrer" class="connect-item">
+              <span class="ci-badge ci-wa">WA</span>
               <div>
-                <div class="dd-title">WhatsApp</div>
-                <div class="dd-sub">01280805489</div>
+                <div class="ci-title">WhatsApp</div>
+                <div class="ci-sub">01280805489</div>
               </div>
             </a>
-            <a href="https://www.instagram.com/_7odaa1a_" target="_blank" rel="noopener noreferrer" class="dropdown-item">
-              <span class="dd-badge dd-ig">IG</span>
+            <a href="https://www.instagram.com/_7odaa1a_" target="_blank" rel="noopener noreferrer" class="connect-item">
+              <span class="ci-badge ci-ig">IG</span>
               <div>
-                <div class="dd-title">Instagram</div>
-                <div class="dd-sub">@_7odaa1a_</div>
+                <div class="ci-title">Instagram</div>
+                <div class="ci-sub">@_7odaa1a_</div>
               </div>
             </a>
-            <a href="tel:01280805489" class="dropdown-item">
-              <span class="dd-badge dd-ph">PH</span>
+            <a href="tel:01280805489" class="connect-item">
+              <span class="ci-badge ci-ph">PH</span>
               <div>
-                <div class="dd-title">Call Directly</div>
-                <div class="dd-sub">01280805489</div>
+                <div class="ci-title">Call Directly</div>
+                <div class="ci-sub">01280805489</div>
               </div>
             </a>
           </div>
         </div>
 
-        <button id="mobile-toggle" class="mobile-toggle" type="button" aria-label="Open menu">
+        <button id="mobile-btn" class="mobile-btn" type="button" aria-label="Menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -1443,8 +1269,9 @@
       </div>
     </div>
 
-    <div id="mobile-drawer" class="mobile-drawer">
+    <div id="mobile-menu" class="mobile-menu">
       <a href="#services">Services</a>
+      <a href="#workflow">Workflow</a>
       <a href="#privacy" onclick="openLegalTab('privacy')">Privacy Policy</a>
       <a href="#data-deletion" onclick="openLegalTab('data-deletion')">Data Deletion</a>
       <a href="#terms" onclick="openLegalTab('terms')">Terms</a>
@@ -1453,11 +1280,11 @@
 
   <main id="top">
     <!-- ======================================================================
-         4. HERO SECTION + LIVE INTERACTIVE WORKFLOW VISUALIZER
+         4. HERO SECTION + LIVE INTERACTIVE WORKFLOW DIAGRAM
          ====================================================================== -->
     <section class="hero">
       <div class="container">
-        <div class="hero-pill">
+        <div class="hero-badge">
           <span class="pulse-dot"></span>
           <span>Workflow Automation &amp; Smart Integrations</span>
         </div>
@@ -1465,42 +1292,41 @@
         <h1><span class="gradient-text">Mahmoud for solutions</span></h1>
 
         <p class="hero-sub">
-          Personal workspace and automation hub built by Mahmoud to engineer API integrations, automated messaging workflows, and smart digital solutions that run 24/7.
+          Personal workspace and automation hub built by Mahmoud to manage API integrations, automated messaging workflows, and smart digital solutions.
         </p>
 
         <div class="hero-ctas">
           <a href="https://wa.me/201280805489" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            <span>Start Your Automation</span>
+            <span>Start a Project</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           </a>
-          <a href="#services" class="btn-secondary">Explore Services</a>
+          <a href="#workflow" class="btn-secondary">Watch Live Workflow</a>
         </div>
 
-        <!-- Live Automation Engine Showcase -->
-        <div class="engine-card glass">
-          <div class="engine-topbar">
-            <div class="window-dots">
-              <span class="w-dot w-red"></span>
-              <span class="w-dot w-amber"></span>
-              <span class="w-dot w-green"></span>
-              <span class="engine-path">mahmoud-engine://live-automation.pipeline</span>
+        <!-- Live Interactive Automation Diagram -->
+        <div id="workflow" class="workflow-card glass" style="scroll-margin-top:90px;">
+          <div class="wf-topbar">
+            <div class="wf-dots">
+              <span class="w-dot" style="background:#f43f5e;"></span>
+              <span class="w-dot" style="background:#fbbf24;"></span>
+              <span class="w-dot" style="background:#10b981;"></span>
+              <span class="wf-label">mahmoud-engine://live-workflow.pipeline</span>
             </div>
-            <div class="engine-controls">
-              <span class="live-badge">
+            <div class="wf-controls">
+              <span class="wf-live-pill">
                 <span class="pulse-dot" style="width:6px;height:6px;"></span>
-                ONLINE 24/7
+                LIVE 24/7
               </span>
-              <button id="trigger-test-btn" type="button">&#9889; Trigger Live Test</button>
+              <button id="trigger-btn" type="button">&#9889; Fire Live Event</button>
             </div>
           </div>
 
-          <div class="engine-stage">
-            <!-- Curved Bezier SVG Paths + Dynamic Flying Packets -->
-            <svg class="pipeline-svg" viewBox="0 0 1000 320" preserveAspectRatio="none">
+          <div class="wf-stage">
+            <svg class="wf-svg" viewBox="0 0 1000 300" preserveAspectRatio="none">
               <defs>
-                <filter id="packet-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <filter id="pkt-glow" x="-50%" y="-50%" width="200%" height="200%">
                   <feGaussianBlur stdDeviation="3.5" result="blur" />
                   <feMerge>
                     <feMergeNode in="blur" />
@@ -1509,160 +1335,125 @@
                 </filter>
               </defs>
 
-              <!-- Node 1 -> Node 2 -->
-              <path id="p-1-2" d="M 275 160 C 315 160, 325 160, 365 160" class="pipe-bg" />
-              <path d="M 275 160 C 315 160, 325 160, 365 160" class="pipe-dash" stroke="#38bdf8" />
+              <!-- Triggers -> AI Hub -->
+              <path id="path-1" d="M 280 150 C 320 150, 330 150, 370 150" class="pipe-base" />
+              <path d="M 280 150 C 320 150, 330 150, 370 150" class="pipe-flow" stroke="#38bdf8" />
 
-              <!-- Node 2 -> Node 3 (Top) -->
-              <path id="p-2-3" d="M 625 142 C 675 142, 680 62, 725 62" class="pipe-bg" />
-              <path d="M 625 142 C 675 142, 680 62, 725 62" class="pipe-dash" stroke="#10b981" />
+              <!-- AI Hub -> Actions -->
+              <path id="path-2" d="M 630 132 C 675 132, 680 58, 725 58" class="pipe-base" />
+              <path d="M 630 132 C 675 132, 680 58, 725 58" class="pipe-flow" stroke="#10b981" />
 
-              <!-- Node 2 -> Node 4 (Mid) -->
-              <path id="p-2-4" d="M 625 160 C 670 160, 685 160, 725 160" class="pipe-bg" />
-              <path d="M 625 160 C 670 160, 685 160, 725 160" class="pipe-dash" stroke="#818cf8" />
+              <path id="path-3" d="M 630 150 C 675 150, 685 150, 725 150" class="pipe-base" />
+              <path d="M 630 150 C 675 150, 685 150, 725 150" class="pipe-flow" stroke="#818cf8" />
 
-              <!-- Node 2 -> Node 5 (Bottom) -->
-              <path id="p-2-5" d="M 625 178 C 675 178, 680 258, 725 258" class="pipe-bg" />
-              <path d="M 625 178 C 675 178, 680 258, 725 258" class="pipe-dash" stroke="#38bdf8" />
+              <path id="path-4" d="M 630 168 C 675 168, 680 242, 725 242" class="pipe-base" />
+              <path d="M 630 168 C 675 168, 680 242, 725 242" class="pipe-flow" stroke="#38bdf8" />
 
-              <g id="packet-layer" filter="url(#packet-glow)"></g>
+              <g id="packet-layer" filter="url(#pkt-glow)"></g>
             </svg>
 
-            <div class="pipeline-grid">
-              <!-- Node 1: Incoming Trigger -->
-              <div id="wf-n1" class="wf-node">
-                <div class="wf-head">
-                  <div class="wf-icon" style="background:rgba(56,189,248,0.15); color:#38bdf8;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-                    </svg>
-                  </div>
-                  <span class="wf-tag" style="background:rgba(56,189,248,0.12); color:#7dd3fc;">Trigger</span>
-                </div>
-                <h3>Incoming Trigger</h3>
-                <p>Instagram / WhatsApp</p>
+            <div class="wf-grid">
+              <!-- Column 1: Triggers -->
+              <div id="node-trigger" class="wf-node">
+                <span class="wf-tag" style="background:rgba(56,189,248,0.14); color:#7dd3fc;">Triggers</span>
+                <h3>WhatsApp / Instagram / Webhooks</h3>
+                <p>Captures incoming leads &amp; events instantly</p>
               </div>
 
-              <!-- Node 2: AI Smart Router -->
-              <div id="wf-n2" class="wf-node">
-                <div class="wf-head">
-                  <div class="wf-icon" style="background:rgba(129,140,248,0.16); color:#818cf8;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                  </div>
-                  <span class="wf-tag" style="background:rgba(129,140,248,0.15); color:#a5b4fc;">Router</span>
-                </div>
-                <h3>AI Smart Router &amp; Webhook</h3>
-                <p>Intent classification &amp; logic</p>
+              <!-- Column 2: AI Processing Hub -->
+              <div id="node-ai" class="wf-node">
+                <span class="wf-tag" style="background:rgba(129,140,248,0.16); color:#a5b4fc;">AI Core</span>
+                <h3>AI Processing Hub</h3>
+                <p>Smart intent routing, enrichment &amp; automation logic</p>
               </div>
 
-              <!-- Right Column Outputs -->
-              <div class="pipe-col-right">
-                <div id="wf-n3" class="wf-node">
-                  <h3>Instant Auto-Reply</h3>
-                  <p>Official API response dispatched</p>
+              <!-- Column 3: Actions -->
+              <div class="wf-col">
+                <div id="node-reply" class="wf-node">
+                  <h3>Auto-Reply</h3>
+                  <p>Instant official API response sent</p>
                 </div>
-                <div id="wf-n4" class="wf-node">
-                  <h3>CRM &amp; Sheets Sync</h3>
-                  <p>Lead saved &amp; updated in real time</p>
+                <div id="node-crm" class="wf-node">
+                  <h3>CRM Sync</h3>
+                  <p>Customer data logged in real time</p>
                 </div>
-                <div id="wf-n5" class="wf-node">
-                  <h3>Real-time Alert</h3>
-                  <p>Instant team notification sent</p>
+                <div id="node-analytics" class="wf-node">
+                  <h3>Analytics &amp; Alerts</h3>
+                  <p>Live metrics &amp; team notifications</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="engine-terminal">
-            <div class="term-left">
-              <span class="term-prompt">&gt;_</span>
-              <span id="terminal-log">[OK] Webhook received -&gt; [OK] AI response dispatched in 140ms -&gt; [OK] CRM synced</span>
+          <div class="wf-stats">
+            <div class="wf-stat-item">
+              <span class="wf-stat-label">Events Processed</span>
+              <span id="stat-events" class="wf-stat-val">1,428</span>
             </div>
-            <span id="terminal-latency" class="term-latency">140ms</span>
+            <div class="wf-stat-item">
+              <span class="wf-stat-label">Avg. Response</span>
+              <span id="stat-latency" class="wf-stat-val" style="color:var(--emerald);">132ms</span>
+            </div>
+            <div class="wf-stat-item">
+              <span class="wf-stat-label">Uptime</span>
+              <span class="wf-stat-val" style="color:var(--violet);">99.98%</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         5. IMPACT METRICS STRIP
+         5. SERVICES SECTION
          ====================================================================== -->
-    <section class="metrics-section reveal">
+    <section id="services" class="section" style="scroll-margin-top:80px;">
       <div class="container">
-        <div class="metrics-grid">
-          <div class="metric-card glass">
-            <div class="metric-val gradient-text">24/7</div>
-            <div class="metric-label">Autonomous Uptime</div>
-          </div>
-          <div class="metric-card glass">
-            <div class="metric-val gradient-text count-up" data-target="10" data-suffix="x">0x</div>
-            <div class="metric-label">Faster Execution</div>
-          </div>
-          <div class="metric-card glass">
-            <div class="metric-val gradient-text count-up" data-target="100" data-suffix="%">0%</div>
-            <div class="metric-label">Custom Built</div>
-          </div>
-          <div class="metric-card glass">
-            <div class="metric-val gradient-text">&lt; 1s</div>
-            <div class="metric-label">Response Speed</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         6. SERVICES SECTION (#services)
-         ====================================================================== -->
-    <section id="services" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Core Capabilities</span>
-          <h2 class="section-title">Engineered for Speed &amp; Scale</h2>
+        <div class="section-header">
+          <span class="section-eyebrow">What We Build</span>
+          <h2 class="section-title">Smart Digital Solutions</h2>
           <p class="section-desc">
-            Every system is architected to eliminate manual overhead, accelerate customer communication, and keep your operations running effortlessly.
+            Streamlined automation systems engineered to save hours every day and scale your business effortlessly.
           </p>
         </div>
 
         <div class="services-grid">
-          <div class="service-card glass reveal">
+          <div class="service-card glass">
             <div class="service-icon" style="background:rgba(56,189,248,0.14); color:#38bdf8; border:1px solid rgba(56,189,248,0.3);">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </div>
             <h3>Workflow Automation</h3>
-            <p>Connecting apps and automating daily operations using modern webhooks and n8n pipelines.</p>
+            <p>End-to-end automated pipelines using n8n, webhooks, and custom triggers that eliminate repetitive manual tasks.</p>
           </div>
 
-          <div class="service-card glass reveal">
-            <div class="service-icon" style="background:rgba(129,140,248,0.15); color:#818cf8; border:1px solid rgba(129,140,248,0.32);">
+          <div class="service-card glass">
+            <div class="service-icon" style="background:rgba(129,140,248,0.16); color:#818cf8; border:1px solid rgba(129,140,248,0.32);">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
             </div>
             <h3>Messaging Integrations</h3>
-            <p>Automated customer communication, smart bots, and notification routing via official Meta &amp; WhatsApp APIs.</p>
+            <p>Official WhatsApp Business, Instagram, and Meta API integrations for instant customer replies and smart routing.</p>
           </div>
 
-          <div class="service-card glass reveal">
+          <div class="service-card glass">
             <div class="service-icon" style="background:rgba(16,185,129,0.14); color:#10b981; border:1px solid rgba(16,185,129,0.3);">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
               </svg>
             </div>
-            <h3>Data Sync &amp; APIs</h3>
-            <p>Secure, real-time synchronization between forms, CRMs, spreadsheets, and custom databases.</p>
+            <h3>Data Sync &amp; AI Agents</h3>
+            <p>Real-time synchronization across CRMs, spreadsheets, and intelligent AI agents tailored to your business logic.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         7. COMPLIANCE / LEGAL SECTION (#privacy, #data-deletion, #terms)
+         6. LEGAL & COMPLIANCE TABS (META / N8N READY)
          ====================================================================== -->
-    <section class="section reveal">
+    <section class="section">
       <div class="container">
         <div id="privacy" style="scroll-margin-top:90px;"></div>
         <div id="data-deletion" style="scroll-margin-top:90px;"></div>
@@ -1686,35 +1477,35 @@
             <div id="panel-privacy" class="legal-panel active">
               <h3>Privacy Policy</h3>
               <p>
-                <strong>Mahmoud for solutions</strong> is committed to safeguarding your privacy and protecting all personal and business data processed through our automation workflows and official API integrations.
+                <strong>Mahmoud for solutions</strong> respects your privacy and protects all personal and business data processed through our automation workflows and official API integrations.
               </p>
               <p>
-                We collect and process only the minimum information required to execute requested webhooks, messaging automations (including Meta, Instagram, and WhatsApp Business APIs), and CRM synchronizations. We never sell, rent, or disclose user data to unauthorized third parties.
+                We process only the minimum data necessary to execute requested webhooks, messaging automations (including Meta, Instagram, and WhatsApp Business APIs), and CRM synchronizations. We never sell or share user data with unauthorized third parties.
               </p>
               <p>
-                For privacy questions, contact us via Instagram (<a href="https://www.instagram.com/_7odaa1a_" target="_blank" rel="noopener noreferrer">@_7odaa1a_</a>) or WhatsApp/Phone (<a href="tel:01280805489">01280805489</a>).
+                For privacy inquiries, contact us on Instagram (<a href="https://www.instagram.com/_7odaa1a_" target="_blank" rel="noopener noreferrer">@_7odaa1a_</a>) or WhatsApp/Phone (<a href="tel:01280805489">01280805489</a>).
               </p>
             </div>
 
             <div id="panel-data-deletion" class="legal-panel">
-              <h3>User Data Deletion Instructions</h3>
+              <h3>Data Deletion Instructions</h3>
               <p>
-                You may request permanent deletion of any data, messaging logs, or workflow records associated with <strong>Mahmoud for solutions</strong> at any time:
+                You may request permanent deletion of any data or workflow logs associated with <strong>Mahmoud for solutions</strong> at any time:
               </p>
               <ol>
-                <li>Contact us via WhatsApp at <a href="https://wa.me/201280805489" target="blank" rel="noopener noreferrer">01280805489</a> or Instagram Direct Message at <a href="https://www.instagram.com/_7odaa1a" target="_blank" rel="noopener noreferrer">@_7odaa1a_</a>.</li>
-                <li>Provide the phone number, username, or account identifier linked to the integration.</li>
-                <li>All associated records will be verified and permanently erased within <strong>48 hours</strong>, with written confirmation sent back to you.</li>
+                <li>Message us via WhatsApp at <a href="https://wa.me/201280805489" target="blank" rel="noopener noreferrer">01280805489</a> or Instagram at <a href="https://www.instagram.com/_7odaa1a" target="_blank" rel="noopener noreferrer">@_7odaa1a_</a>.</li>
+                <li>Include the phone number, username, or account identifier linked to the automation.</li>
+                <li>All associated records will be permanently deleted within <strong>48 hours</strong>, and confirmation will be sent to you.</li>
               </ol>
             </div>
 
             <div id="panel-terms" class="legal-panel">
               <h3>Terms of Service</h3>
               <p>
-                By utilizing workflow automation, API integration, or digital solution services provided by <strong>Mahmoud for solutions</strong>, you agree to operate all connected systems in compliance with applicable laws and third-party platform policies, including Meta Platform Terms.
+                By using automation workflows, API integrations, or digital solutions provided by <strong>Mahmoud for solutions</strong>, you agree to comply with applicable laws and third-party platform policies, including Meta Platform Terms.
               </p>
               <p>
-                Clients retain full ownership of their business data and external API accounts. All custom workflows are delivered according to agreed technical specifications.
+                Clients retain full ownership of their data and connected accounts. Custom solutions are delivered according to agreed technical specifications.
               </p>
             </div>
           </div>
@@ -1724,7 +1515,7 @@
   </main>
 
   <!-- ======================================================================
-       8. FOOTER
+       7. FOOTER
        ====================================================================== -->
   <footer>
     <div class="container footer-inner">
@@ -1737,447 +1528,398 @@
   </footer>
 
   <!-- ======================================================================
-       EMBEDDED VANILLA JAVASCRIPT (ZERO EXTERNAL DEPENDENCIES)
+       ULTRA-RELIABLE VANILLA JAVASCRIPT (IMMEDIATE START + FAILSAFE)
        ====================================================================== -->
   <script>
     (function () {
       'use strict';
 
-      /* ----------------------------------------------------------------------
-         1. INTRO WARP-SPEED PARTICLE & NEURAL ENERGY CANVAS
-         ---------------------------------------------------------------------- */
-      const introCanvas = document.getElementById('intro-canvas');
-      const ictx = introCanvas.getContext('2d');
-      let iw, ih, iParticles = [], introAnimId = null;
+      function initApp() {
+        /* --------------------------------------------------------------------
+           1. CINEMATIC INTRO CONTROLLER (NEVER FREEZES, AUTO-FAILSAFE)
+           -------------------------------------------------------------------- */
+        var overlay = document.getElementById('intro-overlay');
+        var canvas = document.getElementById('intro-canvas');
+        var bar = document.getElementById('intro-bar');
+        var pctEl = document.getElementById('intro-pct');
+        var statusEl = document.getElementById('intro-status');
+        var holoSvg = document.getElementById('holo-svg');
+        var emblem = document.getElementById('intro-emblem');
+        var hub = document.getElementById('intro-hub');
+        var beams = document.getElementById('intro-beams');
+        var titleBlock = document.getElementById('intro-title-block');
+        var introNodes = [
+          document.getElementById('in-wa'),
+          document.getElementById('in-ig'),
+          document.getElementById('in-ai'),
+          document.getElementById('in-crm')
+        ];
 
-      function initIntroCanvas() {
-        iw = introCanvas.width = window.innerWidth;
-        ih = introCanvas.height = window.innerHeight;
-        const count = Math.min(Math.floor((iw * ih) / 11000), 95);
-        iParticles = Array.from({ length: count }, () => {
-          const angle = Math.random() * Math.PI * 2;
-          const dist = Math.random() * Math.max(iw, ih) * 0.65 + 40;
-          return {
-            x: iw / 2 + Math.cos(angle) * dist,
-            y: ih / 2 + Math.sin(angle) * dist,
-            speed: Math.random() * 2.4 + 1.2,
-            size: Math.random() * 2 + 0.8,
-            color: Math.random() > 0.45 ? '#38bdf8' : '#818cf8'
-          };
-        });
-      }
+        var timers = [];
+        var progressTimer = null;
+        var rafId = null;
+        var shockwaves = [];
 
-      function renderIntroCanvas() {
-        ictx.fillStyle = 'rgba(3, 7, 18, 0.24)';
-        ictx.fillRect(0, 0, iw, ih);
-
-        const cx = iw / 2;
-        const cy = ih / 2;
-
-        for (let i = 0; i < iParticles.length; i++) {
-          const p = iParticles[i];
-          const dx = cx - p.x;
-          const dy = cy - p.y;
-          const dist = Math.hypot(dx, dy) || 1;
-
-          // Pull energy toward center with slight spiral
-          p.x += (dx / dist) * p.speed * 1.9 - (dy / dist) * 0.6;
-          p.y += (dy / dist) * p.speed * 1.9 + (dx / dist) * 0.6;
-
-          if (dist < 28) {
-            const angle = Math.random() * Math.PI * 2;
-            const radius = Math.max(iw, ih) * 0.6 + Math.random() * 80;
-            p.x = cx + Math.cos(angle) * radius;
-            p.y = cy + Math.sin(angle) * radius;
-          }
-
-          ictx.beginPath();
-          ictx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ictx.fillStyle = p.color;
-          ictx.fill();
-
-          // Neural connections near center
-          for (let j = i + 1; j < iParticles.length; j++) {
-            const p2 = iParticles[j];
-            const d2 = Math.hypot(p.x - p2.x, p.y - p2.y);
-            if (d2 < 95) {
-              ictx.beginPath();
-              ictx.moveTo(p.x, p.y);
-              ictx.lineTo(p2.x, p2.y);
-              ictx.strokeStyle = rgba(56, 189, 248, ${(1 - d2 / 95) * 0.22});
-              ictx.lineWidth = 0.8;
-              ictx.stroke();
-            }
+        function clearAllIntro() {
+          for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+          timers = [];
+          if (progressTimer) {
+            clearInterval(progressTimer);
+            progressTimer = null;
           }
         }
-        introAnimId = requestAnimationFrame(renderIntroCanvas);
-      }
 
-      /* ----------------------------------------------------------------------
-         2. CHOREOGRAPHED 3-PHASE INTRO TIMELINE (~4.5 SECONDS)
-         ---------------------------------------------------------------------- */
-      const introOverlay = document.getElementById('intro-overlay');
-      const coreWrap = document.getElementById('intro-core-wrap');
-      const holoRings = document.getElementById('holo-rings');
-      const introEmblem = document.getElementById('intro-emblem');
-      const microTags = [
-        document.getElementById('mtag-1'),
-        document.getElementById('mtag-2'),
-        document.getElementById('mtag-3'),
-        document.getElementById('mtag-4')
-      ];
-      const beamsSvg = document.getElementById('intro-beams-svg');
-      const appNodes = [
-        document.getElementById('intro-node-1'),
-        document.getElementById('intro-node-2'),
-        document.getElementById('intro-node-3'),
-        document.getElementById('intro-node-4')
-      ];
-      const kinetic1 = document.getElementById('kinetic-1');
-      const kinetic2 = document.getElementById('kinetic-2');
-      const brandReveal = document.getElementById('intro-brand-reveal');
-      const barFill = document.getElementById('intro-bar-fill');
-      const percentEl = document.getElementById('intro-percent');
-      const statusLabel = document.getElementById('intro-status-label');
-
-      let introTimers = [];
-      let progressInterval = null;
-
-      function clearIntroTimers() {
-        introTimers.forEach(clearTimeout);
-        introTimers = [];
-        clearInterval(progressInterval);
-      }
-
-      function closeIntro() {
-        clearIntroTimers();
-        introOverlay.classList.add('intro-exit');
-        setTimeout(() => {
-          if (introAnimId) {
-            cancelAnimationFrame(introAnimId);
-            introAnimId = null;
-          }
-        }, 900);
-      }
-
-      function playIntro() {
-        clearIntroTimers();
-        if (introAnimId) cancelAnimationFrame(introAnimId);
-
-        // Reset all states
-        introOverlay.classList.remove('intro-exit');
-        coreWrap.className = 'intro-core-wrap';
-        holoRings.classList.remove('active');
-        introEmblem.classList.remove('active');
-        microTags.forEach(t => t.classList.remove('active', 'fade-out'));
-        beamsSvg.classList.remove('active', 'fire');
-        appNodes.forEach(n => n.classList.remove('active', 'fade-out'));
-        kinetic1.className = 'kinetic-line kinetic-cyan';
-        kinetic2.className = 'kinetic-line kinetic-cyan';
-        brandReveal.classList.remove('show');
-        barFill.style.width = '0%';
-        percentEl.textContent = '0%';
-        statusLabel.textContent = 'INITIALIZING CORE';
-        statusLabel.classList.remove('online');
-
-        initIntroCanvas();
-        renderIntroCanvas();
-
-        // Smooth progress bar over 4.0s
-        const startTime = performance.now();
-        progressInterval = setInterval(() => {
-          const elapsed = performance.now() - startTime;
-          const pct = Math.min(Math.round((elapsed / 3900) * 100), 100);
-          barFill.style.width = pct + '%';
-          percentEl.textContent = pct + '%';
-          if (pct >= 100) {
-            clearInterval(progressInterval);
-            statusLabel.textContent = 'SYSTEM ONLINE';
-            statusLabel.classList.add('online');
-          }
-        }, 40);
-
-        // PHASE 1 (0s - 1.4s): Holographic Rings, Emblem & Orbiting Micro-Tags
-        introTimers.push(setTimeout(() => {
-          holoRings.classList.add('active');
-          introEmblem.classList.add('active');
-        }, 100));
-
-        microTags.forEach((tag, idx) => {
-          introTimers.push(setTimeout(() => {
-            tag.classList.add('active');
-          }, 320 + idx * 140));
-        });
-
-        // PHASE 2 (1.4s - 3.0s): Kinetic Typography + 4 App Nodes Firing Neon Beams
-        introTimers.push(setTimeout(() => {
-          statusLabel.textContent = 'LINKING AUTOMATION NODES';
-          microTags.forEach(t => t.classList.add('fade-out'));
-          coreWrap.classList.add('phase2-shift');
-          kinetic1.classList.add('show');
-          beamsSvg.classList.add('active');
-          appNodes.forEach((node, idx) => {
-            setTimeout(() => node.classList.add('active'), idx * 90);
-          });
-          setTimeout(() => beamsSvg.classList.add('fire'), 180);
-        }, 1400));
-
-        introTimers.push(setTimeout(() => {
-          kinetic1.classList.remove('show');
-          kinetic1.classList.add('exit');
-          kinetic2.classList.add('show');
-        }, 2250));
-
-        // PHASE 3 (3.0s - 4.5s): Grand Brand Reveal + Exit Transition
-        introTimers.push(setTimeout(() => {
-          kinetic2.classList.remove('show');
-          kinetic2.classList.add('exit');
-          beamsSvg.classList.remove('active');
-          appNodes.forEach(n => n.classList.add('fade-out'));
-          coreWrap.classList.remove('phase2-shift');
-          coreWrap.classList.add('phase3-lift');
-          brandReveal.classList.add('show');
-        }, 3050));
-
-        introTimers.push(setTimeout(() => {
-          closeIntro();
-        }, 4500));
-      }
-
-      document.getElementById('skip-intro-btn').addEventListener('click', closeIntro);
-      document.getElementById('replay-intro-btn').addEventListener('click', playIntro);
-      window.addEventListener('load', playIntro);
-
-      /* ----------------------------------------------------------------------
-         3. NAVBAR DROPDOWN & MOBILE MENU
-         ---------------------------------------------------------------------- */
-      const connectWrap = document.getElementById('connect-wrap');
-      const connectBtn = document.getElementById('connect-btn');
-      const mobileToggle = document.getElementById('mobile-toggle');
-      const mobileDrawer = document.getElementById('mobile-drawer');
-
-      connectBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        connectWrap.classList.toggle('open');
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!connectWrap.contains(e.target)) {
-          connectWrap.classList.remove('open');
-        }
-      });
-
-      mobileToggle.addEventListener('click', () => {
-        mobileDrawer.classList.toggle('open');
-      });
-
-      mobileDrawer.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => mobileDrawer.classList.remove('open'));
-      });
-
-      /* ----------------------------------------------------------------------
-         4. LIVE INTERACTIVE AUTOMATION ENGINE VISUALIZER
-         ---------------------------------------------------------------------- */
-      const packetLayer = document.getElementById('packet-layer');
-      const p12 = document.getElementById('p-1-2');
-      const p23 = document.getElementById('p-2-3');
-      const p24 = document.getElementById('p-2-4');
-      const p25 = document.getElementById('p-2-5');
-
-      const n1 = document.getElementById('wf-n1');
-      const n2 = document.getElementById('wf-n2');
-      const n3 = document.getElementById('wf-n3');
-      const n4 = document.getElementById('wf-n4');
-      const n5 = document.getElementById('wf-n5');
-
-      const terminalLog = document.getElementById('terminal-log');
-      const terminalLatency = document.getElementById('terminal-latency');
-
-      function flashNode(el, cls, ms = 620) {
-        el.classList.add(cls);
-        setTimeout(() => el.classList.remove(cls), ms);
-      }
-
-      function firePacket(pathEl, color, duration, cb) {
-        if (!pathEl || !packetLayer || window.innerWidth <= 900) {
-          if (cb) setTimeout(cb, duration);
-          return;
-        }
-        const total = pathEl.getTotalLength();
-        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        dot.setAttribute('r', '5');
-        dot.setAttribute('fill', color);
-        packetLayer.appendChild(dot);
-
-        const start = performance.now();
-        function animate(now) {
-          const t = Math.min((now - start) / duration, 1);
-          const pt = pathEl.getPointAtLength(t * total);
-          dot.setAttribute('cx', pt.x);
-          dot.setAttribute('cy', pt.y);
-          if (t < 1) requestAnimationFrame(animate);
-          else {
-            dot.remove();
-            if (cb) cb();
-          }
-        }
-        requestAnimationFrame(animate);
-      }
-
-      function runPipeline(manual = false) {
-        const ms = Math.floor(115 + Math.random() * 55);
-        terminalLatency.textContent = manual ? Burst: ${ms}ms : ${ms}ms;
-
-        flashNode(n1, 'glow-cyan', 650);
-        terminalLog.textContent = '[OK] Webhook received from Instagram / WhatsApp...';
-
-        firePacket(p12, '#38bdf8', 580, () => {
-          flashNode(n2, 'glow-violet', 700);
-          terminalLog.textContent = [OK] Webhook received -> [OK] AI Smart Router processing...;
-
-          firePacket(p23, '#10b981', 540, () => flashNode(n3, 'glow-emerald', 650));
-          setTimeout(() => {
-            firePacket(p24, '#818cf8', 560, () => flashNode(n4, 'glow-violet', 650));
-          }, 90);
-          setTimeout(() => {
-            firePacket(p25, '#38bdf8', 580, () => {
-              flashNode(n5, 'glow-cyan', 650);
-              terminalLog.textContent = [OK] Webhook received -> [OK] AI response dispatched in ${ms}ms -> [OK] CRM synced;
-            });
-          }, 180);
-        });
-      }
-
-      setTimeout(() => {
-        runPipeline(false);
-        setInterval(() => runPipeline(false), 3600);
-      }, 4600);
-
-      document.getElementById('trigger-test-btn').addEventListener('click', () => {
-        runPipeline(true);
-        setTimeout(() => runPipeline(true), 260);
-      });
-
-      /* ----------------------------------------------------------------------
-         5. SUBTLE INTERACTIVE BACKGROUND PARTICLE NETWORK
-         ---------------------------------------------------------------------- */
-      const bgCanvas = document.getElementById('bg-canvas');
-      const bctx = bgCanvas.getContext('2d');
-      let bw, bh, bgDots = [];
-      const pointer = { x: -9999, y: -9999 };
-
-      function resizeBg() {
-        bw = bgCanvas.width = window.innerWidth;
-        bh = bgCanvas.height = window.innerHeight;
-        const count = Math.min(Math.floor((bw * bh) / 22000), 55);
-        bgDots = Array.from({ length: count }, () => ({
-          x: Math.random() * bw,
-          y: Math.random() * bh,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          r: Math.random() * 1.5 + 0.8
-        }));
-      }
-
-      window.addEventListener('resize', () => {
-        resizeBg();
-        if (introAnimId) initIntroCanvas();
-      });
-      window.addEventListener('mousemove', (e) => {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-      });
-
-      function animateBg() {
-        bctx.clearRect(0, 0, bw, bh);
-        for (let i = 0; i < bgDots.length; i++) {
-          const d = bgDots[i];
-          d.x += d.vx;
-          d.y += d.vy;
-          if (d.x < 0 || d.x > bw) d.vx *= -1;
-          if (d.y < 0 || d.y > bh) d.vy *= -1;
-
-          const dxm = pointer.x - d.x;
-          const dym = pointer.y - d.y;
-          const dm = Math.hypot(dxm, dym);
-          if (dm < 140) {
-            d.x += dxm * 0.006;
-            d.y += dym * 0.006;
-          }
-
-          bctx.beginPath();
-          bctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-          bctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
-          bctx.fill();
-
-          for (let j = i + 1; j < bgDots.length; j++) {
-            const d2 = bgDots[j];
-            const dist = Math.hypot(d.x - d2.x, d.y - d2.y);
-            if (dist < 125) {
-              bctx.beginPath();
-              bctx.moveTo(d.x, d.y);
-              bctx.lineTo(d2.x, d2.y);
-              bctx.strokeStyle = rgba(129, 140, 248, ${(1 - dist / 125) * 0.16});
-              bctx.lineWidth = 0.8;
-              bctx.stroke();
-            }
-          }
-        }
-        requestAnimationFrame(animateBg);
-      }
-
-      resizeBg();
-      animateBg();
-
-      /* ----------------------------------------------------------------------
-         6. SCROLL REVEAL, COUNT-UP STATS & SPOTLIGHT HOVER
-         ---------------------------------------------------------------------- */
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            entry.target.querySelectorAll('.count-up').forEach(el => {
-              if (el.dataset.done) return;
-              el.dataset.done = '1';
-              const target = parseInt(el.dataset.target, 10);
-              const suffix = el.dataset.suffix || '';
-              const start = performance.now();
-              function tick(now) {
-                const p = Math.min((now - start) / 1100, 1);
-                el.textContent = Math.floor(p * target) + suffix;
-                if (p < 1) requestAnimationFrame(tick);
-                else el.textContent = target + suffix;
+        function finishIntro() {
+          try {
+            clearAllIntro();
+            if (overlay) overlay.classList.add('intro-exit');
+            setTimeout(function () {
+              if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
               }
-              requestAnimationFrame(tick);
+            }, 900);
+          } catch (e) {
+            if (overlay) overlay.style.display = 'none';
+          }
+        }
+
+        // Canvas Starfield + Converging Energy Particles + Shockwaves
+        var ctx = null;
+        var cw = 0, ch = 0, particles = [];
+
+        function setupCanvas() {
+          try {
+            if (!canvas) return;
+            ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            cw = canvas.width = window.innerWidth;
+            ch = canvas.height = window.innerHeight;
+            var count = Math.min(Math.floor((cw * ch) / 11000), 90);
+            particles = [];
+            for (var i = 0; i < count; i++) {
+              var angle = Math.random() * Math.PI * 2;
+              var dist = Math.random() * Math.max(cw, ch) * 0.65 + 40;
+              particles.push({
+                x: cw / 2 + Math.cos(angle) * dist,
+                y: ch / 2 + Math.sin(angle) * dist,
+                speed: Math.random() * 2.4 + 1.2,
+                size: Math.random() * 2 + 0.8,
+                color: Math.random() > 0.45 ? '#38bdf8' : '#818cf8'
+              });
+            }
+            shockwaves = [{ r: 20, alpha: 0.7, color: '#38bdf8' }];
+          } catch (e) {}
+        }
+
+        function renderCanvas() {
+          try {
+            if (!ctx) return;
+            ctx.fillStyle = 'rgba(3, 7, 18, 0.25)';
+            ctx.fillRect(0, 0, cw, ch);
+
+            var cx = cw / 2;
+            var cy = ch / 2;
+
+            // Draw expanding neon shockwaves
+            for (var s = shockwaves.length - 1; s >= 0; s--) {
+              var sw = shockwaves[s];
+              sw.r += 4.2;
+              sw.alpha -= 0.012;
+              if (sw.alpha <= 0) {
+                shockwaves.splice(s, 1);
+                continue;
+              }
+              ctx.beginPath();
+              ctx.arc(cx, cy, sw.r, 0, Math.PI * 2);
+              ctx.strokeStyle = sw.color === '#38bdf8'
+                ? 'rgba(56, 189, 248, ' + sw.alpha + ')'
+                : 'rgba(129, 140, 248, ' + sw.alpha + ')';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            }
+
+            // Draw converging particles
+            for (var i = 0; i < particles.length; i++) {
+              var p = particles[i];
+              var dx = cx - p.x;
+              var dy = cy - p.y;
+              var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+
+              p.x += (dx / dist) * p.speed * 1.9 - (dy / dist) * 0.55;
+              p.y += (dy / dist) * p.speed * 1.9 + (dx / dist) * 0.55;
+
+              if (dist < 26) {
+                var a = Math.random() * Math.PI * 2;
+                var rad = Math.max(cw, ch) * 0.58 + Math.random() * 70;
+                p.x = cx + Math.cos(a) * rad;
+                p.y = cy + Math.sin(a) * rad;
+              }
+
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fillStyle = p.color;
+              ctx.fill();
+            }
+
+            rafId = requestAnimationFrame(renderCanvas);
+          } catch (e) {}
+        }
+
+        function startIntro() {
+          try {
+            clearAllIntro();
+            if (rafId) cancelAnimationFrame(rafId);
+
+            // Reset states
+            if (overlay) {
+              overlay.style.display = 'flex';
+              overlay.classList.remove('intro-exit');
+            }
+            if (hub) hub.classList.remove('lift');
+            if (holoSvg) holoSvg.classList.remove('active');
+            if (emblem) emblem.classList.remove('active');
+            if (beams) beams.classList.remove('active', 'fire');
+            if (titleBlock) titleBlock.classList.remove('show');
+            for (var i = 0; i < introNodes.length; i++) {
+              if (introNodes[i]) introNodes[i].classList.remove('active', 'fade-out');
+            }
+            if (bar) bar.style.width = '0%';
+            if (pctEl) pctEl.textContent = '0%';
+            if (statusEl) {
+              statusEl.textContent = 'INITIALIZING CORE';
+              statusEl.classList.remove('ready');
+            }
+
+            setupCanvas();
+            renderCanvas();
+
+            // Smooth 0% -> 100% progress over 4.1s
+            var startTs = Date.now();
+            progressTimer = setInterval(function () {
+              var elapsed = Date.now() - startTs;
+              var pct = Math.min(Math.round((elapsed / 4100) * 100), 100);
+              if (bar) bar.style.width = pct + '%';
+              if (pctEl) pctEl.textContent = pct + '%';
+
+              if (statusEl) {
+                if (pct < 30) statusEl.textContent = 'INITIALIZING CORE';
+                else if (pct < 65) statusEl.textContent = 'CONNECTING AUTOMATION NODES';
+                else if (pct < 95) statusEl.textContent = 'SYNCING AI WORKFLOWS';
+                else {
+                  statusEl.textContent = 'SYSTEM READY';
+                  statusEl.classList.add('ready');
+                }
+              }
+
+              if (pct >= 100) {
+                clearInterval(progressTimer);
+                progressTimer = null;
+              }
+            }, 35);
+
+            // Timeline choreography
+            timers.push(setTimeout(function () {
+              if (holoSvg) holoSvg.classList.add('active');
+              if (emblem) emblem.classList.add('active');
+            }, 80));
+
+            timers.push(setTimeout(function () {
+              shockwaves.push({ r: 30, alpha: 0.75, color: '#818cf8' });
+              if (beams) beams.classList.add('active');
+              for (var n = 0; n < introNodes.length; n++) {
+                (function (idx) {
+                  setTimeout(function () {
+                    if (introNodes[idx]) introNodes[idx].classList.add('active');
+                  }, idx * 100);
+                })(n);
+              }
+              setTimeout(function () {
+                if (beams) beams.classList.add('fire');
+              }, 200);
+            }, 950));
+
+            timers.push(setTimeout(function () {
+              shockwaves.push({ r: 25, alpha: 0.8, color: '#38bdf8' });
+              if (beams) beams.classList.remove('active');
+              for (var n = 0; n < introNodes.length; n++) {
+                if (introNodes[n]) introNodes[n].classList.add('fade-out');
+              }
+              if (hub) hub.classList.add('lift');
+              if (titleBlock) titleBlock.classList.add('show');
+            }, 2650));
+
+            // Smooth exit at 4.8s
+            timers.push(setTimeout(finishIntro, 4800));
+          } catch (e) {
+            finishIntro();
+          }
+        }
+
+        // Bind Skip & Replay immediately
+        var skipBtn = document.getElementById('skip-intro-btn');
+        if (skipBtn) skipBtn.addEventListener('click', finishIntro);
+
+        var replayBtn = document.getElementById('replay-intro-btn');
+        if (replayBtn) replayBtn.addEventListener('click', startIntro);
+
+        // Start Intro IMMEDIATELY (no waiting for window.load)
+        startIntro();
+
+        // Hard Failsafe: guarantees intro NEVER stays stuck
+        setTimeout(function () {
+          if (overlay && !overlay.classList.contains('intro-exit')) {
+            finishIntro();
+          }
+        }, 5600);
+
+        /* --------------------------------------------------------------------
+           2. NAVBAR DROPDOWN & MOBILE MENU
+           -------------------------------------------------------------------- */
+        try {
+          var connectWrap = document.getElementById('connect-wrap');
+          var connectBtn = document.getElementById('connect-btn');
+          var mobileBtn = document.getElementById('mobile-btn');
+          var mobileMenu = document.getElementById('mobile-menu');
+
+          if (connectBtn && connectWrap) {
+            connectBtn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              connectWrap.classList.toggle('open');
+            });
+            document.addEventListener('click', function (e) {
+              if (!connectWrap.contains(e.target)) {
+                connectWrap.classList.remove('open');
+              }
             });
           }
-        });
-      }, { threshold: 0.15 });
 
-      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+          if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', function () {
+              mobileMenu.classList.toggle('open');
+            });
+            var mLinks = mobileMenu.querySelectorAll('a');
+            for (var k = 0; k < mLinks.length; k++) {
+              mLinks[k].addEventListener('click', function () {
+                mobileMenu.classList.remove('open');
+              });
+            }
+          }
+        } catch (e) {}
 
-      document.querySelectorAll('.service-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-        });
-      });
+        /* --------------------------------------------------------------------
+           3. LIVE INTERACTIVE AUTOMATION DIAGRAM
+           -------------------------------------------------------------------- */
+        try {
+          var pktLayer = document.getElementById('packet-layer');
+          var p1 = document.getElementById('path-1');
+          var p2 = document.getElementById('path-2');
+          var p3 = document.getElementById('path-3');
+          var p4 = document.getElementById('path-4');
 
-      /* ----------------------------------------------------------------------
-         7. COMPLIANCE / LEGAL TABS
-         ---------------------------------------------------------------------- */
-      const legalTabs = document.querySelectorAll('.legal-tab');
-      const legalPanels = document.querySelectorAll('.legal-panel');
+          var nTrig = document.getElementById('node-trigger');
+          var nAi = document.getElementById('node-ai');
+          var nReply = document.getElementById('node-reply');
+          var nCrm = document.getElementById('node-crm');
+          var nAna = document.getElementById('node-analytics');
 
-      window.openLegalTab = function (name) {
-        legalTabs.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === name));
-        legalPanels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
-      };
+          var statEvents = document.getElementById('stat-events');
+          var statLatency = document.getElementById('stat-latency');
+          var eventCount = 1428;
 
-      legalTabs.forEach(btn => {
-        btn.addEventListener('click', () => window.openLegalTab(btn.dataset.tab));
-      });
+          function flash(el, cls) {
+            if (!el) return;
+            el.classList.add(cls);
+            setTimeout(function () { el.classList.remove(cls); }, 600);
+          }
+
+          function sendPacket(pathEl, color, dur, done) {
+            if (!pathEl || !pktLayer || window.innerWidth <= 900) {
+              if (done) setTimeout(done, dur);
+              return;
+            }
+            var total = pathEl.getTotalLength();
+            var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            dot.setAttribute('r', '5');
+            dot.setAttribute('fill', color);
+            pktLayer.appendChild(dot);
+
+            var start = Date.now();
+            function step() {
+              var t = Math.min((Date.now() - start) / dur, 1);
+              var pt = pathEl.getPointAtLength(t * total);
+              dot.setAttribute('cx', pt.x);
+              dot.setAttribute('cy', pt.y);
+              if (t < 1) requestAnimationFrame(step);
+              else {
+                dot.remove();
+                if (done) done();
+              }
+            }
+            requestAnimationFrame(step);
+          }
+
+          function runWorkflow() {
+            var ms = Math.floor(110 + Math.random() * 55);
+            eventCount++;
+            if (statEvents) statEvents.textContent = eventCount.toLocaleString();
+            if (statLatency) statLatency.textContent = ms + 'ms';
+
+            flash(nTrig, 'active-cyan');
+            sendPacket(p1, '#38bdf8', 550, function () {
+              flash(nAi, 'active-violet');
+              sendPacket(p2, '#10b981', 500, function () { flash(nReply, 'active-emerald'); });
+              setTimeout(function () {
+                sendPacket(p3, '#818cf8', 520, function () { flash(nCrm, 'active-violet'); });
+              }, 90);
+              setTimeout(function () {
+                sendPacket(p4, '#38bdf8', 540, function () { flash(nAna, 'active-cyan'); });
+              }, 180);
+            });
+          }
+
+          setTimeout(function () {
+            runWorkflow();
+            setInterval(runWorkflow, 3400);
+          }, 1200);
+
+          var trigBtn = document.getElementById('trigger-btn');
+          if (trigBtn) {
+            trigBtn.addEventListener('click', function () {
+              runWorkflow();
+            });
+          }
+        } catch (e) {}
+
+        /* --------------------------------------------------------------------
+           4. LEGAL / COMPLIANCE TABS
+           -------------------------------------------------------------------- */
+        try {
+          var tabs = document.querySelectorAll('.legal-tab');
+          var panels = document.querySelectorAll('.legal-panel');
+
+          window.openLegalTab = function (name) {
+            for (var i = 0; i < tabs.length; i++) {
+              tabs[i].classList.toggle('active', tabs[i].getAttribute('data-tab') === name);
+            }
+            for (var j = 0; j < panels.length; j++) {
+              panels[j].classList.toggle('active', panels[j].id === 'panel-' + name);
+            }
+          };
+
+          for (var t = 0; t < tabs.length; t++) {
+            tabs[t].addEventListener('click', function () {
+              window.openLegalTab(this.getAttribute('data-tab'));
+            });
+          }
+        } catch (e) {}
+      }
+
+      if (document.readyState !== 'loading') {
+        initApp();
+      } else {
+        document.addEventListener('DOMContentLoaded', initApp);
+      }
     })();
   </script>
 </body>
