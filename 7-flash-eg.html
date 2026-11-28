@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7.FLASH.EG — New Collection 2027 | Cairo Light Luxury &amp; Streetwear</title>
+  <meta name="description" content="7.FLASH.EG New Collection 2027. Warm ivory light luxury meets architectural casual streetwear: Wide Leg, Old Money Knitwear, 480 GSM Crewnecks, Heavy Pullovers, and Street Jackets." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F8F6F1',
+            pure: '#FFFFFF',
+            stoneSoft: '#EFECE4',
+            stoneLine: '#E2DDD1',
+            obsidian: '#111214',
+            charcoal: '#26272B',
+            muted: '#65625C',
+            gold: '#B88A44',
+            goldLight: '#D4AC6A',
+            goldDeep: '#8E672B'
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            display: ['Space Grotesk', 'Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Luxury Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. LIGHT LUXURY DESIGN TOKENS, SCROLLBAR & AMBIENT TEXTURE
+       ========================================================================= */
+    :root {
+      --alabaster: #F8F6F1;
+      --pure: #FFFFFF;
+      --stone: #EFECE4;
+      --obsidian: #111214;
+      --gold: #B88A44;
+      --gold-soft: rgba(184, 138, 68, 0.16);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--alabaster);
+      color: var(--obsidian);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--alabaster);
+      color: var(--obsidian);
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--alabaster); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #B88A44, #8E672B);
+      border-radius: 999px;
+    }
+
+    /* Subtle warm linen dot grid */
+    .alabaster-grid {
+      background-image: radial-gradient(rgba(17, 18, 20, 0.055) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Burnished Gold Animated Gradient Text */
+    @keyframes goldFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .gold-shimmer {
+      background: linear-gradient(110deg, #8E672B 0%, #B88A44 35%, #D9B472 52%, #9A7132 78%, #8E672B 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldFlow 6.5s ease-in-out infinite;
+    }
+
+    /* Graceful Light-Theme Image Fallback Frame */
+    .img-frame {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(184, 138, 68, 0.14), transparent 62%),
+        linear-gradient(145deg, #F3F0E8, #E8E3D8);
+    }
+    .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(184, 138, 68, 0.18), transparent 65%),
+        linear-gradient(145deg, #F6F3EC, #E8E2D5);
+    }
+    .img-frame.has-fallback .img-fallback { display: flex; }
+
+    /* =========================================================================
+       2. TOP SCROLL BEAM & CUSTOM DESKTOP CURSOR RING
+       ========================================================================= */
+    #scroll-beam {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 9000;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #111214, #B88A44, #D9B472);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(184, 138, 68, 0.8);
+      pointer-events: none;
+      z-index: 9600;
+      transform: translate3d(-100px, -100px, 0);
+      transition: width 0.22s var(--ease), height 0.22s var(--ease), background-color 0.22s ease, border-color 0.22s ease, opacity 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      opacity: 0;
+      will-change: transform, width, height;
+    }
+    #cursor-ring.active {
+      width: 68px;
+      height: 68px;
+      background: #111214;
+      border-color: #B88A44;
+      box-shadow: 0 10px 28px rgba(17, 18, 20, 0.22);
+    }
+    @media (hover: none), (pointer: coarse) {
+      #cursor-ring { display: none !important; }
+    }
+
+    /* =========================================================================
+       3. LIGHT CINEMATIC FLASH INTRO (ZERO-FREEZE: 1.35s JS + 2.6s CSS FAILSAFE)
+       ========================================================================= */
+    @keyframes introFailsafe {
+      0% { opacity: 1; visibility: visible; pointer-events: auto; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    @keyframes introFailsafeAlt {
+      0% { opacity: 1; visibility: visible; pointer-events: auto; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    @keyframes drawFlashIcon {
+      0% { stroke-dashoffset: 420; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes lightSweep {
+      0% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+      45% { opacity: 0.9; }
+      100% { transform: translateX(250%) skewX(-24deg); opacity: 0; }
+    }
+    @keyframes spinOrbit { to { transform: rotate(360deg); } }
+
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: auto;
+      animation: introFailsafe 0.35s ease 2.6s forwards;
+    }
+    #preloader.is-replaying {
+      animation: introFailsafeAlt 0.35s ease 2.6s forwards;
+    }
+    #preloader.is-hidden {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    .curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: #F8F6F1;
+      z-index: 1;
+      transition: transform 0.72s var(--ease);
+      will-change: transform;
+    }
+    .curtain-left {
+      left: 0;
+      border-right: 1px solid rgba(184, 138, 68, 0.35);
+      box-shadow: 4px 0 36px rgba(17, 18, 20, 0.05);
+    }
+    .curtain-right {
+      right: 0;
+      border-left: 1px solid rgba(184, 138, 68, 0.35);
+      box-shadow: -4px 0 36px rgba(17, 18, 20, 0.05);
+    }
+    #preloader.is-exiting .curtain-left { transform: translate3d(-104%, 0, 0); }
+    #preloader.is-exiting .curtain-right { transform: translate3d(104%, 0, 0); }
+
+    .intro-stage {
+      position: relative;
+      z-index: 3;
+      transition: opacity 0.25s ease, transform 0.34s var(--ease);
+    }
+    #preloader.is-exiting .intro-stage,
+    #preloader.is-exiting #skip-intro-btn {
+      opacity: 0;
+      transform: scale(0.94);
+      pointer-events: none;
+    }
+
+    .intro-orbit { animation: spinOrbit 3s linear infinite; }
+    .flash-stroke {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawFlashIcon 1.1s var(--ease) forwards;
+    }
+    .intro-sweep {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 30%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+      animation: lightSweep 1.25s var(--ease) infinite;
+      pointer-events: none;
+    }
+
+    #page-shell {
+      transition: transform 0.82s var(--ease);
+      transform: scale(1);
+    }
+    body.intro-active #page-shell { transform: scale(1.02); }
+
+    /* =========================================================================
+       4. CLICK RIPPLES, MAGNETIC SHINE, 3D TILT SPOTLIGHT & SPRING POP
+       ========================================================================= */
+    .ripple-host {
+      position: relative;
+      overflow: hidden;
+    }
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(184, 138, 68, 0.38);
+      transform: scale(0);
+      animation: rippleOut 0.56s ease-out forwards;
+      pointer-events: none;
+    }
+    .ripple-light .ripple-wave {
+      background: rgba(255, 255, 255, 0.42);
+    }
+    @keyframes rippleOut { to { transform: scale(4); opacity: 0; } }
+
+    .btn-shine::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -115%;
+      width: 58%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.65s var(--ease);
+      pointer-events: none;
+    }
+    .btn-shine:hover::after { left: 155%; }
+
+    .tilt-card {
+      position: relative;
+      transition: transform 0.3s var(--ease), border-color 0.25s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(184, 138, 68, 0.16), transparent 56%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .tilt-card:hover::before { opacity: 1; }
+
+    @keyframes springPop {
+      0% { transform: scale(0.86); }
+      55% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .pop-anim { animation: springPop 0.34s var(--spring); }
+
+    @keyframes bagBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.24); }
+      100% { transform: scale(1); }
+    }
+    .bag-bounce { animation: bagBounce 0.42s var(--spring); }
+
+    /* =========================================================================
+       5. INFINITE MARQUEE, SCROLL REVEAL & FLOATING SIDE CONTACT DOCK
+       ========================================================================= */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: tickerSlide 24s linear infinite;
+      will-change: transform;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes tickerSlide {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .js-reveal .reveal {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition: opacity 0.68s var(--ease), transform 0.68s var(--ease);
+    }
+    .js-reveal .reveal.delay-1 { transition-delay: 0.06s; }
+    .js-reveal .reveal.delay-2 { transition-delay: 0.12s; }
+    .js-reveal .reveal.delay-3 { transition-delay: 0.18s; }
+    .js-reveal .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Dedicated Floating Side Contact Panel */
+    #side-dock {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 460;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #dock-panel {
+      transition: transform 0.36s var(--spring), opacity 0.25s ease, max-width 0.36s var(--ease);
+      transform-origin: right center;
+    }
+    #side-dock.collapsed #dock-panel {
+      opacity: 0;
+      transform: translate3d(24px, 0, 0) scale(0.92);
+      pointer-events: none;
+      max-width: 0;
+      padding: 0;
+      border-width: 0;
+      overflow: hidden;
+    }
+    .vertical-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    /* Drawers, Modals & Toast */
+    .drawer-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; visibility: visible; }
+
+    #bag-drawer {
+      transform: translate3d(104%, 0, 0);
+      transition: transform 0.42s var(--ease);
+    }
+    #bag-drawer.open { transform: translate3d(0, 0, 0); }
+
+    #qv-modal {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    #qv-modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    #qv-card {
+      transform: translate3d(0, 18px, 0) scale(0.96);
+      transition: transform 0.34s var(--spring);
+    }
+    #qv-modal.open #qv-card { transform: translate3d(0, 0, 0) scale(1); }
+
+    #toast {
+      transform: translate3d(-50%, 150%, 0);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.34s var(--spring), opacity 0.25s ease;
+    }
+    #toast.show { transform: translate3d(-50%, 0, 0); opacity: 1; }
+
+    #top-btn {
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 16px, 0);
+      transition: opacity 0.25s ease, transform 0.28s var(--ease), visibility 0.25s ease;
+    }
+    #top-btn.show { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); }
+
+    input[type="range"] {
+      accent-color: #B88A44;
+      cursor: pointer;
+    }
+
+    .fx-dot {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9500;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body class="intro-active alabaster-grid font-sans text-obsidian selection:bg-obsidian selection:text-alabaster">
+
+  <!-- Top Scroll Progress Beam & Custom Desktop Cursor -->
+  <div id="scroll-beam" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       1. LIGHT CINEMATIC FLASH INTRO (WARM IVORY CURTAINS + OBSIDIAN & GOLD SVG)
+       ========================================================================= -->
+  <div id="preloader" role="dialog" aria-label="7.FLASH.EG New Collection 2027 Intro">
+    <div class="curtain curtain-left" aria-hidden="true"></div>
+    <div class="curtain curtain-right" aria-hidden="true"></div>
+
+    <button id="skip-intro-btn" type="button" class="ripple-host absolute top-6 right-6 z-10 px-5 py-2.5 rounded-full border border-obsidian/20 bg-pure/90 font-mono text-[11px] font-bold tracking-[0.18em] uppercase text-obsidian shadow-sm hover:bg-obsidian hover:text-pure transition-all cursor-pointer">
+      Skip Intro &rarr;
+    </button>
+
+    <div class="intro-stage w-[min(680px,90vw)] text-center">
+      <!-- Animated SVG "7" + Lightning Flash Emblem in Obsidian & Champagne Gold -->
+      <div class="relative w-28 h-28 mx-auto mb-6 grid place-items-center" aria-hidden="true">
+        <div class="intro-orbit absolute inset-0 rounded-full border border-transparent border-t-gold border-b-obsidian/45"></div>
+        <div class="w-20 h-20 rounded-full bg-pure border border-stoneLine shadow-md grid place-items-center">
+          <svg class="w-12 h-12" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="flashGoldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#111214" />
+                <stop offset="55%" stop-color="#B88A44" />
+                <stop offset="100%" stop-color="#8E672B" />
+              </linearGradient>
+            </defs>
+            <path d="M22 20 H76 L46 52 H66 L34 86 L46 58 H28 L52 28" class="flash-stroke" stroke="url(#flashGoldDark)" stroke-width="5" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="relative inline-block overflow-hidden px-5 py-1">
+        <div class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-[0.1em] text-obsidian">
+          7.FLASH<span class="gold-shimmer">.EG</span>
+        </div>
+        <div class="intro-sweep" aria-hidden="true"></div>
+      </div>
+
+      <div class="font-serif italic text-2xl sm:text-3xl text-goldDeep mt-2">
+        New Collection 2027 &mdash; Light Luxury Atelier
+      </div>
+
+      <div class="max-w-md mx-auto mt-7">
+        <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.2em] uppercase text-muted mb-2">
+          <span id="intro-status">UNVEILING 2027 DROP</span>
+          <span id="intro-pct" class="text-obsidian text-sm font-bold tabular-nums">00%</span>
+        </div>
+        <div class="h-1.5 rounded-full bg-stoneSoft border border-stoneLine overflow-hidden">
+          <div id="intro-fill" class="h-full w-0 bg-gradient-to-r from-obsidian via-gold to-goldLight"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. DEDICATED FLOATING SIDE CONTACT PANEL ("CONNECT" — DEMO PREVIEW ONLY)
+       ========================================================================= -->
+  <aside id="side-dock" aria-label="Demo Contact Panel">
+    <div id="dock-panel" class="w-64 rounded-2xl bg-pure/95 backdrop-blur-xl border border-stoneLine p-4 shadow-[0_24px_60px_rgba(17,18,20,0.14)] flex flex-col gap-2.5">
+      <div class="flex items-center justify-between pb-2 border-b border-stoneLine">
+        <span class="font-mono text-[10px] font-bold tracking-[0.18em] text-obsidian uppercase">7.FLASH CONCIERGE</span>
+        <span class="font-mono text-[9px] font-bold px-2 py-0.5 rounded-full bg-stoneSoft text-goldDeep border border-gold/30">DEMO PREVIEW</span>
+      </div>
+
+      <!-- Demo Instagram Placeholder -->
+      <a href="#instagram-demo" id="dock-ig-btn" data-cursor="CONNECT" class="ripple-host group flex items-center gap-3 p-2.5 rounded-xl bg-alabaster border border-stoneLine hover:border-gold hover:bg-stoneSoft/70 transition-all">
+        <span class="w-9 h-9 rounded-lg bg-pure border border-stoneLine grid place-items-center text-gold shrink-0 group-hover:scale-105 transition-transform">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <div class="font-mono text-[9px] text-muted uppercase tracking-wider">Demo Instagram</div>
+          <div class="text-xs font-bold text-obsidian truncate">@7.flash.eg</div>
+        </div>
+      </a>
+
+      <!-- Demo Phone Copy -->
+      <button type="button" id="dock-phone-btn" data-cursor="COPY" class="ripple-host group w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-alabaster border border-stoneLine hover:border-gold hover:bg-stoneSoft/70 transition-all cursor-pointer">
+        <span class="w-9 h-9 rounded-lg bg-pure border border-stoneLine grid place-items-center text-obsidian shrink-0 group-hover:scale-105 transition-transform">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <div class="font-mono text-[9px] text-muted uppercase tracking-wider">Demo Phone (Copy)</div>
+          <div class="text-xs font-bold text-obsidian">0100 000 0000</div>
+        </div>
+      </button>
+
+      <!-- Demo WhatsApp -->
+      <button type="button" id="dock-wa-btn" data-cursor="CHAT" class="ripple-host group w-full text-left flex items-center gap-3 p-2.5 rounded-xl bg-alabaster border border-stoneLine hover:border-gold hover:bg-stoneSoft/70 transition-all cursor-pointer">
+        <span class="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 grid place-items-center text-emerald-700 shrink-0 group-hover:scale-105 transition-transform">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <div class="font-mono text-[9px] text-muted uppercase tracking-wider">Demo WhatsApp</div>
+          <div class="text-xs font-bold text-obsidian">0100 000 0000</div>
+        </div>
+      </button>
+
+      <div class="font-mono text-[9px] text-muted text-center pt-1">
+        Placeholder links for store preview only
+      </div>
+    </div>
+
+    <!-- Vertical Pill Toggle -->
+    <button id="dock-toggle-btn" type="button" data-cursor="CONNECT" aria-expanded="true" class="ripple-host ripple-light flex flex-col items-center justify-center gap-2 py-4 px-2.5 rounded-2xl bg-obsidian text-alabaster border border-gold/50 shadow-[0_14px_34px_rgba(17,18,20,0.25)] hover:bg-gold hover:text-pure transition-all cursor-pointer">
+      <span class="w-2 h-2 rounded-full bg-goldLight animate-pulse"></span>
+      <span class="vertical-text font-mono text-[10px] font-bold tracking-[0.24em] uppercase">CONNECT</span>
+      <svg id="dock-arrow" class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </aside>
+
+  <div id="page-shell">
+    <!-- =======================================================================
+         3. FLOATING LIGHT GLASSMORPHIC NAVBAR
+         ======================================================================= -->
+    <header class="fixed top-3.5 left-0 right-0 z-50 px-4">
+      <div id="navbar" class="max-w-7xl mx-auto h-[68px] px-4 sm:px-5 rounded-full bg-pure/85 backdrop-blur-xl border border-stoneLine shadow-[0_16px_40px_rgba(17,18,20,0.08)] flex items-center justify-between gap-3 transition-all duration-300">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 group" data-cursor="HOME">
+          <span class="w-9 h-9 rounded-xl bg-obsidian text-alabaster grid place-items-center font-display font-bold text-sm border border-gold/40 shadow-sm group-hover:bg-gold group-hover:text-pure transition-colors">
+            7F
+          </span>
+          <div class="leading-none">
+            <div class="font-display font-bold text-base sm:text-lg tracking-[0.07em] text-obsidian">
+              7.FLASH<span class="text-gold">.EG</span>
+            </div>
+            <div class="font-mono text-[9px] tracking-[0.22em] text-muted uppercase mt-0.5">COLLECTION 2027</div>
+          </div>
+        </a>
+
+        <!-- Desktop Sliding Pill Nav -->
+        <nav id="nav-links" class="relative hidden lg:flex items-center p-1" aria-label="Main Navigation">
+          <div id="nav-pill" class="absolute top-1 left-0 h-[calc(100%-8px)] rounded-full bg-stoneSoft border border-stoneLine opacity-0 pointer-events-none transition-all duration-300" aria-hidden="true"></div>
+          <a href="#collection" class="nav-link relative z-10 px-4 py-2 font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-obsidian/80 hover:text-obsidian transition-colors">Collection</a>
+          <a href="#lookbook" class="nav-link relative z-10 px-4 py-2 font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-obsidian/80 hover:text-obsidian transition-colors">Lookbook</a>
+          <a href="#fit-finder" class="nav-link relative z-10 px-4 py-2 font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-obsidian/80 hover:text-obsidian transition-colors">AI Fit Finder</a>
+          <a href="#atelier" class="nav-link relative z-10 px-4 py-2 font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-obsidian/80 hover:text-obsidian transition-colors">Atelier</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button id="replay-intro-btn" type="button" data-cursor="PLAY" class="ripple-host hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stoneLine bg-alabaster font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-obsidian/80 hover:border-gold hover:text-goldDeep transition-all cursor-pointer">
+            <svg width="9" height="9" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5-9-5.5z" /></svg>
+            <span>Replay Intro</span>
+          </button>
+
+          <button id="open-bag-btn" type="button" data-cursor="BAG" class="ripple-host ripple-light btn-shine magnetic inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-obsidian text-pure font-mono text-[11px] font-bold tracking-[0.14em] uppercase shadow-[0_10px_24px_-6px_rgba(17,18,20,0.35)] hover:bg-gold transition-all cursor-pointer">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span>Bag (<span id="bag-count">0</span>)</span>
+          </button>
+
+          <button id="mob-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden w-10 h-10 rounded-full border border-stoneLine bg-alabaster grid place-items-center text-obsidian cursor-pointer">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mob-menu" class="hidden max-w-7xl mx-auto mt-2.5 p-3 rounded-2xl bg-pure/95 backdrop-blur-xl border border-stoneLine flex-col gap-1 shadow-xl">
+        <a href="#collection" class="px-4 py-3 rounded-xl font-mono text-xs font-bold tracking-[0.16em] uppercase text-obsidian hover:bg-stoneSoft hover:text-goldDeep">Collection 2027</a>
+        <a href="#lookbook" class="px-4 py-3 rounded-xl font-mono text-xs font-bold tracking-[0.16em] uppercase text-obsidian hover:bg-stoneSoft hover:text-goldDeep">Editorial Lookbook</a>
+        <a href="#fit-finder" class="px-4 py-3 rounded-xl font-mono text-xs font-bold tracking-[0.16em] uppercase text-obsidian hover:bg-stoneSoft hover:text-goldDeep">AI Fit Finder</a>
+        <a href="#atelier" class="px-4 py-3 rounded-xl font-mono text-xs font-bold tracking-[0.16em] uppercase text-obsidian hover:bg-stoneSoft hover:text-goldDeep">Cairo Atelier</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- =====================================================================
+           4. BRIGHT EDITORIAL SPLIT HERO SECTION (ZERO SUITS / ZERO BLAZERS)
+           ===================================================================== -->
+      <section class="relative pt-32 sm:pt-36 pb-16 sm:pb-24 overflow-hidden">
+        <!-- Soft Champagne & Warm Ivory Ambient Orbs -->
+        <div class="pointer-events-none absolute -top-24 right-[-100px] w-[520px] h-[520px] rounded-full bg-gold/15 blur-[130px]" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute bottom-0 left-[-120px] w-[420px] h-[420px] rounded-full bg-stoneSoft blur-[110px]" aria-hidden="true"></div>
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Editorial Copy -->
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pure border border-stoneLine shadow-sm mb-6">
+                <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                <span class="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-goldDeep">NEW COLLECTION 2027 &bull; CAIRO</span>
+              </div>
+
+              <h1 class="font-serif font-semibold text-5xl sm:text-6xl xl:text-[4.85rem] leading-[0.96] tracking-tight text-obsidian">
+                Light Luxury.<br />
+                <span class="italic gold-shimmer">Streetwear Ease.</span>
+              </h1>
+
+              <p class="font-display text-sm sm:text-base font-medium text-muted max-w-xl leading-relaxed mt-5 mb-7">
+                Crafted in Cairo for 2027. Pure casual luxury with zero stiff formality &mdash; featuring fluid <strong class="text-obsidian">Wide-Leg silhouettes</strong>, Riviera <strong class="text-obsidian">Old Money knitwear</strong>, 480 GSM <strong class="text-obsidian">Boxy Crewnecks</strong>, brushed <strong class="text-obsidian">Pullovers</strong>, and cropped <strong class="text-obsidian">Street Jackets</strong>.
+              </p>
+
+              <!-- 5 Category Quick-Jump Pills -->
+              <div class="flex flex-wrap gap-2 mb-8">
+                <button type="button" data-jump-cat="WIDE LEG" data-cursor="SHOP" class="ripple-host hero-cat-jump px-3.5 py-1.5 rounded-full bg-pure border border-stoneLine hover:border-gold text-xs font-mono font-bold text-obsidian/85 hover:text-goldDeep shadow-xs transition-all cursor-pointer">Wide Leg</button>
+                <button type="button" data-jump-cat="OLD MONEY" data-cursor="SHOP" class="ripple-host hero-cat-jump px-3.5 py-1.5 rounded-full bg-pure border border-stoneLine hover:border-gold text-xs font-mono font-bold text-obsidian/85 hover:text-goldDeep shadow-xs transition-all cursor-pointer">Old Money Knitwear</button>
+                <button type="button" data-jump-cat="CREWNECK" data-cursor="SHOP" class="ripple-host hero-cat-jump px-3.5 py-1.5 rounded-full bg-pure border border-stoneLine hover:border-gold text-xs font-mono font-bold text-obsidian/85 hover:text-goldDeep shadow-xs transition-all cursor-pointer">Crewneck</button>
+                <button type="button" data-jump-cat="PULLOVER" data-cursor="SHOP" class="ripple-host hero-cat-jump px-3.5 py-1.5 rounded-full bg-pure border border-stoneLine hover:border-gold text-xs font-mono font-bold text-obsidian/85 hover:text-goldDeep shadow-xs transition-all cursor-pointer">Pullover</button>
+                <button type="button" data-jump-cat="JACKET" data-cursor="SHOP" class="ripple-host hero-cat-jump px-3.5 py-1.5 rounded-full bg-pure border border-stoneLine hover:border-gold text-xs font-mono font-bold text-obsidian/85 hover:text-goldDeep shadow-xs transition-all cursor-pointer">Street Jacket</button>
+              </div>
+
+              <!-- Primary CTAs -->
+              <div class="flex flex-wrap items-center gap-3.5 mb-10">
+                <a href="#collection" data-cursor="SHOP" class="ripple-host ripple-light btn-shine magnetic inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-obsidian text-pure font-mono text-xs font-bold tracking-[0.16em] uppercase shadow-[0_14px_32px_-8px_rgba(17,18,20,0.38)] hover:bg-gold transition-all">
+                  <span>Shop 2027 Drop</span>
+                  <span>&rarr;</span>
+                </a>
+                <a href="#fit-finder" data-cursor="SIZE" class="ripple-host magnetic inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-pure border border-obsidian/20 text-obsidian font-mono text-xs font-bold tracking-[0.16em] uppercase hover:border-gold hover:bg-stoneSoft transition-all">
+                  <span>AI Fit Finder</span>
+                </a>
+              </div>
+
+              <!-- Craft Metrics -->
+              <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stoneLine max-w-lg">
+                <div>
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-obsidian">480<span class="text-gold text-lg">GSM</span></div>
+                  <div class="font-mono text-[10px] tracking-[0.14em] text-muted uppercase mt-1">Heavy Cotton</div>
+                </div>
+                <div>
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-obsidian">S&ndash;XXL</div>
+                  <div class="font-mono text-[10px] tracking-[0.14em] text-muted uppercase mt-1">Inclusive Fit</div>
+                </div>
+                <div>
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-goldDeep">FLASH15</div>
+                  <div class="font-mono text-[10px] tracking-[0.14em] text-muted uppercase mt-1">15% Off Drop</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 3D Tilting Streetwear Hero Card (Casual Overshirt & Tee — Zero Suit) -->
+            <div id="hero-visual-wrap" class="lg:col-span-5" style="perspective:1200px;">
+              <div id="hero-visual" data-cursor="VIEW" class="img-frame relative rounded-3xl aspect-[4/5] max-h-[590px] w-full border border-stoneLine shadow-[0_32px_70px_rgba(17,18,20,0.12)] transition-transform duration-200 ease-out">
+                <img
+                  src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1000&q=85"
+                  alt="7.FLASH.EG New Collection 2027 Casual Streetwear"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none';this.parentElement.classList.add('has-fallback');"
+                />
+                <div class="img-fallback">
+                  <span class="font-display text-4xl font-bold text-obsidian">7.FLASH<span class="text-gold">.EG</span></span>
+                  <span class="font-mono text-xs tracking-[0.22em] text-muted mt-2">NEW COLLECTION 2027</span>
+                </div>
+
+                <!-- Floating Top Badge -->
+                <div class="absolute top-4 left-4 z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pure/90 backdrop-blur-md border border-stoneLine shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                  <span class="font-mono text-[10px] font-bold tracking-[0.18em] text-obsidian">DROP 27 // CASUAL LUXURY</span>
+                </div>
+
+                <!-- Floating Bottom Glass Card -->
+                <div class="absolute left-4 right-4 bottom-4 z-10 p-4 rounded-2xl bg-pure/92 backdrop-blur-xl border border-stoneLine shadow-lg flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-mono text-[10px] tracking-[0.18em] text-goldDeep uppercase font-bold">Featured Piece</div>
+                    <div class="font-display text-base sm:text-lg font-bold text-obsidian mt-0.5">Boxy Canvas Workwear Jacket</div>
+                  </div>
+                  <button id="hero-qv-btn" type="button" data-cursor="VIEW" class="ripple-host ripple-light shrink-0 px-4 py-2.5 rounded-full bg-obsidian text-pure font-mono text-[10px] font-bold tracking-[0.14em] uppercase hover:bg-gold transition-colors cursor-pointer">
+                    Quick View
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Infinite Kinetic Stone & Obsidian Marquee -->
+      <div class="marquee-wrap bg-obsidian text-alabaster py-3.5 overflow-hidden border-y border-gold/30" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="flex items-center gap-8 pr-8 font-mono text-xs sm:text-sm font-bold tracking-[0.2em] uppercase whitespace-nowrap">
+            <span>NEW COLLECTION 2027</span><span class="text-goldLight">&diams;</span>
+            <span>WIDE LEG TROUSERS &amp; DENIM</span><span class="text-goldLight">&diams;</span>
+            <span>OLD MONEY KNITWEAR</span><span class="text-goldLight">&diams;</span>
+            <span>480 GSM BOXY CREWNECKS</span><span class="text-goldLight">&diams;</span>
+            <span>HEAVY PULLOVERS</span><span class="text-goldLight">&diams;</span>
+            <span>STREET BOMBER JACKETS</span><span class="text-goldLight">&diams;</span>
+            <span>7.FLASH.EG</span><span class="text-goldLight">&diams;</span>
+          </div>
+          <div class="flex items-center gap-8 pr-8 font-mono text-xs sm:text-sm font-bold tracking-[0.2em] uppercase whitespace-nowrap">
+            <span>NEW COLLECTION 2027</span><span class="text-goldLight">&diams;</span>
+            <span>WIDE LEG TROUSERS &amp; DENIM</span><span class="text-goldLight">&diams;</span>
+            <span>OLD MONEY KNITWEAR</span><span class="text-goldLight">&diams;</span>
+            <span>480 GSM BOXY CREWNECKS</span><span class="text-goldLight">&diams;</span>
+            <span>HEAVY PULLOVERS</span><span class="text-goldLight">&diams;</span>
+            <span>STREET BOMBER JACKETS</span><span class="text-goldLight">&diams;</span>
+            <span>7.FLASH.EG</span><span class="text-goldLight">&diams;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           5. COMPLETE 2027 COLLECTION CATALOG (10 PRODUCTS IN EGP, ZERO SUITS)
+           ===================================================================== -->
+      <section id="collection" class="py-20 sm:py-24 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+            <div>
+              <div class="inline-flex items-center gap-2.5 font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-goldDeep">
+                <span class="w-6 h-0.5 bg-gold"></span>
+                <span>10 Curated Casual Silhouettes</span>
+              </div>
+              <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-obsidian mt-2">
+                New Collection <span class="italic text-gold">2027</span>
+              </h2>
+            </div>
+            <p class="text-sm text-muted max-w-md">
+              Tap your size (<strong class="text-obsidian">S&ndash;XXL</strong>) directly on any piece to add straight to your bag, or inspect GSM fabric weights and colorways in Quick View.
+            </p>
+          </div>
+
+          <!-- Animated Sliding Pill Category Filter Bar -->
+          <div class="mb-10 overflow-x-auto pb-2 reveal">
+            <div id="cat-filter-bar" class="relative inline-flex items-center gap-1 p-1.5 rounded-full bg-pure border border-stoneLine shadow-xs" role="tablist">
+              <div id="cat-filter-pill" class="absolute top-1.5 left-0 h-[calc(100%-12px)] rounded-full bg-obsidian shadow-md transition-all duration-300 z-0" aria-hidden="true"></div>
+              <button type="button" data-cat="ALL" class="cat-tab ripple-host relative z-10 px-4 sm:px-5 py-2 rounded-full font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-pure cursor-pointer transition-colors">ALL</button>
+              <button type="button" data-cat="WIDE LEG" class="cat-tab ripple-host relative z-10 px-4 sm:px-5 py-2 rounded-full font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-muted hover:text-obsidian cursor-pointer transition-colors">WIDE LEG</button>
+              <button type="button" data-cat="OLD MONEY" class="cat-tab ripple-host relative z-10 px-4 sm:px-5 py-2 rounded-full font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-muted hover:text-obsidian cursor-pointer transition-colors">OLD MONEY</button>
+              <button type="button" data-cat="CREWNECK" class="cat-tab ripple-host relative z-10 px-4 sm:px-5 py-2 rounded-full font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-muted hover:text-obsidian cursor-pointer transition-colors">CREWNECK</button>
+              <button type="button" data-cat="PULLOVER" class="cat-tab ripple-host relative z-10 px-4 sm:px-5 py-2 rounded-full font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-muted hover:text-obsidian cursor-pointer transition-colors">PULLOVER</button>
+              <button type="button" data-cat="JACKET" class="cat-tab ripple-host relative z-10 px-4 sm:px-5 py-2 rounded-full font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-muted hover:text-obsidian cursor-pointer transition-colors">JACKET</button>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           6. EDITORIAL 2027 LOOKBOOK STRIP (WIDE LEG, KNITWEAR, STREETWEAR)
+           ===================================================================== -->
+      <section id="lookbook" class="py-20 sm:py-24 bg-stoneSoft/70 border-y border-stoneLine scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+            <div>
+              <div class="inline-flex items-center gap-2.5 font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-goldDeep">
+                <span class="w-6 h-0.5 bg-gold"></span>
+                <span>2027 Campaign Moodboard</span>
+              </div>
+              <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-obsidian mt-2">
+                Editorial <span class="italic text-gold">Lookbook</span>
+              </h2>
+            </div>
+            <p class="text-sm text-muted max-w-md">
+              Tap any editorial chapter below to filter our 2027 catalog directly to that silhouette.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Look 1: Wide Leg -->
+            <article data-look-cat="WIDE LEG" data-cursor="SHOP" class="look-card tilt-card reveal delay-1 group relative rounded-3xl overflow-hidden bg-pure border border-stoneLine hover:border-gold aspect-[3/4] cursor-pointer shadow-sm img-frame">
+              <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85" alt="Wide Leg 2027 Lookbook" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none';this.parentElement.classList.add('has-fallback');" />
+              <div class="img-fallback"><span class="font-serif italic text-3xl text-gold">Chapter 01</span><span class="font-mono text-xs text-obsidian mt-1">WIDE LEG</span></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/15 to-transparent"></div>
+              <div class="absolute inset-x-5 bottom-5 z-10 text-pure">
+                <span class="font-mono text-[10px] tracking-[0.2em] text-goldLight uppercase">CHAPTER 01 // DRAPE</span>
+                <h3 class="font-serif text-3xl font-semibold mt-1">Wide-Leg Volume</h3>
+                <p class="text-xs text-alabaster/80 mt-1 mb-3">Relaxed pleated trousers, baggy washed denim &amp; heavy wide sweats.</p>
+                <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-goldLight group-hover:translate-x-1 transition-transform">
+                  Explore Wide Leg &rarr;
+                </span>
+              </div>
+            </article>
+
+            <!-- Look 2: Old Money Knitwear -->
+            <article data-look-cat="OLD MONEY" data-cursor="SHOP" class="look-card tilt-card reveal delay-2 group relative rounded-3xl overflow-hidden bg-pure border border-stoneLine hover:border-gold aspect-[3/4] cursor-pointer shadow-sm img-frame">
+              <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=900&q=85" alt="Old Money Knitwear Capsule" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none';this.parentElement.classList.add('has-fallback');" />
+              <div class="img-fallback"><span class="font-serif italic text-3xl text-gold">Chapter 02</span><span class="font-mono text-xs text-obsidian mt-1">OLD MONEY KNITS</span></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/15 to-transparent"></div>
+              <div class="absolute inset-x-5 bottom-5 z-10 text-pure">
+                <span class="font-mono text-[10px] tracking-[0.2em] text-goldLight uppercase">CHAPTER 02 // RIVIERA</span>
+                <h3 class="font-serif text-3xl font-semibold mt-1">Old Money Knitwear</h3>
+                <p class="text-xs text-alabaster/80 mt-1 mb-3">Open-collar knit polos, cable quarter-zips &amp; airy linen overshirts.</p>
+                <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-goldLight group-hover:translate-x-1 transition-transform">
+                  Explore Old Money &rarr;
+                </span>
+              </div>
+            </article>
+
+            <!-- Look 3: Heavyweight Streetwear -->
+            <article data-look-cat="CREWNECK" data-cursor="SHOP" class="look-card tilt-card reveal delay-3 group relative rounded-3xl overflow-hidden bg-pure border border-stoneLine hover:border-gold aspect-[3/4] cursor-pointer shadow-sm img-frame">
+              <img src="https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=900&q=85" alt="Heavyweight Streetwear Lookbook" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none';this.parentElement.classList.add('has-fallback');" />
+              <div class="img-fallback"><span class="font-serif italic text-3xl text-gold">Chapter 03</span><span class="font-mono text-xs text-obsidian mt-1">HEAVY STREET</span></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/15 to-transparent"></div>
+              <div class="absolute inset-x-5 bottom-5 z-10 text-pure">
+                <span class="font-mono text-[10px] tracking-[0.2em] text-goldLight uppercase">CHAPTER 03 // 480 GSM</span>
+                <h3 class="font-serif text-3xl font-semibold mt-1">Heavyweight Street</h3>
+                <p class="text-xs text-alabaster/80 mt-1 mb-3">Boxy cotton crewnecks, brushed fleece pullovers &amp; cropped bombers.</p>
+                <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-goldLight group-hover:translate-x-1 transition-transform">
+                  Explore Streetwear &rarr;
+                </span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           7. INTERACTIVE AI FIT FINDER (RELAXED / BOXY / OVERSIZED)
+           ===================================================================== -->
+      <section id="fit-finder" class="py-20 sm:py-24 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+            <div>
+              <div class="inline-flex items-center gap-2.5 font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-goldDeep">
+                <span class="w-6 h-0.5 bg-gold"></span>
+                <span>Smart Sizing Engine</span>
+              </div>
+              <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-obsidian mt-2">
+                Interactive <span class="italic text-gold">AI Fit Finder</span>
+              </h2>
+            </div>
+            <p class="text-sm text-muted max-w-md">
+              Adjust your height, weight, and preferred 2027 silhouette to lock your ideal size across all 10 pieces in one click.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-pure border border-stoneLine p-6 sm:p-10 shadow-[0_24px_60px_rgba(17,18,20,0.06)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+            <!-- Sliders & Silhouette Toggle -->
+            <div class="lg:col-span-7 space-y-6">
+              <div>
+                <div class="flex justify-between font-mono text-xs font-bold uppercase tracking-wider mb-2.5">
+                  <span class="text-obsidian">Height</span>
+                  <span id="fit-height-val" class="text-goldDeep">178 cm</span>
+                </div>
+                <input id="fit-height" type="range" min="155" max="204" value="178" class="w-full" aria-label="Height in centimeters" />
+              </div>
+
+              <div>
+                <div class="flex justify-between font-mono text-xs font-bold uppercase tracking-wider mb-2.5">
+                  <span class="text-obsidian">Weight</span>
+                  <span id="fit-weight-val" class="text-goldDeep">76 kg</span>
+                </div>
+                <input id="fit-weight" type="range" min="48" max="130" value="76" class="w-full" aria-label="Weight in kilograms" />
+              </div>
+
+              <div>
+                <div class="font-mono text-xs font-bold uppercase tracking-wider text-obsidian mb-3">Preferred Silhouette</div>
+                <div id="fit-pref-group" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <button type="button" data-pref="relaxed" data-cursor="SIZE" class="fit-pref-btn ripple-host p-4 rounded-2xl border border-gold bg-stoneSoft text-left transition-all cursor-pointer">
+                    <div class="font-display font-bold text-sm uppercase text-obsidian">Relaxed</div>
+                    <div class="text-[11px] text-muted mt-0.5">Clean Riviera drape</div>
+                  </button>
+                  <button type="button" data-pref="boxy" data-cursor="SIZE" class="fit-pref-btn ripple-host p-4 rounded-2xl border border-stoneLine bg-alabaster text-left hover:border-gold transition-all cursor-pointer">
+                    <div class="font-display font-bold text-sm uppercase text-obsidian">Boxy</div>
+                    <div class="text-[11px] text-muted mt-0.5">Structured cropped hem</div>
+                  </button>
+                  <button type="button" data-pref="oversized" data-cursor="SIZE" class="fit-pref-btn ripple-host p-4 rounded-2xl border border-stoneLine bg-alabaster text-left hover:border-gold transition-all cursor-pointer">
+                    <div class="font-display font-bold text-sm uppercase text-obsidian">Oversized</div>
+                    <div class="text-[11px] text-muted mt-0.5">Wide drop-shoulder flow</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Animated Size Result Gauge -->
+            <div class="lg:col-span-5 rounded-3xl bg-alabaster border border-stoneLine p-7 text-center">
+              <div class="relative w-44 h-44 mx-auto mb-5">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 160 160" aria-hidden="true">
+                  <circle cx="80" cy="80" r="68" fill="none" stroke="#E2DDD1" stroke-width="10" />
+                  <circle id="fit-gauge-arc" cx="80" cy="80" r="68" fill="none" stroke="#B88A44" stroke-width="10" stroke-linecap="round" stroke-dasharray="427" stroke-dashoffset="64" style="transition: stroke-dashoffset 0.55s cubic-bezier(0.22,1,0.36,1);" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="font-mono text-[10px] tracking-[0.16em] text-muted uppercase">YOUR SIZE</span>
+                  <span id="fit-rec-size" class="font-display text-5xl font-bold text-obsidian leading-none my-1">L</span>
+                  <span id="fit-match-pct" class="font-mono text-[10px] font-bold text-goldDeep">97% MATCH</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 mb-5">
+                <div class="p-3 rounded-2xl bg-pure border border-stoneLine">
+                  <div class="font-mono text-[10px] text-muted uppercase">Silhouette</div>
+                  <div id="fit-drape-label" class="font-display text-base font-bold text-obsidian mt-0.5">RELAXED</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-pure border border-stoneLine">
+                  <div class="font-mono text-[10px] text-muted uppercase">Chest / Waist</div>
+                  <div id="fit-measure-note" class="font-mono text-xs font-bold text-goldDeep mt-1">116cm / 32"</div>
+                </div>
+              </div>
+
+              <button id="apply-fit-btn" type="button" data-cursor="APPLY" class="ripple-host ripple-light btn-shine w-full py-3.5 rounded-full bg-obsidian text-pure font-mono text-[11px] font-bold tracking-[0.15em] uppercase shadow-md hover:bg-gold transition-all cursor-pointer">
+                Apply My Size to All Products
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           8. CAIRO ATELIER STANDARDS
+           ===================================================================== -->
+      <section id="atelier" class="py-20 bg-stoneSoft/60 border-t border-stoneLine scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+            <div class="tilt-card rounded-3xl bg-pure border border-stoneLine p-7 shadow-xs">
+              <div class="font-mono text-xs font-bold text-goldDeep tracking-[0.18em] mb-3">01 // WEIGHTED FABRICS</div>
+              <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">480 GSM Egyptian Cotton</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Combed heavyweight French terry, breathable linen overshirts, and fine 12-gauge knits milled to hold their sculptural shape wash after wash.
+              </p>
+            </div>
+            <div class="tilt-card rounded-3xl bg-pure border border-stoneLine p-7 shadow-xs">
+              <div class="font-mono text-xs font-bold text-goldDeep tracking-[0.18em] mb-3">02 // MODERN PROPORTION</div>
+              <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">Zero Stiff Formality</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Quiet luxury engineered for everyday movement &mdash; relaxed knitwear, crisp boxy hems, and wide-leg drapes built for Cairo days and nights.
+              </p>
+            </div>
+            <div class="tilt-card rounded-3xl bg-pure border border-stoneLine p-7 shadow-xs">
+              <div class="font-mono text-xs font-bold text-goldDeep tracking-[0.18em] mb-3">03 // EXPRESS DELIVERY</div>
+              <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">Free Shipping Over 3,000 EGP</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Complimentary Cairo express delivery on drops over 3,000 EGP plus effortless 14-day size exchanges across S to XXL.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================================
+         9. CLEAN LIGHT LUXURY FOOTER
+         ======================================================================= -->
+    <footer class="bg-pure border-t border-stoneLine pt-14 pb-10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-stoneLine">
+          <div>
+            <div class="font-display text-2xl font-bold tracking-[0.07em] text-obsidian">
+              7.FLASH<span class="text-gold">.EG</span>
+            </div>
+            <p class="text-xs text-muted max-w-xs mt-3 leading-relaxed">
+              New Collection 2027 &mdash; Cairo Light Luxury &amp; Architectural Streetwear. Everyday casual silhouettes built with elevated fabrics.
+            </p>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] font-bold tracking-[0.2em] text-goldDeep uppercase mb-3">Navigate</div>
+            <div class="flex flex-col gap-2 text-xs text-muted">
+              <a href="#collection" class="hover:text-obsidian transition-colors">Shop 2027 Drop</a>
+              <a href="#lookbook" class="hover:text-obsidian transition-colors">Editorial Lookbook</a>
+              <a href="#fit-finder" class="hover:text-obsidian transition-colors">AI Fit Finder</a>
+              <a href="#atelier" class="hover:text-obsidian transition-colors">Cairo Atelier</a>
+            </div>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] font-bold tracking-[0.2em] text-goldDeep uppercase mb-3">Demo Store Preview</div>
+            <p class="text-xs text-muted leading-relaxed">
+              Demo Instagram: <span class="text-obsidian font-semibold">@7.flash.eg</span><br />
+              Demo Phone / WhatsApp: <span class="text-obsidian font-semibold">0100 000 0000</span><br />
+              Promo Codes: <span class="text-goldDeep font-mono font-bold">FLASH15</span> &bull; <span class="text-goldDeep font-mono font-bold">DROP27</span>
+            </p>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-wrap justify-between gap-3 font-mono text-[11px] text-muted">
+          <span>&copy; 2027 7.FLASH.EG CAIRO. ALL RIGHTS RESERVED.</span>
+          <span>LIGHT LUXURY FLAGSHIP // DROP 27</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       10. QUICK VIEW PRODUCT MODAL (COLORS, SIZES S-XXL, GSM & FIT NOTES)
+       ========================================================================= -->
+  <div id="qv-modal" class="fixed inset-0 z-[850] flex items-center justify-center p-4 bg-obsidian/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Product Quick View">
+    <div id="qv-card" class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl bg-pure border border-stoneLine shadow-[0_32px_90px_rgba(17,18,20,0.28)] grid grid-cols-1 md:grid-cols-2">
+      <!-- Image Side -->
+      <div id="qv-img-wrap" class="img-frame relative min-h-[280px] md:min-h-[460px]">
+        <img id="qv-img" src="" alt="" class="w-full h-full object-cover" onerror="this.style.display='none';this.parentElement.classList.add('has-fallback');" />
+        <div class="img-fallback">
+          <span class="font-display text-3xl font-bold text-obsidian">7.FLASH<span class="text-gold">.EG</span></span>
+          <span id="qv-fallback-name" class="font-mono text-xs text-muted mt-2"></span>
+        </div>
+        <span id="qv-cat-badge" class="absolute top-4 left-4 px-3 py-1 rounded-full bg-pure/92 border border-stoneLine font-mono text-[10px] font-bold tracking-[0.14em] text-obsidian uppercase shadow-xs">NEW 2027</span>
+      </div>
+
+      <!-- Details Side -->
+      <div class="p-6 sm:p-7 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="font-mono text-[10px] font-bold tracking-[0.18em] text-goldDeep uppercase">7.FLASH.EG // DROP 27</span>
+              <h3 id="qv-title" class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian mt-1 leading-tight"></h3>
+            </div>
+            <button id="qv-close" type="button" class="ripple-host w-9 h-9 rounded-full border border-stoneLine bg-alabaster grid place-items-center text-lg text-obsidian hover:bg-obsidian hover:text-pure transition-colors cursor-pointer" aria-label="Close Quick View">&times;</button>
+          </div>
+
+          <div id="qv-price" class="font-display text-2xl font-bold text-goldDeep mt-2.5"></div>
+          <p id="qv-desc" class="text-xs sm:text-sm text-muted leading-relaxed mt-3"></p>
+
+          <!-- Fabric Weight (GSM) & Fit Notes -->
+          <div class="mt-4 p-3.5 rounded-2xl bg-alabaster border border-stoneLine space-y-1.5 font-mono text-[11px]">
+            <div><span class="text-goldDeep font-bold">FABRIC:</span> <span id="qv-gsm" class="text-obsidian"></span></div>
+            <div><span class="text-goldDeep font-bold">FIT NOTE:</span> <span id="qv-fit" class="text-muted"></span></div>
+          </div>
+
+          <!-- Color Swatches -->
+          <div class="mt-4">
+            <div class="font-mono text-[10px] tracking-[0.16em] text-muted uppercase mb-2">
+              Colorway: <span id="qv-color-name" class="text-obsidian font-bold"></span>
+            </div>
+            <div id="qv-colors" class="flex items-center gap-2.5"></div>
+          </div>
+
+          <!-- Size Selector (S - XXL) -->
+          <div class="mt-4">
+            <div class="font-mono text-[10px] tracking-[0.16em] text-muted uppercase mb-2">Select Size</div>
+            <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <button id="qv-add-btn" type="button" data-cursor="ADD" class="ripple-host ripple-light btn-shine w-full py-3.5 rounded-full bg-obsidian text-pure font-mono text-xs font-bold tracking-[0.16em] uppercase shadow-md hover:bg-gold transition-all cursor-pointer mt-2">
+          Add To Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       11. SLIDE-OVER SHOPPING BAG DRAWER (CART + 3,000 EGP SHIPPING + PROMO)
+       ========================================================================= -->
+  <div id="bag-backdrop" class="drawer-backdrop fixed inset-0 z-[800] bg-obsidian/45 backdrop-blur-xs"></div>
+
+  <aside id="bag-drawer" class="fixed top-0 right-0 bottom-0 z-[820] w-full max-w-md bg-pure border-l border-stoneLine shadow-[-20px_0_60px_rgba(17,18,20,0.18)] flex flex-col" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-stoneLine flex items-center justify-between bg-alabaster">
+      <div>
+        <div class="font-mono text-[10px] font-bold tracking-[0.2em] text-goldDeep uppercase">7.FLASH.EG BAG</div>
+        <h3 class="font-serif text-2xl font-semibold text-obsidian">Your 2027 Drop (<span id="drawer-count">0</span>)</h3>
+      </div>
+      <button id="close-bag-btn" type="button" class="ripple-host w-10 h-10 rounded-full border border-stoneLine bg-pure grid place-items-center text-xl text-obsidian hover:bg-obsidian hover:text-pure transition-colors cursor-pointer" aria-label="Close Bag">&times;</button>
+    </div>
+
+    <!-- Live Free Shipping Progress Bar (3,000 EGP Threshold) -->
+    <div class="px-5 py-3.5 bg-stoneSoft/70 border-b border-stoneLine">
+      <div id="shipping-msg" class="font-mono text-[11px] text-obsidian mb-2">
+        Add <span class="text-goldDeep font-bold">3,000 EGP</span> for Free Cairo Express Shipping
+      </div>
+      <div class="h-1.5 rounded-full bg-pure border border-stoneLine overflow-hidden">
+        <div id="shipping-bar" class="h-full w-0 bg-gradient-to-r from-obsidian via-gold to-goldLight transition-all duration-500"></div>
+      </div>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-5 bg-pure">
+      <!-- VIEW 1: CART ITEMS -->
+      <div id="bag-items-view">
+        <div id="bag-items-list" class="space-y-3.5"></div>
+        <div id="bag-empty" class="py-16 text-center">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-alabaster border border-stoneLine grid place-items-center text-gold">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          </div>
+          <div class="font-serif text-2xl font-semibold text-obsidian">Your Bag Is Empty</div>
+          <p class="text-xs text-muted mt-1 mb-5">Explore our 2027 light luxury drop and add your favorite pieces.</p>
+          <button id="empty-shop-btn" type="button" class="ripple-host ripple-light px-6 py-2.5 rounded-full bg-obsidian text-pure font-mono text-[11px] font-bold uppercase tracking-[0.14em] hover:bg-gold transition-colors cursor-pointer">
+            Browse 2027 Drop
+          </button>
+        </div>
+
+        <!-- Promo Code Engine -->
+        <div id="promo-box" class="hidden mt-6 pt-5 border-t border-stoneLine">
+          <div class="font-mono text-[10px] font-bold tracking-[0.16em] text-muted uppercase mb-2">Promo Code (FLASH15 / DROP27)</div>
+          <div class="flex gap-2">
+            <input id="promo-input" type="text" placeholder="Enter FLASH15 or DROP27" class="flex-1 px-3.5 py-2.5 rounded-xl bg-alabaster border border-stoneLine text-xs font-mono uppercase text-obsidian focus:outline-none focus:border-gold" />
+            <button id="apply-promo-btn" type="button" class="ripple-host px-4 py-2.5 rounded-xl border border-obsidian bg-obsidian text-pure font-mono text-[11px] font-bold uppercase hover:bg-gold hover:border-gold transition-colors cursor-pointer">
+              Apply
+            </button>
+          </div>
+          <div id="promo-feedback" class="font-mono text-[11px] mt-2"></div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: DEMO CHECKOUT FORM -->
+      <div id="bag-checkout-view" class="hidden space-y-4">
+        <button id="back-to-bag-btn" type="button" class="font-mono text-[11px] font-bold text-goldDeep hover:underline cursor-pointer">&larr; Back to Bag</button>
+        <div class="font-serif text-2xl font-semibold text-obsidian">Express Demo Checkout</div>
+
+        <div class="space-y-3">
+          <input id="co-name" type="text" placeholder="Full Name" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-stoneLine text-sm text-obsidian focus:outline-none focus:border-gold" />
+          <select id="co-city" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-stoneLine text-sm text-obsidian focus:outline-none focus:border-gold" aria-label="City">
+            <option value="Cairo (New Cairo / Maadi / Zamalek)">Cairo (New Cairo / Maadi / Zamalek)</option>
+            <option value="Giza (Sheikh Zayed / 6th October)">Giza (Sheikh Zayed / 6th October)</option>
+            <option value="Alexandria">Alexandria</option>
+            <option value="Other Governorate">Other Governorate</option>
+          </select>
+          <textarea id="co-address" rows="2" placeholder="Street, Building, Apartment..." class="w-full px-4 py-3 rounded-xl bg-alabaster border border-stoneLine text-sm text-obsidian focus:outline-none focus:border-gold"></textarea>
+        </div>
+
+        <div>
+          <div class="font-mono text-[10px] font-bold tracking-[0.16em] text-muted uppercase mb-1.5">Live Order Summary</div>
+          <pre id="co-summary" class="p-3.5 rounded-xl bg-alabaster border border-stoneLine font-mono text-[11px] whitespace-pre-wrap text-obsidian max-h-44 overflow-y-auto"></pre>
+        </div>
+
+        <button id="confirm-order-btn" type="button" data-cursor="CONFIRM" class="ripple-host ripple-light btn-shine w-full py-3.5 rounded-full bg-obsidian text-pure font-mono text-xs font-bold tracking-[0.16em] uppercase shadow-md hover:bg-gold transition-colors cursor-pointer">
+          Confirm Demo Order
+        </button>
+      </div>
+
+      <!-- VIEW 3: DEMO ORDER CONFIRMATION RECEIPT -->
+      <div id="bag-receipt-view" class="hidden text-center py-4 space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-stoneSoft border-2 border-gold grid place-items-center text-goldDeep pop-anim">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-mono text-[10px] font-bold tracking-[0.22em] text-goldDeep uppercase">DEMO ORDER CONFIRMED</div>
+          <h4 class="font-serif text-3xl font-semibold text-obsidian mt-1">Thank You, <span id="rec-name" class="italic text-goldDeep">Guest</span></h4>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-alabaster border border-stoneLine text-left space-y-2 font-mono text-xs">
+          <div class="flex justify-between"><span class="text-muted">ORDER ID:</span><span id="rec-id" class="text-obsidian font-bold">#7F-2027-0000</span></div>
+          <div class="flex justify-between"><span class="text-muted">CITY:</span><span id="rec-city" class="text-obsidian"></span></div>
+          <div class="flex justify-between"><span class="text-muted">TOTAL:</span><span id="rec-total" class="text-goldDeep font-bold"></span></div>
+          <div class="flex justify-between"><span class="text-muted">STATUS:</span><span class="text-emerald-700 font-bold">CONFIRMED (DEMO)</span></div>
+        </div>
+
+        <button id="rec-wa-demo-btn" type="button" class="ripple-host ripple-light btn-shine inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-emerald-700 text-pure font-mono text-[11px] font-bold tracking-[0.14em] uppercase hover:bg-emerald-800 transition-colors cursor-pointer">
+          <span>Copy Demo WhatsApp Receipt (0100 000 0000)</span>
+        </button>
+
+        <button id="rec-done-btn" type="button" class="ripple-host w-full py-3 rounded-full border border-stoneLine font-mono text-xs font-bold uppercase tracking-[0.14em] text-obsidian hover:border-gold hover:text-goldDeep transition-colors cursor-pointer">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Totals Footer -->
+    <div id="bag-footer" class="hidden p-5 border-t border-stoneLine bg-alabaster space-y-3">
+      <div class="space-y-1.5 text-xs font-mono">
+        <div class="flex justify-between text-muted"><span>Subtotal</span><span id="bag-subtotal" class="text-obsidian">0 EGP</span></div>
+        <div id="bag-discount-row" class="hidden flex justify-between text-emerald-700 font-bold"><span>Discount (<span id="bag-promo-label"></span>)</span><span id="bag-discount">-0 EGP</span></div>
+        <div class="flex justify-between text-muted"><span>Shipping</span><span id="bag-shipping" class="text-obsidian">90 EGP</span></div>
+        <div class="flex justify-between text-base font-bold text-obsidian pt-2 border-t border-stoneLine"><span>Total</span><span id="bag-total" class="text-goldDeep">0 EGP</span></div>
+      </div>
+
+      <button id="go-checkout-btn" type="button" data-cursor="CHECKOUT" class="ripple-host ripple-light btn-shine w-full py-3.5 rounded-full bg-obsidian text-pure font-mono text-xs font-bold tracking-[0.16em] uppercase shadow-md hover:bg-gold transition-colors cursor-pointer">
+        Proceed To Checkout &rarr;
+      </button>
+    </div>
+  </aside>
+
+  <!-- Back to Top & Global Toast -->
+  <button id="top-btn" type="button" aria-label="Back to Top" data-cursor="TOP" class="ripple-host fixed left-5 bottom-5 z-40 w-11 h-11 rounded-full border border-stoneLine bg-pure/95 backdrop-blur-md text-obsidian grid place-items-center shadow-lg hover:bg-obsidian hover:text-pure cursor-pointer">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M18 15l-6-6-6 6" />
+    </svg>
+  </button>
+
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 z-[1200] px-5 py-3 rounded-full bg-obsidian text-pure border border-gold/60 font-mono text-[11px] font-bold flex items-center gap-2.5 shadow-[0_18px_40px_rgba(17,18,20,0.28)]">
+    <span class="w-2 h-2 rounded-full bg-goldLight animate-pulse"></span>
+    <span id="toast-msg">Added to Bag</span>
+  </div>
+
+  <!-- =========================================================================
+       PURE VANILLA ES6 STOREFRONT ENGINE (ZERO EXTERNAL JS LIBRARIES)
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. CATALOG DATA: 10 STRICTLY CASUAL LUXURY & STREETWEAR 2027 PIECES
+            (ZERO SUITS, ZERO BLAZERS — SIZES S, M, L, XL, XXL ON ALL ITEMS)
+         ----------------------------------------------------------------------- */
+      const ALL_SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+
+      const PRODUCTS = [
+        {
+          id: 'p1',
+          cat: 'WIDE LEG',
+          name: 'Alabaster Pleated Wide-Leg Trousers',
+          price: 1690,
+          sizes: ALL_SIZES,
+          gsm: '310 GSM Breathable Cotton-Twill Blend',
+          fit: 'Relaxed wide-leg drape with hidden internal drawcord; sits cleanly over sneakers.',
+          desc: 'Effortless casual wide-leg trousers crafted for warm Cairo streets. Double front pleats deliver architectural volume with pure everyday comfort.',
+          colors: [{ name: 'Warm Stone', hex: '#D8D1C5' }, { name: 'Obsidian', hex: '#18191D' }],
+          img: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'p2',
+          cat: 'WIDE LEG',
+          name: "Washed Baggy Wide-Leg Denim '27",
+          price: 1890,
+          sizes: ALL_SIZES,
+          gsm: '14.5 OZ Raw Washed Cotton Denim',
+          fit: 'Full baggy 2027 street cut from hip to ankle; true to size.',
+          desc: 'Heavyweight sun-faded baggy denim with reinforced tonal stitching and sculpted wide hem opening built to stack smoothly over chunky footwear.',
+          colors: [{ name: 'Vintage Sky Wash', hex: '#7B90A6' }, { name: 'Washed Slate', hex: '#3A3E45' }],
+          img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'p3',
+          cat: 'OLD MONEY',
+          name: 'Riviera Relaxed Knit Polo',
+          price: 1590,
+          sizes: ALL_SIZES,
+          gsm: '12-Gauge Combed Egyptian Cotton Knit',
+          fit: 'Relaxed Riviera silhouette with ribbed waist; designed to wear untucked.',
+          desc: 'Elevated quiet-luxury casualwear with zero formality. Open Johnny collar and silky breathable knit texture ideal for coastal afternoons and Cairo evenings.',
+          colors: [{ name: 'Ivory Cream', hex: '#ECE5D8' }, { name: 'Sand Taupe', hex: '#C6B69E' }],
+          img: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'p4',
+          cat: 'OLD MONEY',
+          name: 'Textured Linen Resort Overshirt',
+          price: 1750,
+          sizes: ALL_SIZES,
+          gsm: '240 GSM Belgian Linen & Giza Cotton',
+          fit: 'Airy relaxed fit; layer open over a heavyweight tee or buttoned solo.',
+          desc: 'Breezy resort-inspired linen overshirt finished with matte shell buttons and clean chest patch pocket for understated old-money polish.',
+          colors: [{ name: 'Chalk White', hex: '#F3F1EC' }, { name: 'Oatmeal', hex: '#D6C8B4' }],
+          img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'p5',
+          cat: 'CREWNECK',
+          name: '480 GSM Boxy Heavyweight Crewneck',
+          price: 1490,
+          sizes: ALL_SIZES,
+          gsm: '480 GSM 100% Egyptian Brushed French Terry',
+          fit: 'Boxy drop-shoulder cut with slightly cropped waist hem.',
+          desc: 'Our signature 2027 heavyweight cotton crewneck. Thick 2x2 ribbed neckline and sculptural drape that holds its silhouette all day.',
+          colors: [{ name: 'Heather Ash', hex: '#C8C6C0' }, { name: 'Jet Charcoal', hex: '#202126' }],
+          img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'p6',
+          cat: 'CREWNECK',
+          name: 'Vintage Washed Minimal Crewneck',
+          price: 1450,
+          sizes: ALL_SIZES,
+          gsm: '450 GSM Enzyme-Washed Heavy Cotton',
+          fit: 'Oversized street proportion with soft tonal 7.FLASH embroidery.',
+          desc: 'Garment-washed heavyweight crewneck offering a broken-in luxury handfeel from day one. Pairs seamlessly with our 2027 wide-leg bottoms.',
+          colors: [{ name: 'Alabaster Bone', hex: '#EFECE4' }, { name: 'Faded Olive', hex: '#63685A' }],
+          img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'p7',
+          cat: 'PULLOVER',
+          name: 'Quarter-Zip Cable-Knit Pullover',
+          price: 1920,
+          sizes: ALL_SIZES,
+          gsm: '7-Gauge Heavy Cotton-Cashmere Cable Knit',
+          fit: 'Relaxed old-money knit fit with structured stand collar.',
+          desc: 'Iconic 2027 heritage cable pullover updated with a brushed champagne-gold quarter zipper and clean ribbed cuffs for effortless layering.',
+          colors: [{ name: 'Warm Cream', hex: '#EAE0CE' }, { name: 'Espresso Brown', hex: '#4B3A30' }],
+          img: 'https://images.unsplash.com/photo-1614975059251-992f11792b9f?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'p8',
+          cat: 'PULLOVER',
+          name: 'Drop-Shoulder Heavy Fleece Pullover',
+          price: 1790,
+          sizes: ALL_SIZES,
+          gsm: '500 GSM Brushed Heavyweight Street Fleece',
+          fit: 'Oversized boxy fit with wide sleeves and plush interior.',
+          desc: 'Ultra-cozy heavyweight brushed fleece pullover engineered with minimal seams, kangaroo welt pockets, and subtle tonal chest detailing.',
+          colors: [{ name: 'Pebble Stone', hex: '#BEB6A8' }, { name: 'Obsidian', hex: '#191A1E' }],
+          img: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'p9',
+          cat: 'JACKET',
+          name: 'Boxy Canvas Workwear Jacket',
+          price: 2850,
+          sizes: ALL_SIZES,
+          gsm: '420 GSM Washed Duck Canvas • Twill Lined',
+          fit: 'Cropped boxy workwear jacket; hits right at the belt line.',
+          desc: 'Clean architectural street workwear jacket with contrast corduroy collar, matte antique-gold zipper, and spacious front utility pockets.',
+          colors: [{ name: 'Desert Sand', hex: '#CBB89B' }, { name: 'Washed Slate', hex: '#383B42' }],
+          img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85'
+        },
+        {
+          id: 'p10',
+          cat: 'JACKET',
+          name: 'Cropped Matte Suede Bomber Jacket',
+          price: 3350,
+          sizes: ALL_SIZES,
+          gsm: 'Velvet-Touch Matte Suede • Satin Lining',
+          fit: 'Relaxed cropped bomber silhouette with two-way gold zip.',
+          desc: 'The centerpiece streetwear jacket of Drop 2027. Supple matte suede texture, tonal ribbed cuffs, and effortless everyday versatility.',
+          colors: [{ name: 'Taupe Suede', hex: '#8F7B66' }, { name: 'Carbon Noir', hex: '#1A1B20' }],
+          img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85'
+        }
+      ];
+
+      /* Store State */
+      let activeCategory = 'ALL';
+      const selectedSizes = {};
+      PRODUCTS.forEach(function (p) { selectedSizes[p.id] = 'L'; });
+
+      let cart = [];
+      let promoCode = '';
+      let promoRate = 0;
+      let latestReceiptText = '';
+      const FREE_SHIPPING_THRESHOLD = 3000;
+      const SHIPPING_FEE = 90;
+
+      /* -----------------------------------------------------------------------
+         2. ZERO-FREEZE LIGHT CINEMATIC INTRO
+         ----------------------------------------------------------------------- */
+      const preloader = document.getElementById('preloader');
+      const introPct = document.getElementById('intro-pct');
+      const introFill = document.getElementById('intro-fill');
+      const introStatus = document.getElementById('intro-status');
+      const skipIntroBtn = document.getElementById('skip-intro-btn');
+      const replayIntroBtn = document.getElementById('replay-intro-btn');
+      let introTimers = [];
+      let introRaf = 0;
+
+      function clearIntroTimers() {
+        for (let i = 0; i < introTimers.length; i++) clearTimeout(introTimers[i]);
+        introTimers = [];
+        if (introRaf) {
+          cancelAnimationFrame(introRaf);
+          introRaf = 0;
+        }
+      }
+
+      function exitIntro() {
+        clearIntroTimers();
+        document.body.classList.remove('intro-active');
+        if (!preloader) return;
+        preloader.classList.add('is-exiting');
+        introTimers.push(setTimeout(function () {
+          preloader.classList.add('is-hidden');
+        }, 720));
+      }
+
+      function runIntro(isReplay) {
+        try {
+          clearIntroTimers();
+          if (!preloader) return;
+          document.body.classList.add('intro-active');
+          preloader.classList.remove('is-hidden', 'is-exiting', 'is-replaying');
+          if (isReplay) {
+            void preloader.offsetWidth;
+            preloader.classList.add('is-replaying');
+            preloader.querySelectorAll('.flash-stroke').forEach(function (path) {
+              path.style.animation = 'none';
+              void path.offsetWidth;
+              path.style.animation = '';
+            });
+          }
+          if (introPct) introPct.textContent = '00%';
+          if (introFill) introFill.style.width = '0%';
+          if (introStatus) introStatus.textContent = 'UNVEILING 2027 DROP';
+
+          const t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+          const duration = 1180;
+
+          function step(now) {
+            const cur = (typeof now === 'number') ? now : Date.now();
+            const ratio = Math.min((cur - t0) / duration, 1);
+            const pct = Math.round(ratio * 100);
+            if (introPct) introPct.textContent = (pct < 10 ? '0' : '') + pct + '%';
+            if (introFill) introFill.style.width = pct + '%';
+            if (introStatus) {
+              if (pct < 40) introStatus.textContent = 'UNVEILING 2027 DROP';
+              else if (pct < 80) introStatus.textContent = 'CURATING LIGHT LUXURY';
+              else introStatus.textContent = '7.FLASH.EG // READY';
+            }
+            if (ratio < 1) {
+              introRaf = requestAnimationFrame(step);
+            } else {
+              introRaf = 0;
+              exitIntro();
+            }
+          }
+          introRaf = requestAnimationFrame(step);
+          introTimers.push(setTimeout(exitIntro, 1450));
+        } catch (err) {
+          document.body.classList.remove('intro-active');
+          if (preloader) preloader.classList.add('is-hidden');
+        }
+      }
+
+      if (skipIntroBtn) skipIntroBtn.addEventListener('click', exitIntro);
+      if (replayIntroBtn) {
+        replayIntroBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          runIntro(true);
+        });
+      }
+      runIntro(false);
+
+      /* -----------------------------------------------------------------------
+         3. SHARED FX: TOAST, GOLD PARTICLES, CLIPBOARD, RIPPLE, CURSOR & TILT
+         ----------------------------------------------------------------------- */
+      let toastTimer = 0;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        const txt = document.getElementById('toast-msg');
+        if (!el || !txt) return;
+        txt.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function spawnParticles(x, y, count) {
+        try {
+          if (typeof Element.prototype.animate !== 'function') return;
+          const colors = ['#B88A44', '#D4AC6A', '#111214', '#8E672B'];
+          for (let i = 0; i < count; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'fx-dot';
+            const s = 4 + Math.random() * 5;
+            dot.style.width = s + 'px';
+            dot.style.height = s + 'px';
+            dot.style.left = x + 'px';
+            dot.style.top = y + 'px';
+            dot.style.background = colors[i % colors.length];
+            document.body.appendChild(dot);
+
+            const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+            const dist = 28 + Math.random() * 50;
+            const anim = dot.animate([
+              { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 },
+              { transform: 'translate3d(' + (Math.cos(angle) * dist) + 'px,' + (Math.sin(angle) * dist) + 'px,0) scale(0)', opacity: 0 }
+            ], { duration: 540, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+            anim.onfinish = function () { dot.remove(); };
+          }
+        } catch (err) { /* ignore */ }
+      }
+
+      /* Global Click Ripple Wave on all interactive buttons & pills */
+      document.addEventListener('click', function (e) {
+        const host = e.target.closest('.ripple-host');
+        if (!host) return;
+        const r = host.getBoundingClientRect();
+        const wave = document.createElement('span');
+        wave.className = 'ripple-wave';
+        const d = Math.max(r.width, r.height);
+        wave.style.width = d + 'px';
+        wave.style.height = d + 'px';
+        wave.style.left = (e.clientX - r.left - d / 2) + 'px';
+        wave.style.top = (e.clientY - r.top - d / 2) + 'px';
+        host.appendChild(wave);
+        setTimeout(function () { wave.remove(); }, 560);
+      });
+
+      /* Scroll Progress Beam & Back to Top */
+      const topBtn = document.getElementById('top-btn');
+      window.addEventListener('scroll', function () {
+        const y = window.scrollY;
+        const beam = document.getElementById('scroll-beam');
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (beam) beam.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+        if (topBtn) topBtn.classList.toggle('show', y > 420);
+      }, { passive: true });
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      /* Custom Desktop Cursor Ring, Magnetic Buttons & 3D Card Tilt */
+      const isDesktop = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+      function bindTiltCards() {
+        if (!isDesktop) return;
+        document.querySelectorAll('.tilt-card').forEach(function (card) {
+          if (card.dataset.tiltBound) return;
+          card.dataset.tiltBound = '1';
+          card.addEventListener('mousemove', function (e) {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            card.style.setProperty('--mx', (x * 100) + '%');
+            card.style.setProperty('--my', (y * 100) + '%');
+            card.style.transform = 'perspective(950px) rotateX(' + ((0.5 - y) * 4) + 'deg) rotateY(' + ((x - 0.5) * 4) + 'deg) translateY(-4px)';
+          });
+          card.addEventListener('mouseleave', function () {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      if (isDesktop) {
+        const ring = document.getElementById('cursor-ring');
+        if (ring) {
+          document.addEventListener('mousemove', function (e) {
+            ring.style.opacity = '1';
+            ring.style.transform = 'translate3d(' + (e.clientX - ring.offsetWidth / 2) + 'px,' + (e.clientY - ring.offsetHeight / 2) + 'px,0)';
+          }, { passive: true });
+
+          document.addEventListener('mouseover', function (e) {
+            const target = e.target.closest('[data-cursor]');
+            if (target) {
+              ring.textContent = target.getAttribute('data-cursor') || '';
+              ring.classList.add('active');
+            } else {
+              ring.textContent = '';
+              ring.classList.remove('active');
+            }
+          });
+        }
+
+        document.querySelectorAll('.magnetic').forEach(function (btn) {
+          btn.addEventListener('mousemove', function (e) {
+            const r = btn.getBoundingClientRect();
+            const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
+            const dy = (e.clientY - (r.top + r.height / 2)) * 0.14;
+            btn.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0)';
+          });
+          btn.addEventListener('mouseleave', function () {
+            btn.style.transform = 'translate3d(0,0,0)';
+          });
+        });
+
+        const heroWrap = document.getElementById('hero-visual-wrap');
+        const heroVisual = document.getElementById('hero-visual');
+        if (heroWrap && heroVisual) {
+          heroWrap.addEventListener('mousemove', function (e) {
+            const r = heroWrap.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            heroVisual.style.transform = 'rotateY(' + (6.5 * x) + 'deg) rotateX(' + (-6.5 * y) + 'deg)';
+          });
+          heroWrap.addEventListener('mouseleave', function () {
+            heroVisual.style.transform = 'rotateY(0deg) rotateX(0deg)';
+          });
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         4. DEDICATED FLOATING SIDE CONTACT DOCK (DEMO PREVIEW LINKS ONLY)
+         ----------------------------------------------------------------------- */
+      const sideDock = document.getElementById('side-dock');
+      const dockToggle = document.getElementById('dock-toggle-btn');
+      const dockArrow = document.getElementById('dock-arrow');
+
+      function setDockCollapsed(collapsed) {
+        if (!sideDock) return;
+        sideDock.classList.toggle('collapsed', collapsed);
+        if (dockToggle) dockToggle.setAttribute('aria-expanded', String(!collapsed));
+        if (dockArrow) dockArrow.style.transform = collapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+
+      setDockCollapsed(window.innerWidth < 1180);
+
+      if (dockToggle) {
+        dockToggle.addEventListener('click', function () {
+          setDockCollapsed(!sideDock.classList.contains('collapsed'));
+        });
+      }
+
+      document.getElementById('dock-ig-btn').addEventListener('click', function (e) {
+        e.preventDefault();
+        const r = e.currentTarget.getBoundingClientRect();
+        spawnParticles(r.left + r.width / 2, r.top + r.height / 2, 14);
+        showToast('Demo Instagram Preview: @7.flash.eg');
+      });
+
+      document.getElementById('dock-phone-btn').addEventListener('click', function (e) {
+        copyToClipboard('0100 000 0000');
+        const r = e.currentTarget.getBoundingClientRect();
+        spawnParticles(r.left + r.width / 2, r.top + r.height / 2, 16);
+        showToast('Demo Phone Copied: 0100 000 0000');
+      });
+
+      document.getElementById('dock-wa-btn').addEventListener('click', function (e) {
+        const r = e.currentTarget.getBoundingClientRect();
+        spawnParticles(r.left + r.width / 2, r.top + r.height / 2, 14);
+        showToast('Demo WhatsApp Preview: 0100 000 0000');
+      });
+
+      /* -----------------------------------------------------------------------
+         5. NAVBAR SLIDING PILL & MOBILE MENU
+         ----------------------------------------------------------------------- */
+      const navBox = document.getElementById('nav-links');
+      const navPill = document.getElementById('nav-pill');
+      if (navBox && navPill) {
+        navBox.querySelectorAll('.nav-link').forEach(function (link) {
+          link.addEventListener('mouseenter', function () {
+            const pr = navBox.getBoundingClientRect();
+            const lr = link.getBoundingClientRect();
+            navPill.style.width = lr.width + 'px';
+            navPill.style.transform = 'translate3d(' + (lr.left - pr.left) + 'px, 0, 0)';
+            navPill.style.opacity = '1';
+          });
+        });
+        navBox.addEventListener('mouseleave', function () { navPill.style.opacity = '0'; });
+      }
+
+      const mobBtn = document.getElementById('mob-menu-btn');
+      const mobMenu = document.getElementById('mob-menu');
+      if (mobBtn && mobMenu) {
+        mobBtn.addEventListener('click', function () {
+          mobMenu.classList.toggle('hidden');
+          mobMenu.classList.toggle('flex');
+        });
+        mobMenu.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            mobMenu.classList.add('hidden');
+            mobMenu.classList.remove('flex');
+          });
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         6. CATALOG RENDERING, SLIDING CATEGORY PILL & DIRECT SIZE SELECTION
+         ----------------------------------------------------------------------- */
+      function moveCatPill(activeBtn) {
+        const bar = document.getElementById('cat-filter-bar');
+        const pill = document.getElementById('cat-filter-pill');
+        if (!bar || !pill || !activeBtn) return;
+        const br = bar.getBoundingClientRect();
+        const ar = activeBtn.getBoundingClientRect();
+        pill.style.width = ar.width + 'px';
+        pill.style.transform = 'translate3d(' + (ar.left - br.left) + 'px, 0, 0)';
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById('product-grid');
+        if (!grid) return;
+        const list = activeCategory === 'ALL'
+          ? PRODUCTS
+          : PRODUCTS.filter(function (p) { return p.cat === activeCategory; });
+
+        grid.innerHTML = list.map(function (p) {
+          const curSize = selectedSizes[p.id] || 'L';
+          const sizeButtons = p.sizes.map(function (sz) {
+            const isActive = sz === curSize;
+            return (
+              '<button type="button" data-pid="' + p.id + '" data-size="' + sz + '" data-cursor="SIZE" ' +
+              'class="card-size-btn ripple-host px-2 py-1 rounded-lg font-mono text-[10px] font-bold border transition-all cursor-pointer ' +
+              (isActive
+                ? 'bg-obsidian text-pure border-obsidian shadow-xs'
+                : 'bg-alabaster text-obsidian/80 border-stoneLine hover:border-gold hover:text-goldDeep') +
+              '">' + sz + '</button>'
+            );
+          }).join('');
+
+          return (
+            '<article class="tilt-card group rounded-3xl bg-pure border border-stoneLine hover:border-gold shadow-[0_8px_28px_rgba(17,18,20,0.04)] hover:shadow-[0_20px_48px_rgba(17,18,20,0.1)] overflow-hidden flex flex-col">' +
+              '<div class="img-frame relative aspect-[4/5] overflow-hidden">' +
+                '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'has-fallback\');" />' +
+                '<div class="img-fallback">' +
+                  '<span class="font-display text-2xl font-bold text-obsidian">7.FLASH<span class="text-gold">.EG</span></span>' +
+                  '<span class="font-mono text-[10px] tracking-[0.2em] text-muted mt-1">' + p.cat + '</span>' +
+                '</div>' +
+                '<div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">' +
+                  '<span class="px-2.5 py-1 rounded-full bg-pure/92 backdrop-blur-md border border-stoneLine font-mono text-[9px] font-bold tracking-[0.14em] text-goldDeep uppercase shadow-xs">NEW 2027</span>' +
+                  '<span class="px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md font-mono text-[9px] font-bold tracking-[0.14em] text-pure uppercase">' + p.cat + '</span>' +
+                '</div>' +
+                '<button type="button" data-qv="' + p.id + '" data-cursor="VIEW" class="qv-open-btn ripple-host absolute bottom-3 right-3 z-10 px-3.5 py-2 rounded-full bg-pure/95 backdrop-blur-md border border-stoneLine font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-obsidian shadow-sm hover:bg-obsidian hover:text-pure transition-all cursor-pointer">' +
+                  'Quick View' +
+                '</button>' +
+              '</div>' +
+              '<div class="p-5 flex flex-col gap-3 flex-1">' +
+                '<div>' +
+                  '<h3 class="font-serif text-xl font-semibold leading-snug text-obsidian group-hover:text-goldDeep transition-colors">' + p.name + '</h3>' +
+                  '<div class="font-mono text-sm font-bold text-goldDeep mt-1">' + p.price.toLocaleString('en-US') + ' EGP</div>' +
+                '</div>' +
+                '<div>' +
+                  '<div class="font-mono text-[9px] tracking-[0.16em] text-muted uppercase mb-1.5">Select Size</div>' +
+                  '<div class="flex flex-wrap gap-1.5">' + sizeButtons + '</div>' +
+                '</div>' +
+                '<button type="button" data-add="' + p.id + '" data-cursor="ADD" class="card-add-btn ripple-host ripple-light btn-shine mt-auto w-full py-3 rounded-full bg-obsidian text-pure font-mono text-[11px] font-bold tracking-[0.14em] uppercase hover:bg-gold transition-all cursor-pointer">' +
+                  'Add To Bag &bull; ' + curSize +
+                '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        bindTiltCards();
+      }
+
+      function setActiveCategory(cat) {
+        activeCategory = cat;
+        const bar = document.getElementById('cat-filter-bar');
+        if (bar) {
+          let activeBtn = null;
+          bar.querySelectorAll('.cat-tab').forEach(function (btn) {
+            const match = btn.getAttribute('data-cat') === cat;
+            btn.classList.toggle('text-pure', match);
+            btn.classList.toggle('text-muted', !match);
+            if (match) activeBtn = btn;
+          });
+          if (activeBtn) moveCatPill(activeBtn);
+        }
+        renderProducts();
+      }
+
+      const catFilterBar = document.getElementById('cat-filter-bar');
+      if (catFilterBar) {
+        catFilterBar.addEventListener('click', function (e) {
+          const btn = e.target.closest('.cat-tab');
+          if (!btn) return;
+          setActiveCategory(btn.getAttribute('data-cat') || 'ALL');
+        });
+      }
+
+      document.querySelectorAll('.hero-cat-jump, .look-card').forEach(function (el) {
+        el.addEventListener('click', function () {
+          const cat = el.getAttribute('data-jump-cat') || el.getAttribute('data-look-cat') || 'ALL';
+          setActiveCategory(cat);
+          document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      const productGrid = document.getElementById('product-grid');
+      if (productGrid) {
+        productGrid.addEventListener('click', function (e) {
+          const sizeBtn = e.target.closest('.card-size-btn');
+          if (sizeBtn) {
+            const pid = sizeBtn.getAttribute('data-pid');
+            const sz = sizeBtn.getAttribute('data-size');
+            selectedSizes[pid] = sz;
+            renderProducts();
+            const refreshed = productGrid.querySelector('.card-size-btn[data-pid="' + pid + '"][data-size="' + sz + '"]');
+            if (refreshed) refreshed.classList.add('pop-anim');
+            return;
+          }
+
+          const qvBtn = e.target.closest('.qv-open-btn');
+          if (qvBtn) {
+            openQuickView(qvBtn.getAttribute('data-qv'));
+            return;
+          }
+
+          const addBtn = e.target.closest('.card-add-btn');
+          if (addBtn) {
+            const pid = addBtn.getAttribute('data-add');
+            const prod = PRODUCTS.find(function (x) { return x.id === pid; });
+            if (prod) {
+              const r = addBtn.getBoundingClientRect();
+              addToBag(prod, selectedSizes[pid] || 'L', prod.colors[0].name, r.left + r.width / 2, r.top);
+            }
+          }
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         7. QUICK VIEW MODAL
+         ----------------------------------------------------------------------- */
+      const qvModal = document.getElementById('qv-modal');
+      let qvProduct = null;
+      let qvSize = 'L';
+      let qvColor = '';
+
+      function openQuickView(pid) {
+        const p = PRODUCTS.find(function (x) { return x.id === pid; });
+        if (!p || !qvModal) return;
+        qvProduct = p;
+        qvSize = selectedSizes[p.id] || 'L';
+        qvColor = p.colors[0].name;
+
+        const imgWrap = document.getElementById('qv-img-wrap');
+        const imgEl = document.getElementById('qv-img');
+        imgWrap.classList.remove('has-fallback');
+        imgEl.style.display = 'block';
+        imgEl.src = p.img;
+        imgEl.alt = p.name;
+        document.getElementById('qv-fallback-name').textContent = p.name;
+        document.getElementById('qv-cat-badge').textContent = 'NEW 2027 • ' + p.cat;
+        document.getElementById('qv-title').textContent = p.name;
+        document.getElementById('qv-price').textContent = p.price.toLocaleString('en-US') + ' EGP';
+        document.getElementById('qv-desc').textContent = p.desc;
+        document.getElementById('qv-gsm').textContent = p.gsm;
+        document.getElementById('qv-fit').textContent = p.fit;
+
+        renderQvSelectors();
+        qvModal.classList.add('open');
+      }
+
+      function renderQvSelectors() {
+        if (!qvProduct) return;
+        document.getElementById('qv-color-name').textContent = qvColor;
+
+        document.getElementById('qv-colors').innerHTML = qvProduct.colors.map(function (c) {
+          const active = c.name === qvColor;
+          return (
+            '<button type="button" data-color="' + c.name + '" aria-label="' + c.name + '" ' +
+            'class="qv-color-btn w-7 h-7 rounded-full border-2 transition-transform cursor-pointer ' +
+            (active ? 'border-gold scale-110 ring-2 ring-gold/35' : 'border-stoneLine hover:scale-105') +
+            '" style="background-color:' + c.hex + ';"></button>'
+          );
+        }).join('');
+
+        document.getElementById('qv-sizes').innerHTML = qvProduct.sizes.map(function (sz) {
+          const active = sz === qvSize;
+          return (
+            '<button type="button" data-size="' + sz + '" data-cursor="SIZE" ' +
+            'class="qv-size-btn ripple-host px-3.5 py-2 rounded-xl font-mono text-xs font-bold border transition-all cursor-pointer ' +
+            (active ? 'bg-obsidian text-pure border-obsidian pop-anim' : 'bg-alabaster text-obsidian border-stoneLine hover:border-gold') +
+            '">' + sz + '</button>'
+          );
+        }).join('');
+
+        document.getElementById('qv-add-btn').textContent = 'Add To Bag — ' + qvSize + ' (' + qvProduct.price.toLocaleString('en-US') + ' EGP)';
+      }
+
+      function closeQuickView() {
+        if (qvModal) qvModal.classList.remove('open');
+      }
+
+      document.getElementById('qv-close').addEventListener('click', closeQuickView);
+      qvModal.addEventListener('click', function (e) { if (e.target === qvModal) closeQuickView(); });
+
+      document.getElementById('qv-colors').addEventListener('click', function (e) {
+        const btn = e.target.closest('.qv-color-btn');
+        if (!btn) return;
+        qvColor = btn.getAttribute('data-color');
+        renderQvSelectors();
+      });
+
+      document.getElementById('qv-sizes').addEventListener('click', function (e) {
+        const btn = e.target.closest('.qv-size-btn');
+        if (!btn) return;
+        qvSize = btn.getAttribute('data-size');
+        if (qvProduct) selectedSizes[qvProduct.id] = qvSize;
+        renderQvSelectors();
+        renderProducts();
+      });
+
+      document.getElementById('qv-add-btn').addEventListener('click', function (e) {
+        if (!qvProduct) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        addToBag(qvProduct, qvSize, qvColor, r.left + r.width / 2, r.top);
+        closeQuickView();
+      });
+
+      document.getElementById('hero-qv-btn').addEventListener('click', function () {
+        openQuickView('p9');
+      });
+
+      /* -----------------------------------------------------------------------
+         8. SHOPPING BAG DRAWER, PROMO CODES (FLASH15 / DROP27) & DEMO RECEIPT
+         ----------------------------------------------------------------------- */
+      const bagDrawer = document.getElementById('bag-drawer');
+      const bagBackdrop = document.getElementById('bag-backdrop');
+
+      function showBagSubView(viewName) {
+        document.getElementById('bag-items-view').classList.toggle('hidden', viewName !== 'items');
+        document.getElementById('bag-checkout-view').classList.toggle('hidden', viewName !== 'checkout');
+        document.getElementById('bag-receipt-view').classList.toggle('hidden', viewName !== 'receipt');
+        document.getElementById('bag-footer').classList.toggle('hidden', viewName !== 'items' || cart.length === 0);
+      }
+
+      function openBag() {
+        renderBag();
+        showBagSubView('items');
+        bagBackdrop.classList.add('open');
+        bagDrawer.classList.add('open');
+      }
+
+      function closeBag() {
+        bagBackdrop.classList.remove('open');
+        bagDrawer.classList.remove('open');
+      }
+
+      document.getElementById('open-bag-btn').addEventListener('click', openBag);
+      document.getElementById('close-bag-btn').addEventListener('click', closeBag);
+      bagBackdrop.addEventListener('click', closeBag);
+      document.getElementById('empty-shop-btn').addEventListener('click', function () {
+        closeBag();
+        document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      function addToBag(product, size, color, fxX, fxY) {
+        const key = product.id + '_' + size + '_' + color;
+        const existing = cart.find(function (item) { return item.key === key; });
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            key: key,
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            size: size,
+            color: color,
+            img: product.img,
+            qty: 1
+          });
+        }
+
+        renderBag();
+        spawnParticles(fxX || window.innerWidth / 2, fxY || 120, 18);
+
+        const bagBtn = document.getElementById('open-bag-btn');
+        if (bagBtn) {
+          bagBtn.classList.remove('bag-bounce');
+          void bagBtn.offsetWidth;
+          bagBtn.classList.add('bag-bounce');
+        }
+        showToast('Added: ' + product.name + ' (Size ' + size + ')');
+      }
+
+      function computeTotals() {
+        let subtotal = 0;
+        let count = 0;
+        cart.forEach(function (it) {
+          subtotal += it.price * it.qty;
+          count += it.qty;
+        });
+        const discount = Math.round(subtotal * promoRate);
+        const afterDisc = Math.max(0, subtotal - discount);
+        const shipping = (count === 0 || afterDisc >= FREE_SHIPPING_THRESHOLD) ? 0 : SHIPPING_FEE;
+        const total = afterDisc + shipping;
+        return { subtotal: subtotal, count: count, discount: discount, shipping: shipping, total: total };
+      }
+
+      function renderBag() {
+        const t = computeTotals();
+        document.getElementById('bag-count').textContent = String(t.count);
+        document.getElementById('drawer-count').textContent = String(t.count);
+
+        /* Free Shipping Progress Bar (Over 3,000 EGP) */
+        const netSubtotal = Math.max(0, t.subtotal - t.discount);
+        const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - netSubtotal);
+        const pct = Math.min(100, Math.round((netSubtotal / FREE_SHIPPING_THRESHOLD) * 100));
+        document.getElementById('shipping-bar').style.width = pct + '%';
+        document.getElementById('shipping-msg').innerHTML = remaining === 0 && t.count > 0
+          ? '<span class="text-emerald-700 font-bold">Unlocked!</span> Free Cairo Express Shipping Applied'
+          : 'Add <span class="text-goldDeep font-bold">' + remaining.toLocaleString('en-US') + ' EGP</span> for Free Cairo Express Shipping';
+
+        const listEl = document.getElementById('bag-items-list');
+        const emptyEl = document.getElementById('bag-empty');
+        const promoBox = document.getElementById('promo-box');
+        const footerEl = document.getElementById('bag-footer');
+
+        if (cart.length === 0) {
+          listEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          promoBox.classList.add('hidden');
+          footerEl.classList.add('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        promoBox.classList.remove('hidden');
+        if (!document.getElementById('bag-items-view').classList.contains('hidden')) {
+          footerEl.classList.remove('hidden');
+        }
+
+        listEl.innerHTML = cart.map(function (it) {
+          return (
+            '<div class="flex gap-3.5 p-3 rounded-2xl bg-alabaster border border-stoneLine">' +
+              '<div class="img-frame w-20 h-24 rounded-xl shrink-0">' +
+                '<img src="' + it.img + '" alt="' + it.name + '" class="w-full h-full object-cover" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'has-fallback\');" />' +
+                '<div class="img-fallback"><span class="font-display text-xs font-bold text-goldDeep">7F</span></div>' +
+              '</div>' +
+              '<div class="flex-1 min-w-0 flex flex-col justify-between">' +
+                '<div class="flex justify-between items-start gap-2">' +
+                  '<div class="min-w-0">' +
+                    '<div class="font-serif text-base font-semibold text-obsidian truncate">' + it.name + '</div>' +
+                    '<div class="flex items-center gap-1.5 mt-1">' +
+                      '<span class="px-2 py-0.5 rounded bg-pure border border-stoneLine font-mono text-[10px] font-bold text-obsidian">SIZE ' + it.size + '</span>' +
+                      '<span class="font-mono text-[10px] text-muted truncate">' + it.color + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<button type="button" data-remove="' + it.key + '" class="bag-rm-btn text-muted hover:text-red-600 text-lg leading-none px-1 cursor-pointer" aria-label="Remove item">&times;</button>' +
+                '</div>' +
+                '<div class="flex items-center justify-between mt-2">' +
+                  '<div class="inline-flex items-center gap-1 rounded-full bg-pure border border-stoneLine p-0.5">' +
+                    '<button type="button" data-qty-dec="' + it.key + '" class="bag-dec-btn ripple-host w-7 h-7 rounded-full grid place-items-center text-sm text-obsidian hover:bg-obsidian hover:text-pure transition-colors cursor-pointer">&minus;</button>' +
+                    '<span class="font-mono text-xs font-bold px-2 text-obsidian">' + it.qty + '</span>' +
+                    '<button type="button" data-qty-inc="' + it.key + '" class="bag-inc-btn ripple-host w-7 h-7 rounded-full grid place-items-center text-sm text-obsidian hover:bg-obsidian hover:text-pure transition-colors cursor-pointer">+</button>' +
+                  '</div>' +
+                  '<span class="font-mono text-xs font-bold text-goldDeep">' + (it.price * it.qty).toLocaleString('en-US') + ' EGP</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.getElementById('bag-subtotal').textContent = t.subtotal.toLocaleString('en-US') + ' EGP';
+        document.getElementById('bag-shipping').textContent = t.shipping === 0 ? 'FREE' : (t.shipping + ' EGP');
+        document.getElementById('bag-total').textContent = t.total.toLocaleString('en-US') + ' EGP';
+
+        const discRow = document.getElementById('bag-discount-row');
+        if (t.discount > 0) {
+          discRow.classList.remove('hidden');
+          document.getElementById('bag-promo-label').textContent = promoCode;
+          document.getElementById('bag-discount').textContent = '-' + t.discount.toLocaleString('en-US') + ' EGP';
+        } else {
+          discRow.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('bag-items-list').addEventListener('click', function (e) {
+        const inc = e.target.closest('.bag-inc-btn');
+        if (inc) {
+          const item = cart.find(function (x) { return x.key === inc.getAttribute('data-qty-inc'); });
+          if (item) { item.qty += 1; renderBag(); }
+          return;
+        }
+        const dec = e.target.closest('.bag-dec-btn');
+        if (dec) {
+          const key = dec.getAttribute('data-qty-dec');
+          const item = cart.find(function (x) { return x.key === key; });
+          if (item) {
+            item.qty -= 1;
+            if (item.qty <= 0) cart = cart.filter(function (x) { return x.key !== key; });
+            renderBag();
+          }
+          return;
+        }
+        const rm = e.target.closest('.bag-rm-btn');
+        if (rm) {
+          const key = rm.getAttribute('data-remove');
+          cart = cart.filter(function (x) { return x.key !== key; });
+          renderBag();
+        }
+      });
+
+      /* Promo Engine: FLASH15 (15% off) & DROP27 (20% off) */
+      document.getElementById('apply-promo-btn').addEventListener('click', function (e) {
+        const val = (document.getElementById('promo-input').value || '').trim().toUpperCase();
+        const fb = document.getElementById('promo-feedback');
+        if (val === 'FLASH15' || val === 'DROP27') {
+          promoCode = val;
+          promoRate = val === 'DROP27' ? 0.20 : 0.15;
+          fb.className = 'font-mono text-[11px] mt-2 text-emerald-700 font-bold';
+          fb.textContent = val + ' activated — ' + Math.round(promoRate * 100) + '% off your 2027 drop!';
+          const r = e.currentTarget.getBoundingClientRect();
+          spawnParticles(r.left + r.width / 2, r.top, 22);
+          showToast('Promo Applied: ' + val + ' (-' + Math.round(promoRate * 100) + '%)');
+          renderBag();
+        } else {
+          promoCode = '';
+          promoRate = 0;
+          fb.className = 'font-mono text-[11px] mt-2 text-red-600 font-semibold';
+          fb.textContent = 'Invalid code. Try FLASH15 (15% off) or DROP27 (20% off).';
+          renderBag();
+        }
+      });
+
+      function buildOrderSummary() {
+        const t = computeTotals();
+        const name = (document.getElementById('co-name').value || '').trim() || 'Guest Client';
+        const city = document.getElementById('co-city').value;
+        const addr = (document.getElementById('co-address').value || '').trim() || 'Cairo Delivery Address';
+
+        const lines = [
+          '7.FLASH.EG — NEW COLLECTION 2027 (DEMO ORDER)',
+          '---------------------------------------------',
+          'Customer: ' + name,
+          'City: ' + city,
+          'Address: ' + addr,
+          '',
+          'ITEMS:'
+        ];
+        cart.forEach(function (it) {
+          lines.push('• ' + it.qty + 'x ' + it.name + ' [Size ' + it.size + ', ' + it.color + '] — ' + (it.price * it.qty).toLocaleString('en-US') + ' EGP');
+        });
+        lines.push('---------------------------------------------');
+        if (t.discount > 0) lines.push('Promo (' + promoCode + '): -' + t.discount.toLocaleString('en-US') + ' EGP');
+        lines.push('Shipping: ' + (t.shipping === 0 ? 'FREE' : (t.shipping + ' EGP')));
+        lines.push('TOTAL: ' + t.total.toLocaleString('en-US') + ' EGP');
+        return lines.join('\n');
+      }
+
+      function refreshCheckoutSummary() {
+        document.getElementById('co-summary').textContent = buildOrderSummary();
+      }
+
+      document.getElementById('go-checkout-btn').addEventListener('click', function () {
+        refreshCheckoutSummary();
+        showBagSubView('checkout');
+      });
+
+      document.getElementById('back-to-bag-btn').addEventListener('click', function () {
+        showBagSubView('items');
+      });
+
+      ['co-name', 'co-city', 'co-address'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', refreshCheckoutSummary);
+      });
+
+      document.getElementById('confirm-order-btn').addEventListener('click', function (e) {
+        const t = computeTotals();
+        const name = (document.getElementById('co-name').value || '').trim() || 'Valued Client';
+        const city = document.getElementById('co-city').value;
+        const orderId = '#7F-2027-' + Math.floor(1000 + Math.random() * 9000);
+        latestReceiptText = buildOrderSummary() + '\nOrder ID: ' + orderId;
+
+        document.getElementById('rec-name').textContent = name;
+        document.getElementById('rec-id').textContent = orderId;
+        document.getElementById('rec-city').textContent = city;
+        document.getElementById('rec-total').textContent = t.total.toLocaleString('en-US') + ' EGP';
+
+        const r = e.currentTarget.getBoundingClientRect();
+        spawnParticles(r.left + r.width / 2, r.top, 26);
+        showBagSubView('receipt');
+        showToast('Demo Order Confirmed: ' + orderId);
+      });
+
+      document.getElementById('rec-wa-demo-btn').addEventListener('click', function () {
+        copyToClipboard(latestReceiptText);
+        showToast('Demo Order Summary Copied (Placeholder: 0100 000 0000)');
+      });
+
+      document.getElementById('rec-done-btn').addEventListener('click', function () {
+        cart = [];
+        promoCode = '';
+        promoRate = 0;
+        document.getElementById('promo-input').value = '';
+        document.getElementById('promo-feedback').textContent = '';
+        renderBag();
+        closeBag();
+      });
+
+      /* -----------------------------------------------------------------------
+         9. INTERACTIVE AI FIT FINDER (RELAXED / BOXY / OVERSIZED -> S TO XXL)
+         ----------------------------------------------------------------------- */
+      const hSlider = document.getElementById('fit-height');
+      const wSlider = document.getElementById('fit-weight');
+      const fitArc = document.getElementById('fit-gauge-arc');
+      let fitPref = 'relaxed';
+      let computedSize = 'L';
+
+      const SIZE_MEASURES = {
+        S: '104cm / 30"',
+        M: '110cm / 32"',
+        L: '116cm / 34"',
+        XL: '122cm / 36"',
+        XXL: '128cm / 38"'
+      };
+
+      function updateFitFinder() {
+        const h = Number(hSlider.value);
+        const w = Number(wSlider.value);
+        document.getElementById('fit-height-val').textContent = h + ' cm';
+        document.getElementById('fit-weight-val').textContent = w + ' kg';
+
+        const prefOffset = fitPref === 'oversized' ? 12 : (fitPref === 'boxy' ? 5 : 0);
+        const score = (w * 1.05) + ((h - 155) * 0.45) + prefOffset;
+
+        if (score < 76) computedSize = 'S';
+        else if (score < 90) computedSize = 'M';
+        else if (score < 105) computedSize = 'L';
+        else if (score < 120) computedSize = 'XL';
+        else computedSize = 'XXL';
+
+        const matchPct = Math.min(99, Math.max(94, Math.round(95 + ((h + w) % 5))));
+        document.getElementById('fit-rec-size').textContent = computedSize;
+        document.getElementById('fit-match-pct').textContent = matchPct + '% MATCH';
+        document.getElementById('fit-drape-label').textContent = fitPref.toUpperCase();
+        document.getElementById('fit-measure-note').textContent = SIZE_MEASURES[computedSize];
+
+        if (fitArc) {
+          const offset = Math.round(427 - (427 * (matchPct / 100)));
+          fitArc.style.strokeDashoffset = String(offset);
+        }
+      }
+
+      if (hSlider) hSlider.addEventListener('input', updateFitFinder);
+      if (wSlider) wSlider.addEventListener('input', updateFitFinder);
+
+      document.getElementById('fit-pref-group').addEventListener('click', function (e) {
+        const btn = e.target.closest('.fit-pref-btn');
+        if (!btn) return;
+        fitPref = btn.getAttribute('data-pref') || 'relaxed';
+        document.querySelectorAll('.fit-pref-btn').forEach(function (b) {
+          const isAct = b === btn;
+          b.classList.toggle('border-gold', isAct);
+          b.classList.toggle('bg-stoneSoft', isAct);
+          b.classList.toggle('border-stoneLine', !isAct);
+          b.classList.toggle('bg-alabaster', !isAct);
+        });
+        updateFitFinder();
+      });
+
+      document.getElementById('apply-fit-btn').addEventListener('click', function (e) {
+        PRODUCTS.forEach(function (p) { selectedSizes[p.id] = computedSize; });
+        renderProducts();
+        const r = e.currentTarget.getBoundingClientRect();
+        spawnParticles(r.left + r.width / 2, r.top, 22);
+        showToast('Size ' + computedSize + ' Applied to All 10 Products!');
+        document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      updateFitFinder();
+
+      /* Escape key closes modal & bag */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeQuickView();
+          closeBag();
+        }
+      });
+
+      /* Initial Render & Category Pill Alignment */
+      renderProducts();
+      renderBag();
+      setTimeout(function () {
+        const firstTab = document.querySelector('#cat-filter-bar .cat-tab[data-cat="ALL"]');
+        if (firstTab) moveCatPill(firstTab);
+      }, 90);
+      window.addEventListener('resize', function () {
+        const activeTab = document.querySelector('#cat-filter-bar .cat-tab[data-cat="' + activeCategory + '"]');
+        if (activeTab) moveCatPill(activeTab);
+      });
+
+      /* -----------------------------------------------------------------------
+         10. SAFE SCROLL REVEAL WITH 1.5s FAILSAFE
+         ----------------------------------------------------------------------- */
+      try {
+        const nodes = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window && nodes.length) {
+          document.documentElement.classList.add('js-reveal');
+          const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.08 });
+          nodes.forEach(function (el) { io.observe(el); });
+          setTimeout(function () {
+            nodes.forEach(function (el) { el.classList.add('is-visible'); });
+          }, 1500);
+        }
+      } catch (err) {
+        document.documentElement.classList.remove('js-reveal');
+      }
+    })();
+  </script>
+</body>
+</html>
