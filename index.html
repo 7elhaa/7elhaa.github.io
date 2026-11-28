@@ -3,118 +3,357 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mahmoud | Automation & Digital Solutions</title>
+  <title>Mahmoud for solutions | Automation & Digital Solutions</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #070b14;
+      --card: rgba(30, 41, 59, 0.55);
+      --card-hover: rgba(30, 41, 59, 0.85);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --border: #334155;
+      --accent-2: #818cf8;
+      --border: rgba(148, 163, 184, 0.16);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.14), transparent 40%),
+        var(--bg);
       color: var(--text);
       line-height: 1.7;
+      min-height: 100vh;
     }
+
+    /* Header & Navbar */
     header {
       border-bottom: 1px solid var(--border);
-      padding: 18px 24px;
+      padding: 16px 24px;
       position: sticky;
       top: 0;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(8px);
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(14px);
     }
+
     .nav {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
+
     .logo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--accent);
+      font-size: 1.3rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       text-decoration: none;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      display: inline-block;
     }
-    .nav-links a {
+
+    .logo:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      position: relative;
       color: var(--muted);
       text-decoration: none;
-      margin-left: 18px;
       font-size: 0.95rem;
+      font-weight: 500;
+      padding: 6px 2px;
+      transition: color 0.25s ease, transform 0.25s ease;
     }
-    .nav-links a:hover { color: var(--text); }
+
+    .nav-item::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.28s ease;
+      border-radius: 2px;
+    }
+
+    .nav-item:hover {
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    .nav-item:hover::after {
+      width: 100%;
+    }
+
+    /* Dropdown Menu with Arrow */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropbtn {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .dropbtn svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.3s ease;
+    }
+
+    .dropdown:hover .dropbtn {
+      background: rgba(56, 189, 248, 0.22);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22);
+    }
+
+    .dropdown:hover .dropbtn svg {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-content {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      min-width: 220px;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    /* Invisible bridge so hover doesn't break */
+    .dropdown::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 12px;
+    }
+
+    .dropdown:hover .dropdown-content {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-content a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      border-radius: 10px;
+      transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .dropdown-content a:hover {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    /* Main Container */
     .container {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 48px 24px;
+      padding: 56px 24px;
     }
+
+    /* Hero Section */
     .hero {
       text-align: center;
-      padding: 48px 0 64px;
+      padding: 40px 0 68px;
     }
-    .hero h1 {
-      font-size: 2.5rem;
-      margin-bottom: 14px;
-    }
-    .hero p {
-      color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 24px;
-      font-size: 1.05rem;
-    }
+
     .badge {
       display: inline-block;
       background: rgba(56, 189, 248, 0.12);
       color: var(--accent);
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
       font-size: 0.85rem;
-      margin-bottom: 16px;
+      font-weight: 600;
+      margin-bottom: 18px;
       border: 1px solid rgba(56, 189, 248, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+
+    .badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #ffffff, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      display: inline-block;
+    }
+
+    .hero h1:hover {
+      transform: scale(1.03);
+      filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.35));
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 1.06rem;
+      transition: color 0.25s ease;
+    }
+
+    .hero p:hover {
+      color: #cbd5e1;
+    }
+
+    /* Cards Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-      margin-bottom: 56px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-bottom: 60px;
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
+      border-radius: 16px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
     }
+
+    .card:hover {
+      transform: translateY(-8px);
+      background: var(--card-hover);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.12);
+    }
+
     .card h3 {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       color: var(--accent);
-      font-size: 1.1rem;
+      font-size: 1.15rem;
+      transition: transform 0.25s ease, color 0.25s ease;
+      display: inline-block;
     }
-    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    .card:hover h3 {
+      transform: translateX(4px);
+      color: #7dd3fc;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Legal Sections for Meta */
     section.legal {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 16px;
       padding: 28px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
+
+    section.legal:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      transform: translateY(-3px);
+    }
+
     section.legal h2 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       margin-bottom: 12px;
       color: var(--text);
+      display: inline-block;
+      transition: color 0.25s ease, transform 0.25s ease;
     }
-    section.legal p, section.legal li {
+
+    section.legal h2:hover {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    section.legal p,
+    section.legal li {
       color: var(--muted);
       font-size: 0.95rem;
       margin-bottom: 8px;
     }
-    section.legal ul { padding-left: 20px; }
+
+    section.legal ul {
+      padding-left: 20px;
+    }
+
+    section.legal a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    section.legal a:hover {
+      text-decoration: underline;
+      opacity: 0.85;
+    }
+
+    /* Footer */
     footer {
       text-align: center;
       padding: 32px 24px;
@@ -122,31 +361,58 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
-    footer a { color: var(--accent); text-decoration: none; }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0 6px;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
   </style>
 </head>
 <body>
 
   <header>
     <div class="nav">
-      <a href="#" class="logo">Mahmoud.</a>
+      <a href="#" class="logo">Mahmoud for solutions</a>
       <div class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#privacy">Privacy Policy</a>
-        <a href="#data-deletion">Data Deletion</a>
-        <a href="#terms">Terms</a>
-        <a href="#contact">Contact</a>
+        <a href="#services" class="nav-item">Services</a>
+        <a href="#privacy" class="nav-item">Privacy Policy</a>
+        <a href="#data-deletion" class="nav-item">Data Deletion</a>
+        <a href="#terms" class="nav-item">Terms</a>
+
+        <div class="dropdown">
+          <button class="dropbtn">
+            Connect
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="dropdown-content">
+            <a href="https://www.instagram.com/_7odaa1a_?evlk=ZzRrMTF4eG90YzRw&utm_source=qr" target="_blank" rel="noopener noreferrer">
+              📸 Instagram (@_7odaa1a_)
+            </a>
+            <a href="tel:01280805489">
+              📞 01280805489
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <span class="badge">Workflow Automation & Integrations</span>
-      <h1>Mahmoud Digital Solutions</h1>
+      <span class="badge">Workflow Automation & Smart Integrations</span>
+      <br />
+      <h1>Mahmoud for solutions</h1>
       <p>
         Personal workspace and automation hub built by Mahmoud to manage API integrations,
-        automated messaging workflows, and business productivity tools.
+        automated messaging workflows, and smart digital solutions.
       </p>
     </section>
 
@@ -169,7 +435,7 @@
       <h2>Privacy Policy</h2>
       <p><strong>Effective Date:</strong> November 2026</p>
       <p>
-        Mahmoud Digital Solutions ("we", "our") respects your privacy. This application is used to
+        Mahmoud for solutions ("we", "our") respects your privacy. This application is used to
         automate workflows and process messages or webhook events authorized by the account owner.
       </p>
       <ul>
@@ -183,12 +449,12 @@
       <h2>User Data Deletion Instructions</h2>
       <p>
         If you have interacted with our automated service and wish to request the deletion of any
-        associated data, please follow these steps:
+        associated data, please contact us:
       </p>
       <ul>
-        <li>Send an email to <strong>contact@mahmoud-automation.com</strong> with the subject line <em>"Data Deletion Request"</em>.</li>
-        <li>Include your name or account ID used during the interaction.</li>
-        <li>All associated logs and records will be permanently deleted within 48 hours.</li>
+        <li>Phone: <a href="tel:01280805489"><strong>01280805489</strong></a></li>
+        <li>Instagram: <a href="https://www.instagram.com/_7odaa1a_?evlk=ZzRrMTF4eG90YzRw&utm_source=qr" target="_blank" rel="noopener noreferrer"><strong>@_7odaa1a_</strong></a></li>
+        <li>All associated logs and records will be permanently deleted within 48 hours of your request.</li>
       </ul>
     </section>
 
@@ -200,16 +466,10 @@
         in compliance with Meta Platform Policies.
       </p>
     </section>
-
-    <section id="contact" class="legal">
-      <h2>Contact</h2>
-      <p>Owner: <strong>Mahmoud</strong></p>
-      <p>Email: <strong>contact@mahmoud-automation.com</strong></p>
-    </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Mahmoud. All rights reserved. |
+    <p>&copy; 2026 Mahmoud for solutions. All rights reserved. |
       <a href="#privacy">Privacy Policy</a> &middot;
       <a href="#data-deletion">Data Deletion</a> &middot;
       <a href="#terms">Terms</a>
