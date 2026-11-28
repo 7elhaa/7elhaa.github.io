@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- =========================================================================
-       GOOGLE SEO, OPEN GRAPH & STRUCTURED DATA (EXACT SPECIFICATION)
+       GOOGLE SEO, OPEN GRAPH & JSON-LD STRUCTURED DATA (EXACT SPECIFICATION)
        ========================================================================= -->
-  <title>Mahmoud for best quality — Mahmoud for design websites | Luxury Web Design Studio</title>
+  <title>Mahmoud for best quality — Mahmoud for design websites | محمود لأفضل جودة</title>
   <meta name="description" content="Mahmoud for design websites" />
-  <meta name="keywords" content="Mahmoud for best quality, Mahmoud for design websites, Mahmoud web design, Mahmoud websites, custom website design Egypt, luxury web design studio, محمود لتصميم المواقع, محمود فور بيست كواليتي" />
+  <meta name="keywords" content="Mahmoud for best quality, Mahmoud for design websites, Mahmoud Web Design, Mahmoud Websites, محمود لتصميم المواقع, محمود لأفضل جودة, تصميم مواقع احترافية" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="author" content="Mahmoud for best quality" />
 
   <!-- OpenGraph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mahmoud for best quality" />
-  <meta property="og:title" content="Mahmoud for best quality — Luxury Web Design Studio" />
+  <meta property="og:title" content="Mahmoud for best quality — Mahmoud for design websites | محمود لأفضل جودة" />
   <meta property="og:description" content="Mahmoud for design websites" />
   <meta property="og:locale" content="ar_EG" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Mahmoud for best quality — Luxury Web Design Studio" />
+  <meta name="twitter:title" content="Mahmoud for best quality — Mahmoud for design websites" />
   <meta name="twitter:description" content="Mahmoud for design websites" />
 
-  <!-- JSON-LD Structured Data (ProfessionalService + WebSite) -->
+  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -42,9 +42,8 @@
             "Mahmoud for design websites",
             "Mahmoud Web Design",
             "Mahmoud Websites",
-            "Mahmoud Design",
             "محمود لتصميم المواقع",
-            "محمود فور بيست كواليتي"
+            "محمود لأفضل جودة"
           ],
           "serviceType": "Bespoke Website Design & Custom Web Engineering",
           "areaServed": "EG"
@@ -57,39 +56,37 @@
             "Mahmoud for design websites",
             "Mahmoud Web Design",
             "Mahmoud Websites",
-            "Mahmoud Design",
             "محمود لتصميم المواقع",
-            "محمود فور بيست كواليتي"
+            "محمود لأفضل جودة"
           ]
         }
       ]
     }
   </script>
 
-  <!-- Crisp Arabic (Cairo) + Luxury Editorial Fonts -->
+  <!-- Minimal, Non-Blocking Google Fonts with display=swap for Instant Mobile FCP -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS, RESET & RAZOR-SHARP ARABIC TYPOGRAPHY
+       1. ULTRA-LUXURY DESIGN TOKENS & MOBILE-FIRST RESET
        ========================================================================= */
     :root {
-      --obsidian: #050507;
-      --bg: #06070A;
-      --charcoal: #0D0F14;
-      --glass: rgba(13, 15, 20, 0.78);
-      --glass-strong: rgba(10, 12, 17, 0.96);
+      --obsidian: #050608;
+      --surface: #0D1017;
+      --surface-2: #121620;
+      --glass: rgba(13, 16, 23, 0.84);
+      --glass-strong: rgba(8, 10, 15, 0.96);
+      --gold-light: #F4DA9B;
       --gold: #D4AF37;
-      --gold-soft: #F1D592;
-      --gold-bright: #F3D999;
-      --gold-deep: #96731E;
+      --gold-deep: #9B741B;
       --ivory: #FAF8F3;
-      --silver: #C8D0DF;
+      --silver: #B4BCCB;
       --emerald: #10B981;
-      --line: rgba(250, 248, 243, 0.11);
-      --line-gold: rgba(212, 175, 55, 0.45);
+      --line: rgba(250, 248, 243, 0.1);
+      --line-gold: rgba(212, 175, 55, 0.42);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --curtain-ease: cubic-bezier(0.77, 0, 0.175, 1);
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -97,7 +94,7 @@
       --serif: 'Cormorant Garamond', Georgia, serif;
       --display: 'Syne', 'Plus Jakarta Sans', system-ui, sans-serif;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     *, *::before, *::after {
@@ -108,88 +105,68 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg);
+      background-color: var(--obsidian);
       color: var(--ivory);
       font-family: var(--ar);
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeSpeed;
     }
 
-    /* Crystal-Clear Arabic Typography Rules (also protects browser auto-translate) */
-    html[lang="ar"],
-    html[lang="ar"] body,
-    html.translated-rtl,
-    html.translated-rtl body,
-    :lang(ar) {
+    /* Crisp Arabic RTL & English LTR Typography */
+    html[lang="ar"], html[lang="ar"] body {
       font-family: var(--ar);
-      letter-spacing: 0 !important;
-      line-height: 1.75;
+      letter-spacing: 0;
+      line-height: 1.72;
     }
-
-    html[lang="ar"] .eyebrow,
-    html[lang="ar"] .nav-link,
-    html[lang="ar"] .btn-gold,
-    html[lang="ar"] .btn-outline,
-    html[lang="ar"] .btn-replay,
-    html[lang="ar"] .chip,
-    html[lang="ar"] .console-tab,
-    html[lang="ar"] .bench-btn,
-    html[lang="ar"] .tier-btn,
-    html[lang="ar"] .addon-chip,
-    html[lang="ar"] .hero-title,
-    html[lang="ar"] .sec-title,
-    html[lang="ar"] .kpi-lbl,
-    html[lang="ar"] .dock-lbl,
-    html[lang="ar"] .dock-head-title,
-    html[lang="ar"] .hero-badge,
-    html[lang="ar"] .expand-cue,
-    html[lang="ar"] .marquee-group,
-    html.translated-rtl * {
-      font-family: var(--ar);
-      letter-spacing: 0 !important;
-      text-transform: none;
-    }
-
-    html[lang="en"],
-    html[lang="en"] body {
+    html[lang="en"], html[lang="en"] body {
       font-family: var(--sans);
-      line-height: 1.66;
+      line-height: 1.62;
+    }
+    html[lang="en"] .hero-title,
+    html[lang="en"] .sec-title,
+    html[lang="en"] .display-font {
+      font-family: var(--display);
     }
 
     body {
-      background-color: var(--bg);
+      background-color: var(--obsidian);
       color: var(--ivory);
       overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(212, 175, 55, 0.12), transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(30, 41, 68, 0.22), transparent 46%);
     }
 
     a { color: inherit; text-decoration: none; }
     button, input, textarea { font-family: inherit; color: inherit; }
 
     ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-track { background: var(--obsidian); }
     ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, var(--gold-bright), var(--gold), var(--gold-deep));
+      background: linear-gradient(180deg, var(--gold-light), var(--gold), var(--gold-deep));
       border-radius: 999px;
     }
 
     .container {
       width: 100%;
-      max-width: 1280px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
+    }
+    @media (min-width: 768px) {
+      .container { padding: 0 28px; }
     }
 
     .mono { font-family: var(--mono); }
-    .display { font-family: var(--display); }
-    .serif { font-family: var(--serif); }
-    html[lang="ar"] .display { font-family: var(--ar); font-weight: 800; }
 
+    /* Liquid Champagne Gold Text */
     @keyframes goldShimmer {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
     .gold-grad {
-      background: linear-gradient(110deg, #FAF8F3 0%, var(--gold-bright) 30%, var(--gold) 55%, var(--gold-soft) 80%, #FAF8F3 100%);
+      background: linear-gradient(110deg, #FAF8F3 0%, var(--gold-light) 28%, var(--gold) 54%, var(--gold-light) 80%, #FAF8F3 100%);
       background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
@@ -202,20 +179,18 @@
       align-items: center;
       gap: 10px;
       font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
+      font-weight: 800;
+      color: var(--gold-light);
     }
     .eyebrow::before {
       content: '';
       width: 24px;
       height: 2px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
-      box-shadow: 0 0 12px var(--gold);
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 999px;
     }
 
-    /* Ambient Background Grid & Champagne Glow */
+    /* Subtle Architectural Grid Backdrop */
     .bg-grid {
       position: fixed;
       inset: 0;
@@ -223,12 +198,11 @@
       background-image:
         linear-gradient(rgba(212, 175, 55, 0.032) 1px, transparent 1px),
         linear-gradient(90deg, rgba(212, 175, 55, 0.032) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(circle at 50% 18%, rgba(0, 0, 0, 0.92), transparent 84%);
-      -webkit-mask-image: radial-gradient(circle at 50% 18%, rgba(0, 0, 0, 0.92), transparent 84%);
+      background-size: 56px 56px;
       pointer-events: none;
     }
 
+    /* Desktop-only soft aurora (completely disabled on mobile for zero GPU lag) */
     .aurora {
       position: fixed;
       inset: 0;
@@ -239,37 +213,54 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(140px);
-      opacity: 0.16;
+      filter: blur(130px);
+      opacity: 0.14;
       will-change: transform;
     }
     .orb-1 {
-      width: 600px;
-      height: 600px;
-      top: -210px;
-      left: -130px;
+      width: 560px;
+      height: 560px;
+      top: -180px;
+      left: -120px;
       background: var(--gold);
       animation: driftA 18s ease-in-out infinite alternate;
     }
     .orb-2 {
-      width: 560px;
-      height: 560px;
-      bottom: -180px;
-      right: -130px;
-      background: #2C3448;
+      width: 520px;
+      height: 520px;
+      bottom: -160px;
+      right: -120px;
+      background: #27324D;
       animation: driftB 22s ease-in-out infinite alternate;
     }
     @keyframes driftA {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(110px, 75px, 0) scale(1.12); }
+      100% { transform: translate3d(90px, 60px, 0) scale(1.1); }
     }
     @keyframes driftB {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-100px, -85px, 0) scale(1.14); }
+      100% { transform: translate3d(-80px, -70px, 0) scale(1.12); }
+    }
+
+    /* Below-the-fold performance optimization */
+    .cv-section {
+      content-visibility: auto;
+      contain-intrinsic-size: 560px;
+    }
+
+    /* Mobile GPU Performance Shield */
+    @media (max-width: 768px), (hover: none), (pointer: coarse) {
+      .aurora, #cursor-ring, #intro-dust { display: none !important; }
+      .navbar, .bento-card, .bench-card, .port-card, .step-card, #dock-drawer {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .navbar { background: rgba(10, 12, 18, 0.96); }
+      .bento-card, .bench-card, .port-card, .step-card { background: var(--surface); }
     }
 
     /* =========================================================================
-       2. TOP SCROLL BEAM & CUSTOM DESKTOP CURSOR RING
+       2. TOP SCROLL BEAM & DESKTOP PRECISION CURSOR
        ========================================================================= */
     #scroll-beam {
       position: fixed;
@@ -280,8 +271,7 @@
       z-index: 9000;
       transform-origin: left center;
       transform: scaleX(0);
-      background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-bright));
-      box-shadow: 0 0 16px rgba(212, 175, 55, 0.85);
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-light));
       pointer-events: none;
       will-change: transform;
     }
@@ -297,32 +287,26 @@
       pointer-events: none;
       z-index: 9800;
       transform: translate3d(-100px, -100px, 0);
-      transition: width 0.22s var(--ease), height 0.22s var(--ease), background-color 0.22s ease, border-color 0.22s ease, opacity 0.2s ease;
+      transition: width 0.2s var(--ease), height 0.2s var(--ease), background-color 0.2s ease, opacity 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--mono);
       font-size: 8.5px;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
       color: var(--obsidian);
       opacity: 0;
       will-change: transform, width, height;
     }
     #cursor-ring.active {
-      width: 68px;
-      height: 68px;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
       border-color: #FFFFFF;
-      box-shadow: 0 0 26px rgba(212, 175, 55, 0.55);
-    }
-    @media (hover: none), (pointer: coarse) {
-      #cursor-ring { display: none !important; }
     }
 
     /* =========================================================================
-       3. AWWWARDS 5-COLUMN CINEMATIC INTRO (ZERO-FREEZE: 4.2s CSS / 3.0s JS)
+       3. ULTRA-SNAPPY AWWWARDS 5-COLUMN INTRO (2.4s PURE-CSS ZERO-FREEZE FAILSAFE)
        ========================================================================= */
     @keyframes introFailsafe {
       0% { opacity: 1; visibility: visible; pointer-events: auto; }
@@ -332,29 +316,12 @@
       0% { opacity: 1; visibility: visible; pointer-events: auto; }
       100% { opacity: 0; visibility: hidden; pointer-events: none; }
     }
-    @keyframes breatheSpot {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.28; }
-      50% { transform: translate(-50%, -50%) scale(1.16); opacity: 0.44; }
-    }
     @keyframes drawCrest {
-      0% { stroke-dashoffset: 480; }
+      0% { stroke-dashoffset: 440; }
       100% { stroke-dashoffset: 0; }
     }
-    @keyframes crestPulse {
-      0%, 100% { filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.42)); }
-      50% { filter: drop-shadow(0 0 28px rgba(243, 217, 153, 0.9)); }
-    }
-    @keyframes diagShimmer {
-      0% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
-      40% { opacity: 0.95; }
-      100% { transform: translateX(260%) skewX(-24deg); opacity: 0; }
-    }
-    @keyframes bracketIn {
-      0% { opacity: 0; transform: scale(1.22); }
-      100% { opacity: 1; transform: scale(1); }
-    }
     @keyframes maskRise {
-      0% { transform: translate3d(0, 112%, 0); opacity: 0; }
+      0% { transform: translate3d(0, 108%, 0); opacity: 0; }
       100% { transform: translate3d(0, 0, 0); opacity: 1; }
     }
 
@@ -365,10 +332,10 @@
       overflow: hidden;
       pointer-events: auto;
       direction: ltr;
-      animation: introFailsafe 0.4s ease 4.2s forwards;
+      animation: introFailsafe 0.35s ease 2.4s forwards;
     }
     #preloader.is-replaying {
-      animation: introFailsafeAlt 0.4s ease 4.2s forwards;
+      animation: introFailsafeAlt 0.35s ease 2.4s forwards;
     }
     #preloader.is-hidden {
       opacity: 0 !important;
@@ -385,115 +352,67 @@
       pointer-events: none;
     }
     .intro-col {
-      position: relative;
       height: 100%;
       background: var(--obsidian);
       border-right: 1px solid rgba(212, 175, 55, 0.14);
       transform: translate3d(0, 0, 0);
-      transition: transform 0.8s var(--curtain-ease);
+      transition: transform 0.62s var(--curtain-ease);
       will-change: transform;
     }
     .intro-col:last-child { border-right: none; }
     .intro-col:nth-child(1) { transition-delay: 0ms; }
-    .intro-col:nth-child(2) { transition-delay: 70ms; }
-    .intro-col:nth-child(3) { transition-delay: 140ms; }
-    .intro-col:nth-child(4) { transition-delay: 210ms; }
-    .intro-col:nth-child(5) { transition-delay: 280ms; }
+    .intro-col:nth-child(2) { transition-delay: 45ms; }
+    .intro-col:nth-child(3) { transition-delay: 90ms; }
+    .intro-col:nth-child(4) { transition-delay: 135ms; }
+    .intro-col:nth-child(5) { transition-delay: 180ms; }
 
     #preloader.is-curtains-up .intro-col {
       transform: translate3d(0, -105%, 0);
     }
 
-    .intro-ambient {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      transition: opacity 0.36s ease;
-    }
-    .intro-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
-      background-size: 56px 56px;
-    }
-    .intro-spotlight {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: min(680px, 95vw);
-      height: min(680px, 95vw);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.32) 0%, rgba(212, 175, 55, 0.06) 42%, transparent 72%);
-      animation: breatheSpot 3.6s ease-in-out infinite;
-    }
     #intro-dust {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-    }
-
-    .intro-frame {
-      position: absolute;
-      inset: 22px;
-      z-index: 4;
+      z-index: 2;
       pointer-events: none;
-      transition: opacity 0.34s ease, transform 0.38s var(--ease);
+      transition: opacity 0.25s ease;
     }
-    .corner {
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      border-color: rgba(212, 175, 55, 0.65);
-      border-style: solid;
-      animation: bracketIn 0.65s var(--ease) forwards;
-    }
-    .c-tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
-    .c-tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
-    .c-bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
-    .c-br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
 
     .intro-top {
       position: absolute;
-      top: 34px;
-      left: 38px;
-      right: 38px;
+      top: 22px;
+      left: 22px;
+      right: 22px;
       z-index: 6;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.22s ease;
     }
     .intro-meta {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.2em;
-      color: var(--gold-soft);
-      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold-light);
     }
     #skip-intro-btn {
-      position: relative;
-      overflow: hidden;
-      padding: 10px 20px;
+      padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.65);
-      background: rgba(13, 15, 20, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      background: rgba(13, 16, 23, 0.9);
       color: var(--ivory);
       font-family: var(--ar);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s var(--ease);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     #skip-intro-btn:hover {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      background: var(--gold);
       color: var(--obsidian);
-      transform: translateY(-1px);
     }
 
     .intro-center {
@@ -504,200 +423,140 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
       text-align: center;
-      transition: opacity 0.36s ease, transform 0.42s var(--ease);
+      transition: opacity 0.24s ease, transform 0.28s var(--ease);
     }
 
     .crest-wrap {
-      width: 108px;
-      height: 108px;
-      margin-bottom: 20px;
-      display: grid;
-      place-items: center;
-      animation: crestPulse 2.4s ease-in-out infinite 1s;
+      width: 86px;
+      height: 86px;
+      margin-bottom: 16px;
     }
-    .crest-svg { width: 100%; height: 100%; }
     .crest-stroke {
       fill: none;
       stroke: url(#crestGold);
       stroke-linecap: round;
       stroke-linejoin: round;
-      stroke-dasharray: 480;
-      stroke-dashoffset: 480;
-      animation: drawCrest 1.2s var(--ease) forwards;
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
+      animation: drawCrest 0.85s var(--ease) forwards;
     }
 
     .mask-line { overflow: hidden; display: block; }
-    .intro-line-1-wrap {
-      position: relative;
-      display: inline-block;
-      overflow: hidden;
-      padding: 2px 14px;
-    }
     .intro-line-1 {
       display: block;
       font-family: var(--serif);
-      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-size: clamp(2.4rem, 8vw, 5.2rem);
       font-weight: 700;
       letter-spacing: 0.14em;
       line-height: 0.96;
       color: var(--ivory);
-      animation: maskRise 0.75s var(--ease) 0.16s both;
-    }
-    .intro-shimmer {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 28%;
-      background: linear-gradient(90deg, transparent, rgba(243, 217, 153, 0.72), transparent);
-      animation: diagShimmer 1.4s var(--ease) 0.42s infinite;
-      pointer-events: none;
+      animation: maskRise 0.55s var(--ease) 0.08s both;
     }
     .intro-line-2 {
       display: block;
       font-family: var(--display);
-      font-size: clamp(0.9rem, 2.1vw, 1.38rem);
+      font-size: clamp(0.82rem, 2vw, 1.25rem);
       font-weight: 700;
-      letter-spacing: 0.4em;
-      color: var(--gold-bright);
+      letter-spacing: 0.36em;
+      color: var(--gold-light);
       margin-top: 6px;
-      text-transform: uppercase;
-      animation: maskRise 0.75s var(--ease) 0.3s both;
+      animation: maskRise 0.55s var(--ease) 0.18s both;
     }
     .intro-ar-sub {
       font-family: var(--ar);
-      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      font-size: clamp(0.95rem, 2.4vw, 1.2rem);
       font-weight: 700;
-      color: var(--ivory);
-      margin-top: 12px;
-      direction: rtl;
-      animation: maskRise 0.75s var(--ease) 0.42s both;
-    }
-
-    #intro-tagline {
+      color: var(--silver);
       margin-top: 10px;
-      font-family: var(--ar);
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--gold-soft);
-      min-height: 22px;
-      transition: opacity 0.24s ease, transform 0.24s var(--ease);
-    }
-    #intro-tagline.is-morphing {
-      opacity: 0;
-      transform: translateY(6px);
+      direction: rtl;
+      animation: maskRise 0.55s var(--ease) 0.24s both;
     }
 
     .intro-hud {
       position: absolute;
-      left: 38px;
-      right: 38px;
-      bottom: 30px;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
       z-index: 6;
-      transition: opacity 0.32s ease, transform 0.36s var(--ease);
+      transition: opacity 0.22s ease;
     }
-    .hud-top-row {
+    .hud-row {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
     #intro-num {
       font-family: var(--serif);
-      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
       font-weight: 700;
       line-height: 0.85;
-      color: var(--gold-bright);
-      font-variant-numeric: tabular-nums;
+      color: var(--gold-light);
     }
     #intro-status {
       font-family: var(--ar);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--silver);
-      text-align: right;
     }
-    .hud-beam-track {
-      position: relative;
+    .hud-track {
       width: 100%;
       height: 2px;
       background: rgba(250, 248, 243, 0.14);
-      overflow: visible;
+      overflow: hidden;
     }
     #intro-beam {
-      position: absolute;
-      top: 0;
-      left: 0;
       width: 100%;
       height: 100%;
-      transform-origin: center center;
+      transform-origin: center;
       transform: scaleX(0);
-      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-bright), var(--gold), transparent);
-      box-shadow: 0 0 16px rgba(243, 217, 153, 0.9);
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
       will-change: transform;
     }
 
     #preloader.is-fading-content .intro-center,
     #preloader.is-fading-content .intro-hud,
     #preloader.is-fading-content .intro-top,
-    #preloader.is-fading-content .intro-frame,
-    #preloader.is-fading-content .intro-ambient {
+    #preloader.is-fading-content #intro-dust {
       opacity: 0;
-      transform: scale(0.95);
+      transform: scale(0.96);
       pointer-events: none;
     }
 
-    @media (max-width: 640px) {
-      .intro-frame { inset: 14px; }
-      .intro-top { top: 20px; left: 20px; right: 20px; }
-      .intro-hud { left: 20px; right: 20px; bottom: 22px; }
-      .intro-meta { font-size: 9px; letter-spacing: 0.12em; }
-    }
-
-    #page-shell {
-      transition: transform 0.92s var(--ease);
-      transform: scale(1);
-    }
-    body.intro-active #page-shell {
-      transform: scale(1.04);
-    }
-
     /* =========================================================================
-       4. DEDICATED RIGHT-SIDE CONTACT PANEL (COLLAPSED BY DEFAULT — ZERO OVERLAP)
+       4. DEDICATED RIGHT-SIDE CONTACT PANEL (COLLAPSED BY DEFAULT)
        ========================================================================= */
     #contact-dock {
       position: fixed;
-      right: 16px;
+      right: 14px;
       top: 50%;
       transform: translateY(-50%);
       z-index: 700;
       display: flex;
-      flex-direction: row;
       align-items: center;
       gap: 10px;
       direction: ltr;
     }
 
     #dock-drawer {
-      width: 276px;
-      padding: 18px;
-      border-radius: 22px;
-      background: rgba(10, 12, 17, 0.96);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      width: 268px;
+      padding: 16px;
+      border-radius: 20px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--line-gold);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 42px rgba(212, 175, 55, 0.16);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       transform-origin: right center;
-      transition: transform 0.36s var(--spring), opacity 0.25s ease, max-width 0.34s var(--ease), padding 0.28s ease, border-width 0.22s ease;
+      transition: transform 0.32s var(--spring), opacity 0.22s ease, max-width 0.3s var(--ease), padding 0.25s ease, border-width 0.2s ease;
     }
     #contact-dock.collapsed #dock-drawer {
       opacity: 0;
-      transform: translate3d(26px, 0, 0) scale(0.92);
+      transform: translate3d(20px, 0, 0) scale(0.92);
       pointer-events: none;
       max-width: 0;
       padding-left: 0;
@@ -710,13 +569,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 10px;
+      padding-bottom: 9px;
       border-bottom: 1px solid var(--line);
     }
     .dock-head-title {
       font-size: 13px;
       font-weight: 800;
-      color: var(--gold-bright);
+      color: var(--gold-light);
     }
     .dock-live {
       display: inline-flex;
@@ -733,43 +592,33 @@
       width: 100%;
       border: 1px solid var(--line);
       background: rgba(250, 248, 243, 0.04);
-      border-radius: 14px;
-      padding: 11px 13px;
+      border-radius: 13px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       text-align: left;
       cursor: pointer;
-      transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s var(--ease);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease);
     }
     .dock-action:hover {
       border-color: var(--gold);
       background: rgba(212, 175, 55, 0.14);
-      transform: translateX(-3px);
+      transform: translateX(-2px);
     }
     .dock-ico {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       background: rgba(212, 175, 55, 0.14);
       border: 1px solid rgba(212, 175, 55, 0.36);
       display: grid;
       place-items: center;
-      color: var(--gold-bright);
+      color: var(--gold-light);
       flex-shrink: 0;
     }
-    .dock-lbl {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--silver);
-    }
-    .dock-val {
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ivory);
-      margin-top: 1px;
-    }
+    .dock-lbl { font-size: 11px; font-weight: 700; color: var(--silver); }
+    .dock-val { font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: var(--ivory); }
 
     #dock-toggle-btn {
       position: relative;
@@ -778,30 +627,27 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 18px 12px;
-      border-radius: 18px;
-      border: 1px solid rgba(243, 217, 153, 0.6);
-      background: linear-gradient(180deg, var(--gold-bright), var(--gold), var(--gold-deep));
+      gap: 8px;
+      padding: 16px 11px;
+      border-radius: 16px;
+      border: 1px solid rgba(244, 218, 155, 0.6);
+      background: linear-gradient(180deg, var(--gold-light), var(--gold), var(--gold-deep));
       color: var(--obsidian);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58), 0 0 26px rgba(212, 175, 55, 0.38);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
       cursor: pointer;
-      transition: transform 0.24s var(--spring), box-shadow 0.24s ease;
+      transition: transform 0.22s var(--spring);
     }
-    #dock-toggle-btn:hover {
-      transform: scale(1.04);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 34px rgba(243, 217, 153, 0.6);
-    }
+    #dock-toggle-btn:hover { transform: scale(1.04); }
     .dock-vert {
       writing-mode: vertical-rl;
       text-orientation: mixed;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
     }
     #dock-chevron {
-      width: 15px;
-      height: 15px;
-      transition: transform 0.32s var(--ease);
+      width: 14px;
+      height: 14px;
+      transition: transform 0.28s var(--ease);
     }
     #contact-dock.collapsed #dock-chevron { transform: rotate(180deg); }
 
@@ -816,18 +662,18 @@
       }
       #dock-drawer {
         transform-origin: bottom right;
-        width: min(285px, calc(100vw - 28px));
+        width: min(280px, calc(100vw - 28px));
       }
       #contact-dock.collapsed #dock-drawer {
         max-height: 0;
-        max-width: 285px;
+        max-width: 280px;
         padding-top: 0;
         padding-bottom: 0;
-        transform: translate3d(0, 18px, 0) scale(0.94);
+        transform: translate3d(0, 14px, 0) scale(0.94);
       }
       #dock-toggle-btn {
         flex-direction: row;
-        padding: 12px 18px;
+        padding: 11px 18px;
         border-radius: 999px;
       }
       .dock-vert { writing-mode: horizontal-tb; }
@@ -838,64 +684,62 @@
        ========================================================================= */
     .nav-shell {
       position: fixed;
-      top: 14px;
+      top: 12px;
       left: 0;
       right: 0;
       z-index: 500;
-      padding: 0 16px;
+      padding: 0 14px;
     }
     .navbar {
-      max-width: 1280px;
+      max-width: 1260px;
       margin: 0 auto;
-      height: 70px;
-      padding: 0 18px;
+      height: 66px;
+      padding: 0 16px;
       border-radius: 999px;
-      background: rgba(13, 15, 20, 0.82);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      background: rgba(13, 16, 23, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--line);
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.58);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.28s ease, background-color 0.28s ease;
+      gap: 10px;
+      transition: border-color 0.25s ease;
     }
-    .navbar.scrolled {
-      background: rgba(6, 7, 10, 0.94);
-      border-color: rgba(212, 175, 55, 0.35);
-    }
+    .navbar.scrolled { border-color: rgba(212, 175, 55, 0.36); }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       flex-shrink: 0;
     }
     .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-deep));
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-deep));
       color: var(--obsidian);
       font-family: var(--display);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       display: grid;
       place-items: center;
-      box-shadow: 0 0 22px rgba(212, 175, 55, 0.42);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.38);
     }
     .brand-name {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.15;
       color: var(--ivory);
     }
     .brand-sub {
       display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--gold-soft);
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold-light);
       margin-top: 1px;
     }
 
@@ -913,15 +757,15 @@
       height: calc(100% - 8px);
       border-radius: 999px;
       background: rgba(212, 175, 55, 0.16);
-      border: 1px solid rgba(212, 175, 55, 0.4);
+      border: 1px solid rgba(212, 175, 55, 0.38);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.28s var(--ease), width 0.28s var(--ease), opacity 0.2s ease;
+      transition: transform 0.26s var(--ease), width 0.26s var(--ease), opacity 0.2s ease;
     }
     .nav-link {
       position: relative;
       z-index: 2;
-      padding: 8px 14px;
+      padding: 8px 13px;
       font-size: 13.5px;
       font-weight: 700;
       color: var(--ivory);
@@ -931,7 +775,7 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
     .btn-lang, .btn-replay {
       position: relative;
@@ -939,43 +783,42 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(13, 15, 20, 0.9);
+      background: var(--surface);
       font-size: 12.5px;
       font-weight: 700;
       color: var(--ivory);
       cursor: pointer;
-      transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s var(--ease);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
     .btn-lang {
-      color: var(--gold-bright);
-      border-color: rgba(212, 175, 55, 0.4);
+      color: var(--gold-light);
+      border-color: rgba(212, 175, 55, 0.42);
     }
     .btn-lang:hover, .btn-replay:hover {
       border-color: var(--gold);
       background: rgba(212, 175, 55, 0.14);
-      transform: translateY(-1px);
     }
 
     .mob-btn {
       display: none;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       border: 1px solid var(--line);
-      background: var(--charcoal);
+      background: var(--surface);
       color: var(--ivory);
       place-items: center;
       cursor: pointer;
     }
     .mob-menu {
       display: none;
-      max-width: 1280px;
-      margin: 10px auto 0;
-      padding: 14px;
-      border-radius: 22px;
+      max-width: 1260px;
+      margin: 8px auto 0;
+      padding: 12px;
+      border-radius: 20px;
       background: var(--glass-strong);
       border: 1px solid var(--line-gold);
       flex-direction: column;
@@ -989,11 +832,15 @@
       font-weight: 700;
       color: var(--ivory);
     }
-    .mob-menu a:hover { background: rgba(212, 175, 55, 0.14); color: var(--gold-bright); }
+    .mob-menu a:hover { background: rgba(212, 175, 55, 0.14); color: var(--gold-light); }
 
     @media (max-width: 1120px) {
       .nav-links, .btn-replay { display: none; }
       .mob-btn { display: grid; }
+    }
+    @media (max-width: 460px) {
+      .brand-sub { display: none; }
+      #nav-cta-btn { padding: 9px 14px !important; font-size: 12.5px !important; }
     }
 
     /* =========================================================================
@@ -1008,17 +855,16 @@
       gap: 9px;
       padding: 14px 26px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.25s var(--ease), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-      will-change: transform;
+      transition: transform 0.24s var(--ease), box-shadow 0.24s ease, border-color 0.24s ease, background-color 0.24s ease;
     }
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 58%, var(--gold-deep) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 58%, var(--gold-deep) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       color: var(--obsidian);
-      box-shadow: 0 12px 34px -10px rgba(212, 175, 55, 0.72);
+      box-shadow: 0 12px 30px -10px rgba(212, 175, 55, 0.72);
     }
     .btn-gold::after {
       content: '';
@@ -1027,20 +873,19 @@
       left: -115%;
       width: 60%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
       transform: skewX(-24deg);
-      transition: left 0.65s var(--ease);
+      transition: left 0.6s var(--ease);
     }
     .btn-gold:hover::after { left: 155%; }
     .btn-gold:hover {
-      box-shadow: 0 18px 44px -8px rgba(243, 217, 153, 0.88);
+      box-shadow: 0 16px 38px -8px rgba(244, 218, 155, 0.85);
       transform: translateY(-2px);
     }
-    .btn-gold:active,
-    .btn-outline:active { transform: scale(0.96); }
+    .btn-gold:active, .btn-outline:active { transform: scale(0.96); }
 
     .btn-outline {
-      background: rgba(13, 15, 20, 0.8);
+      background: rgba(13, 16, 23, 0.88);
       border: 1px solid rgba(250, 248, 243, 0.22);
       color: var(--ivory);
     }
@@ -1053,27 +898,28 @@
     .ripple-wave {
       position: absolute;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.42);
       transform: scale(0);
-      animation: rippleOut 0.55s ease-out forwards;
+      animation: rippleOut 0.52s ease-out forwards;
       pointer-events: none;
     }
     @keyframes rippleOut { to { transform: scale(4); opacity: 0; } }
 
     /* =========================================================================
-       7. HERO SECTION & 3D LIVE ARCHITECTURAL CONSOLE (2 TABS ONLY)
+       7. HERO SECTION & 2-TAB LIVE ARCHITECTURAL CONSOLE
        ========================================================================= */
     .hero {
       position: relative;
-      padding: 142px 0 88px;
+      padding: 122px 0 72px;
       overflow: hidden;
     }
+    @media (min-width: 980px) {
+      .hero { padding: 142px 0 90px; }
+    }
     .hero-inner {
-      position: relative;
-      z-index: 2;
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
-      gap: 48px;
+      gap: 44px;
       align-items: center;
     }
 
@@ -1081,81 +927,79 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 8px 18px;
+      padding: 7px 16px;
       border-radius: 999px;
       background: rgba(212, 175, 55, 0.12);
       border: 1px solid rgba(212, 175, 55, 0.42);
       font-size: 13px;
-      font-weight: 700;
-      color: var(--gold-bright);
+      font-weight: 800;
+      color: var(--gold-light);
     }
     .live-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 12px var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
       animation: livePulse 1.7s ease-in-out infinite;
     }
     @keyframes livePulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.45; }
+      50% { transform: scale(1.4); opacity: 0.5; }
     }
 
     .hero-title {
-      font-size: clamp(2.3rem, 4.8vw, 4.1rem);
-      font-weight: 900;
-      line-height: 1.18;
-      margin: 20px 0 18px;
+      font-size: clamp(2.15rem, 4.8vw, 3.95rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 18px 0 16px;
       color: var(--ivory);
     }
     .hero-sub {
-      font-size: 16.5px;
+      font-size: 16px;
       color: var(--silver);
       max-width: 560px;
-      line-height: 1.8;
-      margin-bottom: 32px;
+      line-height: 1.78;
+      margin-bottom: 28px;
     }
     .hero-sub strong { color: var(--ivory); }
 
     .hero-ctas {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 42px;
+      gap: 12px;
+      margin-bottom: 36px;
     }
 
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      padding-top: 24px;
+      gap: 14px;
+      padding-top: 22px;
       border-top: 1px solid var(--line);
     }
     .kpi-num {
-      font-size: 24px;
-      font-weight: 900;
+      font-size: 22px;
+      font-weight: 800;
       line-height: 1.15;
       color: var(--ivory);
     }
-    .kpi-num span { color: var(--gold-bright); }
+    .kpi-num span { color: var(--gold-light); }
     .kpi-lbl {
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--silver);
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
-    /* Interactive 3D Console */
-    .stage-wrap { perspective: 1200px; }
+    /* Interactive 2-Tab Console */
     .console-card {
-      background: linear-gradient(155deg, rgba(16, 19, 27, 0.96), rgba(6, 7, 10, 0.98));
+      background: linear-gradient(155deg, #131722, #07090D);
       border: 1px solid var(--line-gold);
-      border-radius: 28px;
-      padding: 24px;
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.76), 0 0 54px rgba(212, 175, 55, 0.14);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
       transition: transform 0.25s ease-out;
-      will-change: transform;
     }
     .console-top {
       display: flex;
@@ -1163,50 +1007,47 @@
       justify-content: space-between;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .win-dots { display: flex; gap: 6px; direction: ltr; }
     .win-dots span { width: 10px; height: 10px; border-radius: 50%; }
 
-    /* ONLY 2 CLEAN TABS */
     .console-tabs {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       padding: 5px;
       border-radius: 14px;
-      background: rgba(5, 5, 7, 0.88);
+      background: var(--obsidian);
       border: 1px solid var(--line);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .console-tab {
       position: relative;
       overflow: hidden;
       border: none;
       background: transparent;
-      padding: 11px 10px;
+      padding: 10px 8px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
       color: var(--silver);
       cursor: pointer;
-      transition: background-color 0.22s ease, color 0.22s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .console-tab.active {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
       color: var(--obsidian);
     }
 
     .console-viewport {
-      background: radial-gradient(circle at 86% 16%, rgba(212, 175, 55, 0.18), transparent 56%), rgba(5, 5, 7, 0.88);
+      background: rgba(5, 6, 8, 0.86);
       border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 20px;
-      min-height: 270px;
+      border-radius: 18px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+      gap: 15px;
     }
 
     .ui-wireframe {
@@ -1215,14 +1056,14 @@
       gap: 10px;
       padding: 12px;
       border-radius: 14px;
-      background: rgba(13, 15, 20, 0.86);
+      background: var(--surface);
       border: 1px solid var(--line);
     }
     .wf-block {
       border-radius: 10px;
       background: rgba(212, 175, 55, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.26);
-      padding: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1232,75 +1073,75 @@
       display: flex;
       align-items: flex-end;
       gap: 5px;
-      height: 46px;
+      height: 44px;
       direction: ltr;
     }
     .wf-bar {
       flex: 1;
       border-radius: 4px;
-      background: linear-gradient(180deg, var(--gold-bright), rgba(212, 175, 55, 0.28));
-      transition: height 0.55s var(--ease);
+      background: linear-gradient(180deg, var(--gold-light), rgba(212, 175, 55, 0.25));
+      transition: height 0.5s var(--ease);
     }
 
-    .metric-pair { display: flex; flex-direction: column; gap: 10px; }
     .metric-track {
       height: 6px;
       border-radius: 999px;
       background: rgba(250, 248, 243, 0.12);
       overflow: hidden;
-      margin-top: 6px;
+      margin-top: 5px;
     }
     .metric-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-bright));
-      transition: width 0.55s var(--ease);
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-light));
+      transition: width 0.5s var(--ease);
     }
 
-    @media (max-width: 980px) {
-      .hero { padding: 116px 0 64px; }
-      .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 32px; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    /* Infinite Luxury Ticker Marquee */
+    /* Infinite Luxury Gold Marquee */
     .marquee {
-      background: rgba(13, 15, 20, 0.9);
-      border-top: 1px solid rgba(212, 175, 55, 0.28);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
-      padding: 16px 0;
+      background: var(--surface);
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 14px 0;
       overflow: hidden;
       direction: ltr;
     }
     .marquee-track {
       display: flex;
       width: max-content;
-      gap: 36px;
-      animation: marqueeSlide 26s linear infinite;
+      gap: 34px;
+      animation: marqueeSlide 24s linear infinite;
       will-change: transform;
     }
     .marquee:hover .marquee-track { animation-play-state: paused; }
     .marquee-group {
       display: inline-flex;
       align-items: center;
-      gap: 36px;
+      gap: 34px;
       font-size: 14px;
       font-weight: 700;
       color: var(--ivory);
       white-space: nowrap;
     }
-    .marquee-group span { color: var(--gold-bright); }
+    .marquee-group span { color: var(--gold-light); }
     @keyframes marqueeSlide {
       0% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(-50%, 0, 0); }
     }
 
     /* =========================================================================
-       8. SHARED SECTIONS, SAFE REVEAL & 3D SPOTLIGHT CARDS
+       8. SHARED SECTIONS & HAIRLINE METALLIC BORDER SHIMMER
        ========================================================================= */
-    .section { padding: 92px 0; scroll-margin-top: 76px; }
+    .section { padding: 76px 0; scroll-margin-top: 72px; }
+    @media (min-width: 768px) { .section { padding: 92px 0; } }
+
     .section-alt {
-      background: rgba(13, 15, 20, 0.74);
+      background: rgba(13, 16, 23, 0.72);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
@@ -1309,130 +1150,157 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 44px;
+      gap: 16px;
+      margin-bottom: 38px;
     }
     .sec-title {
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 900;
-      line-height: 1.18;
-      margin-top: 10px;
+      font-size: clamp(1.85rem, 3.8vw, 3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-top: 8px;
       color: var(--ivory);
     }
     .sec-desc {
       max-width: 500px;
-      font-size: 15.5px;
+      font-size: 15px;
       color: var(--silver);
     }
 
     .js-reveal .reveal {
       opacity: 0;
-      transform: translate3d(0, 26px, 0);
-      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
     }
     .js-reveal .reveal.is-visible {
       opacity: 1;
       transform: translate3d(0, 0, 0);
     }
 
-    .tilt-card {
+    .gold-card {
       position: relative;
-      overflow: hidden;
-      transition: transform 0.3s var(--ease), border-color 0.25s ease, box-shadow 0.3s ease;
-      will-change: transform;
+      border: 1px solid var(--line-gold);
+      transition: transform 0.28s var(--ease), border-color 0.25s ease, box-shadow 0.28s ease;
     }
-    .tilt-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.18), transparent 56%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-      z-index: 2;
-    }
-    .tilt-card:hover::before { opacity: 1; }
-    .tilt-card:hover {
-      border-color: var(--line-gold);
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.58);
+    .gold-card:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55), 0 0 28px rgba(212, 175, 55, 0.14);
+      transform: translateY(-4px);
     }
 
     /* =========================================================================
-       9. DEDICATED PORTFOLIO SHOWCASE (#portfolio — DODGE GYM & 7.FLASH.EG)
+       9. FEATURED LIVE PORTFOLIO (#portfolio — CUSTOM CSS MINI-BROWSERS)
        ========================================================================= */
     .portfolio-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
+      gap: 26px;
     }
-    @media (max-width: 900px) { .portfolio-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 880px) { .portfolio-grid { grid-template-columns: 1fr; } }
 
     .port-card {
       background: var(--glass);
-      border: 1px solid var(--line-gold);
-      border-radius: 28px;
+      border-radius: 26px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
 
-    .port-banner {
-      position: relative;
-      min-height: 230px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-    .banner-dodge {
-      background:
-        radial-gradient(circle at 82% 20%, rgba(255, 30, 45, 0.42), transparent 56%),
-        linear-gradient(145deg, #161822 0%, #07080B 100%);
-      border-bottom: 2px solid rgba(255, 30, 45, 0.65);
-    }
-    .banner-flash {
-      background:
-        radial-gradient(circle at 82% 20%, rgba(184, 138, 68, 0.3), transparent 56%),
-        linear-gradient(145deg, #FAF7F0 0%, #ECE5D5 100%);
-      border-bottom: 2px solid rgba(184, 138, 68, 0.55);
-      color: #111214;
-    }
-
-    .port-live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      width: max-content;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .pill-dark {
-      background: rgba(5, 5, 7, 0.78);
-      border: 1px solid rgba(255, 30, 45, 0.55);
-      color: #FAF8F3;
-    }
-    .pill-light {
-      background: rgba(17, 18, 20, 0.9);
-      border: 1px solid rgba(184, 138, 68, 0.55);
-      color: #F3D999;
-    }
-
-    .port-body {
-      padding: 28px;
+    /* Custom CSS Mini-Browser Mockup inside each Portfolio Card */
+    .mini-browser {
+      padding: 16px 18px 22px;
+      direction: ltr;
+      text-align: left;
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-height: 235px;
+      position: relative;
+    }
+    .mb-dodge {
+      background:
+        radial-gradient(circle at 84% 20%, rgba(255, 30, 45, 0.36), transparent 56%),
+        linear-gradient(145deg, #161822 0%, #06070A 100%);
+      border-bottom: 2px solid rgba(255, 30, 45, 0.65);
+    }
+    .mb-flash {
+      background:
+        radial-gradient(circle at 84% 20%, rgba(184, 138, 68, 0.28), transparent 56%),
+        linear-gradient(145deg, #FAF7F0 0%, #EAE3D2 100%);
+      border-bottom: 2px solid rgba(184, 138, 68, 0.55);
+      color: #111214;
+    }
+    .mb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mb-url {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      opacity: 0.85;
+    }
+    .mb-dodge .mb-url { background: rgba(255, 255, 255, 0.08); color: #E2E8F0; }
+    .mb-flash .mb-url { background: rgba(17, 18, 20, 0.08); color: #111214; }
+
+    .mb-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: auto;
+    }
+    .mb-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mb-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .mb-dodge .mb-pill { background: rgba(255, 30, 45, 0.18); border: 1px solid rgba(255, 30, 45, 0.5); color: #FF7A84; }
+    .mb-flash .mb-pill { background: #111214; color: #F4DA9B; }
+
+    .rpm-mini-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .rpm-mini-bar span {
+      display: block;
+      height: 100%;
+      width: 82%;
+      background: linear-gradient(90deg, #A80B16, #FF1E2D, #FF7A84);
+    }
+
+    .port-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       flex: 1;
     }
     .port-desc {
-      font-size: 15.5px;
+      font-size: 15px;
       color: var(--silver);
-      line-height: 1.8;
+      line-height: 1.78;
       flex: 1;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--obsidian);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--silver);
     }
 
     /* =========================================================================
@@ -1441,62 +1309,49 @@
     .bento {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
     .bento-card {
       background: var(--glass);
-      backdrop-filter: blur(14px);
       border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 30px;
+      border-radius: 24px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       cursor: pointer;
+      transition: border-color 0.24s ease, transform 0.24s var(--ease);
     }
-    .bento-card.expanded {
-      border-color: var(--gold);
-      box-shadow: 0 0 42px rgba(212, 175, 55, 0.16);
-    }
+    .bento-card:hover, .bento-card.expanded { border-color: var(--gold); }
     .col-7 { grid-column: span 7; }
     .col-5 { grid-column: span 5; }
     @media (max-width: 900px) { .col-7, .col-5 { grid-column: span 12; } }
 
     .ico-box {
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(243, 217, 153, 0.08));
-      border: 1px solid rgba(212, 175, 55, 0.42);
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.4);
       display: grid;
       place-items: center;
-      color: var(--gold-bright);
+      color: var(--gold-light);
     }
     .bento-extra {
       max-height: 0;
       opacity: 0;
       overflow: hidden;
       font-size: 13.5px;
-      font-weight: 600;
-      color: var(--gold-soft);
-      transition: max-height 0.4s var(--ease), opacity 0.3s ease, padding-top 0.3s ease;
+      font-weight: 700;
+      color: var(--gold-light);
+      transition: max-height 0.35s var(--ease), opacity 0.25s ease, padding-top 0.25s ease;
     }
     .bento-card.expanded .bento-extra {
-      max-height: 120px;
+      max-height: 110px;
       opacity: 1;
       padding-top: 12px;
       border-top: 1px solid var(--line);
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(5, 5, 7, 0.82);
-      border: 1px solid var(--line);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--silver);
     }
     .expand-cue {
       display: flex;
@@ -1504,17 +1359,17 @@
       align-items: center;
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--gold-bright);
+      color: var(--gold-light);
     }
     .expand-plus {
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      border: 1px solid rgba(212, 175, 55, 0.5);
+      border: 1px solid rgba(212, 175, 55, 0.48);
       display: grid;
       place-items: center;
       font-size: 15px;
-      transition: transform 0.3s var(--spring), background-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.28s var(--spring), background-color 0.2s ease, color 0.2s ease;
     }
     .bento-card.expanded .expand-plus {
       transform: rotate(45deg);
@@ -1522,40 +1377,37 @@
       color: var(--obsidian);
     }
 
-    /* Comparison Cards */
     .bench-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 28px;
-      align-items: stretch;
+      gap: 24px;
     }
     @media (max-width: 900px) { .bench-grid { grid-template-columns: 1fr; } }
 
     .bench-card {
       background: var(--glass);
       border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 32px;
+      border-radius: 24px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
     }
     .bench-card.highlight {
       border-color: var(--line-gold);
-      background: linear-gradient(155deg, rgba(24, 21, 14, 0.78), rgba(10, 12, 17, 0.95));
-      box-shadow: 0 0 46px rgba(212, 175, 55, 0.14);
+      background: linear-gradient(155deg, rgba(24, 21, 14, 0.😎, rgba(10, 12, 17, 0.96));
     }
     .bench-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 14px;
     }
     .bench-list li {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 11px;
       font-size: 15px;
       color: var(--ivory);
     }
@@ -1568,54 +1420,45 @@
       font-size: 12px;
       font-weight: 800;
       flex-shrink: 0;
-      margin-top: 3px;
+      margin-top: 2px;
     }
-    .mark-ok {
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: var(--emerald);
-    }
-    .mark-no {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.42);
-      color: #F87171;
-    }
+    .mark-ok { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: var(--emerald); }
+    .mark-no { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.42); color: #FCA5A5; }
 
     /* =========================================================================
-       11. INTERACTIVE PROJECT ESTIMATOR (EXACT 2 TIERS + 3 DAYS DELIVERY)
+       11. INTERACTIVE ESTIMATOR (#estimator — EXACT 3,000 / 6,000 / +1,000 EGP)
        ========================================================================= */
     .est-box {
-      background: linear-gradient(155deg, rgba(16, 19, 27, 0.94), rgba(5, 5, 7, 0.98));
+      background: linear-gradient(155deg, #131722, #06070A);
       border: 1px solid var(--line-gold);
-      border-radius: 30px;
-      padding: 40px;
+      border-radius: 28px;
+      padding: 36px;
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 38px;
+      grid-template-columns: 1.14fr 0.86fr;
+      gap: 34px;
       align-items: center;
     }
-    @media (max-width: 900px) { .est-box { grid-template-columns: 1fr; padding: 26px 18px; } }
+    @media (max-width: 900px) { .est-box { grid-template-columns: 1fr; padding: 24px 18px; } }
 
     .curr-toggle {
       display: inline-flex;
-      padding: 5px;
+      padding: 4px;
       border-radius: 999px;
-      background: rgba(5, 5, 7, 0.9);
+      background: var(--obsidian);
       border: 1px solid var(--line);
     }
     .curr-btn {
       border: none;
       background: transparent;
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
       color: var(--silver);
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .curr-btn.active {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
       color: var(--obsidian);
     }
 
@@ -1623,7 +1466,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin: 14px 0 26px;
+      margin: 12px 0 24px;
     }
     @media (max-width: 560px) { .tier-grid { grid-template-columns: 1fr; } }
 
@@ -1633,70 +1476,68 @@
       padding: 18px;
       border-radius: 18px;
       border: 1px solid var(--line);
-      background: rgba(5, 5, 7, 0.78);
+      background: var(--obsidian);
       text-align: start;
       cursor: pointer;
-      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
-    .tier-btn:hover { border-color: rgba(212, 175, 55, 0.55); }
     .tier-btn.active {
       border-color: var(--gold);
       background: rgba(212, 175, 55, 0.16);
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.18);
     }
 
     .addon-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       margin-top: 12px;
     }
     .addon-chip {
       position: relative;
       overflow: hidden;
-      padding: 11px 16px;
+      padding: 10px 15px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(5, 5, 7, 0.78);
-      font-size: 13.5px;
+      background: var(--obsidian);
+      font-size: 13px;
       font-weight: 700;
       color: var(--ivory);
       cursor: pointer;
       transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
     .addon-chip.active {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
       border-color: transparent;
       color: var(--obsidian);
     }
 
     .quote-panel {
-      background: rgba(5, 5, 7, 0.9);
+      background: var(--obsidian);
       border: 1px solid var(--line-gold);
-      border-radius: 24px;
-      padding: 32px 24px;
+      border-radius: 22px;
+      padding: 28px 22px;
       text-align: center;
     }
     .quote-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin: 22px 0;
+      margin: 20px 0;
     }
     .quote-stat {
-      padding: 15px;
-      border-radius: 16px;
-      background: rgba(13, 15, 20, 0.82);
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface);
       border: 1px solid var(--line);
     }
 
     /* =========================================================================
-       12. 4-STEP PROCESS & LUXURY FOOTER
+       12. 4-STEP PROCESS, FOOTER, MODAL & TOAST
        ========================================================================= */
     .process-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
     @media (max-width: 980px) { .process-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .process-grid { grid-template-columns: 1fr; } }
@@ -1704,43 +1545,40 @@
     .step-card {
       background: var(--glass);
       border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 26px;
+      border-radius: 22px;
+      padding: 24px;
     }
     .step-num {
       font-family: var(--serif);
-      font-size: 42px;
+      font-size: 40px;
       font-weight: 700;
       line-height: 1;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .footer {
       background: #030406;
       border-top: 1px solid rgba(212, 175, 55, 0.3);
-      padding: 64px 0 32px;
+      padding: 58px 0 30px;
     }
     .footer-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 32px;
-      padding-bottom: 34px;
+      gap: 28px;
+      padding-bottom: 30px;
       border-bottom: 1px solid var(--line);
     }
     @media (max-width: 820px) { .footer-grid { grid-template-columns: 1fr; } }
 
-    /* =========================================================================
-       13. BRIEF MODAL, BACK-TO-TOP & TOAST
-       ========================================================================= */
+    /* Modal */
     .backdrop {
       position: fixed;
       inset: 0;
       z-index: 800;
       background: rgba(3, 4, 6, 0.84);
-      backdrop-filter: blur(8px);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
     }
     .backdrop.open { opacity: 1; visibility: visible; }
 
@@ -1755,22 +1593,22 @@
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
     }
     .modal-wrap.open { pointer-events: auto; opacity: 1; visibility: visible; }
 
     .modal-box {
       width: 100%;
-      max-width: 560px;
+      max-width: 540px;
       max-height: 92vh;
       overflow-y: auto;
-      background: var(--charcoal);
+      background: var(--surface);
       border: 1px solid var(--line-gold);
-      border-radius: 26px;
-      padding: 28px;
-      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.86);
-      transform: translate3d(0, 16px, 0) scale(0.96);
-      transition: transform 0.3s var(--spring);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+      transform: translate3d(0, 14px, 0) scale(0.96);
+      transition: transform 0.28s var(--spring);
     }
     .modal-wrap.open .modal-box { transform: translate3d(0, 0, 0) scale(1); }
 
@@ -1778,7 +1616,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin: 16px 0;
+      margin: 14px 0;
     }
     .form-grid .full { grid-column: span 2; }
     .ctrl {
@@ -1795,46 +1633,45 @@
 
     #top-btn {
       position: fixed;
-      left: 20px;
-      bottom: 20px;
+      left: 16px;
+      bottom: 16px;
       z-index: 450;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 1px solid var(--line-gold);
-      background: rgba(13, 15, 20, 0.94);
-      color: var(--gold-bright);
+      background: var(--surface);
+      color: var(--gold-light);
       display: grid;
       place-items: center;
       cursor: pointer;
       opacity: 0;
       visibility: hidden;
-      transform: translate3d(0, 16px, 0);
-      transition: opacity 0.25s ease, transform 0.28s var(--ease), visibility 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.22s ease, transform 0.24s var(--ease), visibility 0.22s ease;
     }
     #top-btn.show { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); }
-    #top-btn:hover { background: var(--gold); color: var(--obsidian); transform: translate3d(0, -3px, 0); }
 
     #toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 20px;
       left: 50%;
       transform: translate3d(-50%, 150%, 0);
       z-index: 1200;
-      padding: 12px 24px;
+      padding: 11px 22px;
       border-radius: 999px;
-      background: var(--charcoal);
+      background: var(--surface);
       border: 1px solid var(--gold);
       color: var(--ivory);
       font-size: 13px;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+      gap: 9px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.34s var(--spring), opacity 0.24s ease;
+      transition: transform 0.3s var(--spring), opacity 0.22s ease;
     }
     #toast.show { transform: translate3d(-50%, 0, 0); opacity: 1; }
 
@@ -1846,9 +1683,9 @@
     }
   </style>
 </head>
-<body class="intro-active">
+<body>
 
-  <!-- Ambient Grid, Orbs, Scroll Beam & Precision Cursor -->
+  <!-- Ambient Layers -->
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="aurora" aria-hidden="true">
     <div class="orb orb-1"></div>
@@ -1858,7 +1695,7 @@
   <div id="cursor-ring" aria-hidden="true"></div>
 
   <!-- =========================================================================
-       1. AWWWARDS 5-COLUMN CINEMATIC INTRO
+       1. ULTRA-SNAPPY AWWWARDS 5-COLUMN INTRO (1.1s MOBILE / 1.55s DESKTOP)
        ========================================================================= -->
   <div id="preloader" role="dialog" aria-label="Mahmoud for best quality Intro">
     <div class="intro-columns" aria-hidden="true">
@@ -1869,68 +1706,44 @@
       <div class="intro-col"></div>
     </div>
 
-    <div class="intro-ambient" aria-hidden="true">
-      <div class="intro-grid"></div>
-      <div class="intro-spotlight"></div>
-      <canvas id="intro-dust"></canvas>
-    </div>
-
-    <div class="intro-frame" aria-hidden="true">
-      <span class="corner c-tl"></span>
-      <span class="corner c-tr"></span>
-      <span class="corner c-bl"></span>
-      <span class="corner c-br"></span>
-    </div>
+    <canvas id="intro-dust" aria-hidden="true"></canvas>
 
     <div class="intro-top">
-      <span class="intro-meta">M // STUDIO EDITION &mdash; EST. 2026</span>
+      <span class="intro-meta">M // STUDIO EDITION</span>
       <button id="skip-intro-btn" type="button" data-ar="تخطي المقدمة" data-en="Skip Intro →">تخطي المقدمة</button>
     </div>
 
     <div class="intro-center">
       <div class="crest-wrap" aria-hidden="true">
-        <svg class="crest-svg" viewBox="0 0 120 120">
+        <svg viewBox="0 0 120 120" width="100%" height="100%">
           <defs>
             <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#FAF8F3" />
-              <stop offset="40%" stop-color="#F3D999" />
-              <stop offset="75%" stop-color="#D4AF37" />
-              <stop offset="100%" stop-color="#96731E" />
+              <stop offset="45%" stop-color="#F4DA9B" />
+              <stop offset="100%" stop-color="#D4AF37" />
             </linearGradient>
           </defs>
-          <polygon points="60,6 112,60 60,114 8,60" class="crest-stroke" stroke-width="2" />
-          <polygon points="60,18 100,60 60,102 20,60" class="crest-stroke" stroke-width="1.2" opacity="0.55" />
-          <path d="M38 78 V44 L60 65 L82 44 V78" class="crest-stroke" stroke-width="3.4" />
+          <polygon points="60,8 110,60 60,112 10,60" class="crest-stroke" stroke-width="2.2" />
+          <path d="M38 78 V44 L60 65 L82 44 V78" class="crest-stroke" stroke-width="3.6" />
         </svg>
       </div>
 
-      <span class="mask-line">
-        <span class="intro-line-1-wrap">
-          <span class="intro-line-1">MAHMOUD</span>
-          <span class="intro-shimmer" aria-hidden="true"></span>
-        </span>
-      </span>
-      <span class="mask-line">
-        <span class="intro-line-2">FOR BEST QUALITY</span>
-      </span>
+      <span class="mask-line"><span class="intro-line-1">MAHMOUD</span></span>
+      <span class="mask-line"><span class="intro-line-2">FOR BEST QUALITY</span></span>
       <div class="intro-ar-sub">محمود لأفضل جودة &bull; تصميم مواقع احترافية</div>
-
-      <div id="intro-tagline">هندسة مواقع فاخرة حسب الطلب</div>
     </div>
 
     <div class="intro-hud">
-      <div class="hud-top-row">
+      <div class="hud-row">
         <span id="intro-num">00</span>
         <span id="intro-status">جاري تجهيز التجربة</span>
       </div>
-      <div class="hud-beam-track">
-        <div id="intro-beam"></div>
-      </div>
+      <div class="hud-track"><div id="intro-beam"></div></div>
     </div>
   </div>
 
   <!-- =========================================================================
-       2. DEDICATED RIGHT-SIDE CONTACT PANEL (STARTS COLLAPSED — ZERO OVERLAP)
+       2. DEDICATED RIGHT-SIDE CONTACT PANEL (COLLAPSED BY DEFAULT)
        ========================================================================= -->
   <aside id="contact-dock" class="collapsed" aria-label="Direct Contact Panel">
     <div id="dock-drawer">
@@ -1971,7 +1784,7 @@
           </svg>
         </span>
         <div>
-          <div class="dock-lbl" data-ar="نسخ الرقم بضغطة" data-en="One-Click Copy">نسخ الرقم بضغطة</div>
+          <div class="dock-lbl" data-ar="نسخ الرقم" data-en="Copy Phone">نسخ الرقم</div>
           <div class="dock-val">01280805489</div>
         </div>
       </button>
@@ -1992,627 +1805,633 @@
     </div>
 
     <button id="dock-toggle-btn" type="button" aria-expanded="false" data-cursor="CONTACT">
-      <span class="dock-vert" data-ar="تواصل معنا" data-en="CONTACT">تواصل معنا</span>
+      <span class="dock-vert" data-ar="تواصل" data-en="CONTACT">تواصل</span>
       <svg id="dock-chevron" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
       </svg>
     </button>
   </aside>
 
-  <div id="page-shell">
+  <!-- =========================================================================
+       3. FLOATING GLASSMORPHIC NAVBAR
+       ========================================================================= -->
+  <header class="nav-shell">
+    <div id="navbar" class="navbar">
+      <a href="#top" class="brand" data-cursor="HOME">
+        <span class="brand-mark">M</span>
+        <span>
+          <span class="brand-name" data-ar="محمود لأفضل جودة" data-en="Mahmoud for best quality">محمود لأفضل جودة</span>
+          <span class="brand-sub">Mahmoud for design websites</span>
+        </span>
+      </a>
+
+      <nav id="nav-links" class="nav-links" aria-label="Primary Navigation">
+        <div id="nav-pill" aria-hidden="true"></div>
+        <a href="#portfolio" class="nav-link" data-ar="أعمالي" data-en="Work">أعمالي</a>
+        <a href="#capabilities" class="nav-link" data-ar="القدرات" data-en="Capabilities">القدرات</a>
+        <a href="#why-custom" class="nav-link" data-ar="لماذا البرمجة الخاصة" data-en="Why Custom">لماذا البرمجة الخاصة</a>
+        <a href="#estimator" class="nav-link" data-ar="الحاسبة" data-en="Estimator">الحاسبة</a>
+        <a href="#process" class="nav-link" data-ar="خطوات العمل" data-en="Process">خطوات العمل</a>
+      </nav>
+
+      <div class="nav-right">
+        <button id="lang-toggle-btn" type="button" class="btn-lang" data-cursor="LANG">EN</button>
+        <button id="nav-replay-btn" type="button" class="btn-replay" data-cursor="PLAY">
+          <svg width="9" height="9" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5-9-5.5z" /></svg>
+          <span data-ar="إعادة المقدمة" data-en="Replay Intro">إعادة المقدمة</span>
+        </button>
+        <button id="nav-cta-btn" type="button" class="btn-gold magnetic" data-cursor="BUILD" style="padding:10px 18px;font-size:13px;">
+          <span data-ar="ابدأ مشروعك" data-en="Start Project">ابدأ مشروعك</span>
+        </button>
+        <button id="mob-btn" class="mob-btn" type="button" aria-label="Toggle Menu">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mob-menu" class="mob-menu">
+      <a href="#portfolio" data-ar="نبذة عن شغلي وأعمالي" data-en="Selected Live Work">نبذة عن شغلي وأعمالي</a>
+      <a href="#capabilities" data-ar="القدرات" data-en="Capabilities">القدرات</a>
+      <a href="#why-custom" data-ar="لماذا البرمجة الخاصة" data-en="Why Custom Code">لماذا البرمجة الخاصة</a>
+      <a href="#estimator" data-ar="احسب تكلفة مشروعك" data-en="Estimator">احسب تكلفة مشروعك</a>
+      <a href="#process" data-ar="خطوات العمل" data-en="Process">خطوات العمل</a>
+    </div>
+  </header>
+
+  <main id="top">
     <!-- =======================================================================
-         3. FLOATING GLASSMORPHIC NAVBAR
+         4. EYE-CATCHING HERO + 2-TAB LIVE ARCHITECTURAL CONSOLE
          ======================================================================= -->
-    <header class="nav-shell">
-      <div id="navbar" class="navbar">
-        <a href="#top" class="brand" data-cursor="HOME">
-          <span class="brand-mark">M</span>
-          <span>
-            <span class="brand-name" data-ar="محمود لأفضل جودة" data-en="Mahmoud for best quality">محمود لأفضل جودة</span>
-            <span class="brand-sub">Mahmoud for design websites</span>
-          </span>
-        </a>
-
-        <nav id="nav-links" class="nav-links" aria-label="Primary Navigation">
-          <div id="nav-pill" aria-hidden="true"></div>
-          <a href="#portfolio" class="nav-link" data-ar="أعمالي" data-en="Portfolio">أعمالي</a>
-          <a href="#capabilities" class="nav-link" data-ar="القدرات" data-en="Capabilities">القدرات</a>
-          <a href="#why-custom" class="nav-link" data-ar="لماذا البرمجة الخاصة" data-en="Why Custom">لماذا البرمجة الخاصة</a>
-          <a href="#estimator" class="nav-link" data-ar="احسب مشروعك" data-en="Estimator">احسب مشروعك</a>
-          <a href="#process" class="nav-link" data-ar="خطوات العمل" data-en="Process">خطوات العمل</a>
-        </nav>
-
-        <div class="nav-right">
-          <button id="lang-toggle-btn" type="button" class="btn-lang" data-cursor="LANG">EN</button>
-          <button id="nav-replay-btn" type="button" class="btn-replay" data-cursor="PLAY">
-            <svg width="10" height="10" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5-9-5.5z" /></svg>
-            <span data-ar="إعادة المقدمة" data-en="Replay Intro">إعادة المقدمة</span>
-          </button>
-          <button id="nav-cta-btn" type="button" class="btn-gold magnetic" data-cursor="BUILD" style="padding:10px 20px;">
-            <span data-ar="ابدأ مشروعك" data-en="Start Project">ابدأ مشروعك</span>
-          </button>
-          <button id="mob-btn" class="mob-btn" type="button" aria-label="Toggle Menu">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div id="mob-menu" class="mob-menu">
-        <a href="#portfolio" data-ar="نبذة عن شغلي وأعمالي" data-en="Live Portfolio">نبذة عن شغلي وأعمالي</a>
-        <a href="#capabilities" data-ar="القدرات والخدمات" data-en="Capabilities">القدرات والخدمات</a>
-        <a href="#why-custom" data-ar="لماذا البرمجة الخاصة" data-en="Why Custom Code">لماذا البرمجة الخاصة</a>
-        <a href="#estimator" data-ar="احسب تكلفة مشروعك" data-en="Project Estimator">احسب تكلفة مشروعك</a>
-        <a href="#process" data-ar="خطوات العمل" data-en="Studio Process">خطوات العمل</a>
-      </div>
-    </header>
-
-    <main id="top">
-      <!-- =====================================================================
-           4. HERO SECTION + 3D LIVE ARCHITECTURAL SHOWCASE (2 TABS ONLY)
-           ===================================================================== -->
-      <section class="hero">
-        <div class="container">
-          <div class="hero-inner">
-            <!-- Hero Text -->
-            <div>
-              <div class="hero-badge">
-                <span class="live-dot"></span>
-                <span data-ar="استوديو تصميم مواقع إلكترونية حسب الطلب" data-en="BESPOKE WEB DESIGN STUDIO">استوديو تصميم مواقع إلكترونية حسب الطلب</span>
-              </div>
-
-              <h1 class="hero-title">
-                <span class="gold-grad" data-ar="محمود لأفضل جودة" data-en="Mahmoud for best quality">محمود لأفضل جودة</span><br />
-                <span data-ar="نصمم مواقع إلكترونية ترفع قيمة براندك" data-en="We Architect Websites That Command Value">نصمم مواقع إلكترونية ترفع قيمة براندك</span>
-              </h1>
-
-              <p class="hero-sub" data-ar="Mahmoud for design websites — نصمم ونبرمج مواقع ومتاجر إلكترونية فاخرة بكود خاص وحركة سينمائية 60FPS وسرعة فتح فورية تحوّل الزوار إلى عملاء حقيقيين بدون أي اشتراكات شهرية." data-en="Mahmoud for design websites — bespoke custom-coded luxury websites & stores engineered with 60FPS cinematic motion and instant speed to convert visitors into high-paying clients with zero monthly fees.">
-                <strong>Mahmoud for design websites</strong> &mdash; نصمم ونبرمج مواقع ومتاجر إلكترونية فاخرة بكود خاص وحركة سينمائية 60FPS وسرعة فتح فورية تحوّل الزوار إلى عملاء حقيقيين بدون أي اشتراكات شهرية.
-              </p>
-
-              <div class="hero-ctas">
-                <button id="hero-cta-btn" type="button" class="btn-gold magnetic" data-cursor="BUILD">
-                  <span data-ar="ابدأ مشروعك الآن" data-en="Start Your Project">ابدأ مشروعك الآن</span>
-                </button>
-                <a href="#portfolio" class="btn-outline magnetic" data-cursor="WORK">
-                  <span data-ar="شاهد أعمالي لايف" data-en="View Live Work">شاهد أعمالي لايف</span>
-                </a>
-              </div>
-
-              <div class="kpi-grid">
-                <div>
-                  <div class="kpi-num">60 <span>FPS</span></div>
-                  <div class="kpi-lbl" data-ar="حركة سلسة" data-en="Fluid Motion">حركة سلسة</div>
-                </div>
-                <div>
-                  <div class="kpi-num"><span>&lt;</span>0.6s</div>
-                  <div class="kpi-lbl" data-ar="سرعة فتح فورية" data-en="Instant Load">سرعة فتح فورية</div>
-                </div>
-                <div>
-                  <div class="kpi-num">0 <span>$</span></div>
-                  <div class="kpi-lbl" data-ar="اشتراك شهري" data-en="Monthly Fees">اشتراك شهري</div>
-                </div>
-                <div>
-                  <div class="kpi-num"><span data-ar="3 أيام" data-en="3 Days">3 أيام</span></div>
-                  <div class="kpi-lbl" data-ar="موعد التسليم" data-en="Fast Delivery">موعد التسليم</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Interactive 3D Console ("عرض معماري مباشر" — 2 TABS ONLY) -->
-            <div id="stage-wrap" class="stage-wrap">
-              <div id="console-card" class="console-card" data-cursor="LIVE">
-                <div class="console-top">
-                  <div class="win-dots">
-                    <span style="background:#EF4444;"></span>
-                    <span style="background:#D4AF37;"></span>
-                    <span style="background:#10B981;"></span>
-                  </div>
-                  <span style="font-size:13px;font-weight:700;color:var(--gold-bright);" data-ar="عرض معماري مباشر" data-en="LIVE ARCHITECTURAL PREVIEW">عرض معماري مباشر</span>
-                </div>
-
-                <!-- ONLY 2 CLEAN TABS (Corporate Hub Removed) -->
-                <div id="console-tabs" class="console-tabs" role="tablist">
-                  <button type="button" class="console-tab active" data-mode="ecom" data-ar="متجر إلكتروني فاخر" data-en="Luxury E-Commerce">متجر إلكتروني فاخر</button>
-                  <button type="button" class="console-tab" data-mode="landing" data-ar="صفحة هبوط تنفيذية" data-en="Executive Landing Page">صفحة هبوط تنفيذية</button>
-                </div>
-
-                <div class="console-viewport">
-                  <div>
-                    <div id="con-tag" style="font-size:12.5px;font-weight:700;color:var(--gold-bright);">
-                      متجر متكامل بربط واتساب فوري
-                    </div>
-                    <h3 id="con-title" style="font-size:22px;font-weight:800;margin:6px 0 8px;color:var(--ivory);">
-                      واجهة متجر فاخر مصممة خصيصاً لبراندك
-                    </h3>
-                    <p id="con-desc" style="font-size:14.5px;color:var(--silver);line-height:1.7;">
-                      عرض منتجات احترافي، اختيار المقاسات والألوان، أكواد خصم، وسلة مشتريات تبعتلك الطلب منسق على واتساب فوراً بدون أي اشتراك شهري.
-                    </p>
-                  </div>
-
-                  <div class="ui-wireframe" aria-hidden="true">
-                    <div class="wf-block">
-                      <span id="wf-label" style="font-size:11.5px;font-weight:700;color:var(--gold-soft);">معدل المبيعات</span>
-                      <div class="wf-bars">
-                        <div id="wfb-1" class="wf-bar" style="height:48%;"></div>
-                        <div id="wfb-2" class="wf-bar" style="height:68%;"></div>
-                        <div id="wfb-3" class="wf-bar" style="height:60%;"></div>
-                        <div id="wfb-4" class="wf-bar" style="height:86%;"></div>
-                        <div id="wfb-5" class="wf-bar" style="height:98%;"></div>
-                      </div>
-                    </div>
-                    <div class="wf-block">
-                      <span style="font-size:11.5px;font-weight:700;color:var(--silver);" data-ar="مؤشر السرعة" data-en="SPEED INDEX">مؤشر السرعة</span>
-                      <div id="wf-stat" class="mono" style="font-size:24px;font-weight:700;color:var(--gold-bright);line-height:1.1;">99/100</div>
-                      <span id="wf-pill" style="font-size:11px;font-weight:700;color:var(--emerald);">&bull; 60FPS سلس</span>
-                    </div>
-                  </div>
-
-                  <div class="metric-pair">
-                    <div>
-                      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
-                        <span id="m1-lbl" style="color:var(--ivory);">سرعة فتح الموقع على الموبايل</span>
-                        <span id="m1-val" class="mono" style="color:var(--gold-bright);">99%</span>
-                      </div>
-                      <div class="metric-track"><div id="m1-bar" class="metric-fill" style="width:99%;"></div></div>
-                    </div>
-                    <div>
-                      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
-                        <span id="m2-lbl" style="color:var(--ivory);">معدل تحويل الزوار لطلبات</span>
-                        <span id="m2-val" class="mono" style="color:var(--emerald);">+96%</span>
-                      </div>
-                      <div class="metric-track"><div id="m2-bar" class="metric-fill" style="width:96%;"></div></div>
-                    </div>
-                  </div>
-                </div>
-
-                <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-                  <span style="font-size:13px;font-weight:700;color:var(--emerald);">&bull; <span data-ar="التسليم خلال 3 أيام" data-en="Delivered in 3 Days">التسليم خلال 3 أيام</span></span>
-                  <button type="button" class="btn-outline brief-trigger" data-scope="تصميم مماثل للعرض المباشر" data-cursor="BUILD" style="padding:9px 18px;font-size:13px;">
-                    <span data-ar="اطلب تصميم مماثل" data-en="Request Similar Build">اطلب تصميم مماثل</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Infinite Luxury Marquee -->
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <div class="marquee-group">
-            <span>&diams;</span> تصميم مواقع فاخرة حسب الطلب <span>&diams;</span> تسليم خلال 3 أيام <span>&diams;</span> بدون اشتراكات شهرية بالدولار <span>&diams;</span> حركة سينمائية 60FPS <span>&diams;</span> متاجر واتساب مباشرة
-          </div>
-          <div class="marquee-group">
-            <span>&diams;</span> تصميم مواقع فاخرة حسب الطلب <span>&diams;</span> تسليم خلال 3 أيام <span>&diams;</span> بدون اشتراكات شهرية بالدولار <span>&diams;</span> حركة سينمائية 60FPS <span>&diams;</span> متاجر واتساب مباشرة
-          </div>
-        </div>
-      </div>
-
-      <!-- =====================================================================
-           5. DEDICATED PORTFOLIO SECTION (#portfolio — DODGE GYM & 7.FLASH.EG)
-           ===================================================================== -->
-      <section id="portfolio" class="section section-alt">
-        <div class="container">
-          <div class="sec-head reveal">
-            <div>
-              <span class="eyebrow" data-ar="نماذج حقيقية من تنفيذنا" data-en="LIVE CLIENT SHOWCASE">نماذج حقيقية من تنفيذنا</span>
-              <h2 class="sec-title" data-ar="نبذة عن شغلي وأعمالي السابقة" data-en="Selected Live Projects">نبذة عن شغلي وأعمالي السابقة</h2>
-            </div>
-            <p class="sec-desc" data-ar="دي مواقع حقيقية من تصميمي وبرمجتي من الصفر، تقدر تضغط على أي مشروع وتفتحه لايف دلوقتي عشان تشوف جودة التصميم والسرعة والأنيميشن بنفسك." data-en="Real, live websites designed and hand-coded from scratch by Mahmoud. Click any project below to experience the live speed, animations, and conversion flows firsthand.">
-              دي مواقع حقيقية من تصميمي وبرمجتي من الصفر، تقدر تضغط على أي مشروع وتفتحه لايف دلوقتي عشان تشوف جودة التصميم والسرعة والأنيميشن بنفسك.
-            </p>
-          </div>
-
-          <div class="portfolio-grid reveal">
-            <!-- Project 1: DODGE GYM -->
-            <article class="port-card tilt-card" data-cursor="OPEN">
-              <div class="port-banner banner-dodge">
-                <span class="port-live-pill pill-dark">
-                  <span class="live-dot" style="background:#FF1E2D;box-shadow:0 0 10px #FF1E2D;"></span>
-                  <span data-ar="موقع لايف • قطاع الجيم واللياقة" data-en="LIVE WEBSITE • FITNESS ARENA">موقع لايف &bull; قطاع الجيم واللياقة</span>
-                </span>
-                <div style="direction:ltr;text-align:left;">
-                  <div class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.2em;color:#FF4D59;">PERFORMANCE SANCTUARY</div>
-                  <div class="display" style="font-size:36px;font-weight:800;color:#FAF8F3;line-height:1.05;margin-top:4px;">DODGE <span style="color:#FF1E2D;">GYM</span></div>
-                </div>
-              </div>
-
-              <div class="port-body">
-                <p class="port-desc" data-ar="موقع جيم رياضي احترافي باللونين الأسود والأحمر، يضم إنترو بار أولمبي ونبض قلب، ساحات تدريب تفاعلية، حاسبة سعرات حرارية، جدول حصص حي، ومولّد كارت تجربة VIP مربوط بالواتساب." data-en="Carbon-black & crimson fitness flagship featuring an Olympic barbell & heartbeat intro, expanding training arenas, calorie calculator, live class schedule, and a WhatsApp VIP pass generator.">
-                  موقع جيم رياضي احترافي باللونين الأسود والأحمر، يضم إنترو بار أولمبي ونبض قلب، ساحات تدريب تفاعلية، حاسبة سعرات حرارية، جدول حصص حي، ومولّد كارت تجربة VIP مربوط بالواتساب.
-                </p>
-
-                <div class="chips">
-                  <span class="chip" data-ar="إنترو سينمائية" data-en="Cinematic Intro">إنترو سينمائية</span>
-                  <span class="chip" data-ar="حاسبة سعرات" data-en="Calorie Lab">حاسبة سعرات</span>
-                  <span class="chip" data-ar="كارت VIP رقمي" data-en="Digital VIP Pass">كارت VIP رقمي</span>
-                  <span class="chip">60FPS</span>
-                </div>
-
-                <a href="https://mahmoud-for-solutions.github.io/mahmoud/dodge-gym.html" target="_blank" rel="noopener noreferrer" class="btn-gold" data-cursor="OPEN" style="width:100%;margin-top:6px;">
-                  <span data-ar="افتح الموقع لايف ↗" data-en="Open Live Website ↗">افتح الموقع لايف &nearr;</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Project 2: 7.FLASH.EG -->
-            <article class="port-card tilt-card" data-cursor="OPEN">
-              <div class="port-banner banner-flash">
-                <span class="port-live-pill pill-light">
-                  <span class="live-dot"></span>
-                  <span data-ar="متجر لايف • براند ملابس فاخر" data-en="LIVE STORE • LUXURY FASHION">متجر لايف &bull; براند ملابس فاخر</span>
-                </span>
-                <div style="direction:ltr;text-align:left;">
-                  <div class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.2em;color:#8E672B;">NEW COLLECTION 2027</div>
-                  <div class="display" style="font-size:36px;font-weight:800;color:#111214;line-height:1.05;margin-top:4px;">7.FLASH<span style="color:#B88A44;">.EG</span></div>
-                </div>
-              </div>
-
-              <div class="port-body">
-                <p class="port-desc" data-ar="متجر ملابس فاخر بالثيم الفاتح لكوليكشن 2027، يحتوي على فلاتر منتجات متحركة، اختيار المقاسات مباشرة، أداة تحديد المقاس الذكي، وسلة مشتريات متكاملة للطلب الفوري عبر واتساب." data-en="Warm-ivory light-luxury fashion storefront for New Collection 2027, complete with animated category filters, direct size selectors, AI Fit Finder, and an instant WhatsApp shopping bag.">
-                  متجر ملابس فاخر بالثيم الفاتح لكوليكشن 2027، يحتوي على فلاتر منتجات متحركة، اختيار المقاسات مباشرة، أداة تحديد المقاس الذكي، وسلة مشتريات متكاملة للطلب الفوري عبر واتساب.
-                </p>
-
-                <div class="chips">
-                  <span class="chip" data-ar="متجر ملابس فاخر" data-en="Luxury Store">متجر ملابس فاخر</span>
-                  <span class="chip" data-ar="سلة ومقاسات" data-en="Bag & Sizes">سلة ومقاسات</span>
-                  <span class="chip" data-ar="كوليكشن 2027" data-en="2027 Collection">كوليكشن 2027</span>
-                  <span class="chip" data-ar="طلب واتساب مباشر" data-en="WhatsApp Checkout">طلب واتساب مباشر</span>
-                </div>
-
-                <a href="https://mahmoud-for-solutions.github.io/mahmoud/7-flash-eg.html" target="_blank" rel="noopener noreferrer" class="btn-gold" data-cursor="OPEN" style="width:100%;margin-top:6px;">
-                  <span data-ar="افتح الموقع لايف ↗" data-en="Open Live Website ↗">افتح الموقع لايف &nearr;</span>
-                </a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           6. CAPABILITIES BENTO GRID (#capabilities)
-           ===================================================================== -->
-      <section id="capabilities" class="section">
-        <div class="container">
-          <div class="sec-head reveal">
-            <div>
-              <span class="eyebrow" data-ar="قدرات الاستوديو" data-en="STUDIO CAPABILITIES">قدرات الاستوديو</span>
-              <h2 class="sec-title" data-ar="تصميم يليق بمستوى براندك" data-en="Engineered For Prestige">تصميم يليق بمستوى براندك</h2>
-            </div>
-            <p class="sec-desc" data-ar="اضغط على أي كارت عشان تشوف تفاصيل الجودة التقنية اللي بتخلي موقعك أسرع وأفخم من المنافسين." data-en="Tap any card to inspect the technical craftsmanship behind every custom website we ship.">
-              اضغط على أي كارت عشان تشوف تفاصيل الجودة التقنية اللي بتخلي موقعك أسرع وأفخم من المنافسين.
-            </p>
-          </div>
-
-          <div id="bento-grid" class="bento reveal">
-            <article class="bento-card col-7 tilt-card" data-cursor="VIEW">
-              <div>
-                <div class="ico-box">
-                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <rect x="2" y="4" width="20" height="14" rx="2" /><path d="M8 20h8M12 18v2" />
-                  </svg>
-                </div>
-                <h3 style="font-size:23px;font-weight:800;margin:16px 0 8px;color:var(--ivory);" data-ar="مواقع براندات فاخرة" data-en="Flagship Brand Websites">مواقع براندات فاخرة</h3>
-                <p style="font-size:15px;color:var(--silver);" data-ar="تصميم حصري من الصفر بهوية بصرية فخمة وخطوط واضحة وتوافق كامل مع الموبايل والكمبيوتر عشان تعكس قيمة شغلك من أول ثانية." data-en="Custom-designed digital headquarters with refined typography and mobile-first precision that elevate your brand immediately.">
-                  تصميم حصري من الصفر بهوية بصرية فخمة وخطوط واضحة وتوافق كامل مع الموبايل والكمبيوتر عشان تعكس قيمة شغلك من أول ثانية.
-                </p>
-              </div>
-              <div class="bento-extra" data-ar="✓ كود نظيف مخصص بدون قوالب مكررة + تهيئة لمحركات بحث جوجل + سرعة فتح فورية." data-en="✓ 100% custom code with zero recycled templates + Google SEO schema + sub-second speed.">
-                ✓ كود نظيف مخصص بدون قوالب مكررة + تهيئة لمحركات بحث جوجل + سرعة فتح فورية.
-              </div>
-              <div class="expand-cue">
-                <span data-ar="تفاصيل المواصفات" data-en="Inspect Specs">تفاصيل المواصفات</span>
-                <span class="expand-plus">+</span>
-              </div>
-            </article>
-
-            <article class="bento-card col-5 tilt-card" data-cursor="VIEW">
-              <div>
-                <div class="ico-box">
-                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                  </svg>
-                </div>
-                <h3 style="font-size:22px;font-weight:800;margin:16px 0 8px;color:var(--ivory);" data-ar="متاجر واتساب مباشرة" data-en="Direct WhatsApp Commerce">متاجر واتساب مباشرة</h3>
-                <p style="font-size:15px;color:var(--silver);" data-ar="كتالوج منتجات تفاعلي مع اختيار المقاسات وسلة مشتريات تبعتلك الطلب منسّق على واتسابك لتقفيل البيع في ثواني." data-en="Interactive catalogs, size selectors, and slide-over bags wired directly to your WhatsApp for instant order closing.">
-                  كتالوج منتجات تفاعلي مع اختيار المقاسات وسلة مشتريات تبعتلك الطلب منسّق على واتسابك لتقفيل البيع في ثواني.
-                </p>
-              </div>
-              <div class="bento-extra" data-ar="✓ إيصال طلب منسّق تلقائياً + شريط شحن مجاني + أكواد خصم بدون أي اشتراك شهري." data-en="✓ Auto-formatted WhatsApp orders + free shipping bar + promo codes with zero monthly rent.">
-                ✓ إيصال طلب منسّق تلقائياً + شريط شحن مجاني + أكواد خصم بدون أي اشتراك شهري.
-              </div>
-              <div class="expand-cue">
-                <span data-ar="تفاصيل المواصفات" data-en="Inspect Specs">تفاصيل المواصفات</span>
-                <span class="expand-plus">+</span>
-              </div>
-            </article>
-
-            <article class="bento-card col-5 tilt-card" data-cursor="VIEW">
-              <div>
-                <div class="ico-box">
-                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
-                  </svg>
-                </div>
-                <h3 style="font-size:22px;font-weight:800;margin:16px 0 8px;color:var(--ivory);" data-ar="إنترو وحركة 60FPS" data-en="Cinematic 60FPS Motion">إنترو وحركة 60FPS</h3>
-                <p style="font-size:15px;color:var(--silver);" data-ar="مقدمات سينمائية تخطف عين العميل وتفاعلات ناعمة على كل زرار وكارت بدون أي بطء أو تهنيج على الموبايل." data-en="Eye-catching cinematic intros and smooth micro-interactions on every button and card with zero lag.">
-                  مقدمات سينمائية تخطف عين العميل وتفاعلات ناعمة على كل زرار وكارت بدون أي بطء أو تهنيج على الموبايل.
-                </p>
-              </div>
-              <div class="bento-extra" data-ar="✓ بدون مكتبات ثقيلة + حماية ضد التعليق (Zero-Freeze) + أداء سلس على كل الأجهزة." data-en="✓ Pure lightweight code + Zero-Freeze failsafes + silky performance on all phones.">
-                ✓ بدون مكتبات ثقيلة + حماية ضد التعليق (Zero-Freeze) + أداء سلس على كل الأجهزة.
-              </div>
-              <div class="expand-cue">
-                <span data-ar="تفاصيل المواصفات" data-en="Inspect Specs">تفاصيل المواصفات</span>
-                <span class="expand-plus">+</span>
-              </div>
-            </article>
-
-            <article class="bento-card col-7 tilt-card" data-cursor="VIEW">
-              <div>
-                <div class="ico-box">
-                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M3 17l6-6 4 4 8-8" /><path d="M17 7h4v4" />
-                  </svg>
-                </div>
-                <h3 style="font-size:23px;font-weight:800;margin:16px 0 8px;color:var(--ivory);" data-ar="صفحات هبوط عالية التحويل" data-en="High-Converting Landing Pages">صفحات هبوط عالية التحويل</h3>
-                <p style="font-size:15px;color:var(--silver);" data-ar="صفحات مصممة خصيصاً للإعلانات الممولة وإطلاق المنتجات، بتبرز عرضك بشكل مقنع وتخلّي العميل يتواصل معاك فوراً." data-en="Focused campaign pages engineered for paid ads and launches, turning clicks into immediate WhatsApp inquiries.">
-                  صفحات مصممة خصيصاً للإعلانات الممولة وإطلاق المنتجات، بتبرز عرضك بشكل مقنع وتخلّي العميل يتواصل معاك فوراً.
-                </p>
-              </div>
-              <div class="bento-extra" data-ar="✓ جاهزة للإعلانات الممولة + تحميل سريع على باقة الموبايل + أزرار تواصل واضحة." data-en="✓ Paid-ad ready + instant 4G mobile load + clear conversion-focused CTAs.">
-                ✓ جاهزة للإعلانات الممولة + تحميل سريع على باقة الموبايل + أزرار تواصل واضحة.
-              </div>
-              <div class="expand-cue">
-                <span data-ar="تفاصيل المواصفات" data-en="Inspect Specs">تفاصيل المواصفات</span>
-                <span class="expand-plus">+</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           7. WHY CUSTOM CODE WINS (#why-custom)
-           ===================================================================== -->
-      <section id="why-custom" class="section section-alt">
-        <div class="container">
-          <div class="sec-head reveal">
-            <div>
-              <span class="eyebrow" data-ar="ميزة الامتلاك الكامل" data-en="THE OWNERSHIP ADVANTAGE">ميزة الامتلاك الكامل</span>
-              <h2 class="sec-title" data-ar="لماذا البرمجة الخاصة أفضل؟" data-en="Why Custom Code Wins">لماذا البرمجة الخاصة أفضل؟</h2>
-            </div>
-            <p class="sec-desc" data-ar="مقارنة واضحة بين امتلاك موقعك بالكامل بدفعة واحدة وبين المنصات اللي بتدفعك اشتراك شهري بالدولار." data-en="A clear comparison between owning your custom-coded website outright versus renting monthly templates.">
-              مقارنة واضحة بين امتلاك موقعك بالكامل بدفعة واحدة وبين المنصات اللي بتدفعك اشتراك شهري بالدولار.
-            </p>
-          </div>
-
-          <div class="bench-grid reveal">
-            <article class="bench-card highlight tilt-card">
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
-                  <span style="font-size:13px;font-weight:800;color:var(--gold-bright);" data-ar="البرمجة الخاصة — محمود لأفضل جودة" data-en="CUSTOM CODE — MAHMOUD">البرمجة الخاصة &mdash; محمود لأفضل جودة</span>
-                  <span style="padding:5px 12px;border-radius:999px;background:rgba(212,175,55,0.2);border:1px solid var(--gold);font-size:12px;font-weight:700;color:var(--gold-bright);" data-ar="ملكك 100%" data-en="100% YOURS">ملكك 100%</span>
-                </div>
-                <h3 style="font-size:24px;font-weight:800;margin-bottom:18px;" data-ar="تدفع مرة واحدة وتمتلك موقعك للأبد" data-en="Pay Once. Own Forever.">تدفع مرة واحدة وتمتلك موقعك للأبد</h3>
-                <ul class="bench-list">
-                  <li><span class="bench-mark mark-ok">&#10003;</span><span data-ar="بدون اشتراك شهري بالدولار أو عمولات على مبيعاتك." data-en="Zero monthly USD subscriptions or sales commissions.">بدون اشتراك شهري بالدولار أو عمولات على مبيعاتك.</span></li>
-                  <li><span class="bench-mark mark-ok">&#10003;</span><span data-ar="تصميم وإنترو حصرية معمولة مخصوص لهوية براندك." data-en="Exclusive design & intro tailored to your brand identity.">تصميم وإنترو حصرية معمولة مخصوص لهوية براندك.</span></li>
-                  <li><span class="bench-mark mark-ok">&#10003;</span><span data-ar="سرعة فتح فورية وسلاسة 60FPS على كل الموبايلات." data-en="Instant loading and silky 60FPS smoothness on all phones.">سرعة فتح فورية وسلاسة 60FPS على كل الموبايلات.</span></li>
-                  <li><span class="bench-mark mark-ok">&#10003;</span><span data-ar="تسليم سريع خلال 3 أيام فقط جاهز للشغل والإعلانات." data-en="Fast 3-day delivery ready for launch and ads.">تسليم سريع خلال 3 أيام فقط جاهز للشغل والإعلانات.</span></li>
-                </ul>
-              </div>
-              <button type="button" class="btn-gold brief-trigger" data-scope="موقع برمجة خاصة ملكية كاملة" data-cursor="BUILD" style="width:100%;">
-                <span data-ar="احجز موقعك الخاص الآن" data-en="Start Your Custom Build">احجز موقعك الخاص الآن</span>
-              </button>
-            </article>
-
-            <article class="bench-card tilt-card">
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
-                  <span style="font-size:13px;font-weight:700;color:var(--silver);" data-ar="القوالب الجاهزة بالاشتراك الشهري" data-en="MONTHLY TEMPLATE BUILDERS">القوالب الجاهزة بالاشتراك الشهري</span>
-                  <span style="padding:5px 12px;border-radius:999px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.38);font-size:12px;font-weight:700;color:#FCA5A5;" data-ar="إيجار شهري" data-en="RENTED">إيجار شهري</span>
-                </div>
-                <h3 style="font-size:24px;font-weight:800;margin-bottom:18px;color:var(--silver);" data-ar="تكاليف متكررة وتصميم مكرر" data-en="Recurring Fees & Recycled Layouts">تكاليف متكررة وتصميم مكرر</h3>
-                <ul class="bench-list">
-                  <li style="color:var(--silver);"><span class="bench-mark mark-no">&times;</span><span data-ar="اشتراك شهري مستمر بالدولار غير تكلفة الإضافات." data-en="Endless monthly USD subscriptions plus paid apps.">اشتراك شهري مستمر بالدولار غير تكلفة الإضافات.</span></li>
-                  <li style="color:var(--silver);"><span class="bench-mark mark-no">&times;</span><span data-ar="نفس الشكل المكرر عند آلاف المتاجر المنافسة." data-en="Same recycled template used by thousands of stores.">نفس الشكل المكرر عند آلاف المتاجر المنافسة.</span></li>
-                  <li style="color:var(--silver);"><span class="bench-mark mark-no">&times;</span><span data-ar="إضافات ثقيلة تبطّئ فتح الموقع وتضيع عملاء الإعلانات." data-en="Heavy scripts that slow down mobile browsing.">إضافات ثقيلة تبطّئ فتح الموقع وتضيع عملاء الإعلانات.</span></li>
-                  <li style="color:var(--silver);"><span class="bench-mark mark-no">&times;</span><span data-ar="أول ما توقف دفع الاشتراك الشهري موقعك بيتقفل." data-en="Stop paying monthly rent and your store disappears.">أول ما توقف دفع الاشتراك الشهري موقعك بيتقفل.</span></li>
-                </ul>
-              </div>
-              <div style="padding:14px 16px;border-radius:14px;background:rgba(5,5,7,0.75);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--gold-soft);text-align:center;" data-ar="وفّر آلاف الجنيهات سنوياً وامتلك موقعك بالكامل" data-en="Save $1,200+ in recurring fees and own your site">
-                وفّر آلاف الجنيهات سنوياً وامتلك موقعك بالكامل
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           8. INTERACTIVE PROJECT ESTIMATOR (#estimator — EXACT USER EDITS)
-           ===================================================================== -->
-      <section id="estimator" class="section">
-        <div class="container">
-          <div class="sec-head reveal">
-            <div>
-              <span class="eyebrow" data-ar="الشفافية والوضوح" data-en="TRANSPARENT PRICING">الشفافية والوضوح</span>
-              <h2 class="sec-title" data-ar="احسب تكلفة مشروعك" data-en="Project Scope & Investment">احسب تكلفة مشروعك</h2>
-            </div>
-
-            <div class="curr-toggle" role="tablist" aria-label="Currency Selector">
-              <button type="button" class="curr-btn active" data-curr="EGP" data-ar="ج.م (EGP)" data-en="EGP">ج.م (EGP)</button>
-              <button type="button" class="curr-btn" data-curr="USD" data-ar="دولار (USD)" data-en="USD">دولار (USD)</button>
-            </div>
-          </div>
-
-          <div class="est-box reveal">
-            <div>
-              <div style="font-size:14px;font-weight:800;color:var(--gold-bright);" data-ar="1. اختر نوع المشروع" data-en="01. Select Project Tier">
-                1. اختر نوع المشروع
-              </div>
-
-              <!-- ONLY 2 TIERS: 3,000 EGP & 6,000 EGP — BOTH 3 DAYS DELIVERY -->
-              <div id="tier-grid" class="tier-grid">
-                <button type="button" class="tier-btn active" data-tier="landing" data-egp="3000" data-usd="120">
-                  <div style="font-weight:800;font-size:16px;color:var(--ivory);" data-ar="صفحة هبوط تنفيذية" data-en="Executive Landing Page">صفحة هبوط تنفيذية</div>
-                  <div style="font-size:13px;color:var(--silver);margin-top:4px;" data-ar="صفحة فاخرة عالية التحويل لعرض خدماتك أو منتجك" data-en="High-converting luxury single flagship page">صفحة فاخرة عالية التحويل لعرض خدماتك أو منتجك</div>
-                  <div class="mono" style="font-size:14px;font-weight:700;color:var(--gold-bright);margin-top:10px;">3,000 EGP</div>
-                </button>
-
-                <button type="button" class="tier-btn" data-tier="ecom" data-egp="6000" data-usd="240">
-                  <div style="font-weight:800;font-size:16px;color:var(--ivory);" data-ar="متجر إلكتروني فاخر" data-en="Luxury E-Commerce Store">متجر إلكتروني فاخر</div>
-                  <div style="font-size:13px;color:var(--silver);margin-top:4px;" data-ar="كتالوج منتجات + مقاسات + سلة وطلب واتساب مباشر" data-en="Full catalog, sizes, bag & direct WhatsApp checkout">كتالوج منتجات + مقاسات + سلة وطلب واتساب مباشر</div>
-                  <div class="mono" style="font-size:14px;font-weight:700;color:var(--gold-bright);margin-top:10px;">6,000 EGP</div>
-                </button>
-              </div>
-
-              <div style="font-size:14px;font-weight:800;color:var(--gold-bright);" data-ar="2. إضافات اختيارية (حسب رغبتك)" data-en="02. Optional Enhancements">
-                2. إضافات اختيارية (حسب رغبتك)
-              </div>
-
-              <!-- ONLY 2 CLEAN OPTIONAL ADD-ONS (UNSELECTED BY DEFAULT) -->
-              <div id="addon-wrap" class="addon-wrap">
-                <button type="button" class="addon-chip" data-key="intro" data-egp="1000" data-usd="40" data-ar="إنترو سينمائية خاصة للبراند (+1,000 ج.م)" data-en="Custom Cinematic Brand Intro (+$40)">إنترو سينمائية خاصة للبراند (+1,000 ج.م)</button>
-                <button type="button" class="addon-chip" data-key="bilingual" data-egp="1000" data-usd="60" data-ar="دعم اللغتين العربية والإنجليزية(+1,000 ج.م)" data-en="Bilingual Arabic & English (+$60)">دعم اللغتين العربية والإنجليزية (+1,500 ج.م)</button>
-              </div>
-            </div>
-
-            <div class="quote-panel">
-              <div style="font-size:13px;font-weight:700;color:var(--silver);" data-ar="التكلفة التقديرية" data-en="ESTIMATED INVESTMENT">
-                التكلفة التقديرية
-              </div>
-              <div id="q-total" class="gold-grad" style="font-size:42px;font-weight:900;line-height:1.15;margin:10px 0;">
-                3,000 ج.م
-              </div>
-              <div id="q-summary" style="font-size:14px;font-weight:600;color:var(--silver);">
-                صفحة هبوط تنفيذية
-              </div>
-
-              <div class="quote-stats">
-                <div class="quote-stat">
-                  <div style="font-size:12px;font-weight:700;color:var(--silver);" data-ar="موعد التسليم المتوقع" data-en="EXPECTED DELIVERY">موعد التسليم المتوقع</div>
-                  <div id="q-days" style="font-size:22px;font-weight:900;color:var(--gold-bright);margin-top:4px;" data-ar="3 أيام" data-en="3 Days">3 أيام</div>
-                </div>
-                <div class="quote-stat">
-                  <div style="font-size:12px;font-weight:700;color:var(--silver);" data-ar="اشتراك شهري" data-en="MONTHLY FEES">اشتراك شهري</div>
-                  <div style="font-size:22px;font-weight:900;color:var(--emerald);margin-top:4px;" data-ar="صفر" data-en="ZERO">صفر</div>
-                </div>
-              </div>
-
-              <button id="q-lock-btn" type="button" class="btn-gold magnetic" data-cursor="SEND" style="width:100%;">
-                <span data-ar="أرسل تفاصيل المشروع على واتساب" data-en="Send Scope on WhatsApp">أرسل تفاصيل المشروع على واتساب</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           9. 4-STEP STUDIO PROCESS (#process)
-           ===================================================================== -->
-      <section id="process" class="section section-alt">
-        <div class="container">
-          <div class="sec-head reveal">
-            <div>
-              <span class="eyebrow" data-ar="سرعة التنفيذ" data-en="EXECUTION VELOCITY">سرعة التنفيذ</span>
-              <h2 class="sec-title" data-ar="خطوات العمل حتى الإطلاق" data-en="4-Step Studio Process">خطوات العمل حتى الإطلاق</h2>
-            </div>
-            <p class="sec-desc" data-ar="خطوات بسيطة وواضحة تنقل براندك من الفكرة لموقع حي شغال خلال 3 أيام." data-en="A streamlined 4-step workflow moving your brand from concept to live launch in 3 days.">
-              خطوات بسيطة وواضحة تنقل براندك من الفكرة لموقع حي شغال خلال 3 أيام.
-            </p>
-          </div>
-
-          <div class="process-grid reveal">
-            <article class="step-card tilt-card">
-              <div class="step-num gold-grad">01</div>
-              <h3 style="font-size:20px;font-weight:800;margin-bottom:8px;color:var(--ivory);" data-ar="فهم الفكرة" data-en="Discovery">فهم الفكرة</h3>
-              <p style="font-size:14.5px;color:var(--silver);" data-ar="نتفق على هوية براندك، ألوانك، منتجاتك أو خدماتك، والهدف الأساسي من الموقع." data-en="We align on your brand identity, palette, products, and core conversion goals.">
-                نتفق على هوية براندك، ألوانك، منتجاتك أو خدماتك، والهدف الأساسي من الموقع.
-              </p>
-            </article>
-
-            <article class="step-card tilt-card">
-              <div class="step-num gold-grad">02</div>
-              <h3 style="font-size:20px;font-weight:800;margin-bottom:8px;color:var(--ivory);" data-ar="التصميم والحركة" data-en="Design & Motion">التصميم والحركة</h3>
-              <p style="font-size:14.5px;color:var(--silver);" data-ar="نصمم واجهة فاخرة مع إنترو ملفتة وأنيميشن سلس يبرز تفاصيل شغلك." data-en="We craft a luxury interface with an eye-catching intro and silky 60FPS motion.">
-                نصمم واجهة فاخرة مع إنترو ملفتة وأنيميشن سلس يبرز تفاصيل شغلك.
-              </p>
-            </article>
-
-            <article class="step-card tilt-card">
-              <div class="step-num gold-grad">03</div>
-              <h3 style="font-size:20px;font-weight:800;margin-bottom:8px;color:var(--ivory);" data-ar="البرمجة الدقيقة" data-en="Precision Build">البرمجة الدقيقة</h3>
-              <p style="font-size:14.5px;color:var(--silver);" data-ar="نبرمج الموقع بكود خاص نظيف وسريع ومربوط برقم الواتساب والإنستجرام." data-en="Clean custom code wired directly to your WhatsApp, Instagram, and Google SEO.">
-                نبرمج الموقع بكود خاص نظيف وسريع ومربوط برقم الواتساب والإنستجرام.
-              </p>
-            </article>
-
-            <article class="step-card tilt-card">
-              <div class="step-num gold-grad">04</div>
-              <h3 style="font-size:20px;font-weight:800;margin-bottom:8px;color:var(--ivory);" data-ar="الإطلاق خلال 3 أيام" data-en="Launch in 3 Days">الإطلاق خلال 3 أيام</h3>
-              <p style="font-size:14.5px;color:var(--silver);" data-ar="اختبار السرعة والموبايل، ورفع الموقع لايف وتسليمك اللينك جاهز للعملاء فوراً." data-en="Mobile speed testing, live deployment, and full ownership handover in 3 days.">
-                اختبار السرعة والموبايل، ورفع الموقع لايف وتسليمك اللينك جاهز للعملاء فوراً.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- =======================================================================
-         10. LUXURY FOOTER
-         ======================================================================= -->
-    <footer class="footer">
+    <section class="hero">
       <div class="container">
-        <div class="footer-grid">
+        <div class="hero-inner">
           <div>
-            <div class="brand" style="margin-bottom:14px;">
-              <span class="brand-mark">M</span>
-              <span>
-                <span class="brand-name" data-ar="محمود لأفضل جودة" data-en="Mahmoud for best quality">محمود لأفضل جودة</span>
-                <span class="brand-sub">Mahmoud for design websites</span>
-              </span>
+            <div class="hero-badge">
+              <span class="live-dot"></span>
+              <span data-ar="استوديو تصميم مواقع إلكترونية فاخرة" data-en="LUXURY WEB DESIGN STUDIO">استوديو تصميم مواقع إلكترونية فاخرة</span>
             </div>
-            <p style="font-size:14.5px;color:var(--silver);max-width:350px;" data-ar="استوديو متخصص في تصميم وبرمجة المواقع والمتاجر الإلكترونية الفاخرة بكود خاص وتسليم خلال 3 أيام." data-en="Bespoke web design studio engineering custom luxury websites and WhatsApp storefronts delivered in 3 days.">
-              استوديو متخصص في تصميم وبرمجة المواقع والمتاجر الإلكترونية الفاخرة بكود خاص وتسليم خلال 3 أيام.
+
+            <h1 class="hero-title">
+              <span class="gold-grad" data-ar="نصمم مواقع فاخرة" data-en="WE ARCHITECT WEBSITES">نصمم مواقع فاخرة</span><br />
+              <span data-ar="تخطف العين وتضاعف مبيعاتك" data-en="THAT COMMAND VALUE.">تخطف العين وتضاعف مبيعاتك</span>
+            </h1>
+
+            <p class="hero-sub" data-ar="Mahmoud for design websites — نبرمج لك موقع أو متجر إلكتروني فاخر بكود خاص يفتح في أقل من نصف ثانية على الموبايل، مع إنترو سينمائية وطلب مباشر على واتساب بدون أي اشتراكات شهرية." data-en="Mahmoud for design websites — bespoke custom-coded luxury websites & stores engineered to open in under 0.5s on mobile, with cinematic intros and instant WhatsApp commerce at zero monthly fees.">
+              <strong>Mahmoud for design websites</strong> &mdash; نبرمج لك موقع أو متجر إلكتروني فاخر بكود خاص يفتح في أقل من نصف ثانية على الموبايل، مع إنترو سينمائية وطلب مباشر على واتساب بدون أي اشتراكات شهرية.
             </p>
-          </div>
 
-          <div>
-            <div style="font-size:14px;font-weight:800;color:var(--gold-bright);margin-bottom:14px;" data-ar="أعمالي السابقة" data-en="Live Portfolio">أعمالي السابقة</div>
-            <div style="display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:var(--silver);">
-              <a href="https://mahmoud-for-solutions.github.io/mahmoud/dodge-gym.html" target="_blank" rel="noopener noreferrer" style="color:var(--ivory);font-weight:700;">DODGE GYM &nearr;</a>
-              <a href="https://mahmoud-for-solutions.github.io/mahmoud/7-flash-eg.html" target="_blank" rel="noopener noreferrer" style="color:var(--ivory);font-weight:700;">7.FLASH.EG &nearr;</a>
-              <a href="#estimator" data-ar="احسب تكلفة مشروعك" data-en="Project Estimator">احسب تكلفة مشروعك</a>
+            <div class="hero-ctas">
+              <button id="hero-cta-btn" type="button" class="btn-gold magnetic" data-cursor="BUILD">
+                <span data-ar="ابدأ مشروعك الآن" data-en="Start Your Project">ابدأ مشروعك الآن</span>
+              </button>
+              <a href="#portfolio" class="btn-outline magnetic" data-cursor="WORK">
+                <span data-ar="شاهد أعمالي لايف" data-en="View Live Work">شاهد أعمالي لايف</span>
+              </a>
+            </div>
+
+            <div class="kpi-grid">
+              <div>
+                <div class="kpi-num">60 <span>FPS</span></div>
+                <div class="kpi-lbl" data-ar="سلاسة الحركة" data-en="Fluid Motion">سلاسة الحركة</div>
+              </div>
+              <div>
+                <div class="kpi-num"><span>&lt;</span>0.5s</div>
+                <div class="kpi-lbl" data-ar="سرعة فتح" data-en="Mobile Speed">سرعة فتح</div>
+              </div>
+              <div>
+                <div class="kpi-num">0 <span>$</span></div>
+                <div class="kpi-lbl" data-ar="اشتراك شهري" data-en="Monthly Fees">اشتراك شهري</div>
+              </div>
+              <div>
+                <div class="kpi-num"><span data-ar="3 أيام" data-en="3 Days">3 أيام</span></div>
+                <div class="kpi-lbl" data-ar="موعد التسليم" data-en="Fast Delivery">موعد التسليم</div>
+              </div>
             </div>
           </div>
 
-          <div>
-            <div style="font-size:14px;font-weight:800;color:var(--gold-bright);margin-bottom:14px;" data-ar="التواصل المباشر" data-en="Direct Contact">التواصل المباشر</div>
-            <div style="display:flex;flex-direction:column;gap:10px;font-size:14.5px;">
-              <a href="tel:01280805489" class="mono" style="color:var(--ivory);font-weight:700;">01280805489</a>
-              <a href="https://www.instagram.com/_7odaa1a_?avpt=ZzRrMTF4eG90YzRw&utm_source=qr" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);font-weight:700;">Instagram: @_7odaa1a_</a>
-              <button id="footer-replay-btn" type="button" class="btn-outline" data-cursor="PLAY" style="width:max-content;padding:9px 18px;font-size:12.5px;margin-top:6px;">
-                <span data-ar="إعادة المقدمة" data-en="Replay Intro">إعادة المقدمة</span>
+          <!-- Interactive 2-Tab Live Architectural Console -->
+          <div id="console-card" class="console-card" data-cursor="LIVE">
+            <div class="console-top">
+              <div class="win-dots">
+                <span style="background:#EF4444;"></span>
+                <span style="background:#D4AF37;"></span>
+                <span style="background:#10B981;"></span>
+              </div>
+              <span style="font-size:13px;font-weight:800;color:var(--gold-light);" data-ar="عرض معماري مباشر" data-en="LIVE ARCHITECTURAL PREVIEW">عرض معماري مباشر</span>
+            </div>
+
+            <div id="console-tabs" class="console-tabs" role="tablist">
+              <button type="button" class="console-tab active" data-mode="ecom" data-ar="متجر إلكتروني فاخر" data-en="Luxury E-Commerce">متجر إلكتروني فاخر</button>
+              <button type="button" class="console-tab" data-mode="landing" data-ar="صفحة هبوط تنفيذية" data-en="Executive Landing Page">صفحة هبوط تنفيذية</button>
+            </div>
+
+            <div class="console-viewport">
+              <div>
+                <div id="con-tag" style="font-size:12px;font-weight:800;color:var(--gold-light);">
+                  متجر متكامل بربط واتساب فوري
+                </div>
+                <h3 id="con-title" style="font-size:20px;font-weight:800;margin:4px 0 6px;color:var(--ivory);">
+                  واجهة متجر فاخر مصممة خصيصاً لبراندك
+                </h3>
+                <p id="con-desc" style="font-size:14px;color:var(--silver);line-height:1.7;">
+                  عرض منتجات فخم، اختيار المقاسات والألوان، وسلة مشتريات تبعتلك الطلب منسّق على واتساب فوراً بدون اشتراك شهري.
+                </p>
+              </div>
+
+              <div class="ui-wireframe" aria-hidden="true">
+                <div class="wf-block">
+                  <span id="wf-label" style="font-size:11px;font-weight:700;color:var(--gold-light);">معدل المبيعات</span>
+                  <div class="wf-bars">
+                    <div id="wfb-1" class="wf-bar" style="height:48%;"></div>
+                    <div id="wfb-2" class="wf-bar" style="height:68%;"></div>
+                    <div id="wfb-3" class="wf-bar" style="height:60%;"></div>
+                    <div id="wfb-4" class="wf-bar" style="height:86%;"></div>
+                    <div id="wfb-5" class="wf-bar" style="height:98%;"></div>
+                  </div>
+                </div>
+                <div class="wf-block">
+                  <span style="font-size:11px;font-weight:700;color:var(--silver);" data-ar="سرعة الموبايل" data-en="MOBILE SPEED">سرعة الموبايل</span>
+                  <div id="wf-stat" class="mono" style="font-size:22px;font-weight:700;color:var(--gold-light);">99/100</div>
+                  <span id="wf-pill" style="font-size:11px;font-weight:700;color:var(--emerald);">&bull; 60FPS</span>
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+                  <span id="m1-lbl" style="color:var(--ivory);">معدل تحويل الزوار لعملاء</span>
+                  <span id="m1-val" class="mono" style="color:var(--emerald);">+96%</span>
+                </div>
+                <div class="metric-track"><div id="m1-bar" class="metric-fill" style="width:96%;"></div></div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span style="font-size:12.5px;font-weight:700;color:var(--emerald);">&bull; <span data-ar="التسليم خلال 3 أيام" data-en="Delivered in 3 Days">التسليم خلال 3 أيام</span></span>
+              <button type="button" class="btn-outline brief-trigger" data-scope="تصميم مماثل للعرض المباشر" data-cursor="BUILD" style="padding:9px 18px;font-size:13px;">
+                <span data-ar="اطلب هذا التصميم" data-en="Request This Design">اطلب هذا التصميم</span>
               </button>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div style="padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--silver);">
-          <span>&copy; 2026 Mahmoud for best quality. All rights reserved.</span>
-          <span class="mono" style="color:var(--gold-soft);">Mahmoud for design websites</span>
+    <!-- Infinite Luxury Gold Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>&diams;</span> برمجة خاصة 100% <span>&diams;</span> بدون اشتراكات شهرية <span>&diams;</span> تسليم خلال 3 أيام <span>&diams;</span> متاجر واتساب مباشرة <span>&diams;</span> سرعة فائقة على الموبايل
+        </div>
+        <div class="marquee-group">
+          <span>&diams;</span> برمجة خاصة 100% <span>&diams;</span> بدون اشتراكات شهرية <span>&diams;</span> تسليم خلال 3 أيام <span>&diams;</span> متاجر واتساب مباشرة <span>&diams;</span> سرعة فائقة على الموبايل
         </div>
       </div>
-    </footer>
-  </div>
+    </div>
+
+    <!-- =======================================================================
+         5. FEATURED LIVE PORTFOLIO (#portfolio — DODGE GYM & 7.FLASH.EG)
+         ======================================================================= -->
+    <section id="portfolio" class="section section-alt cv-section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="eyebrow" data-ar="نماذج حقيقية لايف" data-en="SELECTED LIVE WORK">نماذج حقيقية لايف</span>
+            <h2 class="sec-title" data-ar="نبذة عن شغلي وأعمالي السابقة" data-en="Selected Live Work">نبذة عن شغلي وأعمالي السابقة</h2>
+          </div>
+          <p class="sec-desc" data-ar="مواقع حقيقية من تصميمي وبرمجتي من الصفر. اضغط على أي مشروع لتفتحه لايف وتشوف السرعة والأنيميشن على الطبيعة." data-en="Real live websites designed and custom-coded by Mahmoud. Open any project below to test the live speed and luxury experience.">
+            مواقع حقيقية من تصميمي وبرمجتي من الصفر. اضغط على أي مشروع لتفتحه لايف وتشوف السرعة والأنيميشن على الطبيعة.
+          </p>
+        </div>
+
+        <div class="portfolio-grid reveal">
+          <!-- Card 1: DODGE GYM -->
+          <article class="port-card gold-card" data-cursor="OPEN">
+            <div class="mini-browser mb-dodge">
+              <div class="mb-top">
+                <div class="win-dots">
+                  <span style="background:#FF1E2D;"></span>
+                  <span style="background:#F59E0B;"></span>
+                  <span style="background:#10B981;"></span>
+                </div>
+                <span class="mb-url">dodge-gym.html</span>
+              </div>
+              <div class="mb-stage">
+                <div class="mb-pills">
+                  <span class="mb-pill">LIVE FITNESS FLAGSHIP</span>
+                  <span class="mb-pill">VIP PASS GENERATOR</span>
+                </div>
+                <div class="display-font" style="font-family:var(--display);font-size:34px;font-weight:800;color:#FAF8F3;line-height:1;">
+                  DODGE <span style="color:#FF1E2D;">GYM</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:#B4BCCB;">
+                  <span>RPM TELEMETRY // 24/7 ARENA</span>
+                  <span style="color:#FF4D59;">98% POWER</span>
+                </div>
+                <div class="rpm-mini-bar"><span></span></div>
+              </div>
+            </div>
+
+            <div class="port-body">
+              <p class="port-desc" data-ar="موقع جيم رياضي فاخر باللونين الأسود والأحمر من تصميمي، يضم إنترو سينمائية، ساحات تدريب تفاعلية، حاسبة سعرات حرارية، جدول حصص حي، ومولّد كارت VIP رقمي مربوط بالواتساب." data-en="Carbon-black & crimson fitness flagship designed by Mahmoud, featuring a cinematic intro, interactive calorie lab, live class booking, and a WhatsApp VIP pass generator.">
+                موقع جيم رياضي فاخر باللونين الأسود والأحمر من تصميمي، يضم إنترو سينمائية، ساحات تدريب تفاعلية، حاسبة سعرات حرارية، جدول حصص حي، ومولّد كارت VIP رقمي مربوط بالواتساب.
+              </p>
+              <div class="chips">
+                <span class="chip" data-ar="حاسبة سعرات" data-en="Calorie Lab">حاسبة سعرات</span>
+                <span class="chip" data-ar="حجز حصص" data-en="Class Booking">حجز حصص</span>
+                <span class="chip" data-ar="كارت VIP رقمي" data-en="VIP Pass">كارت VIP رقمي</span>
+              </div>
+              <a href="https://mahmoud-for-solutions.github.io/mahmoud/dodge-gym.html" target="_blank" rel="noopener noreferrer" class="btn-gold" data-cursor="OPEN" style="width:100%;margin-top:4px;">
+                <span data-ar="تصفح الموقع لايف ↗" data-en="Open Live Site ↗">تصفح الموقع لايف &nearr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: 7.FLASH.EG -->
+          <article class="port-card gold-card" data-cursor="OPEN">
+            <div class="mini-browser mb-flash">
+              <div class="mb-top">
+                <div class="win-dots">
+                  <span style="background:#111214;"></span>
+                  <span style="background:#B88A44;"></span>
+                  <span style="background:#10B981;"></span>
+                </div>
+                <span class="mb-url">7-flash-eg.html</span>
+              </div>
+              <div class="mb-stage">
+                <div class="mb-pills">
+                  <span class="mb-pill">2027 DROP</span>
+                  <span class="mb-pill">BAG (2)</span>
+                </div>
+                <div style="font-family:var(--display);font-size:34px;font-weight:800;color:#111214;line-height:1;">
+                  7.FLASH<span style="color:#B88A44;">.EG</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <span style="padding:3px 9px;border-radius:6px;background:#111214;color:#FAF8F3;font-family:var(--mono);font-size:10px;font-weight:700;">S</span>
+                  <span style="padding:3px 9px;border-radius:6px;background:#B88A44;color:#FFFFFF;font-family:var(--mono);font-size:10px;font-weight:700;">M</span>
+                  <span style="padding:3px 9px;border-radius:6px;background:rgba(17,18,20,0.1);color:#111214;font-family:var(--mono);font-size:10px;font-weight:700;">L</span>
+                  <span style="padding:3px 9px;border-radius:6px;background:rgba(17,18,20,0.1);color:#111214;font-family:var(--mono);font-size:10px;font-weight:700;">XL</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="port-body">
+              <p class="port-desc" data-ar="متجر ملابس فاخر بالثيم الفاتح لكوليكشن 2027 من تصميمي، يضم اختيار المقاسات مباشرة على كل قطعة، أداة AI Fit Finder لتحديد المقاس، وسلة مشتريات فورية للطلب عبر واتساب." data-en="Warm-ivory light-luxury clothing store for 2027 Drop designed by Mahmoud, featuring direct size selectors, AI Fit Finder, and an instant WhatsApp shopping cart.">
+                متجر ملابس فاخر بالثيم الفاتح لكوليكشن 2027 من تصميمي، يضم اختيار المقاسات مباشرة على كل قطعة، أداة AI Fit Finder لتحديد المقاس، وسلة مشتريات فورية للطلب عبر واتساب.
+              </p>
+              <div class="chips">
+                <span class="chip" data-ar="متجر ملابس" data-en="Fashion Store">متجر ملابس</span>
+                <span class="chip" data-ar="مقاسات وسلة" data-en="Sizes & Bag">مقاسات وسلة</span>
+                <span class="chip" data-ar="طلب واتساب" data-en="WhatsApp Cart">طلب واتساب</span>
+              </div>
+              <a href="https://mahmoud-for-solutions.github.io/mahmoud/7-flash-eg.html" target="_blank" rel="noopener noreferrer" class="btn-gold" data-cursor="OPEN" style="width:100%;margin-top:4px;">
+                <span data-ar="تصفح الموقع لايف ↗" data-en="Open Live Site ↗">تصفح الموقع لايف &nearr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. CAPABILITIES BENTO GRID (#capabilities)
+         ======================================================================= -->
+    <section id="capabilities" class="section cv-section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="eyebrow" data-ar="قدرات الاستوديو" data-en="CAPABILITIES">قدرات الاستوديو</span>
+            <h2 class="sec-title" data-ar="جودة تليق ببراندك" data-en="Crafted For Luxury Brands">جودة تليق ببراندك</h2>
+          </div>
+          <p class="sec-desc" data-ar="اضغط على أي كارت لعرض تفاصيل المواصفات التقنية." data-en="Tap any card to inspect the engineering details.">
+            اضغط على أي كارت لعرض تفاصيل المواصفات التقنية.
+          </p>
+        </div>
+
+        <div id="bento-grid" class="bento reveal">
+          <article class="bento-card col-7" data-cursor="VIEW">
+            <div>
+              <div class="ico-box">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+              </div>
+              <h3 style="font-size:21px;font-weight:800;margin:14px 0 6px;" data-ar="متاجر فاخرة وسلة واتساب" data-en="Luxury E-Commerce & WhatsApp Bag">متاجر فاخرة وسلة واتساب</h3>
+              <p style="font-size:14.5px;color:var(--silver);" data-ar="كتالوج منتجات تفاعلي مع اختيار المقاسات والألوان، وسلة مشتريات تبعتلك الطلب منسّق بالكامل على واتسابك." data-en="Interactive product catalogs with size selectors and a slide-over bag sending formatted orders straight to WhatsApp.">
+                كتالوج منتجات تفاعلي مع اختيار المقاسات والألوان، وسلة مشتريات تبعتلك الطلب منسّق بالكامل على واتسابك.
+              </p>
+            </div>
+            <div class="bento-extra" data-ar="✓ بدون اشتراكات شهرية + أكواد خصم + شريط شحن مجاني." data-en="✓ Zero monthly fees + promo codes + free shipping progress bar.">
+              ✓ بدون اشتراكات شهرية + أكواد خصم + شريط شحن مجاني.
+            </div>
+            <div class="expand-cue">
+              <span data-ar="تفاصيل أكثر" data-en="Inspect Specs">تفاصيل أكثر</span>
+              <span class="expand-plus">+</span>
+            </div>
+          </article>
+
+          <article class="bento-card col-5" data-cursor="VIEW">
+            <div>
+              <div class="ico-box">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M3 17l6-6 4 4 8-8" /><path d="M17 7h4v4" />
+                </svg>
+              </div>
+              <h3 style="font-size:21px;font-weight:800;margin:14px 0 6px;" data-ar="صفحات هبوط تنفيذية" data-en="Executive Landing Pages">صفحات هبوط تنفيذية</h3>
+              <p style="font-size:14.5px;color:var(--silver);" data-ar="صفحات مصممة للإعلانات الممولة تبرز عرضك بأقوى شكل وتحوّل الزوار لعملاء فوراً." data-en="Focused high-converting pages engineered for paid ads and instant WhatsApp leads.">
+                صفحات مصممة للإعلانات الممولة تبرز عرضك بأقوى شكل وتحوّل الزوار لعملاء فوراً.
+              </p>
+            </div>
+            <div class="bento-extra" data-ar="✓ تسليم خلال 3 أيام + سرعة فتح فورية على باقة 4G." data-en="✓ 3-day delivery + instant 4G mobile loading.">
+              ✓ تسليم خلال 3 أيام + سرعة فتح فورية على باقة 4G.
+            </div>
+            <div class="expand-cue">
+              <span data-ar="تفاصيل أكثر" data-en="Inspect Specs">تفاصيل أكثر</span>
+              <span class="expand-plus">+</span>
+            </div>
+          </article>
+
+          <article class="bento-card col-5" data-cursor="VIEW">
+            <div>
+              <div class="ico-box">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+                </svg>
+              </div>
+              <h3 style="font-size:21px;font-weight:800;margin:14px 0 6px;" data-ar="حركة سينمائية وسرعة موبايل" data-en="Cinematic Motion & Mobile Speed">حركة سينمائية وسرعة موبايل</h3>
+              <p style="font-size:14.5px;color:var(--silver);" data-ar="إنترو فخمة وحركات 60FPS بدون مكتبات تقيلة عشان الموقع يفتح في لحظة على أي تليفون." data-en="Lightweight 60FPS animations and zero-freeze intros built for instant smartphone speed.">
+                إنترو فخمة وحركات 60FPS بدون مكتبات تقيلة عشان الموقع يفتح في لحظة على أي تليفون.
+              </p>
+            </div>
+            <div class="bento-extra" data-ar="✓ كود خفيف جداً + بدون تهنيج أو سخونة للبطارية." data-en="✓ Zero heavy libraries + silky smooth on all smartphones.">
+              ✓ كود خفيف جداً + بدون تهنيج أو سخونة للبطارية.
+            </div>
+            <div class="expand-cue">
+              <span data-ar="تفاصيل أكثر" data-en="Inspect Specs">تفاصيل أكثر</span>
+              <span class="expand-plus">+</span>
+            </div>
+          </article>
+
+          <article class="bento-card col-7" data-cursor="VIEW">
+            <div>
+              <div class="ico-box">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </div>
+              <h3 style="font-size:21px;font-weight:800;margin:14px 0 6px;" data-ar="تهيئة جوجل وملكية كاملة" data-en="Google SEO & Full Ownership">تهيئة جوجل وملكية كاملة</h3>
+              <p style="font-size:14.5px;color:var(--silver);" data-ar="إعدادات SEO وبيانات JSON-LD عشان موقعك يظهر في بحث جوجل، مع امتلاك كامل للكود بدفعة واحدة." data-en="Built-in Google SEO metadata and JSON-LD schema with 100% permanent code ownership.">
+                إعدادات SEO وبيانات JSON-LD عشان موقعك يظهر في بحث جوجل، مع امتلاك كامل للكود بدفعة واحدة.
+              </p>
+            </div>
+            <div class="bento-extra" data-ar="✓ دفع مرة واحدة + ملكية 100% بدون أي إيجار شهري." data-en="✓ One-time payment + 100% ownership with $0 monthly rent.">
+              ✓ دفع مرة واحدة + ملكية 100% بدون أي إيجار شهري.
+            </div>
+            <div class="expand-cue">
+              <span data-ar="تفاصيل أكثر" data-en="Inspect Specs">تفاصيل أكثر</span>
+              <span class="expand-plus">+</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. WHY CUSTOM CODE WINS (#why-custom)
+         ======================================================================= -->
+    <section id="why-custom" class="section section-alt cv-section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="eyebrow" data-ar="ميزة الامتلاك" data-en="OWNERSHIP ADVANTAGE">ميزة الامتلاك</span>
+            <h2 class="sec-title" data-ar="لماذا البرمجة الخاصة أفضل؟" data-en="Why Custom Code Wins">لماذا البرمجة الخاصة أفضل؟</h2>
+          </div>
+          <p class="sec-desc" data-ar="قارن بنفسك بين امتلاك موقعك بالكامل بدفعة واحدة وبين دفع اشتراك شهري بالدولار." data-en="Compare owning your custom website outright versus renting monthly templates.">
+            قارن بنفسك بين امتلاك موقعك بالكامل بدفعة واحدة وبين دفع اشتراك شهري بالدولار.
+          </p>
+        </div>
+
+        <div class="bench-grid reveal">
+          <article class="bench-card highlight gold-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <span style="font-size:13px;font-weight:800;color:var(--gold-light);" data-ar="البرمجة الخاصة — محمود" data-en="CUSTOM CODE — MAHMOUD">البرمجة الخاصة &mdash; محمود</span>
+                <span style="padding:4px 12px;border-radius:999px;background:rgba(212,175,55,0.2);border:1px solid var(--gold);font-size:12px;font-weight:800;color:var(--gold-light);" data-ar="ملكك 100%" data-en="100% YOURS">ملكك 100%</span>
+              </div>
+              <h3 style="font-size:23px;font-weight:800;margin-bottom:16px;" data-ar="ادفع مرة واحدة وامتلك موقعك للأبد" data-en="Pay Once. Own Forever.">ادفع مرة واحدة وامتلك موقعك للأبد</h3>
+              <ul class="bench-list">
+                <li><span class="bench-mark mark-ok">&#10003;</span><span data-ar="صفر اشتراكات شهرية بالدولار أو عمولات على المبيعات." data-en="$0 monthly USD rent or sales commissions.">صفر اشتراكات شهرية بالدولار أو عمولات على المبيعات.</span></li>
+                <li><span class="bench-mark mark-ok">&#10003;</span><span data-ar="تصميم وإنترو حصرية ترفع قيمة براندك قدام العملاء." data-en="Exclusive luxury design tailored to your brand.">تصميم وإنترو حصرية ترفع قيمة براندك قدام العملاء.</span></li>
+                <li><span class="bench-mark mark-ok">&#10003;</span><span data-ar="سرعة فتح أقل من 0.5 ثانية على الموبايل." data-en="Sub-0.5s mobile load speed at 60FPS.">سرعة فتح أقل من 0.5 ثانية على الموبايل.</span></li>
+                <li><span class="bench-mark mark-ok">&#10003;</span><span data-ar="تسليم سريع خلال 3 أيام فقط." data-en="Fast 3-day launch ready for ads.">تسليم سريع خلال 3 أيام فقط.</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-gold brief-trigger" data-scope="موقع برمجة خاصة ملكية كاملة" data-cursor="BUILD" style="width:100%;">
+              <span data-ar="ابدأ موقعك الخاص الآن" data-en="Start Your Custom Build">ابدأ موقعك الخاص الآن</span>
+            </button>
+          </article>
+
+          <article class="bench-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <span style="font-size:13px;font-weight:700;color:var(--silver);" data-ar="القوالب الجاهزة بالاشتراك" data-en="MONTHLY TEMPLATE BUILDERS">القوالب الجاهزة بالاشتراك</span>
+                <span style="padding:4px 12px;border-radius:999px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.4);font-size:12px;font-weight:700;color:#FCA5A5;" data-ar="إيجار شهري" data-en="RENTED">إيجار شهري</span>
+              </div>
+              <h3 style="font-size:23px;font-weight:800;margin-bottom:16px;color:var(--silver);" data-ar="مصاريف مستمرة وتصميم مكرر" data-en="Recurring Fees & Generic Layouts">مصاريف مستمرة وتصميم مكرر</h3>
+              <ul class="bench-list">
+                <li style="color:var(--silver);"><span class="bench-mark mark-no">&times;</span><span data-ar="اشتراك شهري مستمر بالدولار غير الإضافات المدفوعة." data-en="Endless monthly USD subscriptions plus paid apps.">اشتراك شهري مستمر بالدولار غير الإضافات المدفوعة.</span></li>
+                <li style="color:var(--silver);"><span class="bench-mark mark-no">&times;</span><span data-ar="نفس الشكل المكرر عند آلاف البراندات المنافسة." data-en="Same recycled template used by thousands of stores.">نفس الشكل المكرر عند آلاف البراندات المنافسة.</span></li>
+                <li style="color:var(--silver);"><span class="bench-mark mark-no">&times;</span><span data-ar="إضافات ثقيلة تبطّئ فتح الموقع على الموبايل." data-en="Heavy scripts that slow down mobile browsing.">إضافات ثقيلة تبطّئ فتح الموقع على الموبايل.</span></li>
+                <li style="color:var(--silver);"><span class="bench-mark mark-no">&times;</span><span data-ar="أول ما توقف دفع الإيجار الشهري الموقع بيتقفل." data-en="Stop paying monthly rent and your store disappears.">أول ما توقف دفع الإيجار الشهري الموقع بيتقفل.</span></li>
+              </ul>
+            </div>
+            <div style="padding:13px 16px;border-radius:14px;background:var(--obsidian);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--gold-light);text-align:center;" data-ar="وفّر آلاف الجنيهات سنوياً وامتلك موقعك بالكامل" data-en="Save $1,200+ in recurring fees and own your site">
+              وفّر آلاف الجنيهات سنوياً وامتلك موقعك بالكامل
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         8. INTERACTIVE ESTIMATOR (#estimator — 3,000 / 6,000 / +1,000 EGP)
+         ======================================================================= -->
+    <section id="estimator" class="section cv-section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="eyebrow" data-ar="أسعار واضحة وشفافة" data-en="TRANSPARENT PRICING">أسعار واضحة وشفافة</span>
+            <h2 class="sec-title" data-ar="احسب تكلفة مشروعك" data-en="Scope & Investment">احسب تكلفة مشروعك</h2>
+          </div>
+
+          <div class="curr-toggle" role="tablist" aria-label="Currency Selector">
+            <button type="button" class="curr-btn active" data-curr="EGP" data-ar="ج.م (EGP)" data-en="EGP">ج.م (EGP)</button>
+            <button type="button" class="curr-btn" data-curr="USD" data-ar="دولار ($)" data-en="USD ($)">دولار ($)</button>
+          </div>
+        </div>
+
+        <div class="est-box reveal">
+          <div>
+            <div style="font-size:14px;font-weight:800;color:var(--gold-light);" data-ar="1. اختر نوع المشروع" data-en="01. Select Project Tier">
+              1. اختر نوع المشروع
+            </div>
+
+            <!-- ONLY 2 TIERS: 3,000 EGP & 6,000 EGP — BOTH 3 DAYS -->
+            <div id="tier-grid" class="tier-grid">
+              <button type="button" class="tier-btn active" data-tier="landing" data-egp="3000" data-usd="120">
+                <div style="font-weight:800;font-size:16px;color:var(--ivory);" data-ar="صفحة هبوط تنفيذية" data-en="Executive Landing Page">صفحة هبوط تنفيذية</div>
+                <div style="font-size:13px;color:var(--silver);margin-top:4px;" data-ar="صفحة فاخرة عالية التحويل لعرض خدماتك أو منتجك" data-en="High-converting luxury flagship page">صفحة فاخرة عالية التحويل لعرض خدماتك أو منتجك</div>
+                <div class="mono" style="font-size:14px;font-weight:700;color:var(--gold-light);margin-top:10px;">3,000 EGP</div>
+              </button>
+
+              <button type="button" class="tier-btn" data-tier="ecom" data-egp="6000" data-usd="240">
+                <div style="font-weight:800;font-size:16px;color:var(--ivory);" data-ar="متجر إلكتروني فاخر" data-en="Luxury E-Commerce Store">متجر إلكتروني فاخر</div>
+                <div style="font-size:13px;color:var(--silver);margin-top:4px;" data-ar="كتالوج منتجات + مقاسات + سلة وطلب واتساب مباشر" data-en="Catalog, sizes, bag & direct WhatsApp checkout">كتالوج منتجات + مقاسات + سلة وطلب واتساب مباشر</div>
+                <div class="mono" style="font-size:14px;font-weight:700;color:var(--gold-light);margin-top:10px;">6,000 EGP</div>
+              </button>
+            </div>
+
+            <div style="font-size:14px;font-weight:800;color:var(--gold-light);" data-ar="2. إضافات اختيارية (حسب رغبتك)" data-en="02. Optional Add-ons">
+              2. إضافات اختيارية (حسب رغبتك)
+            </div>
+
+            <!-- NONE PRE-SELECTED BY DEFAULT; BILINGUAL = 1,000 EGP -->
+            <div id="addon-wrap" class="addon-wrap">
+              <button type="button" class="addon-chip" data-key="bilingual" data-egp="1000" data-usd="40" data-ar="دعم اللغتين عربي + إنجليزي (+1,000 ج.م)" data-en="Bilingual AR + EN (+$40)">دعم اللغتين عربي + إنجليزي (+1,000 ج.م)</button>
+              <button type="button" class="addon-chip" data-key="intro" data-egp="1000" data-usd="40" data-ar="مقدمة سينمائية فاخرة (+1,000 ج.م)" data-en="Awwwards Cinematic Intro (+$40)">مقدمة سينمائية فاخرة (+1,000 ج.م)</button>
+              <button type="button" class="addon-chip" data-key="express" data-egp="1500" data-usd="60" data-ar="تسليم سريع 48 ساعة (+1,500 ج.م)" data-en="Express 48h Delivery (+$60)">تسليم سريع 48 ساعة (+1,500 ج.م)</button>
+            </div>
+          </div>
+
+          <div class="quote-panel">
+            <div style="font-size:13px;font-weight:700;color:var(--silver);" data-ar="التكلفة التقديرية" data-en="ESTIMATED INVESTMENT">
+              التكلفة التقديرية
+            </div>
+            <div id="q-total" class="gold-grad" style="font-size:40px;font-weight:800;line-height:1.15;margin:10px 0;">
+              3,000 ج.م
+            </div>
+            <div id="q-summary" style="font-size:14px;font-weight:700;color:var(--silver);">
+              صفحة هبوط تنفيذية
+            </div>
+
+            <div class="quote-stats">
+              <div class="quote-stat">
+                <div style="font-size:12px;font-weight:700;color:var(--silver);" data-ar="موعد التسليم المتوقع" data-en="EXPECTED DELIVERY">موعد التسليم المتوقع</div>
+                <div id="q-days" style="font-size:21px;font-weight:800;color:var(--gold-light);margin-top:4px;">3 أيام</div>
+              </div>
+              <div class="quote-stat">
+                <div style="font-size:12px;font-weight:700;color:var(--silver);" data-ar="اشتراك شهري" data-en="MONTHLY FEES">اشتراك شهري</div>
+                <div style="font-size:21px;font-weight:800;color:var(--emerald);margin-top:4px;" data-ar="صفر" data-en="ZERO">صفر</div>
+              </div>
+            </div>
+
+            <button id="q-lock-btn" type="button" class="btn-gold magnetic" data-cursor="SEND" style="width:100%;">
+              <span data-ar="أرسل التفاصيل على واتساب" data-en="Send Scope on WhatsApp">أرسل التفاصيل على واتساب</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         9. 4-STEP STUDIO PROCESS (#process)
+         ======================================================================= -->
+    <section id="process" class="section section-alt cv-section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="eyebrow" data-ar="سرعة ودقة" data-en="STUDIO PROCESS">سرعة ودقة</span>
+            <h2 class="sec-title" data-ar="خطوات العمل حتى الإطلاق" data-en="From Idea To Live In 3 Days">خطوات العمل حتى الإطلاق</h2>
+          </div>
+        </div>
+
+        <div class="process-grid reveal">
+          <article class="step-card">
+            <div class="step-num gold-grad">01</div>
+            <h3 style="font-size:19px;font-weight:800;margin-bottom:6px;" data-ar="فهم الفكرة" data-en="Discovery">فهم الفكرة</h3>
+            <p style="font-size:14px;color:var(--silver);" data-ar="نتفق على هوية براندك، منتجاتك أو خدماتك، والهدف الأساسي من الموقع." data-en="We align on your brand palette, offer, and conversion goals.">
+              نتفق على هوية براندك، منتجاتك أو خدماتك، والهدف الأساسي من الموقع.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num gold-grad">02</div>
+            <h3 style="font-size:19px;font-weight:800;margin-bottom:6px;" data-ar="التصميم والحركة" data-en="Design & Motion">التصميم والحركة</h3>
+            <p style="font-size:14px;color:var(--silver);" data-ar="نصمم واجهة فاخرة مع إنترو ملفتة وحركة سلسة 60FPS." data-en="We craft a luxury interface with a smooth 60FPS cinematic intro.">
+              نصمم واجهة فاخرة مع إنترو ملفتة وحركة سلسة 60FPS.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num gold-grad">03</div>
+            <h3 style="font-size:19px;font-weight:800;margin-bottom:6px;" data-ar="البرمجة الدقيقة" data-en="Precision Code">البرمجة الدقيقة</h3>
+            <p style="font-size:14px;color:var(--silver);" data-ar="كود خاص خفيف وسريع مربوط برقم الواتساب والإنستجرام." data-en="Clean custom code wired to your WhatsApp, Instagram & Google SEO.">
+              كود خاص خفيف وسريع مربوط برقم الواتساب والإنستجرام.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num gold-grad">04</div>
+            <h3 style="font-size:19px;font-weight:800;margin-bottom:6px;" data-ar="التسليم خلال 3 أيام" data-en="Launch in 3 Days">التسليم خلال 3 أيام</h3>
+            <p style="font-size:14px;color:var(--silver);" data-ar="اختبار السرعة على الموبايل ورفع الموقع لايف جاهز لعملائك فوراً." data-en="Mobile speed audit, live deployment, and complete ownership handover.">
+              اختبار السرعة على الموبايل ورفع الموقع لايف جاهز لعملائك فوراً.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- =========================================================================
-       11. PROJECT BRIEF MODAL (PRE-FILLED WHATSAPP DISPATCH)
+       10. EXECUTIVE FOOTER
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:12px;">
+            <span class="brand-mark">M</span>
+            <span>
+              <span class="brand-name" data-ar="محمود لأفضل جودة" data-en="Mahmoud for best quality">محمود لأفضل جودة</span>
+              <span class="brand-sub">Mahmoud for design websites</span>
+            </span>
+          </div>
+          <p style="font-size:14px;color:var(--silver);max-width:340px;" data-ar="استوديو تصميم وبرمجة مواقع ومتاجر إلكترونية فاخرة بكود خاص وتسليم خلال 3 أيام." data-en="Luxury web design studio engineering bespoke websites & WhatsApp stores delivered in 3 days.">
+            استوديو تصميم وبرمجة مواقع ومتاجر إلكترونية فاخرة بكود خاص وتسليم خلال 3 أيام.
+          </p>
+        </div>
+
+        <div>
+          <div style="font-size:14px;font-weight:800;color:var(--gold-light);margin-bottom:12px;" data-ar="أعمالي السابقة" data-en="Live Portfolio">أعمالي السابقة</div>
+          <div style="display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--silver);">
+            <a href="https://mahmoud-for-solutions.github.io/mahmoud/dodge-gym.html" target="_blank" rel="noopener noreferrer" style="color:var(--ivory);font-weight:700;">DODGE GYM &nearr;</a>
+            <a href="https://mahmoud-for-solutions.github.io/mahmoud/7-flash-eg.html" target="_blank" rel="noopener noreferrer" style="color:var(--ivory);font-weight:700;">7.FLASH.EG &nearr;</a>
+            <a href="#estimator" data-ar="احسب تكلفة مشروعك" data-en="Project Estimator">احسب تكلفة مشروعك</a>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:14px;font-weight:800;color:var(--gold-light);margin-bottom:12px;" data-ar="التواصل المباشر" data-en="Direct Contact">التواصل المباشر</div>
+          <div style="display:flex;flex-direction:column;gap:9px;font-size:14px;">
+            <a href="tel:01280805489" class="mono" style="color:var(--ivory);font-weight:700;">01280805489</a>
+            <a href="https://www.instagram.com/_7odaa1a_?avpt=ZzRrMTF4eG90YzRw&utm_source=qr" target="_blank" rel="noopener noreferrer" style="color:var(--gold-light);font-weight:700;">Instagram: @_7odaa1a_</a>
+            <button id="footer-replay-btn" type="button" class="btn-outline" data-cursor="PLAY" style="width:max-content;padding:8px 16px;font-size:12.5px;margin-top:4px;">
+              <span data-ar="إعادة المقدمة" data-en="Replay Intro">إعادة المقدمة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--silver);">
+        <span>&copy; 2026 Mahmoud for best quality. All rights reserved.</span>
+        <span class="mono" style="color:var(--gold-light);">Mahmoud for design websites</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       11. PROJECT BRIEF WHATSAPP MODAL + TOAST
        ========================================================================= -->
   <div id="backdrop" class="backdrop"></div>
 
@@ -2621,13 +2440,13 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <div>
           <span class="eyebrow" data-ar="ملخص سريع للمشروع" data-en="DIRECT STUDIO BRIEF">ملخص سريع للمشروع</span>
-          <h3 style="font-size:26px;font-weight:900;margin-top:4px;color:var(--ivory);" data-ar="ابدأ مشروعك الآن" data-en="Start Your Project">ابدأ مشروعك الآن</h3>
+          <h3 style="font-size:24px;font-weight:800;margin-top:4px;" data-ar="ابدأ مشروعك الآن" data-en="Start Your Project">ابدأ مشروعك الآن</h3>
         </div>
-        <button id="close-modal-btn" type="button" class="btn-outline" style="width:40px;height:40px;padding:0;border-radius:50%;font-size:20px;" aria-label="Close">&times;</button>
+        <button id="close-modal-btn" type="button" class="btn-outline" style="width:38px;height:38px;padding:0;border-radius:50%;font-size:20px;" aria-label="Close">&times;</button>
       </div>
 
-      <div style="padding:12px 16px;border-radius:14px;background:rgba(212,175,55,0.14);border:1px solid var(--line-gold);font-size:14px;font-weight:700;">
-        <span data-ar="المشروع المختار:" data-en="Selected Scope:">المشروع المختار:</span> <span id="m-scope" style="color:var(--gold-bright);">صفحة هبوط تنفيذية</span>
+      <div style="padding:11px 14px;border-radius:12px;background:rgba(212,175,55,0.14);border:1px solid var(--line-gold);font-size:13.5px;font-weight:700;">
+        <span data-ar="الباقة المختارة:" data-en="Selected Scope:">الباقة المختارة:</span> <span id="m-scope" style="color:var(--gold-light);">صفحة هبوط تنفيذية</span>
       </div>
 
       <div class="form-grid">
@@ -2636,23 +2455,22 @@
         <textarea id="c-notes" class="ctrl full" rows="2" placeholder="تفاصيل إضافية (مجال شغلك أو أي ملاحظات)..."></textarea>
       </div>
 
-      <div style="font-size:12.5px;font-weight:700;color:var(--silver);margin-bottom:6px;" data-ar="معاينة رسالة الواتساب" data-en="WhatsApp Message Preview">
+      <div style="font-size:12px;font-weight:700;color:var(--silver);margin-bottom:6px;" data-ar="معاينة رسالة الواتساب" data-en="WhatsApp Message Preview">
         معاينة رسالة الواتساب
       </div>
-      <pre id="wa-preview" style="background:var(--obsidian);border:1px solid var(--line);border-radius:14px;padding:12px;font-family:var(--ar);font-size:13px;white-space:pre-wrap;color:var(--ivory);margin-bottom:16px;"></pre>
+      <pre id="wa-preview" style="background:var(--obsidian);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:var(--ar);font-size:13px;white-space:pre-wrap;color:var(--ivory);margin-bottom:16px;"></pre>
 
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <a id="wa-go-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold" data-cursor="SEND" style="flex:1;">
           <span data-ar="إرسال على واتساب ↗" data-en="Send on WhatsApp ↗">إرسال على واتساب &nearr;</span>
         </a>
-        <button id="copy-brief-btn" type="button" class="btn-outline" data-cursor="COPY" style="padding:14px 18px;">
-          <span data-ar="نسخ" data-en="Copy">نسخ</span>
+        <button id="copy-brief-btn" type="button" class="btn-outline" data-cursor="COPY" style="padding:13px 18px;">
+          <span data-ar="نسخ الملخص" data-en="Copy">نسخ الملخص</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Back to Top & Toast -->
   <button id="top-btn" type="button" aria-label="Back to Top" data-cursor="TOP">
     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M18 15l-6-6-6 6" />
@@ -2665,7 +2483,7 @@
   </div>
 
   <!-- =========================================================================
-       PURE VANILLA ES6 ENGINE (ZERO EXTERNAL JS LIBRARIES, 60FPS SMOOTH)
+       ULTRA-LIGHT VANILLA ES6 ENGINE (ZERO LIBRARIES, LOCKED 60FPS MOBILE)
        ========================================================================= -->
   <script>
     (function () {
@@ -2674,15 +2492,15 @@
       const OFFICIAL_PHONE = '01280805489';
       const WHATSAPP_NUMBER = '201280805489';
       let currentLang = 'ar';
+      const isDesktop = window.matchMedia && window.matchMedia('(hover: hover) and (min-width: 769px)').matches;
 
       /* -----------------------------------------------------------------------
-         1. AWWWARDS 5-COLUMN CINEMATIC INTRO (ZERO-FREEZE: 3.0s JS / 4.2s CSS)
+         1. ULTRA-SNAPPY 5-COLUMN INTRO (1.1s MOBILE / 1.55s DESKTOP)
          ----------------------------------------------------------------------- */
       const preloader = document.getElementById('preloader');
       const introNum = document.getElementById('intro-num');
       const introBeam = document.getElementById('intro-beam');
       const introStatus = document.getElementById('intro-status');
-      const introTagline = document.getElementById('intro-tagline');
       const skipIntroBtn = document.getElementById('skip-intro-btn');
       const navReplayBtn = document.getElementById('nav-replay-btn');
       const footReplayBtn = document.getElementById('footer-replay-btn');
@@ -2692,44 +2510,39 @@
       let dustRaf = 0;
       let introRunning = false;
 
-      const dustCanvas = document.getElementById('intro-dust');
-      let dustCtx = null;
-      let dustPts = [];
-
-      function startIntroDust() {
-        if (!dustCanvas || !dustCanvas.getContext) return;
-        dustCtx = dustCanvas.getContext('2d');
-        const w = dustCanvas.width = window.innerWidth;
-        const h = dustCanvas.height = window.innerHeight;
-        const count = w < 720 ? 26 : 50;
-        dustPts = [];
-        for (let i = 0; i < count; i++) {
-          dustPts.push({
+      function startDesktopDust() {
+        if (!isDesktop) return;
+        const canvas = document.getElementById('intro-dust');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width = window.innerWidth;
+        const h = canvas.height = window.innerHeight;
+        const pts = [];
+        for (let i = 0; i < 36; i++) {
+          pts.push({
             x: Math.random() * w,
             y: Math.random() * h,
-            vy: 0.2 + Math.random() * 0.42,
-            vx: (Math.random() - 0.5) * 0.24,
-            r: 0.9 + Math.random() * 1.6,
-            a: 0.25 + Math.random() * 0.6
+            vy: 0.25 + Math.random() * 0.4,
+            r: 1 + Math.random() * 1.4,
+            a: 0.25 + Math.random() * 0.55
           });
         }
-        function renderDust() {
+        function draw() {
           if (!introRunning) return;
-          dustCtx.clearRect(0, 0, w, h);
-          for (let i = 0; i < dustPts.length; i++) {
-            const p = dustPts[i];
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
             p.y -= p.vy;
-            p.x += p.vx;
-            if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
-            dustCtx.beginPath();
-            dustCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            dustCtx.fillStyle = 'rgba(243, 217, 153, ' + p.a + ')';
-            dustCtx.fill();
+            if (p.y < -6) { p.y = h + 6; p.x = Math.random() * w; }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(244, 218, 155, ' + p.a + ')';
+            ctx.fill();
           }
-          dustRaf = requestAnimationFrame(renderDust);
+          dustRaf = requestAnimationFrame(draw);
         }
         cancelAnimationFrame(dustRaf);
-        dustRaf = requestAnimationFrame(renderDust);
+        dustRaf = requestAnimationFrame(draw);
       }
 
       function clearIntro() {
@@ -2740,29 +2553,16 @@
         introRunning = false;
       }
 
-      function morphTagline(text) {
-        if (!introTagline || introTagline.textContent === text) return;
-        introTagline.classList.add('is-morphing');
-        introTimers.push(setTimeout(function () {
-          introTagline.textContent = text;
-          introTagline.classList.remove('is-morphing');
-        }, 170));
-      }
-
       function exitIntro(instant) {
         clearIntro();
-        if (!preloader) {
-          document.body.classList.remove('intro-active');
-          return;
-        }
+        if (!preloader) return;
         preloader.classList.add('is-fading-content');
         introTimers.push(setTimeout(function () {
           preloader.classList.add('is-curtains-up');
-          document.body.classList.remove('intro-active');
-        }, instant ? 40 : 200));
+        }, instant ? 20 : 120));
         introTimers.push(setTimeout(function () {
           preloader.classList.add('is-hidden');
-        }, instant ? 960 : 1180));
+        }, instant ? 720 : 880));
       }
 
       function runIntro(isReplay) {
@@ -2770,13 +2570,11 @@
           clearIntro();
           if (!preloader) return;
           introRunning = true;
-          document.body.classList.add('intro-active');
           preloader.classList.remove('is-hidden', 'is-fading-content', 'is-curtains-up', 'is-replaying');
-
           if (isReplay) {
             void preloader.offsetWidth;
             preloader.classList.add('is-replaying');
-            preloader.querySelectorAll('.crest-stroke, .intro-line-1, .intro-line-2, .corner').forEach(function (el) {
+            preloader.querySelectorAll('.crest-stroke, .intro-line-1, .intro-line-2').forEach(function (el) {
               el.style.animation = 'none';
               void el.offsetWidth;
               el.style.animation = '';
@@ -2786,48 +2584,32 @@
           if (introNum) introNum.textContent = '00';
           if (introBeam) introBeam.style.transform = 'scaleX(0)';
           if (introStatus) introStatus.textContent = currentLang === 'ar' ? 'جاري تجهيز التجربة' : 'CRAFTING EXPERIENCE';
-          if (introTagline) {
-            introTagline.classList.remove('is-morphing');
-            introTagline.textContent = currentLang === 'ar' ? 'هندسة مواقع فاخرة حسب الطلب' : 'BESPOKE ARCHITECTURE';
-          }
 
-          startIntroDust();
+          startDesktopDust();
 
           const t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
-          const duration = 2000;
-          let stage = 0;
+          const duration = isDesktop ? 1550 : 1100;
 
           function tick(now) {
             const cur = (typeof now === 'number') ? now : Date.now();
             const raw = Math.min((cur - t0) / duration, 1);
             const eased = 1 - Math.pow(1 - raw, 3);
             const pct = Math.round(eased * 100);
-
             if (introNum) introNum.textContent = (pct < 10 ? '0' : '') + pct;
             if (introBeam) introBeam.style.transform = 'scaleX(' + eased + ')';
-
-            if (pct >= 36 && stage < 1) {
-              stage = 1;
-              if (introStatus) introStatus.textContent = currentLang === 'ar' ? 'ضبط الحركة السلسة 60FPS' : 'CALIBRATING 60FPS MOTION';
-              morphTagline(currentLang === 'ar' ? 'سرعة فورية وحركة سينمائية' : '60FPS PRECISION MOTION');
-            } else if (pct >= 74 && stage < 2) {
-              stage = 2;
-              if (introStatus) introStatus.textContent = currentLang === 'ar' ? 'جاهز للانطلاق' : 'STUDIO READY';
-              morphTagline(currentLang === 'ar' ? 'مصممة لزيادة مبيعاتك' : 'ENGINEERED TO CONVERT');
+            if (pct >= 75 && introStatus) {
+              introStatus.textContent = currentLang === 'ar' ? 'جاهز للانطلاق' : 'STUDIO READY';
             }
-
             if (raw < 1) {
               introRaf = requestAnimationFrame(tick);
             } else {
               introRaf = 0;
-              introTimers.push(setTimeout(function () { exitIntro(false); }, 160));
+              exitIntro(false);
             }
           }
-
           introRaf = requestAnimationFrame(tick);
-          introTimers.push(setTimeout(function () { exitIntro(true); }, 3000));
+          introTimers.push(setTimeout(function () { exitIntro(true); }, 2100));
         } catch (err) {
-          document.body.classList.remove('intro-active');
           if (preloader) preloader.classList.add('is-hidden');
         }
       }
@@ -2843,7 +2625,7 @@
       runIntro(false);
 
       /* -----------------------------------------------------------------------
-         2. SHARED FX: SAFE CLIPBOARD, TOAST, GOLD BURST, RIPPLES & CURSOR
+         2. SAFE CLIPBOARD, TOAST, GOLD PARTICLES, RIPPLES & DESKTOP CURSOR
          ----------------------------------------------------------------------- */
       let toastTimer = 0;
       function showToast(msg) {
@@ -2853,7 +2635,7 @@
         txt.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2500);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
       }
 
       function copyTextSafe(text) {
@@ -2877,11 +2659,11 @@
       function spawnGoldBurst(x, y, count) {
         try {
           if (typeof Element.prototype.animate !== 'function') return;
-          const colors = ['#F3D999', '#D4AF37', '#FAF8F3', '#96731E'];
+          const colors = ['#F4DA9B', '#D4AF37', '#FAF8F3'];
           for (let i = 0; i < count; i++) {
             const dot = document.createElement('div');
             dot.className = 'fx-dot';
-            const s = 4 + Math.random() * 5;
+            const s = 4 + Math.random() * 4;
             dot.style.width = s + 'px';
             dot.style.height = s + 'px';
             dot.style.left = x + 'px';
@@ -2890,18 +2672,18 @@
             document.body.appendChild(dot);
 
             const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-            const dist = 28 + Math.random() * 52;
+            const dist = 24 + Math.random() * 42;
             const anim = dot.animate([
               { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 },
               { transform: 'translate3d(' + (Math.cos(angle) * dist) + 'px,' + (Math.sin(angle) * dist) + 'px,0) scale(0)', opacity: 0 }
-            ], { duration: 540, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+            ], { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
             anim.onfinish = function () { dot.remove(); };
           }
         } catch (err) { /* ignore */ }
       }
 
       document.addEventListener('click', function (e) {
-        const target = e.target.closest('.btn-gold, .btn-outline, .btn-replay, .btn-lang, .dock-action, #dock-toggle-btn, .console-tab, .tier-btn, .addon-chip, #skip-intro-btn');
+        const target = e.target.closest('.btn-gold, .btn-outline, .btn-replay, .btn-lang, .dock-action, #dock-toggle-btn, .console-tab, .tier-btn, .addon-chip');
         if (!target) return;
         const r = target.getBoundingClientRect();
         const wave = document.createElement('span');
@@ -2912,18 +2694,24 @@
         wave.style.left = (e.clientX - r.left - d / 2) + 'px';
         wave.style.top = (e.clientY - r.top - d / 2) + 'px';
         target.appendChild(wave);
-        setTimeout(function () { wave.remove(); }, 550);
+        setTimeout(function () { wave.remove(); }, 520);
       });
 
       const navbar = document.getElementById('navbar');
       const topBtn = document.getElementById('top-btn');
+      let scrollTicking = false;
       window.addEventListener('scroll', function () {
-        const y = window.scrollY;
-        const beam = document.getElementById('scroll-beam');
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        if (beam) beam.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
-        if (navbar) navbar.classList.toggle('scrolled', y > 24);
-        if (topBtn) topBtn.classList.toggle('show', y > 400);
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+          const y = window.scrollY;
+          const beam = document.getElementById('scroll-beam');
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          if (beam) beam.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+          if (navbar) navbar.classList.toggle('scrolled', y > 24);
+          if (topBtn) topBtn.classList.toggle('show', y > 380);
+          scrollTicking = false;
+        });
       }, { passive: true });
 
       if (topBtn) {
@@ -2932,7 +2720,6 @@
         });
       }
 
-      const isDesktop = window.matchMedia && window.matchMedia('(hover: hover)').matches;
       if (isDesktop) {
         const ring = document.getElementById('cursor-ring');
         if (ring) {
@@ -2956,46 +2743,18 @@
         document.querySelectorAll('.magnetic').forEach(function (btn) {
           btn.addEventListener('mousemove', function (e) {
             const r = btn.getBoundingClientRect();
-            const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
-            const dy = (e.clientY - (r.top + r.height / 2)) * 0.14;
+            const dx = (e.clientX - (r.left + r.width / 2)) * 0.12;
+            const dy = (e.clientY - (r.top + r.height / 2)) * 0.12;
             btn.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0)';
           });
           btn.addEventListener('mouseleave', function () {
             btn.style.transform = 'translate3d(0,0,0)';
           });
         });
-
-        document.querySelectorAll('.tilt-card').forEach(function (card) {
-          card.addEventListener('mousemove', function (e) {
-            const r = card.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width;
-            const y = (e.clientY - r.top) / r.height;
-            card.style.setProperty('--mx', (x * 100) + '%');
-            card.style.setProperty('--my', (y * 100) + '%');
-            card.style.transform = 'perspective(980px) rotateX(' + ((0.5 - y) * 4.5) + 'deg) rotateY(' + ((x - 0.5) * 4.5) + 'deg) translateY(-4px)';
-          });
-          card.addEventListener('mouseleave', function () {
-            card.style.transform = '';
-          });
-        });
-
-        const stageWrap = document.getElementById('stage-wrap');
-        const consoleCard = document.getElementById('console-card');
-        if (stageWrap && consoleCard) {
-          stageWrap.addEventListener('mousemove', function (e) {
-            const r = stageWrap.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width - 0.5;
-            const y = (e.clientY - r.top) / r.height - 0.5;
-            consoleCard.style.transform = 'rotateY(' + (6.5 * x) + 'deg) rotateX(' + (-6.5 * y) + 'deg)';
-          });
-          stageWrap.addEventListener('mouseleave', function () {
-            consoleCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
-          });
-        }
       }
 
       /* -----------------------------------------------------------------------
-         3. DEDICATED RIGHT-SIDE CONTACT PANEL (CLICK TO OPEN / CLICK OUTSIDE TO CLOSE)
+         3. DEDICATED RIGHT-SIDE CONTACT PANEL
          ----------------------------------------------------------------------- */
       const contactDock = document.getElementById('contact-dock');
       const dockToggleBtn = document.getElementById('dock-toggle-btn');
@@ -3024,17 +2783,17 @@
         dockCopyBtn.addEventListener('click', function (e) {
           copyTextSafe(OFFICIAL_PHONE);
           const r = e.currentTarget.getBoundingClientRect();
-          spawnGoldBurst(r.left + r.width / 2, r.top + r.height / 2, 18);
+          spawnGoldBurst(r.left + r.width / 2, r.top + r.height / 2, 14);
           showToast(currentLang === 'ar' ? ('تم نسخ الرقم: ' + OFFICIAL_PHONE) : ('Phone Copied: ' + OFFICIAL_PHONE));
         });
       }
 
       /* -----------------------------------------------------------------------
-         4. NAVBAR PILL, MOBILE MENU & BILINGUAL (AR / EN) SWITCHER
+         4. NAVBAR PILL, MOBILE MENU & 2-TAB CONSOLE
          ----------------------------------------------------------------------- */
       const navBox = document.getElementById('nav-links');
       const navPill = document.getElementById('nav-pill');
-      if (navBox && navPill) {
+      if (navBox && navPill && isDesktop) {
         navBox.querySelectorAll('.nav-link').forEach(function (link) {
           link.addEventListener('mouseenter', function () {
             const pr = navBox.getBoundingClientRect();
@@ -3056,46 +2815,38 @@
         });
       }
 
-      /* -----------------------------------------------------------------------
-         5. HERO 3D CONSOLE (ONLY 2 TABS: LUXURY E-COMMERCE & EXECUTIVE LANDING)
-         ----------------------------------------------------------------------- */
       let activeConsoleMode = 'ecom';
       const CONSOLE_MODES = {
         ecom: {
           ar: {
             tag: 'متجر متكامل بربط واتساب فوري',
             title: 'واجهة متجر فاخر مصممة خصيصاً لبراندك',
-            desc: 'عرض منتجات احترافي، اختيار المقاسات والألوان، أكواد خصم، وسلة مشتريات تبعتلك الطلب منسق على واتساب فوراً بدون أي اشتراك شهري.',
+            desc: 'عرض منتجات فخم، اختيار المقاسات والألوان، وسلة مشتريات تبعتلك الطلب منسّق على واتساب فوراً بدون اشتراك شهري.',
             wfLbl: 'معدل المبيعات',
-            pill: '• 60FPS سلس',
-            m1Lbl: 'سرعة فتح الموقع على الموبايل',
-            m2Lbl: 'معدل تحويل الزوار لطلبات'
+            pill: '• 60FPS',
+            m1Lbl: 'معدل تحويل الزوار لعملاء'
           },
           en: {
             tag: 'DIRECT WHATSAPP RETAIL ENGINE',
             title: 'Luxury E-Commerce Storefront',
-            desc: 'Editorial product showcases, interactive sizing, promo codes, and instant WhatsApp bag checkout with zero monthly platform fees.',
+            desc: 'Editorial product showcase, interactive sizing, and instant WhatsApp shopping bag with zero monthly fees.',
             wfLbl: 'SALES VELOCITY',
-            pill: '• GPU 60FPS',
-            m1Lbl: 'Core Web Vitals Mobile Speed',
-            m2Lbl: 'Visitor-to-Order Conversion'
+            pill: '• 60FPS',
+            m1Lbl: 'Visitor-to-Order Conversion'
           },
           bars: [48, 68, 60, 86, 98],
           stat: '99/100',
-          m1Val: '99%',
-          m1Pct: 99,
-          m2Val: '+96%',
-          m2Pct: 96
+          m1Val: '+96%',
+          m1Pct: 96
         },
         landing: {
           ar: {
             tag: 'صفحة إعلانات وهبوط عالية التحويل',
             title: 'صفحة هبوط تنفيذية تخطف عين العميل',
-            desc: 'تصميم مركز يبرز عرضك وخدماتك بأقوى شكل بصري، مع إنترو سينمائية وأزرار تواصل سريعة تحوّل كل ضغطة إعلان لعميل جاد.',
+            desc: 'تصميم مركز يبرز عرضك بأقوى شكل بصري مع إنترو سينمائية وأزرار تواصل سريعة تحوّل كل ضغطة إعلان لعميل جاد.',
             wfLbl: 'معدل التحويل',
             pill: '• جاهز للإعلانات',
-            m1Lbl: 'سرعة الاستجابة على 4G',
-            m2Lbl: 'نسبة تفاعل العملاء'
+            m1Lbl: 'نسبة تفاعل العملاء'
           },
           en: {
             tag: 'HIGH-CONVERSION CAMPAIGN PAGE',
@@ -3103,15 +2854,12 @@
             desc: 'Focused luxury layout engineered for paid ads and launches, with a cinematic intro and direct WhatsApp lead capture.',
             wfLbl: 'LEAD FLOW',
             pill: '• AD-READY',
-            m1Lbl: 'Instant 4G Mobile Load',
-            m2Lbl: 'Client Engagement Rate'
+            m1Lbl: 'Client Engagement Rate'
           },
-          bars: [58, 72, 80, 90, 99],
+          bars: [58, 72, 82, 92, 99],
           stat: '100%',
-          m1Val: '100%',
-          m1Pct: 100,
-          m2Val: '+94%',
-          m2Pct: 94
+          m1Val: '+94%',
+          m1Pct: 94
         }
       };
 
@@ -3132,9 +2880,6 @@
         document.getElementById('m1-lbl').textContent = copy.m1Lbl;
         document.getElementById('m1-val').textContent = m.m1Val;
         document.getElementById('m1-bar').style.width = m.m1Pct + '%';
-        document.getElementById('m2-lbl').textContent = copy.m2Lbl;
-        document.getElementById('m2-val').textContent = m.m2Val;
-        document.getElementById('m2-bar').style.width = m.m2Pct + '%';
       }
 
       const consoleTabs = document.getElementById('console-tabs');
@@ -3149,7 +2894,6 @@
         });
       }
 
-      /* Capabilities Expandable Cards */
       const bentoGrid = document.getElementById('bento-grid');
       if (bentoGrid) {
         bentoGrid.addEventListener('click', function (e) {
@@ -3162,7 +2906,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         6. INTERACTIVE PROJECT ESTIMATOR (3,000 / 6,000 EGP — ALWAYS 3 DAYS)
+         5. INTERACTIVE ESTIMATOR (3,000 / 6,000 EGP | BILINGUAL = 1,000 EGP)
          ----------------------------------------------------------------------- */
       let activeCurr = 'EGP';
       let activeTierKey = 'landing';
@@ -3175,19 +2919,22 @@
       };
 
       const ADDON_LABELS = {
-        intro: { ar: 'إنترو سينمائية خاصة للبراند', en: 'Custom Cinematic Brand Intro' },
-        bilingual: { ar: 'دعم اللغتين العربية والإنجليزية', en: 'Bilingual Arabic & English' }
+        bilingual: { ar: 'دعم اللغتين عربي + إنجليزي', en: 'Bilingual AR + EN' },
+        intro: { ar: 'مقدمة سينمائية فاخرة', en: 'Awwwards Cinematic Intro' },
+        express: { ar: 'تسليم سريع 48 ساعة', en: 'Express 48h Delivery' }
       };
 
       function updateEstimator() {
         let totalEgp = tierEgp;
         let totalUsd = tierUsd;
+        let isExpress = false;
         const addons = [];
 
         document.querySelectorAll('#addon-wrap .addon-chip.active').forEach(function (chip) {
           totalEgp += Number(chip.getAttribute('data-egp')) || 0;
           totalUsd += Number(chip.getAttribute('data-usd')) || 0;
           const k = chip.getAttribute('data-key');
+          if (k === 'express') isExpress = true;
           if (k && ADDON_LABELS[k]) addons.push(ADDON_LABELS[k][currentLang]);
         });
 
@@ -3195,13 +2942,17 @@
           ? ('$' + totalUsd.toLocaleString('en-US'))
           : (totalEgp.toLocaleString('en-US') + (currentLang === 'ar' ? ' ج.م' : ' EGP'));
 
+        const daysText = isExpress
+          ? (currentLang === 'ar' ? 'يومان (48 ساعة)' : '2 Days (48h)')
+          : (currentLang === 'ar' ? '3 أيام' : '3 Days');
+
         const tLabel = TIER_LABELS[activeTierKey][currentLang];
         document.getElementById('q-total').textContent = priceStr;
-        document.getElementById('q-days').textContent = currentLang === 'ar' ? '3 أيام' : '3 Days';
+        document.getElementById('q-days').textContent = daysText;
         document.getElementById('q-summary').textContent =
           tLabel + (addons.length ? (' + ' + addons.length + (currentLang === 'ar' ? ' إضافات' : ' Add-ons')) : '');
 
-        return { tLabel: tLabel, priceStr: priceStr, addons: addons };
+        return { tLabel: tLabel, priceStr: priceStr, daysText: daysText, addons: addons };
       }
 
       document.querySelectorAll('.curr-btn').forEach(function (btn) {
@@ -3237,7 +2988,7 @@
         });
       }
 
-      /* Language Toggle Implementation */
+      /* Instant AR / EN Toggle */
       const langToggleBtn = document.getElementById('lang-toggle-btn');
       if (langToggleBtn) {
         langToggleBtn.addEventListener('click', function () {
@@ -3261,7 +3012,7 @@
       updateEstimator();
 
       /* -----------------------------------------------------------------------
-         7. PROJECT BRIEF MODAL & WHATSAPP DISPATCH
+         6. WHATSAPP PROJECT BRIEF MODAL
          ----------------------------------------------------------------------- */
       const backdrop = document.getElementById('backdrop');
       const modal = document.getElementById('brief-modal');
@@ -3278,15 +3029,13 @@
           '----------------------------------',
           'الاسم: ' + name,
           'البراند: ' + brand,
-          'التفاصيل: ' + currentScope,
-          'موعد التسليم المتوقع: 3 أيام'
+          'التفاصيل: ' + currentScope
         ] : [
           'MAHMOUD FOR BEST QUALITY - PROJECT BRIEF',
           '----------------------------------------',
           'Name: ' + name,
           'Brand: ' + brand,
-          'Scope: ' + currentScope,
-          'Expected Delivery: 3 Days'
+          'Scope: ' + currentScope
         ];
         if (notes) lines.push((currentLang === 'ar' ? 'ملاحظات: ' : 'Notes: ') + notes);
 
@@ -3321,7 +3070,7 @@
       document.getElementById('copy-brief-btn').addEventListener('click', function (e) {
         copyTextSafe(currentBriefText);
         const r = e.currentTarget.getBoundingClientRect();
-        spawnGoldBurst(r.left + r.width / 2, r.top, 16);
+        spawnGoldBurst(r.left + r.width / 2, r.top, 14);
         showToast(currentLang === 'ar' ? 'تم نسخ ملخص المشروع' : 'Project Brief Copied');
       });
 
@@ -3334,10 +3083,10 @@
 
       document.getElementById('q-lock-btn').addEventListener('click', function (e) {
         const res = updateEstimator();
-        const spec = res.tLabel + ' (' + res.priceStr + ')' +
+        const spec = res.tLabel + ' (' + res.priceStr + ' — ' + res.daysText + ')' +
           (res.addons.length ? (' | ' + res.addons.join(' + ')) : '');
         const r = e.currentTarget.getBoundingClientRect();
-        spawnGoldBurst(r.left + r.width / 2, r.top, 24);
+        spawnGoldBurst(r.left + r.width / 2, r.top, 18);
         openBrief(spec);
       });
 
@@ -3348,7 +3097,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         8. SAFE SCROLL REVEAL WITH 1.5s FAILSAFE
+         7. SAFE SCROLL REVEAL WITH 1.2s FAILSAFE
          ----------------------------------------------------------------------- */
       try {
         const nodes = document.querySelectorAll('.reveal');
@@ -3361,11 +3110,11 @@
                 io.unobserve(entry.target);
               }
             });
-          }, { threshold: 0.08 });
+          }, { threshold: 0.06 });
           nodes.forEach(function (el) { io.observe(el); });
           setTimeout(function () {
             nodes.forEach(function (el) { el.classList.add('is-visible'); });
-          }, 1500);
+          }, 1200);
         }
       } catch (err) {
         document.documentElement.classList.remove('js-reveal');
