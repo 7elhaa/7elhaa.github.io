@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم الدهان | أصل المشويات منذ ١٨٩٠</title>
+    
+    <!-- Google Fonts: Cairo (Modern Clean UI) & Amiri (Prestigious Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0A09',
+                        charcoal: '#13110F',
+                        surface: '#1A1715',
+                        gold: '#C8A253',
+                        goldLight: '#E2C275',
+                        ember: '#D9532F',
+                        ivory: '#F5F0E6',
+                        muted: '#9C9488',
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 25px -5px rgba(200, 162, 83, 0.25)',
+                        'card-hover': '0 20px 40px -15px rgba(0, 0, 0, 0.7)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom GPU-Accelerated Styles & Animations -->
+    <style>
+        /* Base Smoothness & Custom Scrollbar */
+        body {
+            background-color: #0B0A09;
+            color: #F5F0E6;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0A09;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A2520;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C8A253;
+        }
+
+        /* Cinematic Preloader Animations */
+        #preloader {
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+            will-change: transform, opacity;
+        }
+        #preloader.preloader-hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes progressFill {
+            0% { transform: scaleX(0); }
+            100% { transform: scaleX(1); }
+        }
+        .animate-progress {
+            transform-origin: center;
+            animation: progressFill 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeUpIn {
+            0% { opacity: 0; transform: translateY(18px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .intro-fade-1 { animation: fadeUpIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+        .intro-fade-2 { animation: fadeUpIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; }
+        .intro-fade-3 { animation: fadeUpIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both; }
+
+        /* Scroll Reveal Utility (GPU Accelerated) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Shimmer Effect for Primary Gold CTA */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: skewX(-25deg);
+            transition: right 0.7s ease;
+        }
+        .btn-shimmer:hover::after {
+            right: 150%;
+        }
+
+        /* Glassmorphism Utility */
+        .glass-panel {
+            background: rgba(19, 17, 15, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(200, 162, 83, 0.14);
+        }
+
+        /* Menu Card Animation */
+        .menu-item-enter {
+            animation: fadeUpIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* Subtle Scroll Indicator Bounce */
+        @keyframes scrollWheel {
+            0%, 100% { transform: translateY(0); opacity: 0.4; }
+            50% { transform: translateY(8px); opacity: 1; }
+        }
+        .animate-scroll-wheel {
+            animation: scrollWheel 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-ivory selection:bg-gold/30 selection:text-goldLight">
+
+    <!-- ========================================== -->
+    <!-- 1. CINEMATIC INTRO (PRELOADER)             -->
+    <!-- ========================================== -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-obsidian flex flex-col items-center justify-center px-6">
+        <!-- Minimalist Golden Emblem SVG -->
+        <div class="intro-fade-1 mb-5">
+            <svg class="w-14 h-14 text-gold" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 6L56 32L32 58L8 32L32 6Z" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.4"/>
+                <path d="M32 14L48 32L32 50L16 32L32 14Z" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="32" cy="32" r="4" fill="currentColor"/>
+                <path d="M32 2V10M32 54V62M2 32H10M54 32H62" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        </div>
+        
+        <!-- Brand Name -->
+        <h1 class="intro-fade-2 font-amiri text-5xl sm:text-6xl font-bold text-gold tracking-wide mb-3">
+            الدهان
+        </h1>
+        
+        <!-- Subtitle -->
+        <p class="intro-fade-3 text-xs sm:text-sm tracking-[0.25em] text-muted uppercase mb-8">
+            منذ ١٨٩٠ &bull; أصل المشويات
+        </p>
+
+        <!-- Expanding Gold Progress Line -->
+        <div class="w-48 sm:w-64 h-[2px] bg-white/10 rounded-full overflow-hidden">
+            <div class="w-full h-full bg-gradient-to-r from-gold/40 via-goldLight to-gold/40 animate-progress"></div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. GLASSMORPHISM STICKY NAVBAR             -->
+    <!-- ========================================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 py-4 px-4 sm:px-8 lg:px-12 border-b border-transparent">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
+            <!-- Right: Brand Logo -->
+            <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl border border-gold/30 bg-charcoal/80 flex items-center justify-center group-hover:border-gold transition-colors">
+                    <span class="font-amiri text-2xl font-bold text-gold leading-none pt-1">د</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-amiri text-2xl font-bold text-gold leading-none group-hover:text-goldLight transition-colors">الدهان</span>
+                    <span class="text-[10px] text-muted tracking-widest mt-0.5">منذ ١٨٩٠</span>
+                </div>
+            </a>
+
+            <!-- Center: Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-ivory/80">
+                <a href="#hero" class="hover:text-gold transition-colors py-2">الرئيسية</a>
+                <a href="#heritage" class="hover:text-gold transition-colors py-2">قصتنا</a>
+                <a href="#menu" class="hover:text-gold transition-colors py-2">القائمة</a>
+                <a href="#branches" class="hover:text-gold transition-colors py-2">الفروع</a>
+                <a href="#reservation" class="hover:text-gold transition-colors py-2">احجز طاولتك</a>
+            </nav>
+
+            <!-- Left: Actions (Cart + Book Now + Mobile Menu Toggle) -->
+            <div class="flex items-center gap-3">
+                <!-- Cart Button -->
+                <button id="openCartBtn" aria-label="سلة الطلبات" class="relative p-2.5 rounded-xl bg-surface/80 border border-white/10 hover:border-gold/50 text-ivory hover:text-gold transition-all active:scale-95">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <span id="cartBadge" class="absolute -top-1.5 -left-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gold text-obsidian text-[11px] font-bold flex items-center justify-center transition-transform scale-0">
+                        0
+                    </span>
+                </button>
+
+                <!-- Desktop Book Now CTA -->
+                <a href="#reservation" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-gold/60 text-gold text-sm font-semibold hover:bg-gold hover:text-obsidian transition-all duration-300">
+                    احجز الآن
+                </a>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobileMenuBtn" aria-label="القائمة" class="lg:hidden p-2.5 rounded-xl bg-surface/80 border border-white/10 text-ivory hover:text-gold transition-colors">
+                    <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="lg:hidden hidden mt-4 rounded-2xl glass-panel p-4 border border-gold/20 shadow-2xl">
+            <nav class="flex flex-col space-y-2 text-sm font-medium">
+                <a href="#hero" class="mobile-link px-4 py-3 rounded-xl hover:bg-white/5 hover:text-gold transition-colors">الرئيسية</a>
+                <a href="#heritage" class="mobile-link px-4 py-3 rounded-xl hover:bg-white/5 hover:text-gold transition-colors">قصتنا</a>
+                <a href="#menu" class="mobile-link px-4 py-3 rounded-xl hover:bg-white/5 hover:text-gold transition-colors">القائمة</a>
+                <a href="#branches" class="mobile-link px-4 py-3 rounded-xl hover:bg-white/5 hover:text-gold transition-colors">الفروع</a>
+                <a href="#reservation" class="mobile-link px-4 py-3 rounded-xl bg-gold/10 text-gold border border-gold/30 text-center font-semibold mt-2">احجز طاولتك الآن</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 3. CINEMATIC HERO SECTION                  -->
+    <!-- ========================================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Dark Atmospheric Grill Background -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1920&q=80" 
+                alt="مشويات الدهان على الفحم"
+                onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/13110F/C8A253?text=El+Dahan+Grills';"
+                class="w-full h-full object-cover object-center scale-105 opacity-45"
+            >
+            <!-- Deep Vignette & Editorial Gradients -->
+            <div class="absolute inset-0 bg-gradient-to-b from-obsidian/90 via-obsidian/55 to-obsidian"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian/80 via-transparent to-obsidian/80"></div>
+        </div>
+
+        <!-- Lightweight Floating Ember Particles Canvas -->
+        <canvas id="emberCanvas" class="absolute inset-0 z-10 pointer-events-none"></canvas>
+
+        <!-- Hero Content -->
+        <div class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <!-- Refined Eyebrow Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-charcoal/80 border border-gold/30 backdrop-blur-md mb-6 reveal active">
+                <span class="w-1.5 h-1.5 rounded-full bg-ember animate-pulse"></span>
+                <span class="text-xs sm:text-sm text-goldLight font-medium tracking-wide">تراث المشويات الأصيل &bull; منذ ١٨٩٠</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-amiri text-5xl sm:text-7xl lg:text-8xl font-bold text-ivory leading-[1.15] mb-6 reveal active">
+                فن الشوي.. <span class="text-transparent bg-clip-text bg-gradient-to-l from-goldLight via-gold to-goldLight">على أصوله</span>
+            </h1>
+
+            <!-- Concise Editorial Subtext -->
+            <p class="text-base sm:text-lg text-muted max-w-2xl mx-auto leading-relaxed mb-10 font-light reveal active">
+                أكثر من قرنٍ وثلاثة عقود من الإتقان في اختيار أجود قطعيات اللحوم البلدي، وتتبيلها بأسرار الدهان العريقة، لتُشوى ببطء على جمر الفحم الطبيعي.
+            </p>
+
+            <!-- Polished CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal active">
+                <a href="#menu" class="btn-shimmer w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-l from-gold to-goldLight text-obsidian font-bold text-base shadow-gold-glow hover:scale-[1.02] transition-transform duration-300">
+                    استكشف القائمة
+                </a>
+                <a href="#reservation" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-panel text-ivory font-semibold text-base hover:border-gold/60 hover:text-goldLight transition-all duration-300">
+                    احجز طاولتك
+                </a>
+            </div>
+        </div>
+
+        <!-- Subtle Scroll Indicator -->
+        <a href="#heritage" aria-label="التمرير للأسفل" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-muted hover:text-gold transition-colors">
+            <span class="text-[11px] tracking-widest uppercase">اكتشف المزيد</span>
+            <div class="w-5 h-8 rounded-full border border-gold/40 flex justify-center pt-1.5">
+                <div class="w-1 h-1.5 rounded-full bg-gold animate-scroll-wheel"></div>
+            </div>
+        </a>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. HERITAGE & STATS SECTION (قصتنا)        -->
+    <!-- ========================================== -->
+    <section id="heritage" class="py-24 sm:py-32 px-4 sm:px-8 lg:px-12 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Editorial Image Column -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative rounded-2xl p-2 border border-gold/20 bg-charcoal/50">
+                        <!-- Subtle Decorative Gold Corners -->
+                        <div class="absolute -top-2 -right-2 w-8 h-8 border-t-2 border-r-2 border-gold rounded-tr-xl"></div>
+                        <div class="absolute -bottom-2 -left-2 w-8 h-8 border-b-2 border-l-2 border-gold rounded-bl-xl"></div>
+                        
+                        <div class="overflow-hidden rounded-xl aspect-[4/5] relative">
+                            <img 
+                                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" 
+                                alt="تراث مشويات الدهان"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/1A1715/C8A253?text=El+Dahan+Heritage';"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-5 right-5 left-5 flex items-center justify-between border-t border-white/15 pt-4">
+                                <span class="font-amiri text-xl text-goldLight">الحسين &bull; القاهرة</span>
+                                <span class="text-xs text-ivory/70 tracking-wider">التأسيس ١٨٩٠</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story & Animated Counters Column -->
+                <div class="lg:col-span-7 reveal">
+                    <span class="text-gold text-xs sm:text-sm font-semibold tracking-widest uppercase block mb-3">إرثٌ يتوارثه الذوّاقة</span>
+                    <h2 class="font-amiri text-4xl sm:text-5xl font-bold text-ivory leading-tight mb-6">
+                        حكاية بدأت من قلب الحسين.. لتصبح عنواناً للفخامة
+                    </h2>
+                    <p class="text-muted text-base sm:text-lg leading-relaxed mb-6 font-light">
+                        منذ عام ١٨٩٠، وضع مطعم الدهان معياراً لا يُضاهى للمشويات المصرية الأصيلة. لم يكن الأمر يوماً مجرد طهيٍ للحوم، بل هو طقسٌ متكامل يبدأ بانتقاء أفضل الرؤوس البلدي، مروراً بأسرار التعتيق والتتبيل المتوارثة، وصولاً إلى لحظة التقديم الدافئة التي تجمع العائلات والأحبة.
+                    </p>
+                    <p class="text-muted text-base leading-relaxed mb-10 font-light">
+                        اليوم، نجمع بين عراقة الماضي ورفاهية الحاضر في تجربة ضيافة راقية تليق بذوقك الرفيع.
+                    </p>
+
+                    <!-- 3 Animated Counters -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-white/10">
+                        <div>
+                            <div class="font-amiri text-3xl sm:text-5xl font-bold text-gold flex items-baseline gap-1">
+                                <span>+</span><span class="counter" data-target="135">0</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-muted mt-2">عاماً من الخبرة</p>
+                        </div>
+                        <div>
+                            <div class="font-amiri text-3xl sm:text-5xl font-bold text-gold">
+                                <span class="counter" data-target="6">0</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-muted mt-2">فروع رئيسية</p>
+                        </div>
+                        <div>
+                            <div class="font-amiri text-3xl sm:text-5xl font-bold text-gold flex items-baseline">
+                                <span class="counter" data-target="100">0</span><span>%</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-muted mt-2">فحم طبيعي ولحوم بلدي</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. THE CRAFT / EXPERIENCE STRIP (سر التميز)-->
+    <!-- ========================================== -->
+    <section class="py-16 px-4 sm:px-8 lg:px-12 bg-charcoal/50 border-y border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Card 1 -->
+                <div class="reveal glass-panel rounded-2xl p-8 hover:-translate-y-1.5 hover:border-gold/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-amiri text-2xl font-bold text-ivory mb-3">أجود القطعيات البلدي</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        نختار يومياً أفخر قطعيات الضاني والبتلو البلدي الطازجة، مع فحص دقيق للجودة لضمان طراوة استثنائية في كل لقمة.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="reveal glass-panel rounded-2xl p-8 hover:-translate-y-1.5 hover:border-gold/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-amiri text-2xl font-bold text-ivory mb-3">شوي متقن على الفحم</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        نستخدم فحم الفواكه الطبيعي بدرجات حرارة مدروسة بدقة، لمنح المشويات نكهة مدخنة متوازنة وقشرة ذهبية مثالية.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="reveal glass-panel rounded-2xl p-8 hover:-translate-y-1.5 hover:border-gold/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-amiri text-2xl font-bold text-ivory mb-3">ضيافة عربية راقية</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        أجواء هادئة وتصميم معماري دافئ يجمع بين الأصالة والفخامة، مع خدمة فندقية تهتم بأدق تفاصيل راحتك.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. INTERACTIVE SIGNATURE MENU (قائمة الطعام)-->
+    <!-- ========================================== -->
+    <section id="menu" class="py-24 sm:py-32 px-4 sm:px-8 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-gold text-xs sm:text-sm font-semibold tracking-widest uppercase block mb-3">مختارات الشيف</span>
+                <h2 class="font-amiri text-4xl sm:text-5xl font-bold text-ivory mb-4">قائمة الطعام</h2>
+                <p class="text-muted text-sm sm:text-base font-light">
+                    أطباق أصلية مُعدة بعناية فائقة لتقدم لك خلاصة خبرة الدهان في عالم المشويات والطواجن المصرية.
+                </p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div id="menuFilters" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12 reveal">
+                <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-gold text-obsidian shadow-gold-glow">
+                    الكل
+                </button>
+                <button data-category="grills" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-surface text-muted border border-white/10 hover:border-gold/40 hover:text-ivory">
+                    المشويات الرئيسية
+                </button>
+                <button data-category="tagines" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-surface text-muted border border-white/10 hover:border-gold/40 hover:text-ivory">
+                    الطواجن
+                </button>
+                <button data-category="appetizers" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 bg-surface text-muted border border-white/10 hover:border-gold/40 hover:text-ivory">
+                    المقبلات والسلطات
+                </button>
+            </div>
+
+            <!-- Menu Grid (Populated via JS) -->
+            <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Dishes injected here -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 7. BRANCHES & TABLE RESERVATION            -->
+    <!-- ========================================== -->
+    <section id="branches" class="py-24 sm:py-32 px-4 sm:px-8 lg:px-12 bg-charcoal/40 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                
+                <!-- Right Column: Interactive Branches -->
+                <div class="lg:col-span-6 reveal">
+                    <span class="text-gold text-xs sm:text-sm font-semibold tracking-widest uppercase block mb-3">فروعنا</span>
+                    <h2 class="font-amiri text-4xl sm:text-5xl font-bold text-ivory mb-4">نستقبلكم بكل ترحاب</h2>
+                    <p class="text-muted text-sm sm:text-base font-light mb-8">
+                        اختر الفرع الأقرب إليك للاطلاع على العنوان ومواعيد العمل اليومية.
+                    </p>
+
+                    <!-- Branch Selector Tabs -->
+                    <div id="branchTabs" class="grid grid-cols-2 gap-3 mb-6">
+                        <!-- Branch buttons injected via JS -->
+                    </div>
+
+                    <!-- Active Branch Details Card -->
+                    <div id="branchDetails" class="glass-panel rounded-2xl p-6 sm:p-8 border border-gold/20 transition-all duration-300">
+                        <!-- Details injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Left Column: Sleek Table Reservation Form -->
+                <div id="reservation" class="lg:col-span-6 reveal">
+                    <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-gold/25 shadow-2xl">
+                        <div class="mb-8">
+                            <span class="text-gold text-xs font-semibold tracking-widest uppercase block mb-2">تجربة استثنائية</span>
+                            <h3 class="font-amiri text-3xl sm:text-4xl font-bold text-ivory">احجز طاولتك</h3>
+                        </div>
+
+                        <form id="reservationForm" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="resName" class="block text-xs font-medium text-muted mb-2">الاسم بالكامل</label>
+                                    <input type="text" id="resName" required placeholder="مثال: أحمد محمود" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/10 text-ivory text-sm placeholder-muted/50 focus:outline-none focus:border-gold transition-colors">
+                                </div>
+                                <div>
+                                    <label for="resPhone" class="block text-xs font-medium text-muted mb-2">رقم الهاتف</label>
+                                    <input type="tel" id="resPhone" required placeholder="01xxxxxxxxx" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/10 text-ivory text-sm placeholder-muted/50 focus:outline-none focus:border-gold transition-colors text-right" dir="ltr">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="resBranch" class="block text-xs font-medium text-muted mb-2">الفرع</label>
+                                    <select id="resBranch" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/10 text-ivory text-sm focus:outline-none focus:border-gold transition-colors">
+                                        <option value="الحسين - الفرع الرئيسي">الحسين - الفرع الرئيسي</option>
+                                        <option value="التجمع الخامس">التجمع الخامس</option>
+                                        <option value="الشيخ زايد">الشيخ زايد</option>
+                                        <option value="الرحاب">الرحاب</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="resGuests" class="block text-xs font-medium text-muted mb-2">عدد الأفراد</label>
+                                    <select id="resGuests" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/10 text-ivory text-sm focus:outline-none focus:border-gold transition-colors">
+                                        <option value="2 أشخاص">2 أشخاص</option>
+                                        <option value="4 أشخاص" selected>4 أشخاص</option>
+                                        <option value="6 أشخاص">6 أشخاص</option>
+                                        <option value="8 أشخاص فأكثر">8 أشخاص فأكثر</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="resDate" class="block text-xs font-medium text-muted mb-2">التاريخ</label>
+                                    <input type="date" id="resDate" required class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/10 text-ivory text-sm focus:outline-none focus:border-gold transition-colors [color-scheme:dark]">
+                                </div>
+                                <div>
+                                    <label for="resTime" class="block text-xs font-medium text-muted mb-2">الوقت</label>
+                                    <select id="resTime" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/10 text-ivory text-sm focus:outline-none focus:border-gold transition-colors">
+                                        <option value="02:00 مساءً">02:00 مساءً</option>
+                                        <option value="04:00 مساءً">04:00 مساءً</option>
+                                        <option value="06:00 مساءً">06:00 مساءً</option>
+                                        <option value="08:00 مساءً" selected>08:00 مساءً</option>
+                                        <option value="10:00 مساءً">10:00 مساءً</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Inline Validation Error -->
+                            <p id="resError" class="hidden text-xs text-ember bg-ember/10 border border-ember/30 rounded-xl px-4 py-2.5"></p>
+
+                            <button type="submit" class="btn-shimmer w-full py-4 rounded-xl bg-gradient-to-l from-gold to-goldLight text-obsidian font-bold text-base shadow-gold-glow hover:scale-[1.01] transition-transform duration-300 mt-2">
+                                تأكيد حجز الطاولة
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 8. MINIMALIST LUXURY FOOTER                -->
+    <!-- ========================================== -->
+    <footer class="bg-obsidian border-t border-white/10 pt-16 pb-10 px-4 sm:px-8 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10 items-center">
+                
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="font-amiri text-4xl font-bold text-gold">الدهان</span>
+                        <span class="text-xs text-muted border-r border-white/15 pr-3">منذ ١٨٩٠</span>
+                    </div>
+                    <p class="text-sm text-muted font-light max-w-xs leading-relaxed">
+                        أصل المشويات المصرية الفاخرة، حيث يلتقي عبق التاريخ بجودة الحاضر.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="flex flex-wrap gap-6 text-sm text-muted md:justify-center">
+                    <a href="#hero" class="hover:text-gold transition-colors">الرئيسية</a>
+                    <a href="#heritage" class="hover:text-gold transition-colors">قصتنا</a>
+                    <a href="#menu" class="hover:text-gold transition-colors">القائمة</a>
+                    <a href="#branches" class="hover:text-gold transition-colors">الفروع</a>
+                    <a href="#reservation" class="hover:text-gold transition-colors">الحجز</a>
+                </div>
+
+                <!-- Hotline -->
+                <div class="md:text-left">
+                    <span class="text-xs text-muted block mb-1">الخط الساخن للطلبات والاستفسارات</span>
+                    <a href="tel:16194" class="font-amiri text-4xl font-bold text-gold hover:text-goldLight transition-colors tracking-wider">
+                        16194
+                    </a>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted/70">
+                <p>&copy; ٢٠٢٦ مطعم الدهان للمشويات. جميع الحقوق محفوظة.</p>
+                <p>صُمم بعناية لتجربة ضيافة استثنائية</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 9. SLIDE-OVER ORDER CART DRAWER (LEFT RTL) -->
+    <!-- ========================================== -->
+    <div id="cartOverlay" class="fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    
+    <aside id="cartDrawer" class="fixed top-0 bottom-0 left-0 z-[80] w-full max-w-md bg-charcoal border-r border-gold/20 shadow-2xl transform -translate-x-full transition-transform duration-400 ease-out flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+            <div>
+                <h3 class="font-amiri text-2xl font-bold text-ivory">سلة الطلبات</h3>
+                <p id="cartCountText" class="text-xs text-muted mt-0.5">0 أصناف مختارة</p>
+            </div>
+            <button id="closeCartBtn" aria-label="إغلاق السلة" class="p-2 rounded-xl bg-surface text-muted hover:text-ivory hover:bg-white/10 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Injected dynamically -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div id="cartFooter" class="p-6 border-t border-white/10 bg-obsidian/60">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-sm text-muted">الإجمالي التقديري</span>
+                <span id="cartSubtotal" class="font-amiri text-2xl font-bold text-gold">0 ج.م</span>
+            </div>
+            <button id="checkoutBtn" class="btn-shimmer w-full py-3.5 rounded-xl bg-gradient-to-l from-gold to-goldLight text-obsidian font-bold text-sm shadow-gold-glow disabled:opacity-40 disabled:pointer-events-none transition-all">
+                تأكيد الطلب
+            </button>
+        </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- 10. CONFIRMATION MODAL (RESERVATION/ORDER) -->
+    <!-- ========================================== -->
+    <div id="confirmModal" class="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+        <div id="confirmModalBox" class="glass-panel rounded-3xl max-w-md w-full p-8 text-center border border-gold/30 transform scale-95 transition-transform duration-300">
+            <div class="w-16 h-16 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold mx-auto mb-5">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 id="modalTitle" class="font-amiri text-3xl font-bold text-ivory mb-3">تم التأكيد بنجاح</h3>
+            <p id="modalMessage" class="text-sm text-muted leading-relaxed mb-7"></p>
+            <button id="closeModalBtn" class="w-full py-3.5 rounded-xl bg-gold text-obsidian font-bold text-sm hover:bg-goldLight transition-colors">
+                حسناً
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 11. SUBTLE TOAST NOTIFICATION              -->
+    <!-- ========================================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[85] glass-panel border border-gold/40 px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <span class="w-2 h-2 rounded-full bg-gold"></span>
+        <span id="toastText" class="text-xs sm:text-sm text-ivory font-medium">تمت الإضافة إلى السلة</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT: PERFORMANCE & INTERACTIVITY    -->
+    <!-- ========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* --------------------------------------------------
+             * 1. CINEMATIC PRELOADER EXIT
+             * -------------------------------------------------- */
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.classList.add('preloader-hidden');
+                setTimeout(() => preloader.remove(), 950);
+            }, 2000);
+
+            /* --------------------------------------------------
+             * 2. LIGHTWEIGHT 60FPS EMBER PARTICLES CANVAS
+             *    (Paused automatically when hero is off-screen)
+             * -------------------------------------------------- */
+            const canvas = document.getElementById('emberCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let animationId = null;
+            let isHeroVisible = true;
+            const PARTICLE_COUNT = 28; // Strictly lightweight for zero lag
+
+            function resizeCanvas() {
+                const hero = document.getElementById('hero');
+                canvas.width = hero.offsetWidth;
+                canvas.height = hero.offsetHeight;
+            }
+
+            class Ember {
+                constructor() {
+                    this.reset(true);
+                }
+                reset(initial = false) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = initial ? Math.random() * canvas.height : canvas.height + 10;
+                    this.size = Math.random() * 2.2 + 0.8;
+                    this.speedY = Math.random() * 0.65 + 0.25;
+                    this.speedX = (Math.random() - 0.5) * 0.35;
+                    this.opacity = Math.random() * 0.55 + 0.15;
+                    this.isGold = Math.random() > 0.35;
+                }
+                update() {
+                    this.y -= this.speedY;
+                    this.x += this.speedX + Math.sin(this.y * 0.015) * 0.2;
+                    this.opacity -= 0.0008;
+                    if (this.y < -10 || this.opacity <= 0) {
+                        this.reset(false);
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.isGold 
+                        ? rgba(226, 194, 117, ${this.opacity}) 
+                        : rgba(217, 83, 47, ${this.opacity});
+                    ctx.fill();
+                }
+            }
+
+            function initParticles() {
+                resizeCanvas();
+                particles = Array.from({ length: PARTICLE_COUNT }, () => new Ember());
+            }
+
+            function animateEmbers() {
+                if (!isHeroVisible) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                }
+                animationId = requestAnimationFrame(animateEmbers);
+            }
+
+            initParticles();
+            animateEmbers();
+            window.addEventListener('resize', resizeCanvas, { passive: true });
+
+            // Pause canvas when Hero scrolls out of view
+            const heroObserver = new IntersectionObserver((entries) => {
+                isHeroVisible = entries[0].isIntersecting;
+                if (isHeroVisible && !animationId) {
+                    animateEmbers();
+                } else if (!isHeroVisible && animationId) {
+                    cancelAnimationFrame(animationId);
+                    animationId = null;
+                }
+            }, { threshold: 0.05 });
+            heroObserver.observe(document.getElementById('hero'));
+
+            /* --------------------------------------------------
+             * 3. STICKY NAVBAR & MOBILE MENU
+             * -------------------------------------------------- */
+            const navbar = document.getElementById('navbar');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIconOpen = document.getElementById('menuIconOpen');
+            const menuIconClose = document.getElementById('menuIconClose');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.add('bg-obsidian/85', 'backdrop-blur-md', 'border-gold/15', 'py-3');
+                    navbar.classList.remove('py-4', 'border-transparent');
+                } else {
+                    navbar.classList.remove('bg-obsidian/85', 'backdrop-blur-md', 'border-gold/15', 'py-3');
+                    navbar.classList.add('py-4', 'border-transparent');
+                }
+            }, { passive: true });
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                menuIconOpen.classList.toggle('hidden');
+                menuIconClose.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIconOpen.classList.remove('hidden');
+                    menuIconClose.classList.add('hidden');
+                });
+            });
+
+            /* --------------------------------------------------
+             * 4. SCROLL REVEAL & ANIMATED COUNTERS
+             * -------------------------------------------------- */
+            const revealObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            const counterObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseInt(el.dataset.target, 10);
+                        const duration = 1600;
+                        const startTime = performance.now();
+
+                        function updateCounter(now) {
+                            const progress = Math.min((now - startTime) / duration, 1);
+                            const eased = 1 - Math.pow(1 - progress, 3); // Ease out cubic
+                            el.textContent = Math.floor(eased * target);
+                            if (progress < 1) {
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                el.textContent = target;
+                            }
+                        }
+                        requestAnimationFrame(updateCounter);
+                        obs.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+            /* --------------------------------------------------
+             * 5. SIGNATURE MENU DATA & INTERACTIVE FILTERING
+             * -------------------------------------------------- */
+            const menuItems = [
+                {
+                    id: 1,
+                    name: 'ريش ضاني مشوية',
+                    category: 'grills',
+                    price: 540,
+                    tag: 'الأكثر طلباً',
+                    desc: 'ريش ضاني بلدي منتقاة بعناية، متبلة بالأعشاب الشرقية ومشوية على جمر الفحم.',
+                    img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 2,
+                    name: 'كباب بتلو فاخر',
+                    category: 'grills',
+                    price: 520,
+                    tag: 'توقيع الشيف',
+                    desc: 'مكعبات لحم بتلو طرية متبلة بخلطة الدهان السرية منذ ١٨٩٠.',
+                    img: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 3,
+                    name: 'كفتة الدهان الخاصة',
+                    category: 'grills',
+                    price: 390,
+                    tag: 'الأكثر طلباً',
+                    desc: 'كفتة بلدي مشوية على السيخ بنكهة مدخنة غنية وقوام عصاري متوازن.',
+                    img: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 4,
+                    name: 'طرب ضاني على الفحم',
+                    category: 'grills',
+                    price: 430,
+                    tag: '',
+                    desc: 'أصابع كفتة متبلة ملفوفة بالمنديل الضاني ومشوية حتى الذوبان.',
+                    img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 5,
+                    name: 'ميكس جريل الدهان',
+                    category: 'grills',
+                    price: 680,
+                    tag: 'توقيع الشيف',
+                    desc: 'تشكيلة ملكية من الكباب، الكفتة، الريش، والشيش طاووق مع الخضار المشوي.',
+                    img: 'https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 6,
+                    name: 'شيش طاووق مشوي',
+                    category: 'grills',
+                    price: 310,
+                    tag: '',
+                    desc: 'مكعبات صدور الدجاج المتبلة بالزبادي والبهارات الدافئة على الفحم.',
+                    img: 'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 7,
+                    name: 'طاجن عكاوي بالبصل المكرمل',
+                    category: 'tagines',
+                    price: 490,
+                    tag: 'الأكثر طلباً',
+                    desc: 'عكاوي مطهوة ببطء في الفرن الفخاري مع البصل المكرمل والبهارات الأصيلة.',
+                    img: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 8,
+                    name: 'طاجن ورق عنب بالكوارع',
+                    category: 'tagines',
+                    price: 420,
+                    tag: 'توقيع الشيف',
+                    desc: 'ورق عنب محشو بالأرز المتبل ومطهو مع الكوارع المخلية في الفرن.',
+                    img: 'https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 9,
+                    name: 'تشكيلة مقبلات وسلطات شرقية',
+                    category: 'appetizers',
+                    price: 165,
+                    tag: '',
+                    desc: 'طحينة الدهان، بابا غنوج مدخن، سلطة بلدي طازجة، وخبز بلدي ساخن.',
+                    img: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=700&q=80'
+                }
+            ];
+
+            const menuGrid = document.getElementById('menuGrid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            function renderMenu(category = 'all') {
+                const filtered = category === 'all' 
+                    ? menuItems 
+                    : menuItems.filter(item => item.category === category);
+
+                menuGrid.innerHTML = filtered.map((item, idx) => `
+                    <article class="menu-item-enter group glass-panel rounded-2xl overflow-hidden flex flex-col hover:border-gold/40 hover:shadow-card-hover transition-all duration-300" style="animation-delay: ${idx * 45}ms">
+                        <div class="relative h-56 overflow-hidden bg-surface">
+                            <img 
+                                src="${item.img}" 
+                                alt="${item.name}"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='https://placehold.co/700x500/1A1715/C8A253?text=El+Dahan';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                            ${item.tag ? `
+                                <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-bold bg-obsidian/85 text-goldLight border border-gold/30 backdrop-blur-md">
+                                    ${item.tag}
+                                </span>
+                            ` : ''}
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-3 mb-2">
+                                    <h3 class="font-amiri text-2xl font-bold text-ivory group-hover:text-goldLight transition-colors">${item.name}</h3>
+                                    <span class="font-bold text-gold whitespace-nowrap text-base">${item.price} <span class="text-xs font-normal text-muted">ج.م</span></span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-muted leading-relaxed font-light mb-6">
+                                    ${item.desc}
+                                </p>
+                            </div>
+                            <button onclick="addToCart(${item.id})" class="w-full py-3 rounded-xl bg-surface border border-gold/25 text-gold text-xs sm:text-sm font-semibold hover:bg-gold hover:text-obsidian transition-all duration-300 active:scale-[0.98]">
+                                + أضف للطلب
+                            </button>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-gold', 'text-obsidian', 'shadow-gold-glow');
+                        b.classList.add('bg-surface', 'text-muted', 'border', 'border-white/10');
+                    });
+                    btn.classList.add('bg-gold', 'text-obsidian', 'shadow-gold-glow');
+                    btn.classList.remove('bg-surface', 'text-muted', 'border', 'border-white/10');
+                    renderMenu(btn.dataset.category);
+                });
+            });
+
+            renderMenu('all');
+
+            /* --------------------------------------------------
+             * 6. INTERACTIVE BRANCHES DATA
+             * -------------------------------------------------- */
+            const branches = [
+                {
+                    id: 'hussein',
+                    name: 'الحسين - الرئيسي',
+                    address: '٤ شارع جوهر القائد، ميدان الحسين، القاهرة التاريخية',
+                    hours: 'يومياً من ١٢:٠٠ ظهراً حتى ٢:٠٠ صباحاً',
+                    phone: '16194'
+                },
+                {
+                    id: 'tagamoa',
+                    name: 'التجمع الخامس',
+                    address: 'شارع التسعين الجنوبي، بجوار كايرو فيستيفال سيتي، القاهرة الجديدة',
+                    hours: 'يومياً من ١٢:٠٠ ظهراً حتى ١:٠٠ صباحاً',
+                    phone: '16194'
+                },
+                {
+                    id: 'zayed',
+                    name: 'الشيخ زايد',
+                    address: 'أركان بلازا، المحور المركزي، مدينة الشيخ زايد',
+                    hours: 'يومياً من ١٢:٠٠ ظهراً حتى ١:٠٠ صباحاً',
+                    phone: '16194'
+                },
+                {
+                    id: 'rehab',
+                    name: 'الرحاب',
+                    address: 'السوق الشرقي، مدينة الرحاب، القاهرة الجديدة',
+                    hours: 'يومياً من ١٢:٠٠ ظهراً حتى ١:٠٠ صباحاً',
+                    phone: '16194'
+                }
+            ];
+
+            const branchTabs = document.getElementById('branchTabs');
+            const branchDetails = document.getElementById('branchDetails');
+            let activeBranchId = branches[0].id;
+
+            function renderBranches() {
+                branchTabs.innerHTML = branches.map(b => `
+                    <button onclick="selectBranch('${b.id}')" class="px-4 py-3.5 rounded-xl text-sm font-semibold text-right transition-all duration-300 ${
+                        b.id === activeBranchId 
+                        ? 'bg-gold/15 border border-gold text-goldLight' 
+                        : 'bg-surface/70 border border-white/10 text-muted hover:border-gold/30 hover:text-ivory'
+                    }">
+                        ${b.name}
+                    </button>
+                `).join('');
+
+                const current = branches.find(b => b.id === activeBranchId);
+                branchDetails.innerHTML = `
+                    <h4 class="font-amiri text-2xl font-bold text-gold mb-5">فرع ${current.name}</h4>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span class="text-ivory/90 leading-relaxed">${current.address}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="text-muted">${current.hours}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span class="text-ivory font-semibold tracking-wider">${current.phone}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.selectBranch = (id) => {
+                activeBranchId = id;
+                renderBranches();
+            };
+            renderBranches();
+
+            /* --------------------------------------------------
+             * 7. SLIDE-OVER CART DRAWER LOGIC
+             * -------------------------------------------------- */
+            let cart = [];
+            const cartDrawer = document.getElementById('cartDrawer');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const cartBadge = document.getElementById('cartBadge');
+            const cartItemsContainer = document.getElementById('cartItemsContainer');
+            const cartSubtotal = document.getElementById('cartSubtotal');
+            const cartCountText = document.getElementById('cartCountText');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            function toggleCart(open) {
+                if (open) {
+                    cartOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                    cartDrawer.classList.remove('-translate-x-full');
+                } else {
+                    cartOverlay.classList.add('opacity-0', 'pointer-events-none');
+                    cartDrawer.classList.add('-translate-x-full');
+                }
+            }
+
+            document.getElementById('openCartBtn').addEventListener('click', () => toggleCart(true));
+            document.getElementById('closeCartBtn').addEventListener('click', () => toggleCart(false));
+            cartOverlay.addEventListener('click', () => toggleCart(false));
+
+            // Subtle Toast Helper
+            let toastTimer = null;
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toastText').textContent = msg;
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 2400);
+            }
+
+            function renderCart() {
+                const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+                const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+                cartBadge.textContent = totalQty;
+                cartBadge.classList.toggle('scale-0', totalQty === 0);
+                cartCountText.textContent = ${totalQty} أصناف مختارة;
+                cartSubtotal.textContent = ${totalPrice} ج.م;
+                checkoutBtn.disabled = cart.length === 0;
+
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = `
+                        <div class="h-full flex flex-col items-center justify-center text-center py-16">
+                            <div class="w-16 h-16 rounded-2xl bg-surface border border-white/10 flex items-center justify-center text-muted mb-4">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                                </svg>
+                            </div>
+                            <p class="text-ivory font-medium mb-1">سلة الطلبات فارغة</p>
+                            <p class="text-xs text-muted">اختر أطباقك المفضلة من القائمة للبدء</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-surface/80 border border-white/5">
+                        <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-amiri text-lg font-bold text-ivory truncate">${item.name}</h4>
+                            <p class="text-xs text-gold font-semibold mt-0.5">${item.price * item.qty} ج.م</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-obsidian rounded-xl p-1 border border-white/10">
+                            <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg text-ivory hover:bg-gold hover:text-obsidian transition-colors font-bold text-sm">+</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg text-ivory hover:bg-white/10 transition-colors font-bold text-sm">-</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            window.addToCart = (id) => {
+                const dish = menuItems.find(m => m.id === id);
+                const existing = cart.find(c => c.id === id);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    cart.push({ ...dish, qty: 1 });
+                }
+                renderCart();
+                showToast(تمت إضافة "${dish.name}" إلى السلة);
+            };
+
+            window.updateQty = (id, delta) => {
+                const idx = cart.findIndex(c => c.id === id);
+                if (idx === -1) return;
+                cart[idx].qty += delta;
+                if (cart[idx].qty <= 0) {
+                    cart.splice(idx, 1);
+                }
+                renderCart();
+            };
+
+            renderCart();
+
+            /* --------------------------------------------------
+             * 8. MODAL HELPER, CHECKOUT & RESERVATION FORM
+             * -------------------------------------------------- */
+            const confirmModal = document.getElementById('confirmModal');
+            const confirmModalBox = document.getElementById('confirmModalBox');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+
+            function openModal(title, message) {
+                modalTitle.textContent = title;
+                modalMessage.textContent = message;
+                confirmModal.classList.remove('opacity-0', 'pointer-events-none');
+                confirmModalBox.classList.remove('scale-95');
+                confirmModalBox.classList.add('scale-100');
+            }
+
+            function closeModal() {
+                confirmModal.classList.add('opacity-0', 'pointer-events-none');
+                confirmModalBox.classList.remove('scale-100');
+                confirmModalBox.classList.add('scale-95');
+            }
+
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            confirmModal.addEventListener('click', (e) => {
+                if (e.target === confirmModal) closeModal();
+            });
+
+            // Cart Checkout Action
+            checkoutBtn.addEventListener('click', () => {
+                const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                toggleCart(false);
+                cart = [];
+                renderCart();
+                openModal(
+                    'تم استلام طلبك بنجاح',
+                    شكراً لاختيارك مطعم الدهان. تم تسجيل طلبك بقيمة ${total} ج.م، وسيتواصل معك فريقنا خلال دقائق لتأكيد التوصيل.
+                );
+            });
+
+            // Default Reservation Date to Today
+            const dateInput = document.getElementById('resDate');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+            dateInput.value = today;
+
+            // Reservation Form Submission
+            const reservationForm = document.getElementById('reservationForm');
+            const resError = document.getElementById('resError');
+
+            reservationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('resName').value.trim();
+                const phone = document.getElementById('resPhone').value.trim();
+                const branch = document.getElementById('resBranch').value;
+                const guests = document.getElementById('resGuests').value;
+                const date = document.getElementById('resDate').value;
+                const time = document.getElementById('resTime').value;
+
+                if (!name || phone.length < 10 || !date) {
+                    resError.textContent = 'يرجى إدخال الاسم، ورقم هاتف صحيح، وتاريخ الحجز.';
+                    resError.classList.remove('hidden');
+                    return;
+                }
+
+                resError.classList.add('hidden');
+                reservationForm.reset();
+                dateInput.value = today;
+
+                openModal(
+                    'تم تأكيد حجز طاولتك',
+                    أهلاً بك يا ${name}. تم حجز طاولة لـ ${guests} في فرع (${branch}) يوم ${date} الساعة ${time}. يسعدنا استقبالكم.
+                );
+            });
+        });
+    </script>
+</body>
+</html>
