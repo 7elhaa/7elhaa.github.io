@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MUSCLESTAION.VIP | نادي النخبة المعماري للأداء والاستشفاء</title>
-  <meta name="description" content="MUSCLESTAION.VIP — نادي النخبة المعماري للأداء البدني والاستشفاء الحيوي في مصر." />
+  <meta name="description" content="MUSCLESTAION.VIP — أول ملاذ معماري خاص للأداء البدني والاستشفاء الحيوي في مصر." />
 
-  <!-- Non-blocking Google Fonts Enhancement -->
+  <!-- Optional Google Fonts (non-blocking; instant system Arabic/Sans fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & STRICT SELF-CONTAINED RESET
+       1. DESIGN TOKENS & ZERO-DEPENDENCY RESET
        ========================================================================= */
     :root {
       --obsidian: #050507;
       --charcoal: #0E0F13;
       --surface: #12141B;
-      --gold: #D4AF37;
       --champagne: #F5D98B;
+      --gold: #D4AF37;
       --gold-deep: #8F6F19;
       --crimson: #E11D48;
       --amber: #FF6B35;
@@ -28,16 +28,20 @@
       --cyan: #22D3EE;
       --ivory: #F4F4F6;
       --muted: #9CA3AF;
-      --line: rgba(212, 175, 55, 0.18);
-      --line-strong: rgba(245, 217, 139, 0.48);
+      --line: rgba(212, 175, 55, 0.2);
+      --line-strong: rgba(245, 217, 139, 0.5);
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --font-ar: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
-      --font-display: 'Syne', 'Cairo', sans-serif;
-      --font-mono: 'Space Grotesk', ui-monospace, monospace;
+      --font-ar: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      --font-display: 'Syne', 'Cairo', system-ui, sans-serif;
+      --font-mono: 'Space Grotesk', ui-monospace, SFMono-Regular, monospace;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     html {
       scroll-behavior: smooth;
@@ -62,15 +66,20 @@
       border: none;
       outline: none;
     }
-    button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    button {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     .container {
       width: 100%;
-      max-width: 1240px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 0 18px;
     }
-    @media (min-width: 768px) { .container { padding: 0 28px; } }
+    @media (min-width: 768px) {
+      .container { padding: 0 28px; }
+    }
 
     .font-display { font-family: var(--font-display); }
     .font-mono { font-family: var(--font-mono); }
@@ -84,17 +93,7 @@
       border-radius: 999px;
     }
 
-    /* Film Grain & Top GPU Scroll Progress */
-    .film-grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 8000;
-      opacity: 0.03;
-      background-image: radial-gradient(rgba(245, 217, 139, 0.45) 0.5px, transparent 0.5px);
-      background-size: 4px 4px;
-    }
-
+    /* Top GPU Scroll Progress Beam */
     #scroll-progress {
       position: fixed;
       top: 0;
@@ -110,37 +109,6 @@
       will-change: transform;
     }
 
-    /* Magnetic Gold Cursor (Desktop Pointer Only) */
-    .cursor-dot, .cursor-ring {
-      position: fixed;
-      top: 0;
-      left: 0;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      display: none;
-      will-change: transform;
-      transform: translate3d(-100px, -100px, 0);
-    }
-    @media (pointer: fine) and (hover: hover) {
-      .cursor-dot, .cursor-ring { display: block; }
-    }
-    .cursor-dot {
-      width: 6px; height: 6px; margin: -3px 0 0 -3px;
-      background: var(--champagne);
-      box-shadow: 0 0 8px var(--champagne);
-    }
-    .cursor-ring {
-      width: 34px; height: 34px; margin: -17px 0 0 -17px;
-      border: 1px solid rgba(245, 217, 139, 0.6);
-      transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-    body.cursor-active .cursor-ring {
-      width: 52px; height: 52px; margin: -26px 0 0 -26px;
-      border-color: var(--champagne);
-      background-color: rgba(212, 175, 55, 0.1);
-    }
-
     /* Liquid Champagne Gold Text */
     .text-gold-liquid {
       background: linear-gradient(125deg, #FFF6D6 0%, #F5D98B 30%, #D4AF37 65%, #9B771E 100%);
@@ -149,7 +117,7 @@
       background-clip: text;
     }
 
-    /* Luxury Glass Surface */
+    /* Architectural Glass Panel */
     .luxury-glass {
       background: linear-gradient(155deg, rgba(19, 20, 27, 0.92), rgba(8, 9, 13, 0.96));
       border: 1px solid var(--line);
@@ -163,10 +131,10 @@
         -webkit-backdrop-filter: blur(12px);
       }
     }
-    .luxury-glass:hover { border-color: rgba(245, 217, 139, 0.4); }
+    .luxury-glass:hover { border-color: rgba(245, 217, 139, 0.44); }
 
     /* =========================================================================
-       2. GLOBAL 60FPS CLICKABLE ANIMATIONS (RIPPLE, SHEEN, CORNERS, POPS)
+       2. GLOBAL 60FPS CLICK ANIMATIONS (SHOCKWAVE RIPPLE, SHEEN, CORNERS)
        ========================================================================= */
     button, a.fx-link, .interactive-fx {
       transition: transform 0.22s var(--spring), box-shadow 0.24s ease, border-color 0.22s ease, background-color 0.22s ease, color 0.2s ease;
@@ -181,18 +149,18 @@
       border-radius: 50%;
       pointer-events: none;
       z-index: 30;
-      background: radial-gradient(circle, rgba(255, 246, 214, 0.65) 0%, rgba(245, 217, 139, 0.3) 45%, transparent 75%);
+      background: radial-gradient(circle, rgba(255, 246, 214, 0.68) 0%, rgba(245, 217, 139, 0.32) 45%, transparent 75%);
       transform: translate3d(-50%, -50%, 0) scale(0);
       opacity: 0.95;
       will-change: transform, opacity;
       animation: goldShockwave 0.6s var(--ease) forwards;
     }
     @keyframes goldShockwave {
-      0% { transform: translate3d(-50%, -50%, 0) scale(0); opacity: 0.9; }
+      0% { transform: translate3d(-50%, -50%, 0) scale(0); opacity: 0.92; }
       100% { transform: translate3d(-50%, -50%, 0) scale(2.8); opacity: 0; }
     }
 
-    /* Diagonal Sheen Sweep */
+    /* Shine Sweep on Buttons */
     .btn-sheen { position: relative; overflow: hidden; }
     .btn-sheen::after {
       content: '';
@@ -209,7 +177,6 @@
     .btn-sheen:hover::after { left: 145%; }
     .btn-sheen:hover { transform: translateY(-2px); }
 
-    /* Champagne Primary CTA */
     .btn-champagne {
       display: inline-flex;
       align-items: center;
@@ -223,7 +190,7 @@
     }
     .btn-champagne:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 38px rgba(245, 217, 139, 0.5);
+      box-shadow: 0 14px 38px rgba(245, 217, 139, 0.52);
     }
 
     .btn-outline {
@@ -232,18 +199,18 @@
       justify-content: center;
       gap: 8px;
       border: 1px solid rgba(212, 175, 55, 0.42);
-      background: rgba(14, 15, 19, 0.8);
+      background: rgba(14, 15, 19, 0.82);
       color: var(--ivory);
       font-weight: 700;
       border-radius: 14px;
     }
     .btn-outline:hover {
       border-color: var(--champagne);
-      background: rgba(212, 175, 55, 0.15);
+      background: rgba(212, 175, 55, 0.16);
       color: var(--champagne);
     }
 
-    /* Animated Corner Brackets */
+    /* Animated Gold Corner Accents */
     .gold-corners { position: relative; }
     .gold-corners .c-tl, .gold-corners .c-br {
       position: absolute;
@@ -258,7 +225,7 @@
     .gold-corners .c-br { bottom: 12px; right: 12px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); border-bottom-right-radius: 5px; }
     .gold-corners:hover .c-tl, .gold-corners:hover .c-br { width: 26px; height: 26px; opacity: 1; }
 
-    /* Spotlight + 3D Tilt Card */
+    /* Mouse-following Golden Spotlight */
     .spotlight-card {
       position: relative;
       overflow: hidden;
@@ -269,7 +236,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 217, 139, 0.14), transparent 60%);
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 217, 139, 0.15), transparent 60%);
       opacity: 0;
       transition: opacity 0.25s ease;
       pointer-events: none;
@@ -284,7 +251,7 @@
       50% { transform: scale(1.1); filter: drop-shadow(0 0 14px rgba(245, 217, 139, 0.85)); }
       100% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
     }
-    .spec-in { animation: specIn 0.4s var(--ease) both; }
+    .spec-in { animation: specIn 0.38s var(--ease) both; }
     @keyframes specIn {
       0% { opacity: 0.2; transform: translate3d(0, 12px, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -302,8 +269,13 @@
     }
 
     /* =========================================================================
-       3. 2.2s 3D ARCHITECTURAL INTRO OVERLAY (ZERO EXTERNAL DEPENDENCIES)
+       3. ULTRA-FAST 2.0s 3D ARCHITECTURAL INTRO + MANDATORY 3.4s CSS FAILSAFE
        ========================================================================= */
+    @keyframes introCssFailsafe {
+      0%, 88% { opacity: 1; visibility: visible; pointer-events: auto; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+
     #intro-screen {
       position: fixed;
       inset: 0;
@@ -314,10 +286,15 @@
       align-items: center;
       justify-content: center;
     }
+    #intro-screen.failsafe-armed {
+      animation: introCssFailsafe 3.4s linear forwards;
+    }
     #intro-screen.is-hidden {
       display: none !important;
+      visibility: hidden !important;
       pointer-events: none !important;
     }
+
     .curtain-top, .curtain-bottom {
       position: absolute;
       left: 0;
@@ -326,12 +303,12 @@
       background: #040406;
       z-index: 1;
       will-change: transform;
-      transition: transform 0.55s cubic-bezier(0.77, 0, 0.175, 1);
+      transition: transform 0.52s cubic-bezier(0.77, 0, 0.175, 1);
     }
-    .curtain-top { top: 0; border-bottom: 1px solid rgba(212, 175, 55, 0.28); }
-    .curtain-bottom { bottom: 0; border-top: 1px solid rgba(212, 175, 55, 0.28); }
-    #intro-screen.split-open .curtain-top { transform: translate3d(0, -102%, 0); }
-    #intro-screen.split-open .curtain-bottom { transform: translate3d(0, 102%, 0); }
+    .curtain-top { top: 0; border-bottom: 1px solid rgba(212, 175, 55, 0.3); }
+    .curtain-bottom { bottom: 0; border-top: 1px solid rgba(212, 175, 55, 0.3); }
+    #intro-screen.split-open .curtain-top { transform: translate3d(0, -104%, 0); }
+    #intro-screen.split-open .curtain-bottom { transform: translate3d(0, 104%, 0); }
 
     #intro-canvas {
       position: absolute;
@@ -342,38 +319,6 @@
       display: block;
     }
 
-    .laser-scanline {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(245, 217, 139, 0.85), transparent);
-      box-shadow: 0 0 14px rgba(245, 217, 139, 0.9);
-      animation: scanDown 1.6s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 10;
-    }
-    @keyframes scanDown {
-      0% { transform: translateY(6vh); opacity: 0; }
-      25% { opacity: 0.9; }
-      75% { opacity: 0.9; }
-      100% { transform: translateY(94vh); opacity: 0; }
-    }
-
-    #intro-flare {
-      position: absolute;
-      width: 360px;
-      height: 360px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(245, 217, 139, 0.55) 0%, rgba(212, 175, 55, 0.12) 42%, transparent 72%);
-      opacity: 0;
-      transform: scale(0.4);
-      pointer-events: none;
-      z-index: 12;
-      transition: opacity 0.4s ease, transform 0.6s var(--ease);
-    }
-    #intro-flare.pulse { opacity: 1; transform: scale(1.65); }
-
     #intro-hud {
       position: relative;
       z-index: 15;
@@ -382,34 +327,38 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 22px 24px;
+      padding: 20px 22px;
       pointer-events: none;
       user-select: none;
       transition: opacity 0.25s ease;
     }
-    @media (min-width: 768px) { #intro-hud { padding: 34px 42px; } }
+    @media (min-width: 768px) {
+      #intro-hud { padding: 32px 42px; }
+    }
 
     .intro-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.2em;
-      color: rgba(245, 217, 139, 0.85);
+      letter-spacing: 0.16em;
+      color: rgba(245, 217, 139, 0.9);
     }
-    .intro-controls { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
-    .intro-pill-btn {
-      padding: 7px 14px;
+    .intro-skip-btn {
+      pointer-events: auto;
+      padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.42);
-      background: rgba(5, 5, 7, 0.82);
+      border: 1px solid rgba(245, 217, 139, 0.55);
+      background: rgba(5, 5, 7, 0.85);
       color: var(--champagne);
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
     }
-    .intro-pill-btn:hover { background: var(--gold); color: var(--obsidian); }
+    .intro-skip-btn:hover { background: var(--gold); color: var(--obsidian); }
 
     .intro-center { text-align: center; margin: auto 0; padding: 0 12px; }
     .mask-wrap { overflow: hidden; display: inline-block; }
@@ -417,7 +366,7 @@
       display: inline-block;
       transform: translate3d(0, 115%, 0);
       opacity: 0;
-      transition: transform 0.6s var(--ease), opacity 0.45s ease;
+      transition: transform 0.55s var(--ease), opacity 0.4s ease;
     }
     .mask-text.revealed { transform: translate3d(0, 0, 0); opacity: 1; }
     .intro-brand-title {
@@ -429,9 +378,9 @@
     }
     .intro-tagline {
       font-size: clamp(11px, 1.4vw, 14px);
-      letter-spacing: 0.28em;
+      letter-spacing: 0.24em;
       color: #D1D5DB;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .intro-bottom-bar {
@@ -442,16 +391,17 @@
       font-family: var(--font-mono);
     }
     #intro-counter {
-      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
       font-weight: 700;
       color: var(--champagne);
       line-height: 1;
     }
     .intro-prog-track {
       width: clamp(140px, 28vw, 240px);
-      height: 2px;
-      background: rgba(255, 255, 255, 0.12);
+      height: 3px;
+      background: rgba(255, 255, 255, 0.14);
       margin-top: 8px;
+      border-radius: 999px;
       overflow: hidden;
     }
     #intro-progress-bar {
@@ -474,31 +424,31 @@
       padding: 12px 16px;
     }
     .navbar {
-      max-width: 1240px;
+      max-width: 1220px;
       margin: 0 auto;
       border-radius: 18px;
-      padding: 11px 18px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .brand-link { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-link { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .brand-prism {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--champagne), var(--gold), var(--gold-deep));
       display: grid;
       place-items: center;
       color: var(--obsidian);
-      box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
     }
-    .brand-title { font-family: var(--font-display); font-size: 15px; font-weight: 800; letter-spacing: 0.08em; display: block; line-height: 1.1; }
-    .brand-sub { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.28em; color: rgba(245, 217, 139, 0.82); display: block; }
+    .brand-title { font-family: var(--font-display); font-size: 14.5px; font-weight: 800; letter-spacing: 0.08em; display: block; line-height: 1.1; }
+    .brand-sub { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.24em; color: rgba(245, 217, 139, 0.82); display: block; }
 
-    .nav-links { display: none; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; color: #D1D5DB; }
-    @media (min-width: 1120px) { .nav-links { display: flex; } }
+    .nav-links { display: none; align-items: center; gap: 20px; font-size: 13.5px; font-weight: 700; color: #D1D5DB; }
+    @media (min-width: 1080px) { .nav-links { display: flex; } }
     .nav-link-fx { position: relative; padding: 6px 2px; }
     .nav-link-fx:hover { color: var(--champagne); }
     .nav-link-fx::after {
@@ -513,42 +463,42 @@
     }
     .nav-link-fx:hover::after { transform: scaleX(1); }
 
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-actions { display: flex; align-items: center; gap: 7px; }
     .nav-small-btn {
-      padding: 8px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 8px 11px;
+      border-radius: 11px;
+      border: 1px solid rgba(212, 175, 55, 0.32);
       background: rgba(255, 255, 255, 0.04);
       font-size: 12px;
       font-weight: 700;
       color: var(--champagne);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .nav-small-btn:hover { background: rgba(212, 175, 55, 0.16); border-color: var(--champagne); }
-    .nav-cta { padding: 9px 16px; font-size: 13px; display: none; }
+    .nav-cta { padding: 9px 15px; font-size: 12.5px; display: none; }
     @media (min-width: 640px) { .nav-cta { display: inline-flex; } }
 
     .mob-btn {
-      width: 40px; height: 40px; border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      width: 38px; height: 38px; border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.05);
       display: grid; place-items: center;
     }
-    @media (min-width: 1120px) { .mob-btn { display: none; } }
+    @media (min-width: 1080px) { .mob-btn { display: none; } }
 
     .mob-drawer {
       display: none;
-      max-width: 1240px;
+      max-width: 1220px;
       margin: 8px auto 0;
       border-radius: 18px;
-      padding: 16px;
+      padding: 14px;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .mob-drawer.open { display: flex; }
-    .mob-drawer a { padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; }
+    .mob-drawer a { padding: 10px 14px; border-radius: 11px; font-weight: 700; font-size: 14px; }
     .mob-drawer a:hover { background: rgba(212, 175, 55, 0.12); color: var(--champagne); }
 
     /* =========================================================================
@@ -559,7 +509,7 @@
       min-height: 100vh;
       display: flex;
       align-items: center;
-      padding: 120px 0 64px;
+      padding: 118px 0 64px;
       overflow: hidden;
     }
     #hero-canvas {
@@ -574,7 +524,7 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: linear-gradient(180deg, rgba(5, 5, 7, 0.65) 0%, rgba(5, 5, 7, 0.35) 50%, var(--obsidian) 100%);
+      background: linear-gradient(180deg, rgba(5, 5, 7, 0.62) 0%, rgba(5, 5, 7, 0.34) 50%, var(--obsidian) 100%);
       pointer-events: none;
     }
     .hero-content { position: relative; z-index: 2; max-width: 720px; }
@@ -586,11 +536,11 @@
       padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid rgba(212, 175, 55, 0.38);
-      background: rgba(5, 5, 7, 0.8);
+      background: rgba(5, 5, 7, 0.82);
       font-size: 13px;
       font-weight: 700;
       color: var(--champagne);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .pulse-dot {
       width: 8px; height: 8px; border-radius: 50%;
@@ -600,10 +550,10 @@
     }
     @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.45; } }
 
-    .hero-h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.12; margin-bottom: 20px; }
-    .hero-sub { font-size: clamp(15px, 1.6vw, 18px); color: #D1D5DB; max-width: 620px; margin-bottom: 32px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 42px; }
-    .hero-ctas .btn-champagne, .hero-ctas .btn-outline { padding: 15px 28px; font-size: 15px; border-radius: 16px; }
+    .hero-h1 { font-size: clamp(2.3rem, 6vw, 4.4rem); font-weight: 900; line-height: 1.12; margin-bottom: 18px; }
+    .hero-sub { font-size: clamp(15px, 1.5vw, 17.5px); color: #D1D5DB; max-width: 610px; margin-bottom: 30px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 38px; }
+    .hero-ctas .btn-champagne, .hero-ctas .btn-outline { padding: 14px 26px; font-size: 14.5px; border-radius: 15px; }
 
     .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     @media (max-width: 640px) { .hero-stats { grid-template-columns: 1fr; } }
@@ -612,8 +562,8 @@
     .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .marquee-wrap {
-      padding: 15px 0;
-      background: rgba(14, 15, 19, 0.92);
+      padding: 14px 0;
+      background: rgba(14, 15, 19, 0.94);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       overflow: hidden;
@@ -622,7 +572,7 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      gap: 36px;
+      gap: 34px;
       font-family: var(--font-display);
       font-size: 13px;
       font-weight: 700;
@@ -637,30 +587,30 @@
     }
 
     /* =========================================================================
-       6. SECTIONS, 3D CLUB EXPLORER, BENTO, BIOMETRIC, TIERS, SCHEDULE
+       6. SECTIONS: 3D EXPLORER, BENTO, BIOMETRIC, TIERS, SCHEDULE
        ========================================================================= */
-    .section { padding: 84px 0; scroll-margin-top: 76px; }
+    .section { padding: 80px 0; scroll-margin-top: 76px; }
     .section-alt { background: rgba(14, 15, 19, 0.45); border-top: 1px solid rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
-    .sec-kicker { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.32em; color: var(--champagne); text-transform: uppercase; display: block; margin-bottom: 8px; }
-    .sec-title { font-size: clamp(1.9rem, 4.2vw, 3rem); font-weight: 900; line-height: 1.18; margin-bottom: 12px; }
+    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 44px; }
+    .sec-kicker { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.3em; color: var(--champagne); text-transform: uppercase; display: block; margin-bottom: 8px; }
+    .sec-title { font-size: clamp(1.85rem, 4.2vw, 2.95rem); font-weight: 900; line-height: 1.18; margin-bottom: 10px; }
     .sec-sub { font-size: 14.5px; color: var(--muted); }
 
     /* 3D Club Explorer */
     .explorer-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 24px; align-items: stretch; }
     @media (max-width: 960px) { .explorer-grid { grid-template-columns: 1fr; } }
-    .explorer-view { border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .explorer-view { border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
     .explorer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .zone-badge { font-family: var(--font-mono); font-size: 11px; padding: 6px 12px; border-radius: 999px; background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.38); color: var(--champagne); }
     .drag-hint { font-size: 11px; padding: 6px 12px; border-radius: 999px; background: rgba(5, 5, 7, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); color: #D1D5DB; }
 
     #arch-wrap {
       position: relative;
-      height: 360px;
+      height: 350px;
       border-radius: 18px;
       overflow: hidden;
       background: radial-gradient(circle at 50% 45%, #11131C, #040406 75%);
-      border: 1px solid rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.2);
       cursor: grab;
       touch-action: pan-y;
     }
@@ -685,32 +635,32 @@
       box-shadow: 0 0 18px rgba(245, 217, 139, 0.35);
     }
 
-    .spec-panel { border-radius: 26px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
-    .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
-    .spec-box { background: rgba(5, 5, 7, 0.72); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 16px; padding: 14px; }
+    .spec-panel { border-radius: 24px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 18px; }
+    .spec-box { background: rgba(5, 5, 7, 0.72); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 15px; padding: 13px; }
     .spec-k { font-size: 11px; color: var(--muted); display: block; margin-bottom: 4px; }
-    .spec-v { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--champagne); }
+    .spec-v { font-family: var(--font-mono); font-size: 14.5px; font-weight: 700; color: var(--champagne); }
 
     /* Bento Grid */
     .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
-    .bento-card { border-radius: 26px; padding: 30px; min-height: 245px; display: flex; flex-direction: column; justify-content: space-between; }
+    .bento-card { border-radius: 24px; padding: 28px; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; }
     .span-7 { grid-column: span 7; }
     .span-5 { grid-column: span 5; }
     @media (max-width: 860px) { .span-7, .span-5 { grid-column: span 12; } }
     .bento-ico {
-      width: 48px; height: 48px; border-radius: 14px;
+      width: 46px; height: 46px; border-radius: 13px;
       display: grid; place-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       background: rgba(212, 175, 55, 0.14);
       border: 1px solid rgba(212, 175, 55, 0.38);
       color: var(--champagne);
     }
 
     /* Biometric Macro Engine */
-    .bio-box { border-radius: 28px; padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
-    @media (max-width: 900px) { .bio-box { grid-template-columns: 1fr; padding: 22px; } }
-    .slider-row { margin-bottom: 18px; }
-    .slider-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 8px; }
+    .bio-box { border-radius: 26px; padding: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+    @media (max-width: 900px) { .bio-box { grid-template-columns: 1fr; padding: 20px; } }
+    .slider-row { margin-bottom: 16px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 7px; }
     input[type="range"].gold-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -735,8 +685,8 @@
     }
     .goal-btn.active { background: var(--gold); border-color: var(--champagne); color: var(--obsidian); }
 
-    .gauges-panel { background: rgba(5, 5, 7, 0.82); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
-    .gauges-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; text-align: center; margin-bottom: 20px; }
+    .gauges-panel { background: rgba(5, 5, 7, 0.84); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+    .gauges-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; text-align: center; margin-bottom: 18px; }
     @media (max-width: 520px) { .gauges-grid { grid-template-columns: repeat(2, 1fr); } }
     .gauge-item { display: flex; flex-direction: column; align-items: center; }
     .gauge-svg { width: 78px; height: 78px; transform: rotate(-90deg); }
@@ -750,27 +700,27 @@
 
     /* Membership Tiers */
     .cycle-bar {
-      display: inline-flex; gap: 4px; padding: 5px; border-radius: 16px;
-      background: var(--obsidian); border: 1px solid rgba(212, 175, 55, 0.28); margin-top: 16px;
+      display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 5px; border-radius: 16px;
+      background: var(--obsidian); border: 1px solid rgba(212, 175, 55, 0.28); margin-top: 14px;
     }
-    .cycle-btn { padding: 9px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; color: #D1D5DB; }
+    .cycle-btn { padding: 9px 15px; border-radius: 12px; font-size: 12.5px; font-weight: 700; color: #D1D5DB; }
     .cycle-btn.active { background: var(--gold); color: var(--obsidian); }
 
     .tiers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
     @media (max-width: 960px) { .tiers-grid { grid-template-columns: 1fr; } }
-    .tier-card { border-radius: 26px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
-    .tier-list { list-style: none; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #D1D5DB; margin: 22px 0 28px; }
+    .tier-card { border-radius: 24px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tier-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: #D1D5DB; margin: 20px 0 26px; }
 
-    /* Featured Rotating Gold Beam Border */
+    /* Featured Rotating Conic-Gradient Gold Border */
     .featured-shell {
       position: relative;
-      border-radius: 28px;
+      border-radius: 26px;
       padding: 1.5px;
       overflow: hidden;
       background: #14151C;
-      box-shadow: 0 0 50px rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 48px rgba(212, 175, 55, 0.22);
     }
-    @media (min-width: 961px) { .featured-shell { transform: translateY(-12px); } }
+    @media (min-width: 961px) { .featured-shell { transform: translateY(-10px); } }
     .featured-shell::before {
       content: '';
       position: absolute;
@@ -784,16 +734,16 @@
       position: relative;
       z-index: 1;
       height: 100%;
-      border-radius: 26.5px;
+      border-radius: 24.5px;
       background: linear-gradient(160deg, #12131A 0%, #07080C 100%);
-      padding: 30px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
     /* Schedule */
-    .sched-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 32px; }
+    .sched-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
     .sched-filters { display: flex; flex-wrap: wrap; gap: 8px; }
     .sched-btn {
       padding: 9px 14px; border-radius: 12px; font-size: 12px; font-weight: 700;
@@ -806,19 +756,19 @@
     .session-card { border-radius: 20px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
 
     /* =========================================================================
-       7. FOOTER, FLOATING VIP CONTACT DOCK, MODAL & TOAST
+       7. FOOTER, FLOATING VIP CONTACT DRAWER, MODAL & TOAST
        ========================================================================= */
     .footer {
       border-top: 1px solid var(--line);
       background: #030305;
-      padding: 60px 0 90px;
+      padding: 56px 0 92px;
     }
-    @media (min-width: 640px) { .footer { padding-bottom: 38px; } }
-    .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding-bottom: 32px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    @media (min-width: 640px) { .footer { padding-bottom: 36px; } }
+    .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     @media (max-width: 900px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
 
-    /* Floating VIP Contact Dock (Bottom-Left) */
+    /* Floating VIP Contact Drawer (Bottom-Left) */
     #contact-dock {
       position: fixed;
       left: 18px;
@@ -833,7 +783,7 @@
       position: absolute;
       inset: -4px;
       border-radius: 999px;
-      border: 1.5px solid rgba(245, 217, 139, 0.7);
+      border: 1.5px solid rgba(245, 217, 139, 0.72);
       pointer-events: none;
       animation: fabRadar 2.4s ease-out infinite;
     }
@@ -868,7 +818,7 @@
       position: absolute;
       bottom: calc(100% + 14px);
       left: 0;
-      width: 320px;
+      width: 316px;
       max-width: calc(100vw - 36px);
       border-radius: 22px;
       background: linear-gradient(160deg, rgba(16, 17, 23, 0.97), rgba(6, 6, 10, 0.99));
@@ -903,7 +853,7 @@
     .modal-card {
       width: 100%;
       max-width: 440px;
-      border-radius: 26px;
+      border-radius: 24px;
       padding: 26px;
       position: relative;
       border-color: rgba(212, 175, 55, 0.42);
@@ -921,7 +871,7 @@
 
     .vip-pass-card {
       background: linear-gradient(135deg, #16171F 0%, #07070A 48%, #1D170B 100%);
-      border: 1px solid rgba(245, 217, 139, 0.5);
+      border: 1px solid rgba(245, 217, 139, 0.52);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85), inset 0 0 26px rgba(212, 175, 55, 0.14);
       border-radius: 18px;
       padding: 20px;
@@ -955,33 +905,25 @@
 </head>
 <body>
 
-  <div class="film-grain" aria-hidden="true"></div>
   <div id="scroll-progress" aria-hidden="true"></div>
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
   <!-- =========================================================================
-       1. 2.2s 3D ARCHITECTURAL CINEMATIC INTRO (NATIVE 3D CANVAS — NEVER FREEZES)
+       1. ULTRA-FAST 2.0s 3D ARCHITECTURAL INTRO + 3.4s PURE-CSS FAILSAFE
        ========================================================================= -->
-  <div id="intro-screen" role="dialog" aria-label="MUSCLESTAION.VIP 3D Intro">
+  <div id="intro-screen" class="failsafe-armed" role="dialog" aria-label="MUSCLESTAION.VIP 3D Intro">
     <div class="curtain-top"></div>
     <div class="curtain-bottom"></div>
     <canvas id="intro-canvas"></canvas>
-    <div class="laser-scanline"></div>
-    <div id="intro-flare"></div>
 
     <div id="intro-hud">
       <div class="intro-top-bar">
         <div style="display:flex;align-items:center;gap:8px;">
           <span class="pulse-dot" style="background:var(--champagne);box-shadow:0 0 10px var(--champagne);"></span>
-          <span class="ltr">CAIRO • NEW CAIRO • SHEIKH ZAYED • VIP ACCESS</span>
+          <span class="ltr">CAIRO • NEW CAIRO • SHEIKH ZAYED • VIP</span>
         </div>
-        <div class="intro-controls">
-          <button id="intro-sound-btn" type="button" class="intro-pill-btn ripple-host btn-sheen">AUDIO: OFF</button>
-          <button id="skip-intro-btn" type="button" class="intro-pill-btn ripple-host btn-sheen">
-            <span data-i18n="skip_intro">تخطي</span> / SKIP
-          </button>
-        </div>
+        <button id="skip-intro-btn" type="button" class="intro-skip-btn ripple-host btn-sheen">
+          <span data-i18n="skip_intro">تخطي</span> / SKIP
+        </button>
       </div>
 
       <div class="intro-center">
@@ -994,7 +936,7 @@
       </div>
 
       <div class="intro-bottom-bar">
-        <div class="ltr" style="font-size:11px;color:#9CA3AF;letter-spacing:0.18em;">
+        <div class="ltr" style="font-size:11px;color:#9CA3AF;letter-spacing:0.16em;">
           <div>ARCHITECTURAL PROTOCOL 01</div>
           <div style="color:var(--champagne);">30.0444° N, 31.2357° E</div>
         </div>
@@ -1013,7 +955,7 @@
     <div class="navbar luxury-glass">
       <a href="#hero" class="brand-link fx-link">
         <span class="brand-prism">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
             <line x1="12" y1="2" x2="12" y2="22" />
             <polyline points="3 7 12 12 21 7" />
@@ -1064,7 +1006,7 @@
 
   <main>
     <!-- =======================================================================
-         3. HERO SECTION (LIVE 3D ARCHITECTURAL MONOLITHS)
+         3. HERO SECTION WITH LIVE 3D ARCHITECTURAL CANVAS
          ======================================================================= -->
     <section id="hero" class="hero">
       <canvas id="hero-canvas"></canvas>
@@ -1123,7 +1065,7 @@
     </div>
 
     <!-- =======================================================================
-         4. INTERACTIVE 3D ARCHITECTURAL CLUB EXPLORER (360° DRAGGABLE)
+         4. INTERACTIVE 3D ARCHITECTURAL CLUB EXPLORER
          ======================================================================= -->
     <section id="explorer-3d" class="section">
       <div class="container">
@@ -1162,7 +1104,7 @@
                 <span id="spec-level" class="font-mono" style="font-size:12px;color:var(--champagne);">LEVEL 01 • MAIN ATRIUM</span>
                 <span id="spec-dot" style="width:12px;height:12px;border-radius:50%;background:var(--champagne);box-shadow:0 0 12px var(--champagne);"></span>
               </div>
-              <h3 id="spec-title" style="font-size:26px;font-weight:900;margin-bottom:10px;">صالة الأداء الأوليمبي</h3>
+              <h3 id="spec-title" style="font-size:25px;font-weight:900;margin-bottom:10px;">صالة الأداء الأوليمبي</h3>
               <p id="spec-desc" style="font-size:14px;color:var(--muted);">
                 مساحة مفتوحة بارتفاع 8 أمتار مجهزة بأنظمة تحليل الحركة ثلاثية الأبعاد، أرضيات ممتصة للصدمات، وإضاءة ذكية تحفز التركيز العصبي.
               </p>
@@ -1216,7 +1158,7 @@
                 <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
               </div>
               <span class="font-mono" style="font-size:11px;letter-spacing:0.18em;color:var(--champagne);">BIOMETRIC DIAGNOSTICS</span>
-              <h3 style="font-size:22px;font-weight:900;margin:6px 0 10px;" data-i18n="b1_title">تشخيص حيوي InBody 970</h3>
+              <h3 style="font-size:21px;font-weight:900;margin:6px 0 10px;" data-i18n="b1_title">تشخيص حيوي InBody 970</h3>
               <p style="font-size:14px;color:var(--muted);max-width:500px;" data-i18n="b1_desc">مسح ثلاثي الأبعاد لتكوين الجسم، توزيع العضلات، السوائل الخلوية، ومعدل الأيض الأساسي لبناء بروتوكول تدريبي دقيق 100%.</p>
             </div>
           </article>
@@ -1228,7 +1170,7 @@
                 <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-3 3m3-3l3 3m-3 15l-3-3m3 3l3-3M3 12h18"/></svg>
               </div>
               <span class="font-mono" style="font-size:11px;letter-spacing:0.18em;color:var(--cyan);">BIOHACKING</span>
-              <h3 style="font-size:22px;font-weight:900;margin:6px 0 10px;" data-i18n="b2_title">استشفاء Cryo &amp; Infrared</h3>
+              <h3 style="font-size:21px;font-weight:900;margin:6px 0 10px;" data-i18n="b2_title">استشفاء Cryo &amp; Infrared</h3>
               <p style="font-size:14px;color:var(--muted);" data-i18n="b2_desc">غرف تبريد بدرجة -110°C وساونا بالأشعة تحت الحمراء لتقليل الالتهابات ومضاعفة سرعة الاستشفاء العضلي.</p>
             </div>
           </article>
@@ -1240,7 +1182,7 @@
                 <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg>
               </div>
               <span class="font-mono" style="font-size:11px;letter-spacing:0.18em;color:var(--champagne);">SEAMLESS ACCESS</span>
-              <h3 style="font-size:22px;font-weight:900;margin:6px 0 10px;" data-i18n="b3_title">خاتم NFC تيتانيوم ذكي</h3>
+              <h3 style="font-size:21px;font-weight:900;margin:6px 0 10px;" data-i18n="b3_title">خاتم NFC تيتانيوم ذكي</h3>
               <p style="font-size:14px;color:var(--muted);" data-i18n="b3_desc">دخول لا تلامسي للبوابات، فتح الخزائن الخاصة، وتسجيل تلقائي لبيانات أدائك دون الحاجة لهاتف أو بطاقة.</p>
             </div>
           </article>
@@ -1252,7 +1194,7 @@
                 <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
               </div>
               <span class="font-mono" style="font-size:11px;letter-spacing:0.18em;color:var(--crimson);">EXECUTIVE CONCIERGE</span>
-              <h3 style="font-size:22px;font-weight:900;margin:6px 0 10px;" data-i18n="b4_title">خدمة الكونسيرج التنفيذي الخاصة</h3>
+              <h3 style="font-size:21px;font-weight:900;margin:6px 0 10px;" data-i18n="b4_title">خدمة الكونسيرج التنفيذي الخاصة</h3>
               <p style="font-size:14px;color:var(--muted);max-width:500px;" data-i18n="b4_desc">خدمة Valet Parking، خزائن شخصية دائمة مع غسيل وكي الملابس الرياضية، وبار تغذية عضوي يحضر مشروبك قبل انتهاء التمرين.</p>
             </div>
           </article>
@@ -1371,12 +1313,11 @@
         </div>
 
         <div class="tiers-grid">
-          <!-- Tier 1 -->
           <article class="tier-card luxury-glass gold-corners spotlight-card">
             <span class="c-tl"></span><span class="c-br"></span>
             <div>
               <span class="font-mono" style="font-size:11px;color:var(--champagne);">TIER 01</span>
-              <h3 class="font-display" style="font-size:24px;margin:4px 0 14px;">GOLD ACCESS</h3>
+              <h3 class="font-display" style="font-size:23px;margin:4px 0 14px;">GOLD ACCESS</h3>
               <div style="display:flex;align-items:baseline;gap:8px;">
                 <span class="font-mono tier-price" data-monthly="2400" data-quarterly="2110" data-annual="1800" style="font-size:40px;font-weight:700;">2,400</span>
                 <span style="font-size:12px;color:var(--champagne);font-weight:700;" data-i18n="egp_mo">ج.م / شهر</span>
@@ -1391,7 +1332,6 @@
             <button type="button" onclick="openVipModal('GOLD ACCESS')" class="btn-outline ripple-host btn-sheen" style="width:100%;padding:13px;" data-i18n="apply_tier">طلب العضوية</button>
           </article>
 
-          <!-- Tier 2 (Featured) -->
           <div class="featured-shell">
             <article class="featured-core gold-corners">
               <span class="c-tl"></span><span class="c-br"></span>
@@ -1400,7 +1340,7 @@
                   <span class="font-mono" style="font-size:11px;color:var(--champagne);">TIER 02 • SIGNATURE</span>
                   <span style="padding:3px 10px;border-radius:999px;background:rgba(212,175,55,0.2);border:1px solid rgba(212,175,55,0.4);font-size:10px;font-weight:800;color:var(--champagne);" data-i18n="featured_tag">اختيار النخبة</span>
                 </div>
-                <h3 class="font-display text-gold-liquid" style="font-size:24px;margin:6px 0 14px;">OBSIDIAN BLACK</h3>
+                <h3 class="font-display text-gold-liquid" style="font-size:23px;margin:6px 0 14px;">OBSIDIAN BLACK</h3>
                 <div style="display:flex;align-items:baseline;gap:8px;">
                   <span class="font-mono tier-price" data-monthly="4500" data-quarterly="3960" data-annual="3375" style="font-size:44px;font-weight:700;color:var(--champagne);">4,500</span>
                   <span style="font-size:12px;color:#D1D5DB;font-weight:700;" data-i18n="egp_mo">ج.م / شهر</span>
@@ -1417,12 +1357,11 @@
             </article>
           </div>
 
-          <!-- Tier 3 -->
-          <article class="tier-card luxury-glass gold-corners spotlight-card" style="border-color:rgba(225,29,72,0.32);">
+          <article class="tier-card luxury-glass gold-corners spotlight-card" style="border-color:rgba(225,29,72,0.34);">
             <span class="c-tl"></span><span class="c-br"></span>
             <div>
               <span class="font-mono" style="font-size:11px;color:var(--crimson);">TIER 03 • PRIVATE</span>
-              <h3 class="font-display" style="font-size:24px;margin:4px 0 14px;">ROYAL VIP VAULT</h3>
+              <h3 class="font-display" style="font-size:23px;margin:4px 0 14px;">ROYAL VIP VAULT</h3>
               <div style="display:flex;align-items:baseline;gap:8px;">
                 <span class="font-mono tier-price" data-monthly="8500" data-quarterly="7480" data-annual="6375" style="font-size:40px;font-weight:700;">8,500</span>
                 <span style="font-size:12px;color:var(--champagne);font-weight:700;" data-i18n="egp_mo">ج.م / شهر</span>
@@ -1456,10 +1395,10 @@
 
           <div class="sched-filters">
             <button type="button" data-cat="all" class="sched-btn active ripple-host btn-sheen" data-i18n="cat_all">الكل</button>
-            <button type="button" data-cat="strength" class="sched-btn ripple-host btn-sheen">Strength &amp; Conditioning</button>
-            <button type="button" data-cat="hiit" class="sched-btn ripple-host btn-sheen">Athletic HIIT</button>
-            <button type="button" data-cat="pilates" class="sched-btn ripple-host btn-sheen">Reformer Pilates</button>
-            <button type="button" data-cat="cryo" class="sched-btn ripple-host btn-sheen">Cryo &amp; Contrast</button>
+            <button type="button" data-cat="strength" class="sched-btn ripple-host btn-sheen">Strength</button>
+            <button type="button" data-cat="hiit" class="sched-btn ripple-host btn-sheen">HIIT</button>
+            <button type="button" data-cat="pilates" class="sched-btn ripple-host btn-sheen">Pilates</button>
+            <button type="button" data-cat="cryo" class="sched-btn ripple-host btn-sheen">Cryo</button>
           </div>
         </div>
 
@@ -1469,7 +1408,7 @@
   </main>
 
   <!-- =========================================================================
-       9. LUXURY FOOTER
+       9. CLEAN LUXURY FOOTER
        ========================================================================= -->
   <footer class="footer">
     <div class="container">
@@ -1477,7 +1416,7 @@
         <div>
           <div class="ltr" style="margin-bottom:12px;">
             <span class="font-display text-gold-liquid" style="font-size:20px;font-weight:800;display:block;">MUSCLESTAION.VIP</span>
-            <span class="font-mono" style="font-size:10px;letter-spacing:0.28em;color:rgba(245,217,139,0.75);">ARCHITECTURAL PRIVATE CLUB</span>
+            <span class="font-mono" style="font-size:10px;letter-spacing:0.26em;color:rgba(245,217,139,0.75);">ARCHITECTURAL PRIVATE CLUB</span>
           </div>
           <p style="font-size:13.5px;color:var(--muted);" data-i18n="foot_desc">المعيار الجديد للفخامة والأداء الرياضي في مصر. تجربة مصممة للنخبة.</p>
         </div>
@@ -1517,7 +1456,7 @@
   </footer>
 
   <!-- =========================================================================
-       10. FLOATING VIP CONTACT DOCK (BOTTOM-LEFT, COLLAPSED BY DEFAULT)
+       10. FLOATING VIP CONTACT DRAWER (BOTTOM-LEFT, CLOSED BY DEFAULT)
        ========================================================================= -->
   <aside id="contact-dock" aria-label="VIP Contact Menu">
     <div id="contact-menu" role="dialog" aria-label="VIP Contact">
@@ -1530,7 +1469,7 @@
       </div>
 
       <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
-        <!-- Instagram -->
+        <!-- Official Instagram -->
         <div style="padding:12px;border-radius:16px;background:rgba(5,5,7,0.85);border:1px solid var(--line);">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
             <div>
@@ -1576,7 +1515,7 @@
   </aside>
 
   <!-- =========================================================================
-       11. VIP MODAL & 3D METALLIC DIGITAL ACCESS PASS GENERATOR
+       11. VIP MODAL & 3D METALLIC DIGITAL ACCESS PASS
        ========================================================================= -->
   <div id="vip-modal" role="dialog" aria-modal="true" aria-label="VIP Digital Pass">
     <div class="modal-card luxury-glass gold-corners">
@@ -1652,7 +1591,7 @@
   <div id="toast-box" aria-live="polite"></div>
 
   <!-- =========================================================================
-       PURE VANILLA ES6 + NATIVE 3D PERSPECTIVE CANVAS ENGINE (ZERO CDNs)
+       IMMEDIATE IIFE ENGINE (0ms START, ZERO EXTERNAL DEPENDENCIES, 60FPS)
        ========================================================================= -->
   <script>
     (function () {
@@ -1668,7 +1607,7 @@
       let lang = 'ar';
 
       /* -----------------------------------------------------------------------
-         1. NATIVE 3D PROJECTION MATH (ROCK-SOLID, ZERO EXTERNAL LIBRARIES)
+         1. PURE 3D PROJECTION ENGINE (ZERO CDNs)
          ----------------------------------------------------------------------- */
       function rot3D(p, rx, ry, rz) {
         let y = p.y * Math.cos(rx) - p.z * Math.sin(rx);
@@ -1724,7 +1663,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         2. TOAST, CLIPBOARD, RIPPLE & ANIMATION HELPERS
+         2. TOAST, CLIPBOARD, RIPPLE & PULSE HELPERS
          ----------------------------------------------------------------------- */
       window.showToast = function (msg) {
         const box = document.getElementById('toast-box');
@@ -1758,6 +1697,7 @@
         el.classList.add(cls);
       }
 
+      /* Global Delegated Golden Shockwave Ripple */
       document.addEventListener('pointerdown', function (e) {
         const host = e.target.closest('.ripple-host, button, a.fx-link');
         if (!host || host.disabled) return;
@@ -1778,45 +1718,15 @@
       }, { passive: true });
 
       /* -----------------------------------------------------------------------
-         3. OPTIONAL WEB AUDIO API PULSE (OFF BY DEFAULT)
-         ----------------------------------------------------------------------- */
-      let audioCtx = null;
-      let audioOn = false;
-      function playPulse() {
-        if (!audioOn) return;
-        try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(55, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.85);
-          g.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.07, audioCtx.currentTime + 0.2);
-          g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
-          osc.connect(g);
-          g.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 1.15);
-        } catch (e) {}
-      }
-
-      document.getElementById('intro-sound-btn').addEventListener('click', function () {
-        audioOn = !audioOn;
-        this.textContent = audioOn ? 'AUDIO: ON' : 'AUDIO: OFF';
-        if (audioOn) playPulse();
-      });
-
-      /* -----------------------------------------------------------------------
-         4. 2.2s NATIVE 3D ARCHITECTURAL INTRO + 3.2s INDEPENDENT FAILSAFE
+         3. ULTRA-FAST 2.0s 3D ARCHITECTURAL INTRO + CSS FAILSAFE RE-ARM
          ----------------------------------------------------------------------- */
       let introRaf = 0;
-      let introFailsafeTimer = 0;
+      let introTimer = 0;
       let resumeHeroFn = null;
       let resumeArchFn = null;
 
       function startIntro() {
-        clearTimeout(introFailsafeTimer);
+        clearTimeout(introTimer);
         if (introRaf) { cancelAnimationFrame(introRaf); introRaf = 0; }
         isIntroActive = true;
 
@@ -1826,45 +1736,22 @@
         const tagline = document.getElementById('intro-tagline');
         const counter = document.getElementById('intro-counter');
         const pBar = document.getElementById('intro-progress-bar');
-        const flare = document.getElementById('intro-flare');
-        const canvas = document.getElementById('intro-canvas');
-        const ctx = canvas.getContext('2d');
 
-        screen.classList.remove('is-hidden', 'split-open');
+        /* Cleanly re-arm the 3.4s Pure-CSS Failsafe on every play/replay */
+        screen.classList.remove('is-hidden', 'split-open', 'failsafe-armed');
+        void screen.offsetWidth;
+        screen.classList.add('failsafe-armed');
+
         hud.style.opacity = '1';
         brand.classList.remove('revealed');
         tagline.classList.remove('revealed');
-        flare.classList.remove('pulse');
         counter.textContent = '00%';
         pBar.style.transform = 'scaleX(0)';
-
-        let w = window.innerWidth;
-        let h = window.innerHeight;
-        canvas.width = Math.floor(w * MAX_DPR);
-        canvas.height = Math.floor(h * MAX_DPR);
-        ctx.setTransform(MAX_DPR, 0, 0, MAX_DPR, 0, 0);
-
-        const embers = [];
-        const eCount = isMobile ? 65 : 130;
-        for (let i = 0; i < eCount; i++) {
-          embers.push({
-            x: (Math.random() - 0.5) * 14,
-            y: (Math.random() - 0.5) * 9,
-            z: Math.random() * 26 - 2
-          });
-        }
-
-        const octVerts = [
-          { x: 0, y: 1.5, z: 0 }, { x: 0, y: -1.5, z: 0 },
-          { x: 1.3, y: 0, z: 0 }, { x: -1.3, y: 0, z: 0 },
-          { x: 0, y: 0, z: 1.3 }, { x: 0, y: 0, z: -1.3 }
-        ];
-        const octEdges = [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]];
 
         function finishIntro() {
           if (!isIntroActive) return;
           isIntroActive = false;
-          clearTimeout(introFailsafeTimer);
+          clearTimeout(introTimer);
           if (introRaf) { cancelAnimationFrame(introRaf); introRaf = 0; }
           hud.style.opacity = '0';
           screen.classList.add('split-open');
@@ -1872,116 +1759,128 @@
             screen.classList.add('is-hidden');
             if (resumeHeroFn) resumeHeroFn();
             if (resumeArchFn) resumeArchFn();
-          }, 560);
+          }, 540);
         }
 
         document.getElementById('skip-intro-btn').onclick = finishIntro;
 
-        /* Independent 3.2s failsafe guarantees intro NEVER gets stuck */
-        introFailsafeTimer = setTimeout(finishIntro, 3200);
+        /* JS backup timer alongside CSS 3.4s failsafe */
+        introTimer = setTimeout(finishIntro, 2800);
 
-        const startT = performance.now();
-        const duration = 2200;
+        try {
+          const canvas = document.getElementById('intro-canvas');
+          const ctx = canvas.getContext('2d');
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          canvas.width = Math.floor(w * MAX_DPR);
+          canvas.height = Math.floor(h * MAX_DPR);
+          ctx.setTransform(MAX_DPR, 0, 0, MAX_DPR, 0, 0);
 
-        function frame(now) {
-          if (!isIntroActive) return;
-          const t = Math.min(1, (now - startT) / duration);
-          const pct = Math.floor(t * 100);
-          counter.textContent = (pct < 10 ? '0' : '') + pct + '%';
-          pBar.style.transform = scaleX(${t});
-
-          ctx.fillStyle = '#030305';
-          ctx.fillRect(0, 0, w, h);
-
-          const cx = w / 2;
-          const cy = h / 2;
-          const fov = Math.min(w, h) * 0.72;
-          const ease = t === 1 ? 1 : 1 - Math.pow(2, -9 * t);
-          const camZ = 22 - ease * 15.5;
-
-          /* Volumetric Golden Core Glow */
-          const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.min(w, h) * 0.42);
-          g.addColorStop(0, 'rgba(245, 217, 139, 0.22)');
-          g.addColorStop(0.5, 'rgba(212, 175, 55, 0.06)');
-          g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, w, h);
-
-          /* Architectural Monolithic Portal Corridor */
-          for (let i = 0; i < 10; i++) {
-            const pz = 18 - i * 2.4;
-            const pTL = proj3D({ x: -3.8, y: 2.7, z: pz }, cx, cy, fov, camZ);
-            const pBR = proj3D({ x: 3.8, y: -2.7, z: pz }, cx, cy, fov, camZ);
-            if (!pTL || !pBR) continue;
-            const rw = pBR.x - pTL.x;
-            const rh = pBR.y - pTL.y;
-            const alpha = Math.max(0.08, Math.min(0.85, 1 - (camZ - pz) / 22));
-            ctx.strokeStyle = rgba(212, 175, 55, ${alpha * 0.45});
-            ctx.lineWidth = Math.max(1, pTL.s * 0.04);
-            ctx.strokeRect(pTL.x, pTL.y, rw, rh);
-
-            ctx.strokeStyle = rgba(245, 217, 139, ${alpha * 0.85});
-            ctx.lineWidth = 1;
-            ctx.strokeRect(pTL.x + 6, pTL.y + 6, rw - 12, rh - 12);
-          }
-
-          /* Floating Golden Embers */
-          ctx.fillStyle = '#F5D98B';
-          for (let i = 0; i < embers.length; i++) {
-            const e = embers[i];
-            const ep = proj3D(e, cx, cy, fov, camZ);
-            if (!ep) continue;
-            ctx.globalAlpha = Math.min(0.9, ep.s * 0.02);
-            ctx.beginPath();
-            ctx.arc(ep.x, ep.y, Math.max(1, ep.s * 0.03), 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.globalAlpha = 1;
-
-          /* Central Rotating 3D Obsidian Octahedron Prism + Golden Wireframe + Orbital Ring */
-          const ry = t * 4.2;
-          const rx = t * 1.4;
-          const pOct = octVerts.map(v => proj3D(rot3D(v, rx, ry, 0), cx, cy, fov, camZ));
-          if (!pOct.some(v => !v)) {
-            ctx.strokeStyle = '#F5D98B';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            octEdges.forEach(([a, b]) => {
-              ctx.moveTo(pOct[a].x, pOct[a].y);
-              ctx.lineTo(pOct[b].x, pOct[b].y);
+          const embers = [];
+          const eCount = isMobile ? 60 : 120;
+          for (let i = 0; i < eCount; i++) {
+            embers.push({
+              x: (Math.random() - 0.5) * 14,
+              y: (Math.random() - 0.5) * 9,
+              z: Math.random() * 26 - 2
             });
-            ctx.stroke();
           }
 
-          /* Orbital Gold Ring */
-          ctx.beginPath();
-          for (let a = 0; a <= 48; a++) {
-            const ang = (a / 48) * Math.PI * 2;
-            const rp = rot3D({ x: Math.cos(ang) * 2.2, y: Math.sin(ang) * 2.2, z: 0 }, 1.1 + rx * 0.7, ry, 0);
-            const pp = proj3D(rp, cx, cy, fov, camZ);
-            if (!pp) continue;
-            if (a === 0) ctx.moveTo(pp.x, pp.y);
-            else ctx.lineTo(pp.x, pp.y);
-          }
-          ctx.strokeStyle = 'rgba(245, 217, 139, 0.75)';
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
+          const octVerts = [
+            { x: 0, y: 1.5, z: 0 }, { x: 0, y: -1.5, z: 0 },
+            { x: 1.3, y: 0, z: 0 }, { x: -1.3, y: 0, z: 0 },
+            { x: 0, y: 0, z: 1.3 }, { x: 0, y: 0, z: -1.3 }
+          ];
+          const octEdges = [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]];
 
-          if (t > 0.32 && !flare.classList.contains('pulse')) {
-            flare.classList.add('pulse');
-            playPulse();
-          }
-          if (t > 0.36 && !brand.classList.contains('revealed')) {
-            brand.classList.add('revealed');
-            setTimeout(() => tagline.classList.add('revealed'), 110);
-          }
-          if (t >= 1) {
-            finishIntro();
-            return;
+          const startT = performance.now();
+          const duration = 2000;
+
+          function frame(now) {
+            if (!isIntroActive) return;
+            const t = Math.min(1, (now - startT) / duration);
+            const pct = Math.floor(t * 100);
+            counter.textContent = (pct < 10 ? '0' : '') + pct + '%';
+            pBar.style.transform = scaleX(${t});
+
+            ctx.fillStyle = '#030305';
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w / 2;
+            const cy = h / 2;
+            const fov = Math.min(w, h) * 0.72;
+            const ease = t === 1 ? 1 : 1 - Math.pow(2, -9 * t);
+            const camZ = 22 - ease * 15.5;
+
+            /* Golden Core Glow */
+            const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.min(w, h) * 0.42);
+            g.addColorStop(0, 'rgba(245, 217, 139, 0.24)');
+            g.addColorStop(0.5, 'rgba(212, 175, 55, 0.06)');
+            g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, w, h);
+
+            /* Gold-Trimmed Obsidian Portal Corridor */
+            for (let i = 0; i < 10; i++) {
+              const pz = 18 - i * 2.4;
+              const pTL = proj3D({ x: -3.8, y: 2.7, z: pz }, cx, cy, fov, camZ);
+              const pBR = proj3D({ x: 3.8, y: -2.7, z: pz }, cx, cy, fov, camZ);
+              if (!pTL || !pBR) continue;
+              const rw = pBR.x - pTL.x;
+              const rh = pBR.y - pTL.y;
+              const alpha = Math.max(0.08, Math.min(0.85, 1 - (camZ - pz) / 22));
+              ctx.strokeStyle = rgba(212, 175, 55, ${alpha * 0.48});
+              ctx.lineWidth = Math.max(1, pTL.s * 0.04);
+              ctx.strokeRect(pTL.x, pTL.y, rw, rh);
+
+              ctx.strokeStyle = rgba(245, 217, 139, ${alpha * 0.85});
+              ctx.lineWidth = 1;
+              ctx.strokeRect(pTL.x + 6, pTL.y + 6, rw - 12, rh - 12);
+            }
+
+            /* Golden Dust Particles */
+            ctx.fillStyle = '#F5D98B';
+            for (let i = 0; i < embers.length; i++) {
+              const ep = proj3D(embers[i], cx, cy, fov, camZ);
+              if (!ep) continue;
+              ctx.globalAlpha = Math.min(0.9, ep.s * 0.02);
+              ctx.beginPath();
+              ctx.arc(ep.x, ep.y, Math.max(1, ep.s * 0.03), 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            /* Rotating Geometric Prism */
+            const ry = t * 4.4;
+            const rx = t * 1.4;
+            const pOct = octVerts.map(v => proj3D(rot3D(v, rx, ry, 0), cx, cy, fov, camZ));
+            if (!pOct.some(v => !v)) {
+              ctx.strokeStyle = '#F5D98B';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              octEdges.forEach(([a, b]) => {
+                ctx.moveTo(pOct[a].x, pOct[a].y);
+                ctx.lineTo(pOct[b].x, pOct[b].y);
+              });
+              ctx.stroke();
+            }
+
+            if (t > 0.32 && !brand.classList.contains('revealed')) {
+              brand.classList.add('revealed');
+              setTimeout(() => tagline.classList.add('revealed'), 100);
+            }
+            if (t >= 1) {
+              finishIntro();
+              return;
+            }
+            introRaf = requestAnimationFrame(frame);
           }
           introRaf = requestAnimationFrame(frame);
+        } catch (err) {
+          brand.classList.add('revealed');
+          tagline.classList.add('revealed');
+          setTimeout(finishIntro, 600);
         }
-        introRaf = requestAnimationFrame(frame);
       }
 
       document.getElementById('replay-intro-btn').addEventListener('click', () => {
@@ -1994,14 +1893,13 @@
       });
 
       /* -----------------------------------------------------------------------
-         5. HERO LIVE 3D ARCHITECTURAL MONOLITHS (AUTO-PAUSES OFF-SCREEN)
+         4. HERO LIVE 3D ARCHITECTURAL CANVAS (AUTO-PAUSES OFF-SCREEN)
          ----------------------------------------------------------------------- */
       function initHero3D() {
         const heroSec = document.getElementById('hero');
         const canvas = document.getElementById('hero-canvas');
         const ctx = canvas.getContext('2d');
-        let w = 0, h = 0, raf = 0;
-        let mx = 0, my = 0;
+        let w = 0, h = 0, raf = 0, mx = 0, my = 0;
 
         function resize() {
           w = heroSec.clientWidth;
@@ -2026,7 +1924,7 @@
           { w: 0.7, h: 2.2, d: 0.7, x: -1.7, y: 0.6, z: -0.8 },
           { w: 0.8, h: 2.5, d: 0.8, x: 1.6, y: -0.5, z: -0.6 }
         ];
-        const pts = Array.from({ length: isMobile ? 55 : 110 }, () => ({
+        const pts = Array.from({ length: isMobile ? 50 : 100 }, () => ({
           x: (Math.random() - 0.5) * 14,
           y: (Math.random() - 0.5) * 9,
           z: (Math.random() - 0.5) * 6
@@ -2044,7 +1942,6 @@
           const ry = t + mx;
           const rx = 0.15 + my;
 
-          /* Golden Particles */
           ctx.fillStyle = 'rgba(245, 217, 139, 0.55)';
           for (let i = 0; i < pts.length; i++) {
             const p = proj3D(rot3D(pts[i], rx * 0.3, ry * 0.4, 0), w * 0.5, cy, fov, 10);
@@ -2054,7 +1951,6 @@
             ctx.fill();
           }
 
-          /* Orbital Ring */
           ctx.beginPath();
           for (let i = 0; i <= 56; i++) {
             const a = (i / 56) * Math.PI * 2;
@@ -2068,8 +1964,7 @@
           ctx.lineWidth = 1.3;
           ctx.stroke();
 
-          /* Sculpted Obsidian Monoliths */
-          pillars.forEach(b => drawWireBox(ctx, cx, cy, fov, 9.5, b, rx, ry, 'rgba(212, 175, 55, 0.55)', 'rgba(13, 14, 20, 0.72)'));
+          pillars.forEach(b => drawWireBox(ctx, cx, cy, fov, 9.5, b, rx, ry, 'rgba(212, 175, 55, 0.55)', 'rgba(13, 14, 20, 0.74)'));
         }
 
         resumeHeroFn = () => { if (isHeroVisible && !isIntroActive && !raf) raf = requestAnimationFrame(render); };
@@ -2082,7 +1977,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         6. INTERACTIVE 3D ARCHITECTURAL CLUB EXPLORER (360° DRAG + INERTIA)
+         5. INTERACTIVE 3D ARCHITECTURAL CLUB EXPLORER (360° DRAG + INERTIA)
          ----------------------------------------------------------------------- */
       const ZONES = [
         {
@@ -2202,7 +2097,6 @@
           const fov = Math.min(w, h) * 0.95;
           const camZ = 9.2;
 
-          /* Perspective Golden Ground Grid */
           ctx.strokeStyle = 'rgba(212, 175, 55, 0.16)';
           ctx.lineWidth = 1;
           ctx.beginPath();
@@ -2216,7 +2110,6 @@
           }
           ctx.stroke();
 
-          /* 4-Story Flagship Architectural Building */
           for (let f = 0; f < 4; f++) {
             const sw = 3.8 - f * 0.28;
             const sd = 2.6 - f * 0.18;
@@ -2227,10 +2120,7 @@
             }
           }
 
-          /* Central Illuminated Atrium Light Column */
           drawWireBox(ctx, cx, cy, fov, camZ, { x: 0, y: 0.15, z: 0, w: 0.45, h: 2.4, d: 0.45 }, rotX, rotY, accentColor, 'rgba(245, 217, 139, 0.18)');
-
-          /* Rooftop Infinity Pool */
           drawWireBox(ctx, cx, cy, fov, camZ, { x: 0, y: 1.24, z: 0, w: 2.2, h: 0.08, d: 1.2 }, rotX, rotY, '#22D3EE', 'rgba(34, 211, 238, 0.42)');
         }
 
@@ -2244,7 +2134,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         7. BIOMETRIC MACRO ENGINE, TIERS, SCHEDULE, CONTACT DOCK & VIP PASS
+         6. BIOMETRIC MACRO ENGINE, TIERS, SCHEDULE, CONTACT DOCK & VIP PASS
          ----------------------------------------------------------------------- */
       let bioGoal = 'recomp';
       function updateBio(pop) {
@@ -2302,7 +2192,6 @@
       });
       updateBio(false);
 
-      /* Billing Cycle Toggle */
       document.querySelectorAll('.cycle-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const cyc = btn.getAttribute('data-cycle');
@@ -2315,7 +2204,6 @@
         });
       });
 
-      /* Schedule */
       const SESSIONS = [
         { id: 1, cat: 'strength', title: 'Strength & Conditioning Lab', coach: 'كابتن خالد منصور', time: '06:00 PM', spots: 4, reserved: false },
         { id: 2, cat: 'hiit', title: 'Athletic HIIT Performance', coach: 'كابتن عمر يوسف', time: '07:15 PM', spots: 5, reserved: false },
@@ -2366,7 +2254,7 @@
       });
       renderSchedule(false, null);
 
-      /* Floating VIP Contact Dock */
+      /* Floating VIP Contact Drawer */
       const dock = document.getElementById('contact-dock');
       const fab = document.getElementById('contact-fab');
       fab.addEventListener('click', e => {
@@ -2439,31 +2327,14 @@
         showToast(lang === 'ar' ? تم نسخ الكود: ${genCode} : Copied: ${genCode});
       });
 
-      /* Scroll Progress, Cursor, Mobile Menu & Bilingual Toggle */
-      window.addEventListener('scroll', () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        document.getElementById('scroll-progress').style.transform = scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0});
-      }, { passive: true });
-
+      /* 3D Tilt on VIP Pass & Spotlight Cards */
       if (isFinePointer) {
-        const dot = document.getElementById('cursor-dot');
-        const ring = document.getElementById('cursor-ring');
-        let mx = -100, my = -100, rx = -100, ry = -100;
-        window.addEventListener('mousemove', e => {
-          mx = e.clientX; my = e.clientY;
-          dot.style.transform = translate3d(${mx}px,${my}px,0);
+        const passCard = document.getElementById('vip-pass-3d');
+        passCard.addEventListener('mousemove', e => {
+          const r = passCard.getBoundingClientRect();
+          passCard.style.transform = perspective(800px) rotateX(${-((e.clientY - r.top) / r.height - 0.5) * 16}deg) rotateY(${((e.clientX - r.left) / r.width - 0.5) * 16}deg);
         }, { passive: true });
-        (function loopC() {
-          rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-          ring.style.transform = translate3d(${rx}px,${ry}px,0);
-          requestAnimationFrame(loopC);
-        })();
-        document.addEventListener('mouseover', e => {
-          if (e.target.closest('a, button, .spotlight-card')) document.body.classList.add('cursor-active');
-        }, { passive: true });
-        document.addEventListener('mouseout', e => {
-          if (e.target.closest('a, button, .spotlight-card')) document.body.classList.remove('cursor-active');
-        }, { passive: true });
+        passCard.addEventListener('mouseleave', () => { passCard.style.transform = ''; });
 
         document.querySelectorAll('.spotlight-card').forEach(card => {
           card.addEventListener('mousemove', e => {
@@ -2476,6 +2347,12 @@
           card.addEventListener('mouseleave', () => { card.style.transform = ''; });
         });
       }
+
+      /* Scroll Progress, Mobile Menu & Bilingual Switch */
+      window.addEventListener('scroll', () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        document.getElementById('scroll-progress').style.transform = scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0});
+      }, { passive: true });
 
       const mobBtn = document.getElementById('mob-btn');
       const mobDrawer = document.getElementById('mob-drawer');
@@ -2491,7 +2368,7 @@
           hero_sub: 'نادي MUSCLESTAION.VIP هو أول ملاذ معماري خاص للأداء البدني والاستشفاء الحيوي في مصر. صُمم لرواد الأعمال والرياضيين الباحثين عن الخصوصية المطلقة والتقنية المستقبلية.',
           hero_cta_1: 'احجز جولة VIP خاصة', hero_cta_2: 'استكشف المقر 3D',
           stat_1: 'مساحة المقر الرئيسي', stat_2: 'مختبر الاستشفاء والبيوهاكينج', stat_3: 'عضوية حصرية محدودة',
-          exp3d_t1: 'استكشف المقر الرئيسي', exp3d_t2: 'بتقنية 3D', drag_rotate: 'اسحب للتدوير 360°',
+          exp3d_t1: 'استكشف المقر الرئيسي', exp3d_t2: 'بتقنية 3D', exp3d_sub: 'اسحب النموذج المعماري للمبنى لتدويره 360°، وتنقل بين الطوابق الأربعة لاكتشاف المواصفات الهندسية والإضاءة الخاصة بكل منطقة.', drag_rotate: 'اسحب للتدوير 360°',
           z1_short: 'صالة الأداء', z2_short: 'ملاذ الـ Cryo', z3_short: 'المضمار والمسبح', z4_short: 'صالة VIP Vault',
           spec_area_l: 'المساحة الهندسية', spec_air_l: 'تنقية الهواء', spec_std_l: 'معيار التجهيز', spec_acc_l: 'صلاحية الدخول', spec_cta: 'احجز جولة خاصة داخل هذه المنطقة',
           bento_t1: 'تجربة متكاملة', bento_t2: 'بلا تنازلات',
@@ -2505,10 +2382,18 @@
           bio_proto_l: 'البروتوكول المقترح من MUSCLESTAION.VIP:', bio_apply: 'ابدأ البروتوكول',
           tier_t1: 'فئات العضوية', tier_t2: 'الحصرية', cyc_m: 'شهري', cyc_q: 'ربع سنوي (-12%)', cyc_a: 'سنوي (-25%)',
           egp_mo: 'ج.م / شهر', apply_tier: 'طلب العضوية', featured_tag: 'اختيار النخبة',
+          t1_f1: 'دخول 24/7 لصالة الأداء الأوليمبي', t1_f2: 'فحص InBody 970 شهرياً', t1_f3: 'خاتم NFC التيتانيوم الذكي', t1_f4: 'حضور 8 حصص نخبوية شهرياً',
+          t2_f1: 'دخول جميع الفروع (التجمع، زايد، الساحل)', t2_f2: 'دخول غير محدود لملاذ الـ Cryo والساونا', t2_f3: '4 جلسات تدريب شخصي + خطة تغذية', t2_f4: 'استخدام المضمار والمسبح العلوي', t2_f5: '4 دعوات VIP لضيوفك شهرياً',
+          t3_f1: 'دخول حصري لصالة الـ VIP Vault المغلقة', t3_f2: 'مدرب خاص مخصص 12 جلسة شهرياً', t3_f3: 'خدمة Valet + خزينة دائمة وغسيل ملابس', t3_f4: 'جلسات Cryotherapy & IV Drip شهرية',
           sched_t1: 'جدول الحصص', sched_t2: 'النخبوية', cat_all: 'الكل',
+          foot_desc: 'المعيار الجديد للفخامة والأداء الرياضي في مصر. تجربة مصممة للنخبة.', foot_branches: 'فروعنا الرئيسية', foot_contact: 'التواصل والمواعيد',
+          foot_hours: 'مفتوح 24/7 للأعضاء', foot_concierge: 'الكونسيرج: 09:00 ص – 11:00 م', foot_quick: 'تحكم سريع', foot_pass: 'إصدار بطاقة دعوة VIP', foot_replay: 'إعادة الانترو المعماري 3D',
           dock_trigger: 'تواصل VIP', dock_title: 'قائمة التواصل VIP', dock_insta_l: 'إنستجرام الرسمي',
           dock_open_ig: 'فتح الحساب ↗', dock_copy_ig: 'نسخ الاسم', dock_phone_l: 'رقم التواصل',
-          demo_badge: 'رقم تجريبي', dock_wa: 'واتساب', dock_call: 'اتصال', dock_copy_num: 'نسخ', dock_vip_cta: 'إصدار بطاقة VIP / حجز جولة'
+          demo_badge: 'رقم تجريبي', dock_wa: 'واتساب', dock_call: 'اتصال', dock_copy_num: 'نسخ', dock_vip_cta: 'إصدار بطاقة VIP / حجز جولة',
+          mod_title: 'إصدار بطاقة مرور VIP', mod_sub: 'أدخل بياناتك لإصدار بطاقة دخول رقمية ثلاثية الأبعاد فورية.',
+          mod_plan: 'الباقة / الاهتمام', mod_name: 'الاسم الكامل', mod_phone: 'رقم الموبايل', mod_branch: 'الفرع المفضل',
+          mod_submit: 'إصدار البطاقة الرقمية 3D', mod_pass_t: 'بطاقة المرور الرقمية VIP', mod_copy: 'نسخ الكود', mod_done: 'تم'
         },
         en: {
           skip_intro: 'SKIP', intro_sub: 'ARCHITECTURAL PERFORMANCE SANCTUARY • ELITE ONLY',
@@ -2518,7 +2403,7 @@
           hero_sub: 'MUSCLESTAION.VIP is Egypt’s premier private architectural sanctuary for athletic performance and biohacking recovery, crafted exclusively for executives and elite athletes.',
           hero_cta_1: 'Book Private VIP Tour', hero_cta_2: 'Explore 3D Flagship',
           stat_1: 'Flagship Sanctuary', stat_2: 'Cryo & Biohacking Lab', stat_3: 'Limited Private Members',
-          exp3d_t1: 'EXPLORE THE FLAGSHIP', exp3d_t2: 'IN 3D', drag_rotate: 'Drag to Rotate 360°',
+          exp3d_t1: 'EXPLORE THE FLAGSHIP', exp3d_t2: 'IN 3D', exp3d_sub: 'Drag the architectural building 360° and switch between four zones to inspect engineering specs and lighting.', drag_rotate: 'Drag to Rotate 360°',
           z1_short: 'Performance Arena', z2_short: 'Cryo Sanctuary', z3_short: 'Track & Pool', z4_short: 'VIP Vault',
           spec_area_l: 'Floor Area', spec_air_l: 'Air Filtration', spec_std_l: 'Equipment Spec', spec_acc_l: 'Access Protocol', spec_cta: 'Book Private Tour of This Zone',
           bento_t1: 'AN UNCOMPROMISING', bento_t2: 'ECOSYSTEM',
@@ -2532,10 +2417,18 @@
           bio_proto_l: 'Recommended MUSCLESTAION.VIP Protocol:', bio_apply: 'Start Protocol',
           tier_t1: 'EXCLUSIVE VIP', tier_t2: 'MEMBERSHIPS', cyc_m: 'Monthly', cyc_q: 'Quarterly (-12%)', cyc_a: 'Annual (-25%)',
           egp_mo: 'EGP / mo', apply_tier: 'Apply Now', featured_tag: 'ELITE CHOICE',
+          t1_f1: '24/7 Olympic Performance Arena Access', t1_f2: 'Monthly InBody 970 Scan', t1_f3: 'Smart Titanium NFC Ring', t1_f4: '8 Elite Group Sessions / Month',
+          t2_f1: 'All Branches (New Cairo, Zayed, Sahel)', t2_f2: 'Unlimited Cryo & Sauna Sanctuary', t2_f3: '4 Personal Training Sessions + Nutrition', t2_f4: 'Rooftop Track & Heated Infinity Pool', t2_f5: '4 VIP Guest Invitations / Month',
+          t3_f1: 'Exclusive Private VIP Vault Access', t3_f2: '12 Dedicated Personal Coach Sessions', t3_f3: 'Valet Parking + Permanent Locker & Laundry', t3_f4: 'Monthly Cryotherapy & IV Drip Sessions',
           sched_t1: 'ELITE DAILY', sched_t2: 'SCHEDULE', cat_all: 'All',
+          foot_desc: 'The new benchmark for luxury and athletic performance in Egypt. Engineered for the elite.', foot_branches: 'Flagship Branches', foot_contact: 'Contact & Hours',
+          foot_hours: 'Open 24/7 for Members', foot_concierge: 'Concierge: 09:00 AM – 11:00 PM', foot_quick: 'Quick Actions', foot_pass: 'Issue VIP Digital Pass', foot_replay: 'Replay 3D Architectural Intro',
           dock_trigger: 'VIP Contact', dock_title: 'VIP Direct Concierge', dock_insta_l: 'Official Instagram',
           dock_open_ig: 'Open Profile ↗', dock_copy_ig: 'Copy Handle', dock_phone_l: 'Contact Line',
-          demo_badge: 'DEMO', dock_wa: 'WhatsApp', dock_call: 'Call', dock_copy_num: 'Copy', dock_vip_cta: 'Issue VIP Pass / Book Tour'
+          demo_badge: 'DEMO', dock_wa: 'WhatsApp', dock_call: 'Call', dock_copy_num: 'Copy', dock_vip_cta: 'Issue VIP Pass / Book Tour',
+          mod_title: 'Issue VIP Digital Pass', mod_sub: 'Enter your details to mint your instant 3D metallic digital access pass.',
+          mod_plan: 'Selected Tier / Interest', mod_name: 'Full Name', mod_phone: 'Mobile Number', mod_branch: 'Preferred Branch',
+          mod_submit: 'Mint 3D Digital Pass', mod_pass_t: 'VIP Digital Access Pass', mod_copy: 'Copy Code', mod_done: 'Done'
         }
       };
 
@@ -2553,7 +2446,7 @@
         showToast(lang === 'ar' ? 'تم التبديل للعربية' : 'Switched to English');
       });
 
-      /* Bootstrap Immediately */
+      /* Instant 0ms Initialization (Never waits for window.onload) */
       startIntro();
       initHero3D();
       initArchExplorer();
