@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- =========================================================================
-       CRITICAL GOOGLE SEO, OPEN GRAPH & JSON-LD STRUCTURED DATA
+       GOOGLE SEO, OPEN GRAPH, TWITTER CARD & JSON-LD STRUCTURED DATA
        ========================================================================= -->
-  <title>Mahmoud for best quality — Mahmoud for design websites | Luxury Web Design Studio</title>
+  <title>Mahmoud for best quality — Mahmoud for design websites | محمود لأفضل جودة</title>
   <meta name="description" content="Mahmoud for design websites" />
-  <meta name="keywords" content="Mahmoud for best quality, Mahmoud for design websites, Mahmoud Web Design, Mahmoud Websites, Mahmoud Design, محمود لتصميم المواقع, محمود فور بيست كواليتي, محمود لأفضل جودة" />
+  <meta name="keywords" content="Mahmoud for design websites, Mahmoud for best quality, Mahmoud web design, محمود لتصميم المواقع, محمود فور بيست كواليتي, محمود لأفضل جودة" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="author" content="Mahmoud for best quality" />
 
   <!-- OpenGraph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mahmoud for best quality" />
-  <meta property="og:title" content="Mahmoud for best quality — Mahmoud for design websites | Luxury Web Design Studio" />
+  <meta property="og:title" content="Mahmoud for best quality — Mahmoud for design websites | محمود لأفضل جودة" />
   <meta property="og:description" content="Mahmoud for design websites" />
   <meta property="og:locale" content="ar_EG" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Mahmoud for best quality — Mahmoud for design websites | Luxury Web Design Studio" />
+  <meta name="twitter:title" content="Mahmoud for best quality — Mahmoud for design websites | محمود لأفضل جودة" />
   <meta name="twitter:description" content="Mahmoud for design websites" />
 
   <!-- JSON-LD Structured Data (ProfessionalService + WebSite) -->
@@ -40,8 +40,8 @@
           ],
           "alternateName": [
             "Mahmoud for design websites",
-            "Mahmoud Web Design",
-            "Mahmoud Websites",
+            "Mahmoud for best quality",
+            "Mahmoud web design",
             "محمود لتصميم المواقع",
             "محمود فور بيست كواليتي"
           ],
@@ -54,8 +54,8 @@
           "description": "Mahmoud for design websites",
           "alternateName": [
             "Mahmoud for design websites",
-            "Mahmoud Web Design",
-            "Mahmoud Websites",
+            "Mahmoud for best quality",
+            "Mahmoud web design",
             "محمود لتصميم المواقع",
             "محمود فور بيست كواليتي"
           ]
@@ -67,33 +67,34 @@
   <!-- Luxury Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & MOBILE-FIRST RESET
+       1. DESIGN TOKENS & STRICT CSS RESET (NO UNSTYLED WHITE BUTTONS EVER)
        ========================================================================= */
     :root {
       --obsidian: #050507;
-      --charcoal: #0D0F14;
+      --obsidian-2: #07080C;
+      --charcoal: #0D1017;
       --surface: #12151E;
-      --glass: rgba(13, 15, 20, 0.84);
-      --glass-strong: rgba(8, 10, 14, 0.96);
+      --glass: rgba(13, 16, 23, 0.86);
+      --glass-strong: rgba(8, 10, 15, 0.96);
       --gold-bright: #F3D999;
       --gold: #D4AF37;
       --gold-deep: #96731E;
       --ivory: #F8F6F0;
-      --silver: #D1D5DB;
+      --silver: #CBD5E1;
+      --muted: #94A3B8;
       --emerald: #10B981;
       --line: rgba(248, 246, 240, 0.11);
-      --line-gold: rgba(212, 175, 55, 0.45);
+      --line-gold: rgba(212, 175, 55, 0.42);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --shutter-ease: cubic-bezier(0.76, 0, 0.24, 1);
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --ar: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
       --serif: 'Cormorant Garamond', Georgia, serif;
-      --display: 'Syne', 'Plus Jakarta Sans', system-ui, sans-serif;
-      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --display: 'Syne', 'Cairo', system-ui, sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
@@ -101,6 +102,27 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    /* Strict button reset so browsers never render default white backgrounds */
+    button {
+      appearance: none;
+      -webkit-appearance: none;
+      background: none;
+      border: none;
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
     html {
@@ -118,12 +140,8 @@
       line-height: 1.72;
     }
     html[lang="en"], html[lang="en"] body {
-      font-family: var(--sans);
-      line-height: 1.62;
-    }
-    html[lang="en"] .hero-title,
-    html[lang="en"] .sec-title {
-      font-family: var(--display);
+      font-family: 'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
     }
 
     body {
@@ -132,11 +150,8 @@
       overflow-x: hidden;
       background-image:
         radial-gradient(circle at 18% 8%, rgba(212, 175, 55, 0.11), transparent 42%),
-        radial-gradient(circle at 82% 24%, rgba(30, 41, 68, 0.2), transparent 46%);
+        radial-gradient(circle at 82% 24%, rgba(30, 41, 68, 0.22), transparent 46%);
     }
-
-    a { color: inherit; text-decoration: none; }
-    button, input, textarea { font-family: inherit; color: inherit; }
 
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--obsidian); }
@@ -200,10 +215,10 @@
 
     .cv-section {
       content-visibility: auto;
-      contain-intrinsic-size: 560px;
+      contain-intrinsic-size: 540px;
     }
 
-    /* Mobile GPU Performance Shield: disable heavy blur & cursor on phones */
+    /* Mobile GPU Performance Shield: disable heavy blurs & cursor on touch screens */
     @media (max-width: 768px), (hover: none), (pointer: coarse) {
       #cursor-ring { display: none !important; }
       .navbar, .bento-card, .bench-card, .port-card, .step-card, #dock-drawer {
@@ -261,7 +276,7 @@
     }
 
     /* =========================================================================
-       3. SHOWSTOPPER CINEMATIC AGENCY INTRO (PURE GPU 60FPS + 3.8s FAILSAFE)
+       3. LUXURY CINEMATIC INTRO (ZERO-FREEZE FAILSAFE, 60FPS GPU)
        ========================================================================= */
     @keyframes introFailsafe {
       0% { opacity: 1; visibility: visible; pointer-events: auto; }
@@ -305,10 +320,10 @@
       overflow: hidden;
       direction: ltr;
       pointer-events: auto;
-      animation: introFailsafe 0.4s ease 3.8s forwards;
+      animation: introFailsafe 0.4s ease 3.6s forwards;
     }
     #preloader.is-replaying {
-      animation: introFailsafeAlt 0.4s ease 3.8s forwards;
+      animation: introFailsafeAlt 0.4s ease 3.6s forwards;
     }
     #preloader.is-hidden {
       opacity: 0 !important;
@@ -316,7 +331,6 @@
       pointer-events: none !important;
     }
 
-    /* Sculptural Top & Bottom Obsidian Shutters with Beveled Gold Edges */
     .shutter {
       position: absolute;
       left: 0;
@@ -324,7 +338,7 @@
       height: 50%;
       background: var(--obsidian);
       z-index: 1;
-      transition: transform 0.72s var(--shutter-ease);
+      transition: transform 0.7s var(--shutter-ease);
       will-change: transform;
     }
     .shutter-top {
@@ -340,7 +354,6 @@
     #preloader.is-opening .shutter-top { transform: translate3d(0, -104%, 0); }
     #preloader.is-opening .shutter-bottom { transform: translate3d(0, 104%, 0); }
 
-    /* Luminous Horizontal Gold Seam Slice at Exit */
     .gold-seam {
       position: absolute;
       top: 50%;
@@ -357,10 +370,9 @@
       will-change: transform, opacity;
     }
     #preloader.is-slicing .gold-seam {
-      animation: seamSlice 0.52s var(--ease) forwards;
+      animation: seamSlice 0.5s var(--ease) forwards;
     }
 
-    /* Precision Architectural X & Y Crosshairs + Corner Registration Ticks */
     .intro-axes {
       position: absolute;
       inset: 0;
@@ -376,7 +388,7 @@
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.24), transparent);
       transform-origin: center center;
-      animation: axisExpandX 0.75s var(--ease) forwards;
+      animation: axisExpandX 0.72s var(--ease) forwards;
     }
     .axis-y {
       position: absolute;
@@ -386,8 +398,9 @@
       width: 1px;
       background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.24), transparent);
       transform-origin: center center;
-      animation: axisExpandY 0.75s var(--ease) forwards;
+      animation: axisExpandY 0.72s var(--ease) forwards;
     }
+
     .reg-frame {
       position: absolute;
       inset: 20px;
@@ -407,7 +420,6 @@
     .rt-bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
     .rt-br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
 
-    /* Top Bar inside Intro */
     .intro-top {
       position: absolute;
       top: 30px;
@@ -431,12 +443,11 @@
       padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid rgba(212, 175, 55, 0.6);
-      background: rgba(13, 15, 20, 0.9);
+      background: rgba(13, 16, 23, 0.92);
       color: var(--ivory);
       font-family: var(--ar);
       font-size: 12.5px;
       font-weight: 700;
-      cursor: pointer;
       transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
     }
     #skip-intro-btn:hover {
@@ -445,7 +456,6 @@
       transform: translateY(-1px);
     }
 
-    /* Centerpiece: Double-Diamond Crest + Masked Kinetic Typography + HUD */
     .intro-stage {
       position: relative;
       z-index: 5;
@@ -462,9 +472,9 @@
 
     .crest-shell {
       position: relative;
-      width: 108px;
-      height: 108px;
-      margin-bottom: 20px;
+      width: 104px;
+      height: 104px;
+      margin-bottom: 18px;
       display: grid;
       place-items: center;
     }
@@ -475,11 +485,7 @@
       background: radial-gradient(circle, rgba(212, 175, 55, 0.32) 0%, transparent 68%);
       pointer-events: none;
     }
-    .crest-svg {
-      position: relative;
-      width: 100%;
-      height: 100%;
-    }
+    .crest-svg { position: relative; width: 100%; height: 100%; }
     .crest-stroke {
       fill: none;
       stroke: url(#crestGoldGrad);
@@ -487,13 +493,10 @@
       stroke-linejoin: round;
       stroke-dasharray: 480;
       stroke-dashoffset: 480;
-      animation: crestDraw 1.05s var(--ease) forwards;
+      animation: crestDraw 1s var(--ease) forwards;
     }
 
-    .mask-wrap {
-      overflow: hidden;
-      display: block;
-    }
+    .mask-wrap { overflow: hidden; display: block; }
     .title-sweep-box {
       position: relative;
       display: inline-block;
@@ -503,12 +506,12 @@
     .intro-h1 {
       display: block;
       font-family: var(--serif);
-      font-size: clamp(2.8rem, 8.2vw, 5.8rem);
+      font-size: clamp(2.8rem, 8.2vw, 5.6rem);
       font-weight: 700;
       letter-spacing: 0.14em;
       line-height: 0.96;
       color: var(--ivory);
-      animation: riseReveal 0.65s var(--ease) 0.12s both;
+      animation: riseReveal 0.62s var(--ease) 0.1s both;
     }
     .title-sweep {
       position: absolute;
@@ -516,7 +519,7 @@
       bottom: 0;
       width: 28%;
       background: linear-gradient(90deg, transparent, rgba(243, 217, 153, 0.78), transparent);
-      animation: metallicSweep 1.3s var(--ease) 0.35s infinite;
+      animation: metallicSweep 1.25s var(--ease) 0.3s infinite;
       pointer-events: none;
     }
     .intro-h2 {
@@ -524,10 +527,10 @@
       font-family: var(--display);
       font-size: clamp(0.9rem, 2.2vw, 1.35rem);
       font-weight: 800;
-      letter-spacing: 0.38em;
+      letter-spacing: 0.36em;
       color: var(--gold-bright);
       margin-top: 6px;
-      animation: riseReveal 0.65s var(--ease) 0.24s both;
+      animation: riseReveal 0.62s var(--ease) 0.22s both;
     }
     .intro-ar-sub {
       font-family: var(--ar);
@@ -536,13 +539,12 @@
       color: var(--silver);
       margin-top: 10px;
       direction: rtl;
-      animation: riseReveal 0.65s var(--ease) 0.34s both;
+      animation: riseReveal 0.62s var(--ease) 0.3s both;
     }
 
-    /* Editorial Symmetrical Progress Bar + Large Serif Counter */
     .intro-progress-wrap {
       width: min(440px, 86vw);
-      margin-top: 26px;
+      margin-top: 24px;
     }
     .intro-hud-row {
       display: flex;
@@ -553,7 +555,7 @@
     }
     #intro-counter {
       font-family: var(--serif);
-      font-size: clamp(2.2rem, 5.4vw, 3.4rem);
+      font-size: clamp(2.2rem, 5.4vw, 3.3rem);
       font-weight: 700;
       line-height: 0.85;
       color: var(--gold-bright);
@@ -566,7 +568,6 @@
       color: var(--ivory);
       direction: rtl;
       text-align: right;
-      transition: opacity 0.18s ease;
     }
     .sym-track {
       position: relative;
@@ -584,7 +585,6 @@
       will-change: transform;
     }
 
-    /* Fade foreground smoothly right as seam slices & shutters open */
     #preloader.is-slicing .intro-stage,
     #preloader.is-slicing .intro-axes,
     #preloader.is-slicing .reg-frame,
@@ -600,30 +600,27 @@
       .intro-coord { font-size: 9px; letter-spacing: 0.12em; }
     }
 
-    /* Hero Zoom-Out Settle (1.04 -> 1.0) & Staggered Text Reveals */
     #page-shell {
-      transition: transform 0.82s var(--ease);
+      transition: transform 0.8s var(--ease);
       transform: scale(1);
       will-change: transform;
     }
-    body.intro-active #page-shell {
-      transform: scale(1.04);
-    }
+    body.intro-active #page-shell { transform: scale(1.035); }
 
     .hero-stagger {
       opacity: 1;
       transform: translate3d(0, 0, 0);
-      transition: opacity 0.68s var(--ease), transform 0.68s var(--ease);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
     }
     body.intro-active .hero-stagger {
       opacity: 0;
-      transform: translate3d(0, 22px, 0);
+      transform: translate3d(0, 20px, 0);
     }
-    .st-1 { transition-delay: 0.12s; }
-    .st-2 { transition-delay: 0.2s; }
-    .st-3 { transition-delay: 0.28s; }
-    .st-4 { transition-delay: 0.36s; }
-    .st-5 { transition-delay: 0.44s; }
+    .st-1 { transition-delay: 0.1s; }
+    .st-2 { transition-delay: 0.18s; }
+    .st-3 { transition-delay: 0.26s; }
+    .st-4 { transition-delay: 0.34s; }
+    .st-5 { transition-delay: 0.42s; }
 
     /* =========================================================================
        4. DEDICATED RIGHT-SIDE CONTACT PANEL (COLLAPSED BY DEFAULT)
@@ -687,7 +684,6 @@
       align-items: center;
       gap: 11px;
       text-align: left;
-      cursor: pointer;
       transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease);
     }
     .dock-action:hover {
@@ -723,7 +719,6 @@
       background: linear-gradient(180deg, var(--gold-bright), var(--gold), var(--gold-deep));
       color: var(--obsidian);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-      cursor: pointer;
       transition: transform 0.22s var(--spring);
     }
     #dock-toggle-btn:hover { transform: scale(1.04); }
@@ -785,7 +780,7 @@
       height: 66px;
       padding: 0 16px;
       border-radius: 999px;
-      background: rgba(13, 15, 20, 0.84);
+      background: rgba(13, 16, 23, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--line);
@@ -813,7 +808,7 @@
       box-shadow: 0 0 18px rgba(212, 175, 55, 0.38);
     }
     .brand-name { font-size: 15px; font-weight: 800; line-height: 1.15; color: var(--ivory); }
-    .brand-sub { display: block; font-family: var(--sans); font-size: 10.5px; font-weight: 700; color: var(--gold-bright); margin-top: 1px; }
+    .brand-sub { display: block; font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--gold-bright); margin-top: 1px; }
 
     .nav-links { position: relative; display: flex; align-items: center; gap: 2px; padding: 4px; }
     #nav-pill {
@@ -844,7 +839,6 @@
       font-size: 12.5px;
       font-weight: 700;
       color: var(--ivory);
-      cursor: pointer;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
     .btn-lang { color: var(--gold-bright); border-color: rgba(212, 175, 55, 0.44); }
@@ -859,7 +853,6 @@
       background: var(--charcoal);
       color: var(--ivory);
       place-items: center;
-      cursor: pointer;
     }
     .mob-menu {
       display: none;
@@ -899,7 +892,6 @@
       border-radius: 999px;
       font-size: 14.5px;
       font-weight: 800;
-      cursor: pointer;
       transition: transform 0.24s var(--ease), box-shadow 0.24s ease, border-color 0.24s ease, background-color 0.24s ease;
     }
     .btn-gold {
@@ -923,7 +915,11 @@
     .btn-gold:hover { box-shadow: 0 16px 38px -8px rgba(243, 217, 153, 0.85); transform: translateY(-2px); }
     .btn-gold:active, .btn-outline:active { transform: scale(0.96); }
 
-    .btn-outline { background: rgba(13, 15, 20, 0.88); border: 1px solid rgba(248, 246, 240, 0.24); color: var(--ivory); }
+    .btn-outline {
+      background: rgba(13, 16, 23, 0.9);
+      border: 1px solid rgba(248, 246, 240, 0.24);
+      color: var(--ivory);
+    }
     .btn-outline:hover { border-color: var(--gold); background: rgba(212, 175, 55, 0.14); transform: translateY(-2px); }
 
     .ripple-wave {
@@ -937,7 +933,7 @@
     @keyframes rippleOut { to { transform: scale(4); opacity: 0; } }
 
     /* =========================================================================
-       7. HERO SECTION + 2-TAB LIVE ARCHITECTURAL CONSOLE
+       7. HERO SECTION + 2-TAB LIVE ARCHITECTURAL PREVIEW CONSOLE
        ========================================================================= */
     .hero { position: relative; padding: 122px 0 72px; overflow: hidden; }
     @media (min-width: 980px) { .hero { padding: 142px 0 90px; } }
@@ -978,7 +974,6 @@
     .kpi-num span { color: var(--gold-bright); }
     .kpi-lbl { font-size: 12px; font-weight: 700; color: var(--silver); margin-top: 4px; }
 
-    /* Interactive 2-Tab Live Architectural Console */
     .stage-wrap { perspective: 1200px; }
     .console-card {
       background: linear-gradient(155deg, #131722, #07090D);
@@ -993,8 +988,21 @@
     .win-dots span { width: 10px; height: 10px; border-radius: 50%; }
 
     .console-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 5px; border-radius: 14px; background: var(--obsidian); border: 1px solid var(--line); margin-bottom: 14px; }
-    .console-tab { position: relative; overflow: hidden; border: none; background: transparent; padding: 10px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--silver); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
-    .console-tab.active { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: var(--obsidian); }
+    .console-tab {
+      position: relative;
+      overflow: hidden;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--silver);
+      background: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .console-tab.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: var(--obsidian);
+    }
 
     .console-viewport { background: rgba(5, 5, 7, 0.86); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 15px; }
     .ui-wireframe { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 10px; padding: 12px; border-radius: 14px; background: var(--charcoal); border: 1px solid var(--line); }
@@ -1026,7 +1034,7 @@
        ========================================================================= */
     .section { padding: 76px 0; scroll-margin-top: 72px; }
     @media (min-width: 768px) { .section { padding: 92px 0; } }
-    .section-alt { background: rgba(13, 15, 20, 0.72); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-alt { background: rgba(13, 16, 23, 0.72); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 38px; }
     .sec-title { font-size: clamp(1.85rem, 3.8vw, 3rem); font-weight: 800; line-height: 1.2; margin-top: 8px; color: var(--ivory); }
     .sec-desc { max-width: 500px; font-size: 15px; color: var(--silver); }
@@ -1102,7 +1110,7 @@
     @media (max-width: 900px) { .bench-grid { grid-template-columns: 1fr; } }
 
     .bench-card { background: var(--glass); border: 1px solid var(--line); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
-    .bench-card.highlight { border-color: var(--line-gold); background: linear-gradient(155deg, rgba(24, 21, 14, 0.😎, rgba(10, 12, 17, 0.96)); }
+    .bench-card.highlight { border-color: var(--line-gold); background: linear-gradient(155deg, rgba(24, 21, 14, 0.82), rgba(10, 12, 17, 0.96)); }
     .bench-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
     .bench-list li { display: flex; align-items: flex-start; gap: 11px; font-size: 15px; color: var(--ivory); }
     .bench-mark { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; margin-top: 2px; }
@@ -1110,28 +1118,153 @@
     .mark-no { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.42); color: #FCA5A5; }
 
     /* =========================================================================
-       11. INTERACTIVE ESTIMATOR (#estimator)
+       11. INTERACTIVE ESTIMATOR (#estimator — EXPLICIT DARK LUXURY BUTTONS)
        ========================================================================= */
-    .est-box { background: linear-gradient(155deg, #131722, #050507); border: 1px solid var(--line-gold); border-radius: 28px; padding: 36px; display: grid; grid-template-columns: 1.14fr 0.86fr; gap: 34px; align-items: center; }
-    @media (max-width: 900px) { .est-box { grid-template-columns: 1fr; padding: 24px 18px; } }
+    .est-box {
+      background: linear-gradient(155deg, #111520 0%, #07080C 100%);
+      border: 1px solid var(--line-gold);
+      border-radius: 28px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px;
+      align-items: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+    }
+    @media (max-width: 900px) {
+      .est-box { grid-template-columns: 1fr; padding: 24px 18px; gap: 24px; }
+    }
 
-    .curr-toggle { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--obsidian); border: 1px solid var(--line); }
-    .curr-btn { border: none; background: transparent; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--silver); cursor: pointer; }
-    .curr-btn.active { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: var(--obsidian); }
+    /* Currency Toggle — Sleek Dark Pill with Bright Gold Active Pill */
+    .curr-toggle {
+      display: inline-flex;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background-color: #0D0F14;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .curr-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #F8F6F0;
+      background-color: transparent;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
+    }
+    .curr-btn:hover {
+      background-color: rgba(212, 175, 55, 0.14);
+    }
+    .curr-btn.active {
+      background: linear-gradient(135deg, #F3D999 0%, #D4AF37 100%);
+      color: #050507;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+    }
 
-    .tier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px 0 24px; }
+    /* Project Tier Cards — Explicit Dark Charcoal & Glowing Gold Selected State */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 14px 0 26px;
+    }
     @media (max-width: 560px) { .tier-grid { grid-template-columns: 1fr; } }
 
-    .tier-btn { position: relative; overflow: hidden; padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--obsidian); text-align: start; cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease; }
-    .tier-btn.active { border-color: var(--gold); background: rgba(212, 175, 55, 0.16); }
+    .tier-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 20px;
+      border-radius: 18px;
+      background-color: #0D0F14;
+      border: 1.5px solid rgba(212, 175, 55, 0.28);
+      color: #F8F6F0;
+      text-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s var(--ease);
+    }
+    .tier-btn:hover {
+      background-color: rgba(18, 21, 30, 0.96);
+      border-color: rgba(212, 175, 55, 0.65);
+      transform: translateY(-2px);
+    }
+    .tier-btn.active {
+      background-color: #1B170D;
+      border-color: #D4AF37;
+      box-shadow: 0 0 0 1px rgba(243, 217, 153, 0.35), 0 14px 32px rgba(212, 175, 55, 0.18);
+    }
+    .tier-title {
+      font-weight: 800;
+      font-size: 16.5px;
+      color: #F8F6F0;
+    }
+    .tier-sub {
+      font-size: 13px;
+      color: #CBD5E1;
+      line-height: 1.55;
+    }
+    .tier-price {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: #F3D999;
+      margin-top: 6px;
+    }
 
-    .addon-wrap { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
-    .addon-chip { position: relative; overflow: hidden; padding: 10px 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--obsidian); font-size: 13px; font-weight: 700; color: var(--ivory); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
-    .addon-chip.active { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); border-color: transparent; color: var(--obsidian); }
+    /* Optional Add-On Pills — Explicit Dark Obsidian & Champagne Gold Active */
+    .addon-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .addon-chip {
+      position: relative;
+      overflow: hidden;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background-color: rgba(18, 21, 30, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: #F8F6F0;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
+    }
+    .addon-chip:hover {
+      border-color: #D4AF37;
+      background-color: rgba(212, 175, 55, 0.14);
+      transform: translateY(-1px);
+    }
+    .addon-chip.active {
+      background: linear-gradient(135deg, #F3D999 0%, #D4AF37 100%);
+      border-color: #F3D999;
+      color: #050507;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.3);
+    }
 
-    .quote-panel { background: var(--obsidian); border: 1px solid var(--line-gold); border-radius: 22px; padding: 28px 22px; text-align: center; }
-    .quote-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
-    .quote-stat { padding: 14px; border-radius: 14px; background: var(--charcoal); border: 1px solid var(--line); }
+    .quote-panel {
+      background-color: #080A0F;
+      border: 1px solid var(--line-gold);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+    .quote-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .quote-stat {
+      padding: 14px;
+      border-radius: 14px;
+      background-color: #0D1017;
+      border: 1px solid var(--line);
+    }
 
     /* =========================================================================
        12. 4-STEP PROCESS, FOOTER, MODAL & TOAST
@@ -1161,7 +1294,7 @@
     .ctrl { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--obsidian); color: var(--ivory); font-size: 14px; outline: none; }
     .ctrl:focus { border-color: var(--gold); }
 
-    #top-btn { position: fixed; left: 16px; bottom: 16px; z-index: 450; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-gold); background: var(--charcoal); color: var(--gold-bright); display: grid; place-items: center; cursor: pointer; opacity: 0; visibility: hidden; transform: translate3d(0, 14px, 0); transition: opacity 0.22s ease, transform 0.24s var(--ease), visibility 0.22s ease; }
+    #top-btn { position: fixed; left: 16px; bottom: 16px; z-index: 450; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-gold); background: var(--charcoal); color: var(--gold-bright); display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translate3d(0, 14px, 0); transition: opacity 0.22s ease, transform 0.24s var(--ease), visibility 0.22s ease; }
     #top-btn.show { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); }
 
     #toast { position: fixed; bottom: 20px; left: 50%; transform: translate3d(-50%, 150%, 0); z-index: 1200; padding: 11px 22px; border-radius: 999px; background: var(--charcoal); border: 1px solid var(--gold); color: var(--ivory); font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 9px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65); opacity: 0; pointer-events: none; transition: transform 0.3s var(--spring), opacity 0.22s ease; }
@@ -1178,23 +1311,18 @@
   <div id="cursor-ring" aria-hidden="true"></div>
 
   <!-- =========================================================================
-       1. SHOWSTOPPER CINEMATIC AGENCY INTRO (PURE GPU 60FPS)
+       1. LUXURY CINEMATIC INTRO (ZERO-FREEZE FAILSAFE)
        ========================================================================= -->
   <div id="preloader" role="dialog" aria-label="Mahmoud for best quality Intro">
-    <!-- Top & Bottom Sculptural Obsidian Shutters -->
     <div class="shutter shutter-top" aria-hidden="true"></div>
     <div class="shutter shutter-bottom" aria-hidden="true"></div>
-
-    <!-- Luminous Horizontal Gold Seam Slice -->
     <div class="gold-seam" aria-hidden="true"></div>
 
-    <!-- Precision Architectural X & Y Crosshairs -->
     <div class="intro-axes" aria-hidden="true">
       <div class="axis-x"></div>
       <div class="axis-y"></div>
     </div>
 
-    <!-- Corner Registration Ticks -->
     <div class="reg-frame" aria-hidden="true">
       <span class="reg-tick rt-tl"></span>
       <span class="reg-tick rt-tr"></span>
@@ -1202,13 +1330,11 @@
       <span class="reg-tick rt-br"></span>
     </div>
 
-    <!-- Top Coordinates & Skip Pill -->
     <div class="intro-top">
       <span class="intro-coord">01 // LUXURY WEB ARCHITECTURE</span>
       <button id="skip-intro-btn" type="button" data-ar="تخطي المقدمة" data-en="Skip Intro →">تخطي المقدمة</button>
     </div>
 
-    <!-- Centerpiece: Double-Diamond Crest + Masked Kinetic Typography + Progress -->
     <div class="intro-stage">
       <div class="crest-shell" aria-hidden="true">
         <div class="crest-glow"></div>
@@ -1221,11 +1347,8 @@
               <stop offset="100%" stop-color="#96731E" />
             </linearGradient>
           </defs>
-          <!-- Outer Faceted Diamond -->
           <polygon points="60,6 112,60 60,114 8,60" class="crest-stroke" stroke-width="2" />
-          <!-- Inner Faceted Diamond -->
           <polygon points="60,19 99,60 60,101 21,60" class="crest-stroke" stroke-width="1.2" opacity="0.58" />
-          <!-- Architectural "M" Monogram -->
           <path d="M38 78 V44 L60 65 L82 44 V78" class="crest-stroke" stroke-width="3.6" />
         </svg>
       </div>
@@ -1327,7 +1450,7 @@
 
   <div id="page-shell">
     <!-- =======================================================================
-         3. FLOATING GLASSMORPHIC NAVBAR
+         3. FLOATING NAVBAR
          ======================================================================= -->
     <header class="nav-shell">
       <div id="navbar" class="navbar">
@@ -1342,9 +1465,8 @@
         <nav id="nav-links" class="nav-links" aria-label="Primary Navigation">
           <div id="nav-pill" aria-hidden="true"></div>
           <a href="#portfolio" class="nav-link" data-ar="أعمالي السابقة" data-en="Work">أعمالي السابقة</a>
-          <a href="#capabilities" class="nav-link" data-ar="القدرات" data-en="Capabilities">القدرات</a>
-          <a href="#why-custom" class="nav-link" data-ar="لماذا البرمجة الخاصة" data-en="Why Custom">لماذا البرمجة الخاصة</a>
-          <a href="#estimator" class="nav-link" data-ar="الحاسبة" data-en="Estimator">الحاسبة</a>
+          <a href="#capabilities" class="nav-link" data-ar="المميزات" data-en="Capabilities">المميزات</a>
+          <a href="#estimator" class="nav-link" data-ar="احسب تكلفة مشروعك" data-en="Estimator">احسب تكلفة مشروعك</a>
           <a href="#process" class="nav-link" data-ar="خطوات العمل" data-en="Process">خطوات العمل</a>
         </nav>
 
@@ -1367,16 +1489,15 @@
 
       <div id="mob-menu" class="mob-menu">
         <a href="#portfolio" data-ar="أعمالي السابقة" data-en="Selected Live Work">أعمالي السابقة</a>
-        <a href="#capabilities" data-ar="القدرات" data-en="Capabilities">القدرات</a>
-        <a href="#why-custom" data-ar="لماذا البرمجة الخاصة" data-en="Why Custom Code">لماذا البرمجة الخاصة</a>
-        <a href="#estimator" data-ar="الحاسبة" data-en="Estimator">الحاسبة</a>
+        <a href="#capabilities" data-ar="المميزات" data-en="Capabilities">المميزات</a>
+        <a href="#estimator" data-ar="احسب تكلفة مشروعك" data-en="Estimator">احسب تكلفة مشروعك</a>
         <a href="#process" data-ar="خطوات العمل" data-en="Process">خطوات العمل</a>
       </div>
     </header>
 
     <main id="top">
       <!-- =====================================================================
-           4. HERO SECTION + 2-TAB LIVE ARCHITECTURAL CONSOLE
+           4. HERO SECTION + 2-TAB LIVE ARCHITECTURAL PREVIEW CONSOLE
            ===================================================================== -->
       <section class="hero">
         <div class="container">
@@ -1388,8 +1509,8 @@
               </div>
 
               <h1 class="hero-title hero-stagger st-2">
-                <span class="gold-grad" data-ar="محمود لأفضل جودة —" data-en="WE ARCHITECT WEBSITES">محمود لأفضل جودة &mdash;</span><br />
-                <span data-ar="نصمم مواقع تفرض هيبة براندك وتضاعف مبيعاتك" data-en="THAT COMMAND VALUE.">نصمم مواقع تفرض هيبة براندك وتضاعف مبيعاتك</span>
+                <span class="gold-grad" data-ar="نصمم مواقع إلكترونية" data-en="WE ARCHITECT WEBSITES">نصمم مواقع إلكترونية</span><br />
+                <span data-ar="تفرض قيمة براندك" data-en="THAT COMMAND VALUE.">تفرض قيمة براندك</span>
               </h1>
 
               <p class="hero-sub hero-stagger st-3" data-ar="Mahmoud for design websites — نصمم ونبرمج لك موقع أو متجر إلكتروني فاخر بكود خاص يفتح في أقل من 0.6 ثانية على الموبايل، بدون أي اشتراكات شهرية." data-en="Mahmoud for design websites — bespoke custom-coded luxury websites & stores engineered to open in under 0.6s on mobile, with zero monthly subscriptions.">
@@ -1401,7 +1522,7 @@
                   <span data-ar="ابدأ مشروعك الآن" data-en="Start Your Project">ابدأ مشروعك الآن</span>
                 </button>
                 <a href="#estimator" class="btn-outline magnetic" data-cursor="QUOTE">
-                  <span data-ar="احسب تكلفة موقعك" data-en="Calculate Investment">احسب تكلفة موقعك</span>
+                  <span data-ar="احسب التكلفة" data-en="Calculate Investment">احسب التكلفة</span>
                 </a>
               </div>
 
@@ -1411,16 +1532,16 @@
                   <div class="kpi-lbl" data-ar="سلاسة الحركة" data-en="Fluid Motion">سلاسة الحركة</div>
                 </div>
                 <div>
-                  <div class="kpi-num"><span>&lt;</span>0.6s</div>
+                  <div class="kpi-num"><span>&lt;</span>0.6 <span style="font-size:14px;" data-ar="ثانية" data-en="s">ثانية</span></div>
                   <div class="kpi-lbl" data-ar="سرعة الفتح" data-en="Load Speed">سرعة الفتح</div>
                 </div>
                 <div>
                   <div class="kpi-num"><span>$</span>0</div>
-                  <div class="kpi-lbl" data-ar="اشتراكات شهرية" data-en="Monthly Fees">اشتراكات شهرية</div>
+                  <div class="kpi-lbl" data-ar="اشتراك شهري" data-en="Monthly Fees">اشتراك شهري</div>
                 </div>
                 <div>
                   <div class="kpi-num">100<span>%</span></div>
-                  <div class="kpi-lbl" data-ar="كود مخصص" data-en="Custom Code">كود مخصص</div>
+                  <div class="kpi-lbl" data-ar="كود خاص" data-en="Custom Code">كود خاص</div>
                 </div>
               </div>
             </div>
@@ -1507,7 +1628,7 @@
       </div>
 
       <!-- =====================================================================
-           5. FEATURED LIVE PORTFOLIO (#portfolio — DODGE GYM & 7.FLASH.EG)
+           5. PORTFOLIO SECTION (#portfolio — DODGE GYM & 7.FLASH.EG)
            ===================================================================== -->
       <section id="portfolio" class="section section-alt cv-section">
         <div class="container">
@@ -1614,13 +1735,13 @@
       </section>
 
       <!-- =====================================================================
-           6. CAPABILITIES BENTO GRID (#capabilities)
+           6. CAPABILITIES & WHY CUSTOM CODE WINS
            ===================================================================== -->
       <section id="capabilities" class="section cv-section">
         <div class="container">
           <div class="sec-head reveal">
             <div>
-              <span class="eyebrow" data-ar="قدرات الاستوديو" data-en="CAPABILITIES">قدرات الاستوديو</span>
+              <span class="eyebrow" data-ar="المميزات والقدرات" data-en="CAPABILITIES">المميزات والقدرات</span>
               <h2 class="sec-title" data-ar="جودة تليق ببراندك" data-en="Crafted For Luxury Brands">جودة تليق ببراندك</h2>
             </div>
             <p class="sec-desc" data-ar="اضغط على أي كارت لعرض تفاصيل المواصفات التقنية." data-en="Tap any card to inspect the engineering details.">
@@ -1628,7 +1749,7 @@
             </p>
           </div>
 
-          <div id="bento-grid" class="bento reveal">
+          <div id="bento-grid" class="bento reveal" style="margin-bottom: 56px;">
             <article class="bento-card tilt-card col-7" data-cursor="VIEW">
               <div>
                 <div class="ico-box">
@@ -1713,24 +1834,8 @@
               </div>
             </article>
           </div>
-        </div>
-      </section>
 
-      <!-- =====================================================================
-           7. WHY CUSTOM CODE WINS (#why-custom)
-           ===================================================================== -->
-      <section id="why-custom" class="section section-alt cv-section">
-        <div class="container">
-          <div class="sec-head reveal">
-            <div>
-              <span class="eyebrow" data-ar="ميزة الامتلاك" data-en="OWNERSHIP ADVANTAGE">ميزة الامتلاك</span>
-              <h2 class="sec-title" data-ar="لماذا البرمجة الخاصة أفضل؟" data-en="Why Custom Code Wins">لماذا البرمجة الخاصة أفضل؟</h2>
-            </div>
-            <p class="sec-desc" data-ar="قارن بنفسك بين امتلاك موقعك بالكامل بدفعة واحدة وبين دفع اشتراك شهري بالدولار." data-en="Compare owning your custom website outright versus renting monthly subscription templates.">
-              قارن بنفسك بين امتلاك موقعك بالكامل بدفعة واحدة وبين دفع اشتراك شهري بالدولار.
-            </p>
-          </div>
-
+          <!-- Why Custom Code Wins Comparison -->
           <div class="bench-grid reveal">
             <article class="bench-card highlight gold-card tilt-card">
               <div>
@@ -1738,7 +1843,7 @@
                   <span style="font-size:13px;font-weight:800;color:var(--gold-bright);" data-ar="البرمجة الخاصة — محمود" data-en="CUSTOM CODE — MAHMOUD">البرمجة الخاصة &mdash; محمود</span>
                   <span style="padding:4px 12px;border-radius:999px;background:rgba(212,175,55,0.2);border:1px solid var(--gold);font-size:12px;font-weight:800;color:var(--gold-bright);" data-ar="ملكك 100%" data-en="100% YOURS">ملكك 100%</span>
                 </div>
-                <h3 style="font-size:23px;font-weight:800;margin-bottom:16px;" data-ar="ادفع مرة واحدة وامتلك موقعك للأبد" data-en="One-Time Ownership">ادفع مرة واحدة وامتلك موقعك للأبد</h3>
+                <h3 style="font-size:22px;font-weight:800;margin-bottom:16px;" data-ar="ادفع مرة واحدة وامتلك موقعك للأبد" data-en="One-Time Ownership">ادفع مرة واحدة وامتلك موقعك للأبد</h3>
                 <ul class="bench-list">
                   <li><span class="bench-mark mark-ok">&#10003;</span><span data-ar="صفر اشتراكات شهرية بالدولار أو عمولات على المبيعات." data-en="$0 monthly USD fees or transaction commissions.">صفر اشتراكات شهرية بالدولار أو عمولات على المبيعات.</span></li>
                   <li><span class="bench-mark mark-ok">&#10003;</span><span data-ar="ملكية كاملة للكود 100% وتصميم حصري لبراندك." data-en="100% code ownership & exclusive brand art direction.">ملكية كاملة للكود 100% وتصميم حصري لبراندك.</span></li>
@@ -1757,7 +1862,7 @@
                   <span style="font-size:13px;font-weight:700;color:var(--silver);" data-ar="القوالب الجاهزة بالاشتراك" data-en="MONTHLY SUBSCRIPTION BUILDERS">القوالب الجاهزة بالاشتراك</span>
                   <span style="padding:4px 12px;border-radius:999px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.4);font-size:12px;font-weight:700;color:#FCA5A5;" data-ar="إيجار شهري" data-en="RENTED">إيجار شهري</span>
                 </div>
-                <h3 style="font-size:23px;font-weight:800;margin-bottom:16px;color:var(--silver);" data-ar="مصاريف مستمرة وتصميم مكرر" data-en="Recurring Rent & Generic Templates">مصاريف مستمرة وتصميم مكرر</h3>
+                <h3 style="font-size:22px;font-weight:800;margin-bottom:16px;color:var(--silver);" data-ar="مصاريف مستمرة وتصميم مكرر" data-en="Recurring Rent & Generic Templates">مصاريف مستمرة وتصميم مكرر</h3>
                 <ul class="bench-list">
                   <li style="color:var(--silver);"><span class="bench-mark mark-no">&times;</span><span data-ar="اشتراك شهري مستمر بالدولار غير الإضافات المدفوعة." data-en="Endless monthly USD subscriptions plus paid apps.">اشتراك شهري مستمر بالدولار غير الإضافات المدفوعة.</span></li>
                   <li style="color:var(--silver);"><span class="bench-mark mark-no">&times;</span><span data-ar="نفس الشكل المكرر عند آلاف البراندات المنافسة." data-en="Same recycled layout used by thousands of stores.">نفس الشكل المكرر عند آلاف البراندات المنافسة.</span></li>
@@ -1774,9 +1879,9 @@
       </section>
 
       <!-- =====================================================================
-           8. INTERACTIVE ESTIMATOR (#estimator — CINEMATIC INTRO = +1,000 EGP)
+           7. INTERACTIVE PROJECT ESTIMATOR (#estimator — ZERO WHITE BUTTONS)
            ===================================================================== -->
-      <section id="estimator" class="section cv-section">
+      <section id="estimator" class="section section-alt cv-section">
         <div class="container">
           <div class="sec-head reveal">
             <div>
@@ -1786,48 +1891,49 @@
 
             <div class="curr-toggle" role="tablist" aria-label="Currency Selector">
               <button type="button" class="curr-btn active" data-curr="EGP" data-ar="ج.م (EGP)" data-en="EGP">ج.م (EGP)</button>
-              <button type="button" class="curr-btn" data-curr="USD" data-ar="دولار ($)" data-en="USD ($)">دولار ($)</button>
+              <button type="button" class="curr-btn" data-curr="USD" data-ar="USD ($)" data-en="USD ($)">USD ($)</button>
             </div>
           </div>
 
           <div class="est-box reveal">
             <div>
-              <div style="font-size:14px;font-weight:800;color:var(--gold-bright);" data-ar="1. اختر نوع المشروع" data-en="01. Select Project Tier">
-                1. اختر نوع المشروع
+              <div style="font-size:14.5px;font-weight:800;color:var(--gold-bright);" data-ar="1. اختار نوع المشروع" data-en="01. Select Project Tier">
+                1. اختار نوع المشروع
               </div>
 
-              <!-- ONLY 2 TIERS: 3,000 EGP ($120) & 6,000 EGP ($240) — BOTH 3 DAYS -->
+              <!-- ONLY 2 DARK LUXURY PROJECT TIER CARDS -->
               <div id="tier-grid" class="tier-grid">
                 <button type="button" class="tier-btn active" data-tier="landing" data-egp="3000" data-usd="120">
-                  <div style="font-weight:800;font-size:16px;color:var(--ivory);" data-ar="صفحة هبوط تنفيذية" data-en="Executive Landing Page">صفحة هبوط تنفيذية</div>
-                  <div style="font-size:13px;color:var(--silver);margin-top:4px;" data-ar="صفحة فاخرة عالية التحويل لعرض خدماتك أو منتجك" data-en="High-converting luxury flagship page">صفحة فاخرة عالية التحويل لعرض خدماتك أو منتجك</div>
-                  <div class="mono" style="font-size:14px;font-weight:700;color:var(--gold-bright);margin-top:10px;">3,000 EGP</div>
+                  <span class="tier-title" data-ar="صفحة هبوط تنفيذية" data-en="Executive Landing Page">صفحة هبوط تنفيذية</span>
+                  <span class="tier-sub" data-ar="صفحة فاخرة عالية التحويل لعرض خدماتك أو منتجك" data-en="High-converting luxury flagship page">صفحة فاخرة عالية التحويل لعرض خدماتك أو منتجك</span>
+                  <span class="tier-price" id="price-lbl-landing">3,000 ج.م</span>
                 </button>
 
                 <button type="button" class="tier-btn" data-tier="ecom" data-egp="6000" data-usd="240">
-                  <div style="font-weight:800;font-size:16px;color:var(--ivory);" data-ar="متجر إلكتروني فاخر" data-en="Luxury E-Commerce Store">متجر إلكتروني فاخر</div>
-                  <div style="font-size:13px;color:var(--silver);margin-top:4px;" data-ar="كتالوج منتجات + مقاسات + سلة وطلب واتساب مباشر" data-en="Catalog, sizes, bag & direct WhatsApp checkout">كتالوج منتجات + مقاسات + سلة وطلب واتساب مباشر</div>
-                  <div class="mono" style="font-size:14px;font-weight:700;color:var(--gold-bright);margin-top:10px;">6,000 EGP</div>
+                  <span class="tier-title" data-ar="متجر إلكتروني فاخر" data-en="Luxury E-Commerce Store">متجر إلكتروني فاخر</span>
+                  <span class="tier-sub" data-ar="كتالوج منتجات + مقاسات + سلة وطلب واتساب مباشر" data-en="Catalog, sizes, bag & direct WhatsApp checkout">كتالوج منتجات + مقاسات + سلة وطلب واتساب مباشر</span>
+                  <span class="tier-price" id="price-lbl-ecom">6,000 ج.م</span>
                 </button>
               </div>
 
-              <div style="font-size:14px;font-weight:800;color:var(--gold-bright);" data-ar="2. إضافات اختيارية (حسب رغبتك)" data-en="02. Optional Add-ons">
+              <div style="font-size:14.5px;font-weight:800;color:var(--gold-bright);" data-ar="2. إضافات اختيارية (حسب رغبتك)" data-en="02. Optional Add-ons">
                 2. إضافات اختيارية (حسب رغبتك)
               </div>
 
-              <!-- EXACT 3 OPTIONAL ADD-ONS: CINEMATIC INTRO (+1,000 EGP / +$40), BILINGUAL (+1,000 EGP / +$40), PRIORITY 48H (+1,200 EGP / +$50) -->
+              <!-- ONLY 3 DARK INTERACTIVE TOGGLE PILLS -->
               <div id="addon-wrap" class="addon-wrap">
                 <button type="button" class="addon-chip" data-key="intro" data-egp="1000" data-usd="40" data-ar="المقدمة السينمائية (+1,000 ج.م)" data-en="Cinematic Intro (+$40)">المقدمة السينمائية (+1,000 ج.م)</button>
-                <button type="button" class="addon-chip" data-key="bilingual" data-egp="1000" data-usd="40" data-ar="دعم اللغتين عربي + إنجليزي (+1,000 ج.م)" data-en="Bilingual Support (+$40)">دعم اللغتين عربي + إنجليزي (+1,000 ج.م)</button>
-                <button type="button" class="addon-chip" data-key="express" data-egp="1200" data-usd="50" data-ar="تسليم سريع خلال 48 ساعة (+1,200 ج.م)" data-en="Priority 48h Delivery (+$50)">تسليم سريع خلال 48 ساعة (+1,200 ج.م)</button>
+                <button type="button" class="addon-chip" data-key="bilingual" data-egp="1000" data-usd="40" data-ar="دعم اللغتين (عربي + إنجليزي) (+1,000 ج.م)" data-en="Bilingual Support (+$40)">دعم اللغتين (عربي + إنجليزي) (+1,000 ج.م)</button>
+                <button type="button" class="addon-chip" data-key="express" data-egp="1200" data-usd="50" data-ar="التسليم السريع (48 ساعة) (+1,200 ج.م)" data-en="Priority 48h Delivery (+$50)">التسليم السريع (48 ساعة) (+1,200 ج.م)</button>
               </div>
             </div>
 
+            <!-- Live Summary Panel -->
             <div class="quote-panel">
               <div style="font-size:13px;font-weight:700;color:var(--silver);" data-ar="التكلفة التقديرية" data-en="ESTIMATED INVESTMENT">
                 التكلفة التقديرية
               </div>
-              <div id="q-total" class="gold-grad" style="font-size:40px;font-weight:800;line-height:1.15;margin:10px 0;">
+              <div id="q-total" class="gold-grad" style="font-size:42px;font-weight:800;line-height:1.15;margin:10px 0;">
                 3,000 ج.م
               </div>
               <div id="q-summary" style="font-size:14px;font-weight:700;color:var(--silver);">
@@ -1854,9 +1960,9 @@
       </section>
 
       <!-- =====================================================================
-           9. 4-STEP STUDIO PROCESS (#process)
+           8. 4-STEP STUDIO PROCESS (#process)
            ===================================================================== -->
-      <section id="process" class="section section-alt cv-section">
+      <section id="process" class="section cv-section">
         <div class="container">
           <div class="sec-head reveal">
             <div>
@@ -1903,7 +2009,7 @@
     </main>
 
     <!-- =======================================================================
-         10. LUXURY FOOTER
+         9. MINIMAL LUXURY FOOTER
          ======================================================================= -->
     <footer class="footer">
       <div class="container">
@@ -1951,7 +2057,7 @@
   </div>
 
   <!-- =========================================================================
-       11. PROJECT BRIEF WHATSAPP MODAL + TOAST
+       10. PROJECT BRIEF WHATSAPP MODAL + TOAST
        ========================================================================= -->
   <div id="backdrop" class="backdrop"></div>
 
@@ -2015,7 +2121,7 @@
       const isDesktop = window.matchMedia && window.matchMedia('(hover: hover) and (min-width: 769px)').matches;
 
       /* -----------------------------------------------------------------------
-         1. SHOWSTOPPER CINEMATIC AGENCY INTRO (1.4s MOBILE / 2.0s DESKTOP)
+         1. LUXURY CINEMATIC INTRO (1.3s MOBILE / 1.9s DESKTOP + FAILSAFE)
          ----------------------------------------------------------------------- */
       const preloader = document.getElementById('preloader');
       const introCounter = document.getElementById('intro-counter');
@@ -2040,17 +2146,14 @@
           document.body.classList.remove('intro-active');
           return;
         }
-        /* Step 1: Slice horizontal gold seam & fade foreground */
         preloader.classList.add('is-slicing');
-        /* Step 2: Glide top & bottom beveled shutters apart + settle Hero */
         introTimers.push(setTimeout(function () {
           preloader.classList.add('is-opening');
           document.body.classList.remove('intro-active');
-        }, instant ? 40 : 190));
-        /* Step 3: Cleanly hide overlay */
+        }, instant ? 40 : 180));
         introTimers.push(setTimeout(function () {
           preloader.classList.add('is-hidden');
-        }, instant ? 780 : 940));
+        }, instant ? 760 : 920));
       }
 
       function runIntro(isReplay) {
@@ -2075,7 +2178,7 @@
           if (introStageTxt) introStageTxt.textContent = currentLang === 'ar' ? 'تخطيط الهوية الرقمية' : 'ARCHITECTING IDENTITY';
 
           const t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
-          const duration = isDesktop ? 1950 : 1380;
+          const duration = isDesktop ? 1900 : 1300;
           let stage = 0;
 
           function tick(now) {
@@ -2099,12 +2202,12 @@
               introRaf = requestAnimationFrame(tick);
             } else {
               introRaf = 0;
-              introTimers.push(setTimeout(function () { exitIntro(false); }, 90));
+              introTimers.push(setTimeout(function () { exitIntro(false); }, 80));
             }
           }
 
           introRaf = requestAnimationFrame(tick);
-          introTimers.push(setTimeout(function () { exitIntro(true); }, 3000));
+          introTimers.push(setTimeout(function () { exitIntro(true); }, 2900));
         } catch (err) {
           document.body.classList.remove('intro-active');
           if (preloader) preloader.classList.add('is-hidden');
@@ -2180,7 +2283,7 @@
       }
 
       document.addEventListener('click', function (e) {
-        const target = e.target.closest('.btn-gold, .btn-outline, .btn-replay, .btn-lang, .dock-action, #dock-toggle-btn, .console-tab, .tier-btn, .addon-chip');
+        const target = e.target.closest('.btn-gold, .btn-outline, .btn-replay, .btn-lang, .dock-action, #dock-toggle-btn, .console-tab, .tier-btn, .addon-chip, .curr-btn');
         if (!target) return;
         const r = target.getBoundingClientRect();
         const wave = document.createElement('span');
@@ -2308,7 +2411,7 @@
         dockCopyBtn.addEventListener('click', function (e) {
           copyTextSafe(OFFICIAL_PHONE);
           const r = e.currentTarget.getBoundingClientRect();
-          spawnGoldBurst(r.left + r.width / 2, r.top + r.height / 2, 14);
+          spawnGoldBurst(r.left + r.width / 2, r.top + r.height / 2, 16);
           showToast(currentLang === 'ar' ? ('تم نسخ الرقم: ' + OFFICIAL_PHONE) : ('Phone Copied: ' + OFFICIAL_PHONE));
         });
       }
@@ -2431,7 +2534,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         5. INTERACTIVE ESTIMATOR (3,000 / 6,000 EGP | CINEMATIC INTRO +1,000 EGP)
+         5. INTERACTIVE ESTIMATOR (3,000 / 6,000 EGP | 3 ADD-ONS)
          ----------------------------------------------------------------------- */
       let activeCurr = 'EGP';
       let activeTierKey = 'landing';
@@ -2446,7 +2549,7 @@
       const ADDON_LABELS = {
         intro: { ar: 'المقدمة السينمائية', en: 'Cinematic Intro' },
         bilingual: { ar: 'دعم اللغتين (عربي + إنجليزي)', en: 'Bilingual Support' },
-        express: { ar: 'تسليم سريع خلال 48 ساعة', en: 'Priority 48h Delivery' }
+        express: { ar: 'التسليم السريع (48 ساعة)', en: 'Priority 48h Delivery' }
       };
 
       function updateEstimator() {
@@ -2463,12 +2566,18 @@
           if (k && ADDON_LABELS[k]) addons.push(ADDON_LABELS[k][currentLang]);
         });
 
+        /* Update card unit labels for active currency */
+        const lp = document.getElementById('price-lbl-landing');
+        const ep = document.getElementById('price-lbl-ecom');
+        if (lp) lp.textContent = activeCurr === 'USD' ? '$120' : (currentLang === 'ar' ? '3,000 ج.م' : '3,000 EGP');
+        if (ep) ep.textContent = activeCurr === 'USD' ? '$240' : (currentLang === 'ar' ? '6,000 ج.م' : '6,000 EGP');
+
         const priceStr = activeCurr === 'USD'
           ? ('$' + totalUsd.toLocaleString('en-US'))
           : (totalEgp.toLocaleString('en-US') + (currentLang === 'ar' ? ' ج.م' : ' EGP'));
 
         const daysText = isExpress
-          ? (currentLang === 'ar' ? '2 أيام (48 ساعة)' : '2 Days (48h)')
+          ? (currentLang === 'ar' ? '2 يوم' : '2 Days')
           : (currentLang === 'ar' ? '3 أيام' : '3 Days');
 
         const tLabel = TIER_LABELS[activeTierKey][currentLang];
@@ -2541,7 +2650,7 @@
          ----------------------------------------------------------------------- */
       const backdrop = document.getElementById('backdrop');
       const modal = document.getElementById('brief-modal');
-      let currentScope = 'صفحة هبوط تنفيذية (3,000 ج.م — تسليم خلال 3 أيام)';
+      let currentScope = 'صفحة هبوط تنفيذية (3,000 ج.م — 3 أيام)';
       let currentBriefText = '';
 
       function refreshModal() {
