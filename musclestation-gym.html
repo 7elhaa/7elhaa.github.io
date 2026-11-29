@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MUSCLESTAION.VIP | نادي النخبة المعماري للأداء والاستشفاء</title>
+
+    <!-- Google Fonts: Cairo (Arabic) + Syne & Space Grotesk (Luxury Display & Telemetry) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#050507',
+                        charcoal: '#0E0F13',
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            champagne: '#F5D98B',
+                            deep: '#8F6F19',
+                        },
+                        amberpulse: '#FF6B35',
+                        crimsonpulse: '#E11D48',
+                    },
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        display: ['Syne', 'Cairo', 'sans-serif'],
+                        mono: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Three.js r128 CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        :root {
+            --obsidian: #050507;
+            --charcoal: #0E0F13;
+            --gold: #D4AF37;
+            --champagne: #F5D98B;
+            --border-gold: rgba(212, 175, 55, 0.2);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            background-color: var(--obsidian);
+            color: #F4F4F6;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Lightweight GPU-Promoted Film Grain Overlay */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 8000;
+            opacity: 0.03;
+            background-image: radial-gradient(rgba(245, 217, 139, 0.4) 0.5px, transparent 0.5px);
+            background-size: 4px 4px;
+            transform: translateZ(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050507; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #F5D98B, #D4AF37, #8F6F19);
+            border-radius: 999px;
+        }
+
+        /* GPU-Only Top Golden Scroll Progress Line (scaleX, zero layout thrashing) */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 100%;
+            transform-origin: left center;
+            transform: scaleX(0);
+            background: linear-gradient(90deg, #8F6F19, #F5D98B, #D4AF37, #E11D48);
+            z-index: 9200;
+            box-shadow: 0 0 10px rgba(245, 217, 139, 0.8);
+            will-change: transform;
+            pointer-events: none;
+        }
+
+        /* GPU-Composited Magnetic Gold Cursor (Desktop Pointer Only) */
+        .cursor-dot, .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 50%;
+            display: none;
+            will-change: transform;
+            transform: translate3d(-100px, -100px, 0);
+        }
+        @media (pointer: fine) and (hover: hover) {
+            .cursor-dot, .cursor-ring { display: block; }
+        }
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            margin-left: -3px;
+            margin-top: -3px;
+            background: #F5D98B;
+            box-shadow: 0 0 8px #F5D98B;
+        }
+        .cursor-ring {
+            width: 34px;
+            height: 34px;
+            margin-left: -17px;
+            margin-top: -17px;
+            border: 1px solid rgba(245, 217, 139, 0.6);
+            transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        body.cursor-active .cursor-ring {
+            width: 52px;
+            height: 52px;
+            margin-left: -26px;
+            margin-top: -26px;
+            border-color: #F5D98B;
+            background-color: rgba(212, 175, 55, 0.09);
+        }
+
+        /* Champagne Liquid Gold Text */
+        .text-gold-liquid {
+            background: linear-gradient(125deg, #FFF6D6 0%, #F5D98B 30%, #D4AF37 65%, #9B771E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Optimized Architectural Glass Panel (No heavy blur on mobile for 60FPS scrolling) */
+        .luxury-glass {
+            background: linear-gradient(155deg, rgba(19, 20, 27, 0.92), rgba(8, 9, 13, 0.96));
+            border: 1px solid rgba(212, 175, 55, 0.16);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+            contain: layout paint;
+            transition: border-color 0.25s ease;
+        }
+        @media (min-width: 769px) and (hover: hover) {
+            .luxury-glass {
+                background: linear-gradient(155deg, rgba(19, 20, 27, 0.78), rgba(8, 9, 13, 0.9));
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+        }
+        .luxury-glass:hover {
+            border-color: rgba(245, 217, 139, 0.38);
+        }
+
+        /* Content-visibility for below-the-fold sections */
+        .cv-section {
+            content-visibility: auto;
+            contain-intrinsic-size: 680px;
+        }
+
+        /* Spotlight & 3D Tilt Card */
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.18s ease-out, border-color 0.25s ease;
+        }
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                380px circle at var(--mx, 50%) var(--my, 50%),
+                rgba(245, 217, 139, 0.14),
+                transparent 60%
+            );
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @media (hover: hover) {
+            .spotlight-card:hover::before { opacity: 1; }
+        }
+
+        /* Primary Champagne Gold CTA */
+        .btn-champagne {
+            background: linear-gradient(135deg, #F5D98B 0%, #D4AF37 55%, #A67E1E 100%);
+            color: #050507;
+            font-weight: 800;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.28);
+        }
+        .btn-champagne:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(245, 217, 139, 0.45);
+        }
+        .btn-champagne::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: skewX(-24deg);
+            transition: left 0.55s ease;
+        }
+        .btn-champagne:hover::after { left: 140%; }
+
+        /* Rotating Gold Beam Border (GPU Contained) */
+        .featured-tier-shell {
+            position: relative;
+            border-radius: 1.75rem;
+            padding: 1.5px;
+            overflow: hidden;
+            background: #14151c;
+            contain: layout paint;
+        }
+        .featured-tier-shell::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                transparent 0deg,
+                #D4AF37 55deg,
+                #FFF6D6 90deg,
+                #D4AF37 125deg,
+                transparent 185deg,
+                #E11D48 250deg,
+                transparent 310deg
+            );
+            animation: rotateBeam 6s linear infinite;
+            will-change: transform;
+            z-index: 0;
+        }
+        .featured-tier-core {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(160deg, #12131a 0%, #07080c 100%);
+            border-radius: calc(1.75rem - 1.5px);
+            height: 100%;
+        }
+        @keyframes rotateBeam {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* =========================================================
+           SNAPPY 2.2s CINEMATIC 3D INTRO OVERLAY
+           ========================================================= */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9500;
+            background: #030305;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .curtain-top, .curtain-bottom {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: #040406;
+            z-index: 1;
+            will-change: transform;
+            transition: transform 0.55s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .curtain-top { top: 0; border-bottom: 1px solid rgba(212, 175, 55, 0.25); }
+        .curtain-bottom { bottom: 0; border-top: 1px solid rgba(212, 175, 55, 0.25); }
+        #intro-screen.split-open .curtain-top { transform: translate3d(0, -100%, 0); }
+        #intro-screen.split-open .curtain-bottom { transform: translate3d(0, 100%, 0); }
+
+        .laser-scanline {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(245, 217, 139, 0.😎, transparent);
+            box-shadow: 0 0 14px rgba(245, 217, 139, 0.85);
+            animation: scanDown 1.6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 15;
+            will-change: transform, opacity;
+        }
+        @keyframes scanDown {
+            0% { transform: translateY(5vh); opacity: 0; }
+            25% { opacity: 0.9; }
+            75% { opacity: 0.9; }
+            100% { transform: translateY(95vh); opacity: 0; }
+        }
+
+        .brand-mask-wrap {
+            overflow: hidden;
+            display: inline-block;
+        }
+        .brand-mask-text {
+            display: inline-block;
+            transform: translate3d(0, 115%, 0);
+            opacity: 0;
+            will-change: transform, opacity;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+        }
+        .brand-mask-text.revealed {
+            transform: translate3d(0, 0, 0);
+            opacity: 1;
+        }
+
+        #intro-flare {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 217, 139, 0.55) 0%, rgba(212, 175, 55, 0.12) 40%, transparent 72%);
+            opacity: 0;
+            transform: scale(0.4);
+            pointer-events: none;
+            z-index: 18;
+            will-change: transform, opacity;
+            transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #intro-flare.pulse {
+            opacity: 1;
+            transform: scale(1.6);
+        }
+
+        /* Infinite Luxury Marquee (GPU translate3d) */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+            animation: marqueeLTR 28s linear infinite;
+        }
+        [dir="rtl"] .marquee-track {
+            animation: marqueeRTL 28s linear infinite;
+        }
+        .marquee-track:hover { animation-play-state: paused; }
+        @keyframes marqueeLTR {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        @keyframes marqueeRTL {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(50%, 0, 0); }
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal-up {
+            opacity: 0;
+            transform: translate3d(0, 24px, 0);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.in-view {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* Custom Gold Range Sliders */
+        input[type="range"].gold-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            outline: none;
+        }
+        input[type="range"].gold-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #F5D98B;
+            border: 3px solid #050507;
+            box-shadow: 0 0 10px rgba(245, 217, 139, 0.85);
+            cursor: pointer;
+        }
+
+        /* 3D Metallic VIP Pass */
+        .vip-pass-card {
+            background: linear-gradient(135deg, #16171f 0%, #07070a 48%, #1d170b 100%);
+            border: 1px solid rgba(245, 217, 139, 0.5);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85), inset 0 0 26px rgba(212, 175, 55, 0.12);
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.16s ease-out;
+        }
+
+        canvas.webgl-full {
+            display: block;
+            width: 100%;
+            height: 100%;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-white selection:bg-gold selection:text-obsidian">
+
+    <!-- Subtle Film Grain & Scroll Progress -->
+    <div class="film-grain"></div>
+    <div id="scroll-progress"></div>
+
+    <!-- Magnetic Gold Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- ========================================================= -->
+    <!-- 1. SHOWSTOPPER 3D ARCHITECTURAL CINEMATIC INTRO (2.2s)    -->
+    <!-- ========================================================= -->
+    <div id="intro-screen" aria-label="Cinematic Architectural 3D Intro">
+        <div class="curtain-top"></div>
+        <div class="curtain-bottom"></div>
+        <div class="laser-scanline"></div>
+        <div id="intro-flare"></div>
+
+        <!-- Dedicated Three.js Canvas for Intro -->
+        <canvas id="intro-canvas" class="webgl-full absolute inset-0 z-10"></canvas>
+
+        <!-- Minimalist Architectural Telemetry HUD -->
+        <div id="intro-hud" class="relative z-20 w-full h-full flex flex-col justify-between p-5 sm:p-10 pointer-events-none select-none">
+            <!-- Top Telemetry Bar -->
+            <div class="flex items-center justify-between gap-3 text-[10px] sm:text-xs font-mono tracking-[0.25em] text-gold-champagne/80 uppercase">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-gold-champagne animate-ping"></span>
+                    <span dir="ltr">CAIRO • NEW CAIRO • SHEIKH ZAYED • VIP ACCESS</span>
+                </div>
+                <div class="flex items-center gap-2 pointer-events-auto">
+                    <button id="intro-sound-btn" type="button" class="px-3 py-1.5 rounded-full border border-gold/30 bg-obsidian/80 hover:border-gold-champagne text-[10px] font-mono text-gold-champagne transition-all">
+                        AUDIO: OFF
+                    </button>
+                    <button id="skip-intro-btn" type="button" class="px-4 py-1.5 rounded-full border border-gold/40 bg-obsidian/80 hover:bg-gold hover:text-obsidian text-[11px] font-bold tracking-wider transition-all">
+                        <span data-i18n="skip_intro">تخطي</span> / SKIP
+                    </button>
+                </div>
+            </div>
+
+            <!-- Center Kinetic Brand Reveal -->
+            <div class="text-center my-auto px-4">
+                <div class="brand-mask-wrap">
+                    <h1 id="intro-brand" dir="ltr" class="brand-mask-text font-display text-3xl sm:text-5xl md:text-7xl font-extrabold tracking-[0.18em] text-gold-liquid drop-shadow-[0_0_30px_rgba(212,175,55,0.45)]">
+                        MUSCLESTAION.VIP
+                    </h1>
+                </div>
+                <div class="brand-mask-wrap block mt-3">
+                    <p id="intro-tagline" class="brand-mask-text text-xs sm:text-sm tracking-[0.35em] text-gray-300 uppercase" data-i18n="intro_sub">
+                        ملاذ الأداء المعماري الفاخر • النخبة فقط
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bottom Architectural Progress Counter -->
+            <div class="flex items-end justify-between gap-4 font-mono">
+                <div class="text-[10px] sm:text-xs text-gray-400 tracking-[0.2em]" dir="ltr">
+                    <div>ARCHITECTURAL PROTOCOL 01</div>
+                    <div class="text-gold-champagne/80">30.0444° N, 31.2357° E</div>
+                </div>
+                <div class="flex flex-col items-end">
+                    <div id="intro-counter" dir="ltr" class="text-3xl sm:text-5xl font-bold text-gold-champagne leading-none">00%</div>
+                    <div class="w-40 sm:w-64 h-[2px] bg-white/10 mt-2 overflow-hidden">
+                        <div id="intro-progress-bar" class="h-full w-full origin-left bg-gradient-to-r from-gold-deep via-gold-champagne to-gold" style="transform: scaleX(0);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. STICKY LUXURY NAVBAR                                   -->
+    <!-- ========================================================= -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-10 py-3.5">
+        <div class="max-w-7xl mx-auto luxury-glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <!-- Brand Monogram (Architectural Prism SVG) -->
+            <a href="#hero" class="flex items-center gap-3 group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-champagne via-gold to-gold-deep flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.35)] group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+                        <line x1="12" y1="2" x2="12" y2="22" />
+                        <polyline points="3 7 12 12 21 7" />
+                    </svg>
+                </div>
+                <div dir="ltr" class="leading-none">
+                    <span class="font-display text-sm sm:text-base font-extrabold tracking-wider text-gold-liquid block">MUSCLESTAION</span>
+                    <span class="font-mono text-[10px] tracking-[0.35em] text-gold-champagne/80">.VIP PRIVATE CLUB</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-gray-300">
+                <a href="#hero" class="hover:text-gold-champagne transition-colors" data-i18n="nav_home">الرئيسية</a>
+                <a href="#explorer-3d" class="hover:text-gold-champagne transition-colors" data-i18n="nav_3d">المقر 3D</a>
+                <a href="#bento" class="hover:text-gold-champagne transition-colors" data-i18n="nav_exp">التجربة</a>
+                <a href="#biometric" class="hover:text-gold-champagne transition-colors" data-i18n="nav_calc">المحرك الحيوي</a>
+                <a href="#tiers" class="hover:text-gold-champagne transition-colors" data-i18n="nav_tiers">العضويات</a>
+                <a href="#schedule" class="hover:text-gold-champagne transition-colors" data-i18n="nav_sched">الجدول</a>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <button id="replay-intro-btn" type="button" title="إعادة الانترو 3D / Replay Intro" class="px-3 py-2 rounded-xl border border-gold/25 bg-white/5 hover:border-gold-champagne hover:text-gold-champagne text-xs font-bold text-gray-300 transition-all flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span class="hidden sm:inline" data-i18n="replay_intro">إعادة الانترو</span>
+                </button>
+
+                <button id="lang-btn" type="button" class="px-3 py-2 rounded-xl border border-gold/30 bg-gold/10 hover:bg-gold/20 text-gold-champagne text-xs font-mono font-bold transition-all">
+                    EN
+                </button>
+
+                <button type="button" onclick="openVipModal('جولة VIP خاصة')" class="hidden sm:inline-flex btn-champagne px-4 py-2.5 rounded-xl text-xs sm:text-sm">
+                    <span data-i18n="nav_cta">احجز جولة VIP</span>
+                </button>
+
+                <button id="mobile-btn" type="button" class="xl:hidden p-2.5 rounded-xl border border-white/10 bg-white/5 text-white" aria-label="Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="hidden xl:hidden mt-2 max-w-7xl mx-auto luxury-glass rounded-2xl p-5 flex-col gap-3 text-sm font-semibold">
+            <a href="#hero" class="mob-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-gold-champagne" data-i18n="nav_home">الرئيسية</a>
+            <a href="#explorer-3d" class="mob-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-gold-champagne" data-i18n="nav_3d">المقر 3D</a>
+            <a href="#bento" class="mob-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-gold-champagne" data-i18n="nav_exp">التجربة</a>
+            <a href="#biometric" class="mob-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-gold-champagne" data-i18n="nav_calc">المحرك الحيوي</a>
+            <a href="#tiers" class="mob-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-gold-champagne" data-i18n="nav_tiers">العضويات</a>
+            <a href="#schedule" class="mob-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-gold-champagne" data-i18n="nav_sched">الجدول</a>
+            <button type="button" onclick="openVipModal('جولة VIP خاصة')" class="btn-champagne w-full py-3 rounded-xl text-sm mt-1" data-i18n="nav_cta">احجز جولة VIP</button>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- 3. HERO SECTION (LIVE 3D ARCHITECTURAL MONOLITHS)         -->
+    <!-- ========================================================= -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <canvas id="hero-canvas" class="webgl-full"></canvas>
+            <div class="absolute inset-0 bg-gradient-to-b from-obsidian/70 via-obsidian/35 to-obsidian pointer-events-none"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-gold/35 bg-obsidian/80 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs sm:text-sm font-bold text-gold-champagne" data-i18n="hero_live">
+                        السعة الحالية بالنادي: 32% • أجواء مثالية
+                    </span>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.12] mb-6">
+                    <span data-i18n="hero_h1_1">هندسة الأداء</span>
+                    <span class="text-gold-liquid block mt-1" data-i18n="hero_h1_2">بمعايير النخبة</span>
+                </h1>
+
+                <p class="text-base sm:text-lg lg:text-xl text-gray-300 leading-relaxed mb-9 max-w-2xl" data-i18n="hero_sub">
+                    نادي MUSCLESTAION.VIP هو أول ملاذ معماري خاص للأداء البدني والاستشفاء الحيوي في مصر. صُمم لرواد الأعمال والرياضيين الباحثين عن الخصوصية المطلقة والتقنية المستقبلية.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 mb-12">
+                    <button type="button" onclick="openVipModal('جولة VIP خاصة')" class="btn-champagne px-8 py-4 rounded-2xl text-base flex items-center gap-2.5">
+                        <span data-i18n="hero_cta_1">احجز جولة VIP خاصة</span>
+                        <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </button>
+                    <a href="#explorer-3d" class="px-8 py-4 rounded-2xl border border-gold/35 bg-obsidian/75 hover:bg-gold/15 text-white font-bold text-base transition-all flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-gold-champagne"></span>
+                        <span data-i18n="hero_cta_2">استكشف المقر 3D</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div class="luxury-glass rounded-2xl p-4 flex items-center justify-between sm:block">
+                        <div class="font-mono text-2xl sm:text-3xl font-bold text-gold-champagne" dir="ltr">4,500 SQM</div>
+                        <div class="text-xs text-gray-400 sm:mt-1" data-i18n="stat_1">مساحة المقر الرئيسي</div>
+                    </div>
+                    <div class="luxury-glass rounded-2xl p-4 flex items-center justify-between sm:block">
+                        <div class="font-mono text-2xl sm:text-3xl font-bold text-white" dir="ltr">CRYO LAB</div>
+                        <div class="text-xs text-gray-400 sm:mt-1" data-i18n="stat_2">مختبر الاستشفاء والبيوهاكينج</div>
+                    </div>
+                    <div class="luxury-glass rounded-2xl p-4 flex items-center justify-between sm:block">
+                        <div class="font-mono text-2xl sm:text-3xl font-bold text-gold-champagne" dir="ltr">500 MAX</div>
+                        <div class="text-xs text-gray-400 sm:mt-1" data-i18n="stat_3">عضوية حصرية محدودة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infinite Luxury Marquee Ticker -->
+    <div class="py-4 bg-charcoal/90 border-y border-gold/20 overflow-hidden select-none">
+        <div class="marquee-track flex items-center gap-10 font-display text-xs sm:text-sm font-bold tracking-[0.26em] text-gold-champagne/90 whitespace-nowrap" dir="ltr">
+            <span>MUSCLESTAION.VIP</span><span class="text-gold">◆</span>
+            <span>NEW CAIRO FLAGSHIP</span><span class="text-gold">◆</span>
+            <span>SHEIKH ZAYED SANCTUARY</span><span class="text-gold">◆</span>
+            <span>NORTH COAST SUMMER CLUB</span><span class="text-gold">◆</span>
+            <span>CRYO &amp; BIOHACKING</span><span class="text-gold">◆</span>
+            <span>PRIVATE VIP VAULT</span><span class="text-gold">◆</span>
+            <span>MUSCLESTAION.VIP</span><span class="text-gold">◆</span>
+            <span>NEW CAIRO FLAGSHIP</span><span class="text-gold">◆</span>
+            <span>SHEIKH ZAYED SANCTUARY</span><span class="text-gold">◆</span>
+            <span>NORTH COAST SUMMER CLUB</span><span class="text-gold">◆</span>
+            <span>CRYO &amp; BIOHACKING</span><span class="text-gold">◆</span>
+            <span>PRIVATE VIP VAULT</span><span class="text-gold">◆</span>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 4. INTERACTIVE 3D ARCHITECTURAL CLUB EXPLORER             -->
+    <!-- ========================================================= -->
+    <section id="explorer-3d" class="cv-section py-20 sm:py-28 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal-up">
+                <span class="font-mono text-xs tracking-[0.35em] text-gold-champagne uppercase block mb-2">3D ARCHITECTURAL TWIN</span>
+                <h2 class="text-3xl sm:text-5xl font-black mb-4">
+                    <span data-i18n="exp3d_t1">استكشف المقر الرئيسي</span>
+                    <span class="text-gold-liquid" data-i18n="exp3d_t2">بتقنية 3D</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base" data-i18n="exp3d_sub">
+                    اسحب النموذج المعماري للمبنى لتدويره 360°، وتنقل بين الطوابق الأربعة لاكتشاف المواصفات الهندسية والإضاءة الخاصة بكل منطقة.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- 3D Architectural Viewport -->
+                <div class="lg:col-span-7 luxury-glass rounded-3xl p-4 sm:p-6 flex flex-col justify-between min-h-[430px] sm:min-h-[520px]">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span id="arch-active-badge" class="font-mono text-xs px-3 py-1.5 rounded-full bg-gold/15 border border-gold/35 text-gold-champagne">
+                            ZONE 01 • PERFORMANCE ARENA
+                        </span>
+                        <span class="text-[11px] text-gray-300 bg-obsidian/80 border border-white/10 px-3 py-1.5 rounded-full">
+                            ⟳ <span data-i18n="drag_rotate">اسحب للتدوير 360°</span>
+                        </span>
+                    </div>
+
+                    <div id="arch-canvas-wrap" class="relative flex-1 w-full min-h-[320px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#090a0f] to-[#040406] border border-gold/15 cursor-grab active:cursor-grabbing" style="touch-action: pan-y;">
+                        <canvas id="arch-canvas" class="webgl-full"></canvas>
+                    </div>
+
+                    <!-- Zone Selector Tabs -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4">
+                        <button type="button" data-zone="0" class="arch-zone-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-gold text-obsidian transition-all" data-i18n="z1_short">صالة الأداء</button>
+                        <button type="button" data-zone="1" class="arch-zone-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all" data-i18n="z2_short">ملاذ الـ Cryo</button>
+                        <button type="button" data-zone="2" class="arch-zone-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all" data-i18n="z3_short">المضمار والمسبح</button>
+                        <button type="button" data-zone="3" class="arch-zone-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all" data-i18n="z4_short">صالة VIP Vault</button>
+                    </div>
+                </div>
+
+                <!-- Architectural Spec Panel -->
+                <div class="lg:col-span-5 luxury-glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span id="spec-level" class="font-mono text-xs tracking-widest text-gold-champagne">LEVEL 01 • MAIN ATRIUM</span>
+                            <span id="spec-mood-dot" class="w-3 h-3 rounded-full bg-gold-champagne shadow-[0_0_12px_#F5D98B]"></span>
+                        </div>
+                        <h3 id="spec-title" class="text-2xl sm:text-3xl font-black text-white mb-3">صالة الأداء الأوليمبي</h3>
+                        <p id="spec-desc" class="text-sm text-gray-400 leading-relaxed mb-7">
+                            مساحة مفتوحة بارتفاع 8 أمتار مجهزة بأنظمة تحليل الحركة ثلاثية الأبعاد، أرضيات ممتصة للصدمات، وإضاءة ذكية تحفز التركيز العصبي.
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-3 mb-7">
+                            <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4">
+                                <span class="text-[11px] text-gray-400 block mb-1" data-i18n="spec_area_l">المساحة الهندسية</span>
+                                <span id="spec-area" class="font-mono text-lg font-bold text-gold-champagne">1,800 SQM</span>
+                            </div>
+                            <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4">
+                                <span class="text-[11px] text-gray-400 block mb-1" data-i18n="spec_air_l">تنقية الهواء</span>
+                                <span id="spec-air" class="font-mono text-lg font-bold text-white">HEPA H14 O2+</span>
+                            </div>
+                            <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4">
+                                <span class="text-[11px] text-gray-400 block mb-1" data-i18n="spec_std_l">معيار التجهيز</span>
+                                <span id="spec-std" class="font-mono text-sm font-bold text-white">Biomechanics Pro</span>
+                            </div>
+                            <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4">
+                                <span class="text-[11px] text-gray-400 block mb-1" data-i18n="spec_acc_l">صلاحية الدخول</span>
+                                <span id="spec-acc" class="font-mono text-sm font-bold text-gold-champagne">NFC Titanium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="openVipModal('جولة معمارية خاصة في المقر')" class="btn-champagne w-full py-4 rounded-2xl text-sm" data-i18n="spec_cta">
+                        احجز جولة خاصة داخل هذه المنطقة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. LUXURY BENTO-GRID EXPERIENCE SECTION                   -->
+    <!-- ========================================================= -->
+    <section id="bento" class="cv-section py-20 sm:py-28 px-4 sm:px-6 lg:px-10 bg-charcoal/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal-up">
+                <span class="font-mono text-xs tracking-[0.35em] text-gold-champagne uppercase block mb-2">THE ECOSYSTEM</span>
+                <h2 class="text-3xl sm:text-5xl font-black mb-4">
+                    <span data-i18n="bento_t1">تجربة متكاملة</span>
+                    <span class="text-gold-liquid" data-i18n="bento_t2">بلا تنازلات</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                <!-- Card 1 -->
+                <div class="md:col-span-7 spotlight-card luxury-glass rounded-3xl p-7 sm:p-9 flex flex-col justify-between min-h-[260px]">
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-champagne mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </div>
+                        <span class="font-mono text-[11px] tracking-widest text-gold-champagne uppercase">BIOMETRIC DIAGNOSTICS</span>
+                        <h3 class="text-2xl font-black mt-1 mb-3" data-i18n="b1_title">تشخيص حيوي InBody 970</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed max-w-lg" data-i18n="b1_desc">
+                            مسح ثلاثي الأبعاد لتكوين الجسم، توزيع العضلات، السوائل الخلوية، ومعدل الأيض الأساسي لبناء بروتوكول تدريبي دقيق 100%.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="md:col-span-5 spotlight-card luxury-glass rounded-3xl p-7 sm:p-9 flex flex-col justify-between min-h-[260px]">
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-3 3m3-3l3 3m-3 15l-3-3m3 3l3-3M3 12h18M3 12l3-3m-3 3l3 3m15-3l-3-3m3 3l-3 3"/></svg>
+                        </div>
+                        <span class="font-mono text-[11px] tracking-widest text-cyan-300 uppercase">BIOHACKING</span>
+                        <h3 class="text-2xl font-black mt-1 mb-3" data-i18n="b2_title">استشفاء Cryo &amp; Infrared</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed" data-i18n="b2_desc">
+                            غرف تبريد بدرجة -110°C وساونا بالأشعة تحت الحمراء لتقليل الالتهابات ومضاعفة سرعة الاستشفاء العضلي.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="md:col-span-5 spotlight-card luxury-glass rounded-3xl p-7 sm:p-9 flex flex-col justify-between min-h-[250px]">
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-champagne mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <span class="font-mono text-[11px] tracking-widest text-gold-champagne uppercase">SEAMLESS ACCESS</span>
+                        <h3 class="text-2xl font-black mt-1 mb-3" data-i18n="b3_title">خاتم NFC تيتانيوم ذكي</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed" data-i18n="b3_desc">
+                            دخول لا تلامسي للبوابات، فتح الخزائن الخاصة، وتسجيل تلقائي لبيانات أدائك دون الحاجة لهاتف أو بطاقة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="md:col-span-7 spotlight-card luxury-glass rounded-3xl p-7 sm:p-9 flex flex-col justify-between min-h-[250px]">
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 rounded-2xl bg-crimsonpulse/15 border border-crimsonpulse/40 flex items-center justify-center text-crimsonpulse mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                        </div>
+                        <span class="font-mono text-[11px] tracking-widest text-crimsonpulse uppercase">EXECUTIVE CONCIERGE</span>
+                        <h3 class="text-2xl font-black mt-1 mb-3" data-i18n="b4_title">خدمة الكونسيرج التنفيذي الخاصة</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed max-w-lg" data-i18n="b4_desc">
+                            خدمة Valet Parking، خزائن شخصية دائمة مع غسيل وكي الملابس الرياضية، وبار تغذية عضوي يحضر مشروبك قبل انتهاء التمرين.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. BIOMETRIC PERFORMANCE & MACRO ENGINE (SVG GAUGES)      -->
+    <!-- ========================================================= -->
+    <section id="biometric" class="cv-section py-20 sm:py-28 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal-up">
+                <span class="font-mono text-xs tracking-[0.35em] text-gold-champagne uppercase block mb-2">BIOMETRIC ENGINE</span>
+                <h2 class="text-3xl sm:text-5xl font-black mb-4">
+                    <span data-i18n="bio_t1">محرك الأداء الحيوي</span>
+                    <span class="text-gold-liquid" data-i18n="bio_t2">والسعرات</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base" data-i18n="bio_sub">
+                    حرّك المؤشرات لحساب احتياجك اليومي من الطاقة والماكروز لحظياً، واكتشف البروتوكول التدريبي الأنسب لك.
+                </p>
+            </div>
+
+            <div class="luxury-glass rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Sliders Column -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-2">
+                            <span class="text-gray-300" data-i18n="lbl_weight">الوزن (كجم)</span>
+                            <span id="val-weight" class="font-mono text-gold-champagne text-sm">80 kg</span>
+                        </div>
+                        <input id="sl-weight" type="range" min="45" max="140" value="80" class="gold-slider" />
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-2">
+                            <span class="text-gray-300" data-i18n="lbl_height">الطول (سم)</span>
+                            <span id="val-height" class="font-mono text-gold-champagne text-sm">178 cm</span>
+                        </div>
+                        <input id="sl-height" type="range" min="145" max="210" value="178" class="gold-slider" />
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-2">
+                            <span class="text-gray-300" data-i18n="lbl_age">العمر</span>
+                            <span id="val-age" class="font-mono text-gold-champagne text-sm">28 yrs</span>
+                        </div>
+                        <input id="sl-age" type="range" min="16" max="70" value="28" class="gold-slider" />
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-2">
+                            <span class="text-gray-300" data-i18n="lbl_freq">أيام التمرين أسبوعياً</span>
+                            <span id="val-freq" class="font-mono text-gold-champagne text-sm">4 days</span>
+                        </div>
+                        <input id="sl-freq" type="range" min="1" max="7" value="4" class="gold-slider" />
+                    </div>
+
+                    <div>
+                        <span class="block text-xs font-bold text-gray-300 mb-2.5" data-i18n="lbl_goal">الهدف الحيوي</span>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <button type="button" data-goal="shred" class="bio-goal-btn py-2.5 rounded-xl text-xs font-bold bg-white/5 text-gray-300 border border-white/10 transition-all" data-i18n="g_shred">تنشيف (Shred)</button>
+                            <button type="button" data-goal="recomp" class="bio-goal-btn py-2.5 rounded-xl text-xs font-bold bg-gold text-obsidian transition-all" data-i18n="g_recomp">إعادة تشكيل</button>
+                            <button type="button" data-goal="mass" class="bio-goal-btn py-2.5 rounded-xl text-xs font-bold bg-white/5 text-gray-300 border border-white/10 transition-all" data-i18n="g_mass">كتلة صافية</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animated SVG Circular Progress Gauges -->
+                <div class="lg:col-span-6 bg-obsidian/80 border border-gold/20 rounded-2xl p-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6 text-center">
+                        <div class="flex flex-col items-center">
+                            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" />
+                                <circle id="g-cal-ring" cx="40" cy="40" r="32" fill="none" stroke="#F5D98B" stroke-width="6" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="45" style="transition: stroke-dashoffset 0.35s ease;" />
+                            </svg>
+                            <span id="g-cal-val" class="font-mono text-lg font-bold text-gold-champagne -mt-12 mb-7">2,650</span>
+                            <span class="text-[11px] text-gray-400">KCAL</span>
+                        </div>
+
+                        <div class="flex flex-col items-center">
+                            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" />
+                                <circle id="g-pro-ring" cx="40" cy="40" r="32" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="60" style="transition: stroke-dashoffset 0.35s ease;" />
+                            </svg>
+                            <span id="g-pro-val" class="font-mono text-lg font-bold text-white -mt-12 mb-7">176g</span>
+                            <span class="text-[11px] text-gray-400">PROTEIN</span>
+                        </div>
+
+                        <div class="flex flex-col items-center">
+                            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" />
+                                <circle id="g-carb-ring" cx="40" cy="40" r="32" fill="none" stroke="#E11D48" stroke-width="6" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="75" style="transition: stroke-dashoffset 0.35s ease;" />
+                            </svg>
+                            <span id="g-carb-val" class="font-mono text-lg font-bold text-white -mt-12 mb-7">295g</span>
+                            <span class="text-[11px] text-gray-400">CARBS</span>
+                        </div>
+
+                        <div class="flex flex-col items-center">
+                            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" />
+                                <circle id="g-fat-ring" cx="40" cy="40" r="32" fill="none" stroke="#22D3EE" stroke-width="6" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="110" style="transition: stroke-dashoffset 0.35s ease;" />
+                            </svg>
+                            <span id="g-fat-val" class="font-mono text-lg font-bold text-white -mt-12 mb-7">74g</span>
+                            <span class="text-[11px] text-gray-400">FATS</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-gold/10 border border-gold/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-gray-300 block" data-i18n="bio_proto_l">البروتوكول المقترح من MUSCLESTAION.VIP:</span>
+                            <span id="bio-protocol" class="font-bold text-sm text-gold-champagne">OBSIDIAN RECOMP + CRYO PROTOCOL</span>
+                        </div>
+                        <button type="button" onclick="openVipModal(document.getElementById('bio-protocol').textContent)" class="px-4 py-2 rounded-lg bg-gold text-obsidian text-xs font-extrabold hover:bg-gold-champagne transition-all shrink-0" data-i18n="bio_apply">ابدأ البروتوكول</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 7. VIP MEMBERSHIP TIERS (EGP PRICING)                     -->
+    <!-- ========================================================= -->
+    <section id="tiers" class="cv-section py-20 sm:py-28 px-4 sm:px-6 lg:px-10 bg-charcoal/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal-up">
+                <span class="font-mono text-xs tracking-[0.35em] text-gold-champagne uppercase block mb-2">PRIVATE MEMBERSHIPS</span>
+                <h2 class="text-3xl sm:text-5xl font-black mb-4">
+                    <span data-i18n="tier_t1">فئات العضوية</span>
+                    <span class="text-gold-liquid" data-i18n="tier_t2">الحصرية</span>
+                </h2>
+
+                <div class="inline-flex items-center p-1.5 rounded-2xl bg-obsidian border border-gold/25 gap-1 mt-4">
+                    <button type="button" data-cycle="monthly" class="cycle-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold text-obsidian transition-all" data-i18n="cyc_m">شهري</button>
+                    <button type="button" data-cycle="quarterly" class="cycle-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-gray-300 hover:text-white transition-all" data-i18n="cyc_q">ربع سنوي (-12%)</button>
+                    <button type="button" data-cycle="annual" class="cycle-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-gray-300 hover:text-white transition-all flex items-center gap-1.5">
+                        <span data-i18n="cyc_a">سنوي</span>
+                        <span class="px-2 py-0.5 rounded-md bg-crimsonpulse text-white text-[10px] font-mono">-25%</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+                <!-- Tier 1: GOLD ACCESS -->
+                <div class="luxury-glass rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-xs tracking-widest text-gold-champagne">TIER 01</span>
+                        <h3 class="font-display text-2xl font-extrabold mt-1 mb-4">GOLD ACCESS</h3>
+                        <div class="flex items-baseline gap-2 mb-6">
+                            <span class="font-mono text-4xl sm:text-5xl font-bold text-white tier-price" data-monthly="2400" data-quarterly="2110" data-annual="1800">2,400</span>
+                            <span class="text-xs text-gold-champagne font-bold" data-i18n="egp_mo">ج.م / شهر</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                            <li class="flex items-center gap-2.5"><span class="text-gold-champagne">◆</span> <span data-i18n="t1_f1">دخول 24/7 لصالة الأداء الأوليمبي</span></li>
+                            <li class="flex items-center gap-2.5"><span class="text-gold-champagne">◆</span> <span data-i18n="t1_f2">فحص InBody 970 شهرياً</span></li>
+                            <li class="flex items-center gap-2.5"><span class="text-gold-champagne">◆</span> <span data-i18n="t1_f3">خاتم NFC التيتانيوم الذكي</span></li>
+                            <li class="flex items-center gap-2.5"><span class="text-gold-champagne">◆</span> <span data-i18n="t1_f4">حضور 8 حصص نخبوية شهرياً</span></li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="openVipModal('GOLD ACCESS')" class="w-full py-3.5 rounded-xl border border-gold/45 hover:bg-gold hover:text-obsidian font-bold text-sm transition-all" data-i18n="apply_tier">طلب العضوية</button>
+                </div>
+
+                <!-- Tier 2: OBSIDIAN BLACK -->
+                <div class="featured-tier-shell lg:-translate-y-4 shadow-[0_0_50px_rgba(212,175,55,0.2)]">
+                    <div class="featured-tier-core p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-mono text-xs tracking-widest text-gold-champagne">TIER 02 • SIGNATURE</span>
+                                <span class="px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold-champagne text-[10px] font-bold" data-i18n="featured_tag">اختيار النخبة</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-extrabold mt-1 mb-4 text-gold-liquid">OBSIDIAN BLACK</h3>
+                            <div class="flex items-baseline gap-2 mb-6">
+                                <span class="font-mono text-5xl font-bold text-gold-champagne tier-price" data-monthly="4500" data-quarterly="3960" data-annual="3375">4,500</span>
+                                <span class="text-xs text-gray-300 font-bold" data-i18n="egp_mo">ج.م / شهر</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-gray-200 mb-8">
+                                <li class="flex items-center gap-2.5"><span class="text-gold-champagne">✦</span> <span data-i18n="t2_f1">دخول جميع الفروع (التجمع، زايد، الساحل)</span></li>
+                                <li class="flex items-center gap-2.5"><span class="text-gold-champagne">✦</span> <span data-i18n="t2_f2">دخول غير محدود لملاذ الـ Cryo والساونا</span></li>
+                                <li class="flex items-center gap-2.5"><span class="text-gold-champagne">✦</span> <span data-i18n="t2_f3">4 جلسات تدريب شخصي + خطة تغذية</span></li>
+                                <li class="flex items-center gap-2.5"><span class="text-gold-champagne">✦</span> <span data-i18n="t2_f4">استخدام المضمار والمسبح العلوي</span></li>
+                                <li class="flex items-center gap-2.5"><span class="text-gold-champagne">✦</span> <span data-i18n="t2_f5">4 دعوات VIP لضيوفك شهرياً</span></li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openVipModal('OBSIDIAN BLACK')" class="btn-champagne w-full py-4 rounded-xl text-sm" data-i18n="apply_tier">طلب العضوية</button>
+                    </div>
+                </div>
+
+                <!-- Tier 3: ROYAL VIP VAULT -->
+                <div class="luxury-glass rounded-3xl p-8 flex flex-col justify-between border-crimsonpulse/30">
+                    <div>
+                        <span class="font-mono text-xs tracking-widest text-crimsonpulse">TIER 03 • PRIVATE</span>
+                        <h3 class="font-display text-2xl font-extrabold mt-1 mb-4">ROYAL VIP VAULT</h3>
+                        <div class="flex items-baseline gap-2 mb-6">
+                            <span class="font-mono text-4xl sm:text-5xl font-bold text-white tier-price" data-monthly="8500" data-quarterly="7480" data-annual="6375">8,500</span>
+                            <span class="text-xs text-gold-champagne font-bold" data-i18n="egp_mo">ج.م / شهر</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                            <li class="flex items-center gap-2.5"><span class="text-crimsonpulse">★</span> <span data-i18n="t3_f1">دخول حصري لصالة الـ VIP Vault المغلقة</span></li>
+                            <li class="flex items-center gap-2.5"><span class="text-crimsonpulse">★</span> <span data-i18n="t3_f2">مدرب خاص مخصص 12 جلسة شهرياً</span></li>
+                            <li class="flex items-center gap-2.5"><span class="text-crimsonpulse">★</span> <span data-i18n="t3_f3">خدمة Valet + خزينة دائمة وغسيل ملابس</span></li>
+                            <li class="flex items-center gap-2.5"><span class="text-crimsonpulse">★</span> <span data-i18n="t3_f4">جلسات Cryotherapy &amp; IV Drip شهرية</span></li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="openVipModal('ROYAL VIP VAULT')" class="w-full py-3.5 rounded-xl border border-crimsonpulse/50 hover:bg-crimsonpulse hover:text-white font-bold text-sm transition-all" data-i18n="apply_tier">طلب العضوية</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 8. INTERACTIVE ELITE SCHEDULE & INSTANT SEAT BOOKING      -->
+    <!-- ========================================================= -->
+    <section id="schedule" class="cv-section py-20 sm:py-28 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="font-mono text-xs tracking-[0.35em] text-gold-champagne uppercase block mb-2">ELITE SESSIONS</span>
+                    <h2 class="text-3xl sm:text-5xl font-black">
+                        <span data-i18n="sched_t1">جدول الحصص</span>
+                        <span class="text-gold-liquid" data-i18n="sched_t2">النخبوية</span>
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-cat="all" class="sched-btn px-4 py-2 rounded-xl text-xs font-bold bg-gold text-obsidian" data-i18n="cat_all">الكل</button>
+                    <button type="button" data-cat="strength" class="sched-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10">Strength &amp; Conditioning</button>
+                    <button type="button" data-cat="hiit" class="sched-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10">Athletic HIIT</button>
+                    <button type="button" data-cat="pilates" class="sched-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10">Reformer Pilates</button>
+                    <button type="button" data-cat="cryo" class="sched-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10">Cryo &amp; Contrast</button>
+                </div>
+            </div>
+
+            <div id="schedule-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 9. CLEAN LUXURY FOOTER                                    -->
+    <!-- ========================================================= -->
+    <footer class="border-t border-gold/20 bg-[#030305] pt-16 pb-8 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <div>
+                <div dir="ltr" class="mb-4">
+                    <span class="font-display text-xl font-extrabold text-gold-liquid block">MUSCLESTAION.VIP</span>
+                    <span class="font-mono text-[10px] tracking-[0.35em] text-gold-champagne/70">ARCHITECTURAL PRIVATE CLUB</span>
+                </div>
+                <p class="text-sm text-gray-400 leading-relaxed" data-i18n="foot_desc">
+                    المعيار الجديد للفخامة والأداء الرياضي في مصر. تجربة مصممة للنخبة.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="font-extrabold text-gold-champagne mb-4" data-i18n="foot_branches">فروعنا الرئيسية</h4>
+                <ul class="space-y-2.5 text-sm text-gray-400">
+                    <li>◆ القاهرة الجديدة — التجمع الخامس (المقر الرئيسي)</li>
+                    <li>◆ الشيخ زايد — أركان وبيفرلي هيلز</li>
+                    <li>◆ الساحل الشمالي — النادي الصيفي الخاص</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-extrabold text-gold-champagne mb-4" data-i18n="foot_contact">التواصل والمواعيد</h4>
+                <p class="text-sm text-gray-300 font-bold mb-1" data-i18n="foot_hours">مفتوح 24/7 للأعضاء</p>
+                <p class="text-xs text-gray-400 mb-3" data-i18n="foot_concierge">الكونسيرج: 09:00 ص – 11:00 م</p>
+                <p class="font-mono text-sm text-gold-champagne" dir="ltr">+20 100 888 9900</p>
+            </div>
+
+            <div>
+                <h4 class="font-extrabold text-gold-champagne mb-4" data-i18n="foot_quick">تحكم سريع</h4>
+                <div class="space-y-2.5">
+                    <button type="button" onclick="openVipModal('جولة VIP خاصة')" class="btn-champagne w-full py-3 rounded-xl text-xs" data-i18n="foot_pass">إصدار بطاقة دعوة VIP</button>
+                    <button type="button" id="footer-replay-btn" class="w-full py-3 rounded-xl border border-gold/30 hover:border-gold-champagne text-xs font-bold text-gray-300 hover:text-gold-champagne transition-all" data-i18n="foot_replay">إعادة الانترو المعماري 3D</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <p>© 2026 <span class="font-display text-gold-champagne">MUSCLESTAION.VIP</span>. All Rights Reserved.</p>
+            <span class="font-mono text-[11px] text-gray-600">CAIRO • EGYPT</span>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- 10. VIP APPLICATION MODAL & 3D DIGITAL ACCESS PASS        -->
+    <!-- ========================================================= -->
+    <div id="vip-modal" class="fixed inset-0 z-[9600] hidden items-center justify-center p-4 bg-black/85">
+        <div class="luxury-glass rounded-3xl max-w-md w-full p-6 sm:p-8 relative border-gold/40">
+            <button type="button" onclick="closeVipModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/10 hover:bg-crimsonpulse text-white flex items-center justify-center transition-colors" aria-label="Close">✕</button>
+
+            <!-- Step 1: Application Form -->
+            <div id="modal-form-step">
+                <span class="font-mono text-[10px] tracking-[0.3em] text-gold-champagne uppercase">PRIVATE ACCESS REQUEST</span>
+                <h3 class="text-2xl font-black mt-1 mb-2" data-i18n="mod_title">إصدار بطاقة مرور VIP</h3>
+                <p class="text-xs text-gray-400 mb-5" data-i18n="mod_sub">أدخل بياناتك لإصدار بطاقة دخول رقمية ثلاثية الأبعاد فورية.</p>
+
+                <form id="vip-pass-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1" data-i18n="mod_plan">الباقة / الاهتمام</label>
+                        <input id="inp-plan" type="text" readonly class="w-full bg-gold/10 border border-gold/35 rounded-xl px-4 py-2.5 text-sm font-bold text-gold-champagne outline-none" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1" data-i18n="mod_name">الاسم الكامل</label>
+                        <input id="inp-name" type="text" required placeholder="مثال: كريم المنصوري" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1" data-i18n="mod_phone">رقم الموبايل</label>
+                        <input id="inp-phone" type="tel" required placeholder="010xxxxxxxx" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1" data-i18n="mod_branch">الفرع المفضل</label>
+                        <select id="inp-branch" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                            <option value="New Cairo — Fifth Settlement">التجمع الخامس — القاهرة الجديدة</option>
+                            <option value="Sheikh Zayed Sanctuary">الشيخ زايد</option>
+                            <option value="North Coast Summer Club">الساحل الشمالي</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-champagne w-full py-3.5 rounded-xl text-sm mt-2" data-i18n="mod_submit">إصدار البطاقة الرقمية 3D</button>
+                </form>
+            </div>
+
+            <!-- Step 2: Interactive 3D Metallic Digital VIP Pass -->
+            <div id="modal-pass-step" class="hidden">
+                <div class="text-center mb-4">
+                    <span class="font-mono text-[10px] tracking-[0.3em] text-emerald-400 uppercase">● ACCESS GRANTED</span>
+                    <h3 class="text-xl font-black text-gold-liquid mt-1" data-i18n="mod_pass_t">بطاقة المرور الرقمية VIP</h3>
+                </div>
+
+                <div id="vip-pass-3d" class="vip-pass-card rounded-2xl p-5 mb-5 select-none">
+                    <div class="flex items-start justify-between mb-6">
+                        <div dir="ltr">
+                            <div class="font-display text-sm font-extrabold text-gold-liquid">MUSCLESTAION.VIP</div>
+                            <div class="font-mono text-[9px] tracking-[0.28em] text-gray-400">PRIVATE DIGITAL PASS</div>
+                        </div>
+                        <span id="pass-code" dir="ltr" class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-gold/15 border border-gold/40 text-gold-champagne">MS-VIP-0000</span>
+                    </div>
+
+                    <div class="flex items-end justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="text-[10px] text-gray-400">MEMBER NAME</div>
+                            <div id="pass-name" class="text-base font-extrabold text-white"></div>
+                            <div id="pass-branch" class="font-mono text-[10px] text-gold-champagne"></div>
+                            <div id="pass-date" class="font-mono text-[10px] text-gray-400"></div>
+                        </div>
+                        <div class="bg-white p-1.5 rounded-lg shrink-0">
+                            <svg id="pass-qr" class="w-14 h-14 text-obsidian" viewBox="0 0 21 21" fill="currentColor"></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="copy-code-btn" class="py-3 rounded-xl border border-gold/40 hover:bg-gold/15 text-gold-champagne text-xs font-bold transition-all" data-i18n="mod_copy">نسخ الكود</button>
+                    <button type="button" onclick="closeVipModal()" class="btn-champagne py-3 rounded-xl text-xs" data-i18n="mod_done">تم</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-[9700] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ========================================================= -->
+    <!-- OPTIMIZED 60FPS WEBGL & INTERACTION ENGINE                -->
+    <!-- ========================================================= -->
+    <script>
+        (function () {
+            'use strict';
+
+            const isMobile = window.innerWidth < 768;
+            const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine) and (hover: hover)').matches;
+            const MAX_DPR = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
+
+            /* Global 3D Orchestration Flags: Only ONE WebGL loop runs at a time */
+            let isIntroActive = true;
+            let isHeroInView = true;
+            let isArchInView = false;
+
+            /* =========================================================
+               1. TOAST NOTIFICATIONS & CLIPBOARD HELPER
+               ========================================================= */
+            window.showToast = function (msg) {
+                const box = document.getElementById('toast-box');
+                const el = document.createElement('div');
+                el.className = 'pointer-events-auto luxury-glass border-gold/50 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-gold-champagne shadow-2xl transform translate-y-4 opacity-0 transition-all duration-300';
+                el.textContent = msg;
+                box.appendChild(el);
+                requestAnimationFrame(() => el.classList.remove('translate-y-4', 'opacity-0'));
+                setTimeout(() => {
+                    el.classList.add('opacity-0', 'translate-y-4');
+                    setTimeout(() => el.remove(), 300);
+                }, 2800);
+            };
+
+            function copyTextFallback(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+
+            /* =========================================================
+               2. GPU-ONLY MAGNETIC CURSOR, SCROLL BEAM & 3D TILT
+               ========================================================= */
+            (function initUIEffects() {
+                const bar = document.getElementById('scroll-progress');
+                let scrollTicking = false;
+                window.addEventListener('scroll', () => {
+                    if (scrollTicking) return;
+                    scrollTicking = true;
+                    requestAnimationFrame(() => {
+                        const h = document.documentElement.scrollHeight - window.innerHeight;
+                        const pct = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+                        if (bar) bar.style.transform = scaleX(${pct});
+                        scrollTicking = false;
+                    });
+                }, { passive: true });
+
+                /* Scroll Reveal Observer */
+                const revealObs = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-view');
+                            revealObs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                document.querySelectorAll('.reveal-up').forEach(el => revealObs.observe(el));
+
+                /* Desktop-only GPU Cursor (auto-sleeps when settled) & rAF-throttled Tilt */
+                if (!isFinePointer) return;
+
+                const dot = document.getElementById('cursor-dot');
+                const ring = document.getElementById('cursor-ring');
+                let mx = -100, my = -100, rx = -100, ry = -100;
+                let cursorRaf = 0;
+
+                function tickCursor() {
+                    rx += (mx - rx) * 0.18;
+                    ry += (my - ry) * 0.18;
+                    ring.style.transform = translate3d(${rx}px, ${ry}px, 0);
+                    if (Math.abs(mx - rx) > 0.25 || Math.abs(my - ry) > 0.25) {
+                        cursorRaf = requestAnimationFrame(tickCursor);
+                    } else {
+                        cursorRaf = 0;
+                    }
+                }
+
+                window.addEventListener('mousemove', e => {
+                    mx = e.clientX;
+                    my = e.clientY;
+                    dot.style.transform = translate3d(${mx}px, ${my}px, 0);
+                    if (!cursorRaf) cursorRaf = requestAnimationFrame(tickCursor);
+                }, { passive: true });
+
+                document.querySelectorAll('a, button, .spotlight-card').forEach(el => {
+                    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-active'));
+                    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-active'));
+                });
+
+                /* rAF-Throttled 3D Tilt + Radial Gold Spotlight on Bento Cards */
+                document.querySelectorAll('.spotlight-card').forEach(card => {
+                    let tiltRaf = 0;
+                    card.addEventListener('mousemove', e => {
+                        if (tiltRaf) return;
+                        tiltRaf = requestAnimationFrame(() => {
+                            const r = card.getBoundingClientRect();
+                            const x = e.clientX - r.left;
+                            const y = e.clientY - r.top;
+                            card.style.setProperty('--mx', x + 'px');
+                            card.style.setProperty('--my', y + 'px');
+                            const rotY = ((x / r.width) - 0.5) * 7;
+                            const rotX = -((y / r.height) - 0.5) * 7;
+                            card.style.transform = perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg);
+                            tiltRaf = 0;
+                        });
+                    }, { passive: true });
+                    card.addEventListener('mouseleave', () => {
+                        if (tiltRaf) { cancelAnimationFrame(tiltRaf); tiltRaf = 0; }
+                        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+                    });
+                });
+            })();
+
+            /* =========================================================
+               3. SUBTLE WEB AUDIO API CINEMATIC SOUND (OPT-IN)
+               ========================================================= */
+            let audioCtx = null;
+            let audioEnabled = false;
+            function playCinematicPulse() {
+                if (!audioEnabled) return;
+                try {
+                    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(55, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.9);
+                    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.07, audioCtx.currentTime + 0.2);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 1.25);
+                } catch (e) {}
+            }
+
+            document.getElementById('intro-sound-btn').addEventListener('click', function () {
+                audioEnabled = !audioEnabled;
+                this.textContent = audioEnabled ? 'AUDIO: ON' : 'AUDIO: OFF';
+                if (audioEnabled) playCinematicPulse();
+            });
+
+            /* =========================================================
+               4. SNAPPY 2.2s 3D ARCHITECTURAL CINEMATIC INTRO
+                  (SHARED GEOMETRIES + CLEAN WEBGL DISPOSAL)
+               ========================================================= */
+            let introRaf = 0;
+            let introRenderer = null;
+            let introScene = null;
+            let onHeroResume = null;
+            let onArchResume = null;
+
+            function disposeIntroWebGL() {
+                if (introRaf) { cancelAnimationFrame(introRaf); introRaf = 0; }
+                if (introScene) {
+                    introScene.traverse(obj => {
+                        if (obj.geometry) obj.geometry.dispose();
+                        if (obj.material) {
+                            if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+                            else obj.material.dispose();
+                        }
+                    });
+                    introScene = null;
+                }
+                if (introRenderer) {
+                    introRenderer.dispose();
+                    introRenderer = null;
+                }
+            }
+
+            function startArchitecturalIntro() {
+                disposeIntroWebGL();
+                isIntroActive = true;
+
+                const screen = document.getElementById('intro-screen');
+                const hud = document.getElementById('intro-hud');
+                const brand = document.getElementById('intro-brand');
+                const tagline = document.getElementById('intro-tagline');
+                const counter = document.getElementById('intro-counter');
+                const pBar = document.getElementById('intro-progress-bar');
+                const flare = document.getElementById('intro-flare');
+
+                screen.style.display = 'flex';
+                screen.classList.remove('split-open');
+                hud.style.opacity = '1';
+                brand.classList.remove('revealed');
+                tagline.classList.remove('revealed');
+                flare.classList.remove('pulse');
+                counter.textContent = '00%';
+                pBar.style.transform = 'scaleX(0)';
+
+                let mouseNX = 0, mouseNY = 0;
+                const onIntroMouse = e => {
+                    mouseNX = (e.clientX / window.innerWidth - 0.5) * 2;
+                    mouseNY = (e.clientY / window.innerHeight - 0.5) * 2;
+                };
+                if (isFinePointer) window.addEventListener('mousemove', onIntroMouse, { passive: true });
+
+                function finishIntro() {
+                    if (!isIntroActive) return;
+                    isIntroActive = false;
+                    if (isFinePointer) window.removeEventListener('mousemove', onIntroMouse);
+                    hud.style.transition = 'opacity 0.25s ease';
+                    hud.style.opacity = '0';
+                    screen.classList.add('split-open');
+                    setTimeout(() => {
+                        screen.style.display = 'none';
+                        disposeIntroWebGL();
+                        if (onHeroResume) onHeroResume();
+                        if (onArchResume) onArchResume();
+                    }, 560);
+                }
+
+                document.getElementById('skip-intro-btn').onclick = finishIntro;
+
+                try {
+                    const canvas = document.getElementById('intro-canvas');
+                    introRenderer = new THREE.WebGLRenderer({
+                        canvas,
+                        antialias: !isMobile,
+                        alpha: true,
+                        powerPreference: 'high-performance'
+                    });
+                    introRenderer.setPixelRatio(MAX_DPR);
+                    introRenderer.setSize(window.innerWidth, window.innerHeight, false);
+
+                    introScene = new THREE.Scene();
+                    introScene.fog = new THREE.FogExp2(0x030305, 0.045);
+
+                    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+                    camera.position.set(0, 0, 24);
+
+                    introScene.add(new THREE.AmbientLight(0xffffff, 0.28));
+                    const goldKey = new THREE.PointLight(0xF5D98B, 5.2, 45);
+                    goldKey.position.set(4, 5, 16);
+                    introScene.add(goldKey);
+
+                    const warmRim = new THREE.PointLight(0xD4AF37, 3.8, 50);
+                    warmRim.position.set(-5, -4, 6);
+                    introScene.add(warmRim);
+
+                    /* Shared Geometries & Materials (Zero allocation inside loop) */
+                    const goldMat = new THREE.MeshStandardMaterial({ color: 0xF5D98B, metalness: 0.95, roughness: 0.18 });
+                    const obsidianMat = new THREE.MeshStandardMaterial({ color: 0x0b0c10, metalness: 0.85, roughness: 0.22 });
+                    const w = 7.4, h = 5.4, thick = 0.22;
+
+                    const geoHBeam = new THREE.BoxGeometry(w, thick * 1.6, 0.45);
+                    const geoVBeam = new THREE.BoxGeometry(thick * 1.6, h, 0.45);
+                    const geoHTrim = new THREE.BoxGeometry(w - 0.3, 0.04, 0.48);
+                    const geoVTrim = new THREE.BoxGeometry(0.04, h - 0.3, 0.48);
+
+                    for (let i = 0; i < 10; i++) {
+                        const frameGroup = new THREE.Group();
+                        const topB = new THREE.Mesh(geoHBeam, obsidianMat); topB.position.y = h / 2;
+                        const botB = new THREE.Mesh(geoHBeam, obsidianMat); botB.position.y = -h / 2;
+                        const leftB = new THREE.Mesh(geoVBeam, obsidianMat); leftB.position.x = -w / 2;
+                        const rightB = new THREE.Mesh(geoVBeam, obsidianMat); rightB.position.x = w / 2;
+
+                        const topT = new THREE.Mesh(geoHTrim, goldMat); topT.position.y = h / 2 - 0.18;
+                        const botT = new THREE.Mesh(geoHTrim, goldMat); botT.position.y = -h / 2 + 0.18;
+                        const leftT = new THREE.Mesh(geoVTrim, goldMat); leftT.position.x = -w / 2 + 0.18;
+                        const rightT = new THREE.Mesh(geoVTrim, goldMat); rightT.position.x = w / 2 - 0.18;
+
+                        frameGroup.add(topB, botB, leftB, rightB, topT, botT, leftT, rightT);
+                        frameGroup.position.z = 20 - i * 3.4;
+                        introScene.add(frameGroup);
+                    }
+
+                    /* Central Sculptural Prism Emblem */
+                    const emblemGroup = new THREE.Group();
+                    const corePrism = new THREE.Mesh(new THREE.OctahedronGeometry(1.55, 0), obsidianMat);
+                    const goldCage = new THREE.Mesh(
+                        new THREE.OctahedronGeometry(1.72, 0),
+                        new THREE.MeshBasicMaterial({ color: 0xF5D98B, wireframe: true, transparent: true, opacity: 0.75 })
+                    );
+                    const haloRing = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.025, 12, 64), goldMat);
+                    emblemGroup.add(corePrism, goldCage, haloRing);
+                    emblemGroup.position.set(0, 0, -2);
+                    introScene.add(emblemGroup);
+
+                    /* Golden Dust Particles (Scaled for Mobile vs Desktop) */
+                    const pCount = isMobile ? 120 : 220;
+                    const pGeo = new THREE.BufferGeometry();
+                    const pPos = new Float32Array(pCount * 3);
+                    for (let i = 0; i < pCount; i++) {
+                        pPos[i * 3] = (Math.random() - 0.5) * 14;
+                        pPos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+                        pPos[i * 3 + 2] = (Math.random() - 0.5) * 40;
+                    }
+                    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+                    const dust = new THREE.Points(
+                        pGeo,
+                        new THREE.PointsMaterial({ color: 0xF5D98B, size: 0.06, transparent: true, opacity: 0.85 })
+                    );
+                    introScene.add(dust);
+
+                    const startTime = performance.now();
+                    const duration = 2200; /* Snappy 2.2s choreographed intro */
+
+                    function animateIntro(now) {
+                        if (!isIntroActive) return;
+                        introRaf = requestAnimationFrame(animateIntro);
+
+                        const t = Math.min(1, (now - startTime) / duration);
+                        const pct = Math.floor(t * 100);
+                        counter.textContent = (pct < 10 ? '0' : '') + pct + '%';
+                        pBar.style.transform = scaleX(${t});
+
+                        /* Smooth easeOutExpo fly-through */
+                        const ease = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+                        camera.position.z = 24 - ease * 19.5;
+                        camera.position.x += (mouseNX * 0.75 - camera.position.x) * 0.08;
+                        camera.position.y += (-mouseNY * 0.55 - camera.position.y) * 0.08;
+                        camera.lookAt(0, 0, -4);
+
+                        emblemGroup.rotation.y += 0.028;
+                        emblemGroup.rotation.x += 0.01;
+                        haloRing.rotation.x += 0.02;
+                        dust.rotation.z += 0.003;
+
+                        if (t > 0.32 && !flare.classList.contains('pulse')) {
+                            flare.classList.add('pulse');
+                            playCinematicPulse();
+                        }
+                        if (t > 0.38 && !brand.classList.contains('revealed')) {
+                            brand.classList.add('revealed');
+                            setTimeout(() => tagline.classList.add('revealed'), 120);
+                        }
+                        if (t >= 1) {
+                            finishIntro();
+                            return;
+                        }
+
+                        introRenderer.render(introScene, camera);
+                    }
+                    introRaf = requestAnimationFrame(animateIntro);
+                } catch (err) {
+                    brand.classList.add('revealed');
+                    tagline.classList.add('revealed');
+                    setTimeout(finishIntro, 900);
+                }
+            }
+
+            document.getElementById('replay-intro-btn').addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                startArchitecturalIntro();
+            });
+            document.getElementById('footer-replay-btn').addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                startArchitecturalIntro();
+            });
+
+            /* =========================================================
+               5. HERO LIVE 3D MONOLITHS (PAUSES OFF-SCREEN & DURING INTRO)
+               ========================================================= */
+            function initHero3D() {
+                try {
+                    const heroSec = document.getElementById('hero');
+                    const canvas = document.getElementById('hero-canvas');
+                    const renderer = new THREE.WebGLRenderer({
+                        canvas,
+                        antialias: !isMobile,
+                        alpha: true,
+                        powerPreference: 'high-performance'
+                    });
+                    renderer.setPixelRatio(MAX_DPR);
+                    renderer.setSize(window.innerWidth, window.innerHeight, false);
+
+                    const scene = new THREE.Scene();
+                    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 80);
+                    camera.position.set(0, 0, 9.5);
+
+                    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+                    const l1 = new THREE.PointLight(0xF5D98B, 4.5, 35);
+                    l1.position.set(6, 5, 6);
+                    scene.add(l1);
+                    const l2 = new THREE.PointLight(0xE11D48, 2.2, 30);
+                    l2.position.set(-6, -4, 5);
+                    scene.add(l2);
+
+                    const group = new THREE.Group();
+                    const obsMat = new THREE.MeshStandardMaterial({ color: 0x0d0e14, metalness: 0.88, roughness: 0.2 });
+                    const goldWire = new THREE.MeshBasicMaterial({ color: 0xD4AF37, wireframe: true, transparent: true, opacity: 0.38 });
+
+                    const monoliths = [
+                        { w: 1.1, h: 3.4, d: 1.1, x: 0, y: 0, z: 0 },
+                        { w: 0.7, h: 2.2, d: 0.7, x: -1.8, y: 0.7, z: -0.9 },
+                        { w: 0.8, h: 2.5, d: 0.8, x: 1.7, y: -0.6, z: -0.6 }
+                    ];
+                    monoliths.forEach(m => {
+                        const mesh = new THREE.Mesh(new THREE.BoxGeometry(m.w, m.h, m.d), obsMat);
+                        mesh.position.set(m.x, m.y, m.z);
+                        const edges = new THREE.Mesh(new THREE.BoxGeometry(m.w + 0.04, m.h + 0.04, m.d + 0.04), goldWire);
+                        edges.position.copy(mesh.position);
+                        group.add(mesh, edges);
+                    });
+
+                    const orbit1 = new THREE.Mesh(
+                        new THREE.TorusGeometry(3.1, 0.018, 12, 72),
+                        new THREE.MeshBasicMaterial({ color: 0xF5D98B, transparent: true, opacity: 0.45 })
+                    );
+                    orbit1.rotation.x = Math.PI / 2.6;
+                    group.add(orbit1);
+
+                    group.position.x = window.innerWidth > 960 ? -2.9 : 0;
+                    scene.add(group);
+
+                    const pCount = isMobile ? 100 : 180;
+                    const pGeo = new THREE.BufferGeometry();
+                    const pPos = new Float32Array(pCount * 3);
+                    for (let i = 0; i < pCount; i++) {
+                        pPos[i * 3] = (Math.random() - 0.5) * 18;
+                        pPos[i * 3 + 1] = (Math.random() - 0.5) * 12;
+                        pPos[i * 3 + 2] = (Math.random() - 0.5) * 8;
+                    }
+                    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+                    const particles = new THREE.Points(
+                        pGeo,
+                        new THREE.PointsMaterial({ color: 0xF5D98B, size: 0.045, transparent: true, opacity: 0.6 })
+                    );
+                    scene.add(particles);
+
+                    let tx = 0, ty = 0, heroRaf = 0;
+                    if (isFinePointer) {
+                        window.addEventListener('mousemove', e => {
+                            if (!isHeroInView || isIntroActive) return;
+                            tx = (e.clientX / window.innerWidth - 0.5) * 1.1;
+                            ty = (e.clientY / window.innerHeight - 0.5) * 0.9;
+                        }, { passive: true });
+                    }
+
+                    let resizeTimer = 0;
+                    window.addEventListener('resize', () => {
+                        clearTimeout(resizeTimer);
+                        resizeTimer = setTimeout(() => {
+                            camera.aspect = window.innerWidth / window.innerHeight;
+                            camera.updateProjectionMatrix();
+                            renderer.setSize(window.innerWidth, window.innerHeight, false);
+                            group.position.x = window.innerWidth > 960 ? -2.9 : 0;
+                        }, 120);
+                    });
+
+                    function animateHero() {
+                        if (!isHeroInView || isIntroActive) { heroRaf = 0; return; }
+                        heroRaf = requestAnimationFrame(animateHero);
+                        group.rotation.y += 0.004;
+                        orbit1.rotation.z += 0.005;
+                        particles.rotation.y += 0.001;
+                        camera.position.x += (tx - camera.position.x) * 0.05;
+                        camera.position.y += (-ty - camera.position.y) * 0.05;
+                        camera.lookAt(0, 0, 0);
+                        renderer.render(scene, camera);
+                    }
+
+                    onHeroResume = function () {
+                        if (isHeroInView && !isIntroActive && !heroRaf) {
+                            heroRaf = requestAnimationFrame(animateHero);
+                        }
+                    };
+
+                    new IntersectionObserver(entries => {
+                        isHeroInView = entries[0].isIntersecting;
+                        if (isHeroInView && !isIntroActive && !heroRaf) {
+                            heroRaf = requestAnimationFrame(animateHero);
+                        }
+                    }, { threshold: 0.05 }).observe(heroSec);
+                } catch (err) {}
+            }
+
+            /* =========================================================
+               6. INTERACTIVE 3D ARCHITECTURAL CLUB EXPLORER
+                  (SMOOTH INERTIA + PAUSES OFF-SCREEN)
+               ========================================================= */
+            const archZones = [
+                {
+                    badge: 'ZONE 01 • PERFORMANCE ARENA',
+                    level: 'LEVEL 01 • MAIN ATRIUM',
+                    title: 'صالة الأداء الأوليمبي',
+                    titleEn: 'Olympic Performance Arena',
+                    desc: 'مساحة مفتوحة بارتفاع 8 أمتار مجهزة بأنظمة تحليل الحركة ثلاثية الأبعاد، أرضيات ممتصة للصدمات، وإضاءة ذكية تحفز التركيز العصبي.',
+                    descEn: '8-meter high open atrium equipped with 3D motion-capture analytics, shock-absorbing Olympic floors, and neuro-focus lighting.',
+                    area: '1,800 SQM', air: 'HEPA H14 O2+', std: 'Biomechanics Pro', acc: 'NFC Titanium',
+                    color: 0xF5D98B, dot: '#F5D98B', camY: 3.2
+                },
+                {
+                    badge: 'ZONE 02 • CRYO & RECOVERY',
+                    level: 'LEVEL 02 • BIOHACKING SANCTUARY',
+                    title: 'ملاذ الاستشفاء والـ Cryo',
+                    titleEn: 'Cryo & Recovery Sanctuary',
+                    desc: 'غرف تبريد Cryotherapy بدرجة -110°C، ساونا بالأشعة تحت الحمراء، وأحواض استشفاء حراري لتسريع تجدد الخلايا.',
+                    descEn: '-110°C whole-body Cryotherapy chambers, full-spectrum infrared saunas, and contrast hydrotherapy plunge pools.',
+                    area: '950 SQM', air: 'Cryo-Pure Negative Ion', std: 'Medical Recovery', acc: 'Biometric Scan',
+                    color: 0x22D3EE, dot: '#22D3EE', camY: 4.0
+                },
+                {
+                    badge: 'ZONE 03 • ROOFTOP TRACK & POOL',
+                    level: 'LEVEL 04 • SKYLINE DECK',
+                    title: 'المضمار والمسبح العلوي',
+                    titleEn: 'Rooftop Track & Infinity Pool',
+                    desc: 'مضمار جري بانورامي ومسبح لا متناهي مدفأ بإطلالة مفتوحة على أفق القاهرة الجديدة مع إضاءة غروب دافئة.',
+                    descEn: 'Panoramic sprint track and heated infinity lap pool overlooking the New Cairo skyline with warm sunset lighting.',
+                    area: '1,100 SQM', air: 'Open Skyline Breeze', std: 'Olympic Track', acc: 'Obsidian+ Tier',
+                    color: 0xFF6B35, dot: '#FF6B35', camY: 5.2
+                },
+                {
+                    badge: 'ZONE 04 • PRIVATE VIP VAULT',
+                    level: 'LEVEL 03 • EXECUTIVE SUITE',
+                    title: 'صالة كبار الشخصيات VIP Vault',
+                    titleEn: 'Private Executive VIP Vault',
+                    desc: 'جناح خاص مغلق لرجال الأعمال والشخصيات العامة يضم غرف تدريب معزولة، صالة اجتماعات، وخدمة كونسيرج فورية.',
+                    descEn: 'Sound-isolated private training suites for executives and public figures, complete with lounge and instant concierge.',
+                    area: '650 SQM', air: 'Acoustic Isolated O2', std: 'Royal Bespoke', acc: 'Royal Vault Only',
+                    color: 0xE11D48, dot: '#E11D48', camY: 3.6
+                }
+            ];
+            let currentZoneIdx = 0;
+
+            function initArchitecturalExplorer() {
+                try {
+                    const sec = document.getElementById('explorer-3d');
+                    const wrap = document.getElementById('arch-canvas-wrap');
+                    const canvas = document.getElementById('arch-canvas');
+                    const renderer = new THREE.WebGLRenderer({
+                        canvas,
+                        antialias: !isMobile,
+                        alpha: true,
+                        powerPreference: 'high-performance'
+                    });
+                    renderer.setPixelRatio(MAX_DPR);
+                    renderer.setSize(wrap.clientWidth, wrap.clientHeight, false);
+
+                    const scene = new THREE.Scene();
+                    const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 80);
+                    camera.position.set(0, 3.6, 8.8);
+                    camera.lookAt(0, 0.6, 0);
+
+                    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+                    const moodLight = new THREE.PointLight(0xF5D98B, 5.0, 30);
+                    moodLight.position.set(4, 6, 5);
+                    scene.add(moodLight);
+
+                    const accentLight = new THREE.PointLight(0xD4AF37, 2.5, 25);
+                    accentLight.position.set(-5, 2, -4);
+                    scene.add(accentLight);
+
+                    const grid = new THREE.GridHelper(14, 20, 0xD4AF37, 0x1a1c24);
+                    grid.position.y = -1.2;
+                    scene.add(grid);
+
+                    const building = new THREE.Group();
+                    const slabMat = new THREE.MeshStandardMaterial({ color: 0x0c0d13, metalness: 0.85, roughness: 0.24 });
+                    const glassMat = new THREE.MeshStandardMaterial({ color: 0x1d2433, metalness: 0.9, roughness: 0.1, transparent: true, opacity: 0.62 });
+                    const goldRibMat = new THREE.MeshStandardMaterial({ color: 0xF5D98B, metalness: 0.95, roughness: 0.15, emissive: 0x332200 });
+
+                    for (let f = 0; f < 4; f++) {
+                        const scaleW = 4.2 - f * 0.28;
+                        const scaleD = 3.0 - f * 0.18;
+                        const y = -1.0 + f * 0.82;
+
+                        const slab = new THREE.Mesh(new THREE.BoxGeometry(scaleW, 0.14, scaleD), slabMat);
+                        slab.position.y = y;
+                        building.add(slab);
+
+                        if (f < 3) {
+                            const glass = new THREE.Mesh(new THREE.BoxGeometry(scaleW - 0.25, 0.68, scaleD - 0.25), glassMat);
+                            glass.position.y = y + 0.41;
+                            building.add(glass);
+                        }
+                    }
+
+                    const ribGeo = new THREE.BoxGeometry(0.055, 2.55, 0.08);
+                    for (let x = -1.7; x <= 1.71; x += 0.68) {
+                        const rib = new THREE.Mesh(ribGeo, goldRibMat);
+                        rib.position.set(x, 0.25, 1.48);
+                        building.add(rib);
+                    }
+
+                    const poolGlow = new THREE.Mesh(
+                        new THREE.BoxGeometry(2.6, 0.08, 1.4),
+                        new THREE.MeshBasicMaterial({ color: 0x22D3EE, transparent: true, opacity: 0.75 })
+                    );
+                    poolGlow.position.set(0, 1.56, 0);
+                    building.add(poolGlow);
+
+                    const coreLight = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.28, 0.28, 2.5, 20),
+                        new THREE.MeshBasicMaterial({ color: 0xF5D98B, transparent: true, opacity: 0.45 })
+                    );
+                    coreLight.position.y = 0.25;
+                    building.add(coreLight);
+                    scene.add(building);
+
+                    /* Smooth Inertia 360° Drag Rotation (Touch-Scroll Safe) */
+                    let dragging = false, prevX = 0, prevY = 0, velY = 0, targetCamY = 3.6, archRaf = 0;
+
+                    wrap.addEventListener('mousedown', e => { dragging = true; prevX = e.clientX; velY = 0; });
+                    window.addEventListener('mousemove', e => {
+                        if (!dragging) return;
+                        velY = (e.clientX - prevX) * 0.012;
+                        building.rotation.y += velY;
+                        prevX = e.clientX;
+                    }, { passive: true });
+                    window.addEventListener('mouseup', () => { dragging = false; });
+
+                    wrap.addEventListener('touchstart', e => {
+                        dragging = true;
+                        prevX = e.touches[0].clientX;
+                        prevY = e.touches[0].clientY;
+                        velY = 0;
+                    }, { passive: true });
+                    wrap.addEventListener('touchmove', e => {
+                        if (!dragging) return;
+                        const dx = e.touches[0].clientX - prevX;
+                        const dy = e.touches[0].clientY - prevY;
+                        if (Math.abs(dx) > Math.abs(dy)) {
+                            if (e.cancelable) e.preventDefault();
+                            velY = dx * 0.012;
+                            building.rotation.y += velY;
+                        }
+                        prevX = e.touches[0].clientX;
+                        prevY = e.touches[0].clientY;
+                    }, { passive: false });
+                    wrap.addEventListener('touchend', () => { dragging = false; });
+
+                    /* Zone Tab Switching */
+                    function applyZoneUI(idx) {
+                        currentZoneIdx = idx;
+                        const z = archZones[idx];
+                        if (!z) return;
+                        moodLight.color.setHex(z.color);
+                        coreLight.material.color.setHex(z.color);
+                        targetCamY = z.camY;
+
+                        document.getElementById('arch-active-badge').textContent = z.badge;
+                        document.getElementById('spec-level').textContent = z.level;
+                        document.getElementById('spec-title').textContent = lang === 'ar' ? z.title : z.titleEn;
+                        document.getElementById('spec-desc').textContent = lang === 'ar' ? z.desc : z.descEn;
+                        document.getElementById('spec-area').textContent = z.area;
+                        document.getElementById('spec-air').textContent = z.air;
+                        document.getElementById('spec-std').textContent = z.std;
+                        document.getElementById('spec-acc').textContent = z.acc;
+                        const dot = document.getElementById('spec-mood-dot');
+                        dot.style.background = z.dot;
+                        dot.style.boxShadow = 0 0 14px ${z.dot};
+                    }
+                    window._refreshZoneLang = () => applyZoneUI(currentZoneIdx);
+
+                    document.querySelectorAll('.arch-zone-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const idx = parseInt(btn.getAttribute('data-zone'), 10);
+                            document.querySelectorAll('.arch-zone-btn').forEach(b => {
+                                b.className = 'arch-zone-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all';
+                            });
+                            btn.className = 'arch-zone-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-gold text-obsidian transition-all';
+                            applyZoneUI(idx);
+                        });
+                    });
+
+                    let resizeTimer = 0;
+                    window.addEventListener('resize', () => {
+                        clearTimeout(resizeTimer);
+                        resizeTimer = setTimeout(() => {
+                            if (!wrap.clientWidth) return;
+                            camera.aspect = wrap.clientWidth / wrap.clientHeight;
+                            camera.updateProjectionMatrix();
+                            renderer.setSize(wrap.clientWidth, wrap.clientHeight, false);
+                        }, 120);
+                    });
+
+                    function animateArch() {
+                        if (!isArchInView || isIntroActive) { archRaf = 0; return; }
+                        archRaf = requestAnimationFrame(animateArch);
+                        if (!dragging) {
+                            building.rotation.y += 0.004 + velY;
+                            velY *= 0.92;
+                        }
+                        camera.position.y += (targetCamY - camera.position.y) * 0.06;
+                        camera.lookAt(0, 0.4, 0);
+                        renderer.render(scene, camera);
+                    }
+
+                    onArchResume = function () {
+                        if (isArchInView && !isIntroActive && !archRaf) {
+                            archRaf = requestAnimationFrame(animateArch);
+                        }
+                    };
+
+                    new IntersectionObserver(entries => {
+                        isArchInView = entries[0].isIntersecting;
+                        if (isArchInView && !isIntroActive && !archRaf) {
+                            archRaf = requestAnimationFrame(animateArch);
+                        }
+                    }, { threshold: 0.05 }).observe(sec);
+                } catch (err) {}
+            }
+
+            /* =========================================================
+               7. BIOMETRIC PERFORMANCE & MACRO ENGINE
+               ========================================================= */
+            let bioGoal = 'recomp';
+            function updateBiometricEngine() {
+                const w = parseFloat(document.getElementById('sl-weight').value);
+                const h = parseFloat(document.getElementById('sl-height').value);
+                const a = parseFloat(document.getElementById('sl-age').value);
+                const f = parseFloat(document.getElementById('sl-freq').value);
+
+                document.getElementById('val-weight').textContent = w + ' kg';
+                document.getElementById('val-height').textContent = h + ' cm';
+                document.getElementById('val-age').textContent = a + ' yrs';
+                document.getElementById('val-freq').textContent = f + ' days';
+
+                const mult = 1.2 + (f * 0.09);
+                let tdee = ((10 * w) + (6.25 * h) - (5 * a) + 5) * mult;
+                if (bioGoal === 'shred') tdee -= 420;
+                if (bioGoal === 'mass') tdee += 360;
+
+                const cal = Math.round(tdee);
+                const pro = Math.round(w * 2.2);
+                const fat = Math.round((cal * 0.25) / 9);
+                const carb = Math.max(60, Math.round((cal - (pro * 4 + fat * 9)) / 4));
+
+                document.getElementById('g-cal-val').textContent = cal.toLocaleString();
+                document.getElementById('g-pro-val').textContent = pro + 'g';
+                document.getElementById('g-carb-val').textContent = carb + 'g';
+                document.getElementById('g-fat-val').textContent = fat + 'g';
+
+                const C = 201;
+                document.getElementById('g-cal-ring').style.strokeDashoffset = C - Math.min(1, cal / 3800) * C;
+                document.getElementById('g-pro-ring').style.strokeDashoffset = C - Math.min(1, pro / 260) * C;
+                document.getElementById('g-carb-ring').style.strokeDashoffset = C - Math.min(1, carb / 450) * C;
+                document.getElementById('g-fat-ring').style.strokeDashoffset = C - Math.min(1, fat / 130) * C;
+
+                const protoMap = {
+                    shred: 'CRYO SHRED + METABOLIC HIIT PROTOCOL',
+                    recomp: 'OBSIDIAN RECOMP + INBODY 970 PROTOCOL',
+                    mass: 'OLYMPIC HYPERTROPHY + PERFORMANCE LAB'
+                };
+                document.getElementById('bio-protocol').textContent = protoMap[bioGoal];
+            }
+
+            ['sl-weight', 'sl-height', 'sl-age', 'sl-freq'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateBiometricEngine);
+            });
+            document.querySelectorAll('.bio-goal-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    bioGoal = btn.getAttribute('data-goal');
+                    document.querySelectorAll('.bio-goal-btn').forEach(b => {
+                        b.className = 'bio-goal-btn py-2.5 rounded-xl text-xs font-bold bg-white/5 text-gray-300 border border-white/10 transition-all';
+                    });
+                    btn.className = 'bio-goal-btn py-2.5 rounded-xl text-xs font-bold bg-gold text-obsidian transition-all';
+                    updateBiometricEngine();
+                });
+            });
+            updateBiometricEngine();
+
+            /* =========================================================
+               8. MEMBERSHIP BILLING CYCLE TOGGLE & ELITE SCHEDULE
+               ========================================================= */
+            document.querySelectorAll('.cycle-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cyc = btn.getAttribute('data-cycle');
+                    document.querySelectorAll('.cycle-btn').forEach(b => {
+                        b.classList.remove('bg-gold', 'text-obsidian');
+                        b.classList.add('text-gray-300');
+                    });
+                    btn.classList.add('bg-gold', 'text-obsidian');
+                    btn.classList.remove('text-gray-300');
+
+                    document.querySelectorAll('.tier-price').forEach(el => {
+                        const val = parseInt(el.getAttribute('data-' + cyc), 10);
+                        el.textContent = val.toLocaleString();
+                    });
+                });
+            });
+
+            const sessions = [
+                { id: 1, cat: 'strength', title: 'Strength & Conditioning Lab', coach: 'كابتن خالد منصور', time: '06:00 PM', spots: 4, reserved: false },
+                { id: 2, cat: 'hiit', title: 'Athletic HIIT Performance', coach: 'كابتن عمر يوسف', time: '07:15 PM', spots: 5, reserved: false },
+                { id: 3, cat: 'pilates', title: 'Reformer Pilates Luxury', coach: 'كابتن ندى حسن', time: '05:00 PM', spots: 3, reserved: false },
+                { id: 4, cat: 'cryo', title: 'Cryo & Contrast Therapy', coach: 'د. طارق سعيد', time: '08:30 PM', spots: 6, reserved: false },
+                { id: 5, cat: 'strength', title: 'Executive Power Hour', coach: 'كابتن خالد منصور', time: '07:00 AM', spots: 5, reserved: false },
+                { id: 6, cat: 'hiit', title: 'Skyline Track Conditioning', coach: 'كابتن عمر يوسف', time: '08:00 PM', spots: 4, reserved: false }
+            ];
+            let activeCat = 'all';
+
+            function renderSchedule() {
+                const list = document.getElementById('schedule-list');
+                const items = activeCat === 'all' ? sessions : sessions.filter(s => s.cat === activeCat);
+                list.innerHTML = items.map(s => `
+                    <div class="luxury-glass rounded-2xl p-5 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-gold/15 text-gold-champagne">${s.time}</span>
+                                <span class="text-[11px] font-bold ${s.spots <= 3 ? 'text-crimsonpulse' : 'text-gray-400'}">${lang === 'ar' ? 'متبقي ' + s.spots + ' مقاعد' : s.spots + ' spots left'}</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white mb-1">${s.title}</h3>
+                            <p class="text-xs text-gray-400">${s.coach}</p>
+                        </div>
+                        <button type="button" onclick="toggleSession(${s.id})" class="w-full py-2.5 rounded-xl text-xs font-bold transition-all ${s.reserved ? 'bg-emerald-500/20 border border-emerald-400 text-emerald-300' : 'border border-gold/35 hover:bg-gold hover:text-obsidian text-white'}">
+                            ${s.reserved ? (lang === 'ar' ? '✓ تم تأكيد الحجز (إلغاء)' : '✓ Reserved (Cancel)') : (lang === 'ar' ? 'احجز مقعدك فوراً' : 'Reserve Seat Now')}
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            window.toggleSession = function (id) {
+                const s = sessions.find(x => x.id === id);
+                if (!s) return;
+                if (s.reserved) {
+                    s.reserved = false; s.spots++;
+                    showToast(lang === 'ar' ? 'تم إلغاء حجز الحصة' : 'Reservation cancelled');
+                } else if (s.spots > 0) {
+                    s.reserved = true; s.spots--;
+                    showToast(lang === 'ar' ? تم تأكيد مقعدك في ${s.title} : Seat confirmed for ${s.title});
+                }
+                renderSchedule();
+            };
+
+            document.querySelectorAll('.sched-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCat = btn.getAttribute('data-cat');
+                    document.querySelectorAll('.sched-btn').forEach(b => {
+                        b.className = 'sched-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10';
+                    });
+                    btn.className = 'sched-btn px-4 py-2 rounded-xl text-xs font-bold bg-gold text-obsidian';
+                    renderSchedule();
+                });
+            });
+
+            /* =========================================================
+               9. VIP MODAL & 3D DIGITAL ACCESS PASS GENERATOR
+               ========================================================= */
+            const vipModal = document.getElementById('vip-modal');
+            const formStep = document.getElementById('modal-form-step');
+            const passStep = document.getElementById('modal-pass-step');
+            let generatedCode = '';
+
+            window.openVipModal = function (plan) {
+                document.getElementById('inp-plan').value = plan || (lang === 'ar' ? 'جولة VIP خاصة' : 'Private VIP Tour');
+                formStep.classList.remove('hidden');
+                passStep.classList.add('hidden');
+                vipModal.classList.remove('hidden');
+                vipModal.classList.add('flex');
+            };
+            window.closeVipModal = function () {
+                vipModal.classList.add('hidden');
+                vipModal.classList.remove('flex');
+            };
+
+            function generateQrSvg(seed) {
+                const svg = document.getElementById('pass-qr');
+                let rects = '';
+                const corners = [[0, 0], [14, 0], [0, 14]];
+                corners.forEach(([cx, cy]) => {
+                    rects += <rect x="${cx}" y="${cy}" width="7" height="7" fill="#050507"/>;
+                    rects += <rect x="${cx + 1}" y="${cy + 1}" width="5" height="5" fill="#ffffff"/>;
+                    rects += <rect x="${cx + 2}" y="${cy + 2}" width="3" height="3" fill="#050507"/>;
+                });
+                let hash = 0;
+                for (let i = 0; i < seed.length; i++) hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+                for (let y = 0; y < 21; y++) {
+                    for (let x = 0; x < 21; x++) {
+                        if ((x < 8 && y < 😎 || (x > 12 && y < 😎 || (x < 8 && y > 12)) continue;
+                        if (((x * 31 + y * 17 + Math.abs(hash)) % 3) === 0) {
+                            rects += <rect x="${x}" y="${y}" width="1" height="1" fill="#050507"/>;
+                        }
+                    }
+                }
+                svg.innerHTML = rects;
+            }
+
+            document.getElementById('vip-pass-form').addEventListener('submit', e => {
+                e.preventDefault();
+                const name = document.getElementById('inp-name').value.trim();
+                const branch = document.getElementById('inp-branch').value;
+                generatedCode = 'MS-VIP-' + Math.floor(1000 + Math.random() * 9000);
+
+                document.getElementById('pass-code').textContent = generatedCode;
+                document.getElementById('pass-name').textContent = name;
+                document.getElementById('pass-branch').textContent = branch;
+                document.getElementById('pass-date').textContent = new Date().toLocaleDateString('en-GB');
+                generateQrSvg(generatedCode + name);
+
+                formStep.classList.add('hidden');
+                passStep.classList.remove('hidden');
+                showToast(lang === 'ar' ? تم إصدار بطاقتك الرقمية: ${generatedCode} : Digital Pass Issued: ${generatedCode});
+            });
+
+            document.getElementById('copy-code-btn').addEventListener('click', () => {
+                copyTextFallback(generatedCode);
+                showToast(lang === 'ar' ? تم نسخ الكود: ${generatedCode} : Code Copied: ${generatedCode});
+            });
+
+            if (isFinePointer) {
+                const passCard = document.getElementById('vip-pass-3d');
+                let passRaf = 0;
+                passCard.addEventListener('mousemove', e => {
+                    if (passRaf) return;
+                    passRaf = requestAnimationFrame(() => {
+                        const r = passCard.getBoundingClientRect();
+                        const rx = -((e.clientY - r.top) / r.height - 0.5) * 16;
+                        const ry = ((e.clientX - r.left) / r.width - 0.5) * 16;
+                        passCard.style.transform = perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg);
+                        passRaf = 0;
+                    });
+                }, { passive: true });
+                passCard.addEventListener('mouseleave', () => {
+                    if (passRaf) { cancelAnimationFrame(passRaf); passRaf = 0; }
+                    passCard.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg)';
+                });
+            }
+
+            /* =========================================================
+               10. COMPLETE BILINGUAL AR / EN SWITCHER & MOBILE DRAWER
+               ========================================================= */
+            const i18n = {
+                ar: {
+                    skip_intro: 'تخطي', intro_sub: 'ملاذ الأداء المعماري الفاخر • النخبة فقط',
+                    nav_home: 'الرئيسية', nav_3d: 'المقر 3D', nav_exp: 'التجربة', nav_calc: 'المحرك الحيوي',
+                    nav_tiers: 'العضويات', nav_sched: 'الجدول', replay_intro: 'إعادة الانترو', nav_cta: 'احجز جولة VIP',
+                    hero_live: 'السعة الحالية بالنادي: 32% • أجواء مثالية',
+                    hero_h1_1: 'هندسة الأداء', hero_h1_2: 'بمعايير النخبة',
+                    hero_sub: 'نادي MUSCLESTAION.VIP هو أول ملاذ معماري خاص للأداء البدني والاستشفاء الحيوي في مصر. صُمم لرواد الأعمال والرياضيين الباحثين عن الخصوصية المطلقة والتقنية المستقبلية.',
+                    hero_cta_1: 'احجز جولة VIP خاصة', hero_cta_2: 'استكشف المقر 3D',
+                    stat_1: 'مساحة المقر الرئيسي', stat_2: 'مختبر الاستشفاء والبيوهاكينج', stat_3: 'عضوية حصرية محدودة',
+                    exp3d_t1: 'استكشف المقر الرئيسي', exp3d_t2: 'بتقنية 3D',
+                    exp3d_sub: 'اسحب النموذج المعماري للمبنى لتدويره 360°، وتنقل بين الطوابق الأربعة لاكتشاف المواصفات الهندسية والإضاءة الخاصة بكل منطقة.',
+                    drag_rotate: 'اسحب للتدوير 360°',
+                    z1_short: 'صالة الأداء', z2_short: 'ملاذ الـ Cryo', z3_short: 'المضمار والمسبح', z4_short: 'صالة VIP Vault',
+                    spec_area_l: 'المساحة الهندسية', spec_air_l: 'تنقية الهواء', spec_std_l: 'معيار التجهيز', spec_acc_l: 'صلاحية الدخول',
+                    spec_cta: 'احجز جولة خاصة داخل هذه المنطقة',
+                    bento_t1: 'تجربة متكاملة', bento_t2: 'بلا تنازلات',
+                    b1_title: 'تشخيص حيوي InBody 970', b1_desc: 'مسح ثلاثي الأبعاد لتكوين الجسم، توزيع العضلات، السوائل الخلوية، ومعدل الأيض الأساسي لبناء بروتوكول تدريبي دقيق 100%.',
+                    b2_title: 'استشفاء Cryo & Infrared', b2_desc: 'غرف تبريد بدرجة -110°C وساونا بالأشعة تحت الحمراء لتقليل الالتهابات ومضاعفة سرعة الاستشفاء العضلي.',
+                    b3_title: 'خاتم NFC تيتانيوم ذكي', b3_desc: 'دخول لا تلامسي للبوابات، فتح الخزائن الخاصة، وتسجيل تلقائي لبيانات أدائك دون الحاجة لهاتف أو بطاقة.',
+                    b4_title: 'خدمة الكونسيرج التنفيذي الخاصة', b4_desc: 'خدمة Valet Parking، خزائن شخصية دائمة مع غسيل وكي الملابس الرياضية، وبار تغذية عضوي يحضر مشروبك قبل انتهاء التمرين.',
+                    bio_t1: 'محرك الأداء الحيوي', bio_t2: 'والسعرات', bio_sub: 'حرّك المؤشرات لحساب احتياجك اليومي من الطاقة والماكروز لحظياً، واكتشف البروتوكول التدريبي الأنسب لك.',
+                    lbl_weight: 'الوزن (كجم)', lbl_height: 'الطول (سم)', lbl_age: 'العمر', lbl_freq: 'أيام التمرين أسبوعياً', lbl_goal: 'الهدف الحيوي',
+                    g_shred: 'تنشيف (Shred)', g_recomp: 'إعادة تشكيل', g_mass: 'كتلة صافية',
+                    bio_proto_l: 'البروتوكول المقترح من MUSCLESTAION.VIP:', bio_apply: 'ابدأ البروتوكول',
+                    tier_t1: 'فئات العضوية', tier_t2: 'الحصرية', cyc_m: 'شهري', cyc_q: 'ربع سنوي (-12%)', cyc_a: 'سنوي',
+                    egp_mo: 'ج.م / شهر', apply_tier: 'طلب العضوية', featured_tag: 'اختيار النخبة',
+                    t1_f1: 'دخول 24/7 لصالة الأداء الأوليمبي', t1_f2: 'فحص InBody 970 شهرياً', t1_f3: 'خاتم NFC التيتانيوم الذكي', t1_f4: 'حضور 8 حصص نخبوية شهرياً',
+                    t2_f1: 'دخول جميع الفروع (التجمع، زايد، الساحل)', t2_f2: 'دخول غير محدود لملاذ الـ Cryo والساونا', t2_f3: '4 جلسات تدريب شخصي + خطة تغذية', t2_f4: 'استخدام المضمار والمسبح العلوي', t2_f5: '4 دعوات VIP لضيوفك شهرياً',
+                    t3_f1: 'دخول حصري لصالة الـ VIP Vault المغلقة', t3_f2: 'مدرب خاص مخصص 12 جلسة شهرياً', t3_f3: 'خدمة Valet + خزينة دائمة وغسيل ملابس', t3_f4: 'جلسات Cryotherapy & IV Drip شهرية',
+                    sched_t1: 'جدول الحصص', sched_t2: 'النخبوية', cat_all: 'الكل',
+                    foot_desc: 'المعيار الجديد للفخامة والأداء الرياضي في مصر. تجربة مصممة للنخبة.',
+                    foot_branches: 'فروعنا الرئيسية', foot_contact: 'التواصل والمواعيد', foot_hours: 'مفتوح 24/7 للأعضاء',
+                    foot_concierge: 'الكونسيرج: 09:00 ص – 11:00 م', foot_quick: 'تحكم سريع', foot_pass: 'إصدار بطاقة دعوة VIP', foot_replay: 'إعادة الانترو المعماري 3D',
+                    mod_title: 'إصدار بطاقة مرور VIP', mod_sub: 'أدخل بياناتك لإصدار بطاقة دخول رقمية ثلاثية الأبعاد فورية.',
+                    mod_plan: 'الباقة / الاهتمام', mod_name: 'الاسم الكامل', mod_phone: 'رقم الموبايل', mod_branch: 'الفرع المفضل',
+                    mod_submit: 'إصدار البطاقة الرقمية 3D', mod_pass_t: 'بطاقة المرور الرقمية VIP', mod_copy: 'نسخ الكود', mod_done: 'تم'
+                },
+                en: {
+                    skip_intro: 'SKIP', intro_sub: 'ARCHITECTURAL PERFORMANCE SANCTUARY • ELITE ONLY',
+                    nav_home: 'Home', nav_3d: '3D Flagship', nav_exp: 'Ecosystem', nav_calc: 'Bio Engine',
+                    nav_tiers: 'Memberships', nav_sched: 'Schedule', replay_intro: 'Replay Intro', nav_cta: 'Book VIP Tour',
+                    hero_live: 'LIVE CAPACITY: 32% • OPTIMAL ATMOSPHERE',
+                    hero_h1_1: 'ARCHITECTURAL', hero_h1_2: 'ELITE PERFORMANCE',
+                    hero_sub: 'MUSCLESTAION.VIP is Egypt’s premier private architectural sanctuary for athletic performance and biohacking recovery, crafted exclusively for executives and elite athletes.',
+                    hero_cta_1: 'Book Private VIP Tour', hero_cta_2: 'Explore 3D Flagship',
+                    stat_1: 'Flagship Sanctuary', stat_2: 'Cryo & Biohacking Lab', stat_3: 'Limited Private Members',
+                    exp3d_t1: 'EXPLORE THE FLAGSHIP', exp3d_t2: 'IN 3D',
+                    exp3d_sub: 'Drag the architectural building 360° and switch between four zones to inspect engineering specs and ambient lighting.',
+                    drag_rotate: 'Drag to Rotate 360°',
+                    z1_short: 'Performance Arena', z2_short: 'Cryo Sanctuary', z3_short: 'Track & Pool', z4_short: 'VIP Vault',
+                    spec_area_l: 'Floor Area', spec_air_l: 'Air Filtration', spec_std_l: 'Equipment Spec', spec_acc_l: 'Access Protocol',
+                    spec_cta: 'Book Private Tour of This Zone',
+                    bento_t1: 'AN UNCOMPROMISING', bento_t2: 'ECOSYSTEM',
+                    b1_title: 'InBody 970 Diagnostics', b1_desc: '3D body composition scanning, muscle distribution, cellular hydration, and basal metabolic profiling for 100% precision.',
+                    b2_title: 'Cryo & Infrared Recovery', b2_desc: '-110°C Cryotherapy chambers and full-spectrum infrared saunas to cut inflammation and double recovery speed.',
+                    b3_title: 'Smart Titanium NFC Ring', b3_desc: 'Contactless gate access, private locker unlocking, and automatic performance telemetry without a phone or card.',
+                    b4_title: 'Executive VIP Concierge', b4_desc: 'Valet parking, permanent private lockers with athletic laundry service, and an organic nutrition bar ready post-workout.',
+                    bio_t1: 'BIOMETRIC PERFORMANCE', bio_t2: '& MACRO ENGINE', bio_sub: 'Adjust the sliders to compute your live daily calories and macros, and unlock your tailored training protocol.',
+                    lbl_weight: 'Weight (kg)', lbl_height: 'Height (cm)', lbl_age: 'Age', lbl_freq: 'Training Days / Week', lbl_goal: 'Biometric Goal',
+                    g_shred: 'Shred', g_recomp: 'Recomp', g_mass: 'Lean Mass',
+                    bio_proto_l: 'Recommended MUSCLESTAION.VIP Protocol:', bio_apply: 'Start Protocol',
+                    tier_t1: 'EXCLUSIVE VIP', tier_t2: 'MEMBERSHIPS', cyc_m: 'Monthly', cyc_q: 'Quarterly (-12%)', cyc_a: 'Annual',
+                    egp_mo: 'EGP / mo', apply_tier: 'Apply Now', featured_tag: 'ELITE CHOICE',
+                    t1_f1: '24/7 Olympic Performance Arena Access', t1_f2: 'Monthly InBody 970 Scan', t1_f3: 'Smart Titanium NFC Ring', t1_f4: '8 Elite Group Sessions / Month',
+                    t2_f1: 'All Branches (New Cairo, Zayed, Sahel)', t2_f2: 'Unlimited Cryo & Sauna Sanctuary', t2_f3: '4 Personal Training Sessions + Nutrition', t2_f4: 'Rooftop Track & Heated Infinity Pool', t2_f5: '4 VIP Guest Invitations / Month',
+                    t3_f1: 'Exclusive Private VIP Vault Access', t3_f2: '12 Dedicated Personal Coach Sessions', t3_f3: 'Valet Parking + Permanent Locker & Laundry', t3_f4: 'Monthly Cryotherapy & IV Drip Sessions',
+                    sched_t1: 'ELITE DAILY', sched_t2: 'SCHEDULE', cat_all: 'All',
+                    foot_desc: 'The new benchmark for luxury and athletic performance in Egypt. Engineered for the elite.',
+                    foot_branches: 'Flagship Branches', foot_contact: 'Contact & Hours', foot_hours: 'Open 24/7 for Members',
+                    foot_concierge: 'Concierge: 09:00 AM – 11:00 PM', foot_quick: 'Quick Actions', foot_pass: 'Issue VIP Digital Pass', foot_replay: 'Replay 3D Architectural Intro',
+                    mod_title: 'Issue VIP Digital Pass', mod_sub: 'Enter your details to mint your instant 3D metallic digital access pass.',
+                    mod_plan: 'Selected Tier / Interest', mod_name: 'Full Name', mod_phone: 'Mobile Number', mod_branch: 'Preferred Branch',
+                    mod_submit: 'Mint 3D Digital Pass', mod_pass_t: 'VIP Digital Access Pass', mod_copy: 'Copy Code', mod_done: 'Done'
+                }
+            };
+
+            let lang = 'ar';
+            document.getElementById('lang-btn').addEventListener('click', function () {
+                lang = lang === 'ar' ? 'en' : 'ar';
+                document.documentElement.lang = lang;
+                document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+                this.textContent = lang === 'ar' ? 'EN' : 'AR';
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const k = el.getAttribute('data-i18n');
+                    if (i18n[lang][k]) el.textContent = i18n[lang][k];
+                });
+                if (window._refreshZoneLang) window._refreshZoneLang();
+                renderSchedule();
+                showToast(lang === 'ar' ? 'تم التبديل للعربية' : 'Switched to English');
+            });
+
+            const mobBtn = document.getElementById('mobile-btn');
+            const mobDrawer = document.getElementById('mobile-drawer');
+            mobBtn.addEventListener('click', () => {
+                mobDrawer.classList.toggle('hidden');
+                mobDrawer.classList.toggle('flex');
+            });
+            document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => {
+                mobDrawer.classList.add('hidden');
+                mobDrawer.classList.remove('flex');
+            }));
+
+            renderSchedule();
+
+            /* =========================================================
+               11. INSTANT BOOTSTRAP ON DOMContentLoaded (ZERO BLANK DELAY)
+               ========================================================= */
+            document.addEventListener('DOMContentLoaded', () => {
+                startArchitecturalIntro();
+                initHero3D();
+                initArchitecturalExplorer();
+            });
+        })();
+    </script>
+</body>
+</html>
