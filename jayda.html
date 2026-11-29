@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jayda ♥ — love you ro7y</title>
+  <meta name="description" content="A romantic world dedicated to Jayda — love you ro7y ♥" />
+
+  <!-- Luxury Romantic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. LUXURY ROMANTIC DESIGN TOKENS & RESET
+       ========================================================================= */
+    :root {
+      --bg-deep: #0C0307;
+      --bg-velvet: #16060D;
+      --bg-burgundy: #220914;
+      --crimson: #E11D48;
+      --rose: #FB7185;
+      --blush: #FFE4E9;
+      --champagne: #F6D1C1;
+      --rosegold: #E8B4B8;
+      --muted: #D6B4BE;
+      --glass: rgba(34, 9, 20, 0.62);
+      --glass-strong: rgba(22, 6, 13, 0.88);
+      --line: rgba(246, 209, 193, 0.16);
+      --line-glow: rgba(251, 113, 133, 0.42);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --script: 'Great Vibes', cursive;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --ar: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--blush);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(225, 29, 72, 0.18), transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(251, 113, 133, 0.12), transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(225, 29, 72, 0.14), transparent 52%),
+        var(--bg-deep);
+      color: var(--blush);
+      overflow-x: hidden;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--rose), var(--crimson));
+      border-radius: 999px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .script { font-family: var(--script); }
+    .serif { font-family: var(--serif); }
+    .ar { font-family: var(--ar); direction: rtl; }
+
+    @keyframes roseShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .rosegold-text {
+      background: linear-gradient(110deg, #FFE4E9 0%, #F6D1C1 28%, #FB7185 55%, #F6D1C1 80%, #FFE4E9 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: roseShimmer 6s ease-in-out infinite;
+    }
+
+    /* Ambient Floating Background Hearts Layer */
+    #ambient-hearts {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .amb-heart {
+      position: absolute;
+      bottom: -30px;
+      color: var(--rose);
+      opacity: 0;
+      user-select: none;
+      animation: floatUp linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translate3d(0, 0, 0) scale(0.7) rotate(-10deg); opacity: 0; }
+      15% { opacity: 0.28; }
+      85% { opacity: 0.22; }
+      100% { transform: translate3d(var(--drift, 20px), -108vh, 0) scale(1.15) rotate(14deg); opacity: 0; }
+    }
+
+    /* Click/Tap Mini Heart Burst */
+    .tap-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    /* =========================================================================
+       2. SIGNATURE CINEMATIC INTRO (SINGLE-POINT SWIRLING HEARTS -> BIG HEART)
+       ========================================================================= */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(225, 29, 72, 0.22) 0%, rgba(22, 6, 13, 0.96) 52%, #0C0307 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.85s var(--ease), visibility 0.85s ease;
+    }
+
+    #intro-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #intro-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+
+    #skip-intro-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(34, 9, 20, 0.72);
+      border: 1px solid rgba(246, 209, 193, 0.32);
+      color: var(--blush);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      backdrop-filter: blur(10px);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    #skip-intro-btn:hover {
+      background: rgba(225, 29, 72, 0.35);
+      border-color: var(--rose);
+      transform: translateY(-1px);
+    }
+
+    .intro-center-text {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      pointer-events: none;
+      margin-top: -12px;
+      padding: 0 16px;
+    }
+
+    .intro-name {
+      font-family: var(--script);
+      font-size: clamp(3.6rem, 11vw, 6.4rem);
+      line-height: 1;
+      text-shadow: 0 0 36px rgba(225, 29, 72, 0.75), 0 0 12px rgba(246, 209, 193, 0.6);
+      opacity: 0;
+      transform: translateY(16px) scale(0.92);
+      transition: opacity 1s var(--ease), transform 1s var(--ease);
+    }
+
+    .intro-phrase {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 3.8vw, 1.9rem);
+      letter-spacing: 0.06em;
+      color: var(--champagne);
+      margin-top: 6px;
+      text-shadow: 0 0 22px rgba(251, 113, 133, 0.7);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.95s var(--ease) 0.25s, transform 0.95s var(--ease) 0.25s;
+    }
+
+    .intro-center-text.show .intro-name,
+    .intro-center-text.show .intro-phrase {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .intro-cta-wrap {
+      position: absolute;
+      bottom: clamp(36px, 8vh, 72px);
+      z-index: 8;
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+
+    .intro-cta-wrap.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .btn-rose {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FB7185 0%, #E11D48 65%, #9F1239 100%);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(255, 228, 233, 0.35);
+      box-shadow: 0 12px 34px -6px rgba(225, 29, 72, 0.72), 0 0 24px rgba(251, 113, 133, 0.35);
+      transition: transform 0.25s var(--spring), box-shadow 0.25s ease;
+    }
+
+    .btn-rose:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 16px 40px -4px rgba(225, 29, 72, 0.85), 0 0 32px rgba(251, 113, 133, 0.55);
+    }
+
+    .btn-rose:active { transform: scale(0.96); }
+
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(34, 9, 20, 0.72);
+      border: 1px solid rgba(246, 209, 193, 0.28);
+      color: var(--blush);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s var(--ease);
+    }
+
+    .btn-glass:hover {
+      border-color: var(--rose);
+      background: rgba(225, 29, 72, 0.22);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================================
+       3. FLOATING GLASSMORPHIC NAVBAR
+       ========================================================================= */
+    #page-shell {
+      position: relative;
+      z-index: 2;
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+
+    body.intro-active #page-shell {
+      opacity: 0.25;
+      transform: scale(1.02);
+    }
+
+    .nav-shell {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      padding: 0 14px;
+    }
+
+    .navbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      height: 62px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: rgba(22, 6, 13, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--script);
+      font-size: 28px;
+      color: var(--champagne);
+      line-height: 1;
+    }
+
+    .brand span {
+      font-family: var(--sans);
+      font-size: 16px;
+      color: var(--rose);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--blush);
+      background: rgba(251, 113, 133, 0.14);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(34, 9, 20, 0.85);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--champagne);
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .icon-pill:hover,
+    .icon-pill.active {
+      border-color: var(--rose);
+      background: rgba(225, 29, 72, 0.26);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .icon-pill span.hide-sm { display: none; }
+    }
+
+    /* =========================================================================
+       4. HERO SECTION & INTERACTIVE BEATING HEART MEDALLION
+       ========================================================================= */
+    .hero {
+      padding: 132px 0 84px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero { padding: 112px 0 64px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 38px; }
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(225, 29, 72, 0.15);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .hero-name {
+      font-family: var(--script);
+      font-size: clamp(4.2rem, 10vw, 7.2rem);
+      line-height: 1;
+      margin-top: 14px;
+      text-shadow: 0 0 42px rgba(225, 29, 72, 0.42);
+    }
+
+    .hero-phrase {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      color: var(--rose);
+      margin: 4px 0 18px;
+    }
+
+    .hero-desc {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 510px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-ctas { justify-content: center; }
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Interactive 3D Beating Heart Medallion */
+    .medallion-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .medallion-stage {
+      position: relative;
+      width: 268px;
+      height: 268px;
+      display: grid;
+      place-items: center;
+    }
+
+    .medallion-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 209, 193, 0.24);
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.24) 0%, rgba(22, 6, 13, 0.72) 68%, transparent 100%);
+      box-shadow: 0 0 60px rgba(225, 29, 72, 0.28), inset 0 0 36px rgba(251, 113, 133, 0.2);
+    }
+
+    .medallion-ring::after {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1px dashed rgba(246, 209, 193, 0.28);
+      animation: spinSlow 24s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.1); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.07); }
+      70% { transform: scale(1); }
+    }
+
+    #heart-medallion-btn {
+      position: relative;
+      z-index: 3;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 35% 30%, rgba(251, 113, 133, 0.35), rgba(225, 29, 72, 0.12));
+      transition: transform 0.2s var(--spring);
+      animation: heartbeat 1.8s ease-in-out infinite;
+    }
+
+    #heart-medallion-btn:active {
+      transform: scale(0.92);
+    }
+
+    .medallion-ripple {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px solid var(--rose);
+      pointer-events: none;
+      animation: rippleExpand 0.9s var(--ease) forwards;
+    }
+
+    @keyframes rippleExpand {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    #whisper-box {
+      min-height: 52px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--line-glow);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 19px;
+      color: var(--champagne);
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    #whisper-box.fading {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* =========================================================================
+       5. SHARED SECTIONS
+       ========================================================================= */
+    .section {
+      padding: 84px 0;
+      scroll-margin-top: 76px;
+    }
+
+    .sec-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+
+    .sec-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.8vw, 3.3rem);
+      font-weight: 600;
+      color: var(--blush);
+      margin-top: 8px;
+      line-height: 1.15;
+    }
+
+    .sec-sub {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* =========================================================================
+       6. WAX-SEALED LOVE LETTER ENVELOPE
+       ========================================================================= */
+    .letter-stage {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      perspective: 1200px;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #2D0B19 0%, #19050E 100%);
+      border: 1px solid rgba(246, 209, 193, 0.28);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 40px rgba(225, 29, 72, 0.16);
+      padding: 28px 24px;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 130px;
+      background: linear-gradient(180deg, #3D1023 0%, #240814 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      border-top: 1px solid rgba(246, 209, 193, 0.35);
+      transform-origin: top center;
+      transition: transform 0.7s var(--ease), opacity 0.5s ease;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-wrap.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      opacity: 0.25;
+    }
+
+    .envelope-closed-front {
+      position: relative;
+      z-index: 5;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      padding-top: 32px;
+      transition: opacity 0.35s ease;
+    }
+
+    .envelope-wrap.is-open .envelope-closed-front {
+      display: none;
+    }
+
+    #wax-seal-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FB7185, #BE123C 68%, #881337 100%);
+      border: 2px solid rgba(246, 209, 193, 0.65);
+      box-shadow: 0 0 28px rgba(225, 29, 72, 0.😎, inset 0 2px 8px rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--blush);
+      font-size: 30px;
+      transition: transform 0.25s var(--spring), box-shadow 0.25s ease;
+      animation: heartbeat 2.2s ease-in-out infinite;
+    }
+
+    #wax-seal-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 40px rgba(251, 113, 133, 0.95);
+    }
+
+    .letter-paper {
+      display: none;
+      position: relative;
+      z-index: 6;
+      background: linear-gradient(180deg, #FFF7F8 0%, #FDECEF 100%);
+      color: #2A0B17;
+      border-radius: 20px;
+      padding: 32px 26px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+      animation: letterSlide 0.65s var(--ease) forwards;
+    }
+
+    .envelope-wrap.is-open .letter-paper {
+      display: block;
+    }
+
+    @keyframes letterSlide {
+      0% { opacity: 0; transform: translateY(34px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(190, 18, 60, 0.16);
+    }
+
+    .letter-lang-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #2A0B17;
+      color: #FFE4E9;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background-color 0.2s ease;
+    }
+
+    .letter-lang-btn:hover { background: var(--crimson); }
+
+    .letter-salutation {
+      font-family: var(--script);
+      font-size: 38px;
+      color: #BE123C;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .letter-body {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: #3B1222;
+      margin-bottom: 20px;
+    }
+
+    .letter-sign {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 20px;
+      color: #BE123C;
+    }
+
+    /* =========================================================================
+       7. REASONS I LOVE YOU (6 INTERACTIVE CARDS)
+       ========================================================================= */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) { .reasons-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .reasons-grid { grid-template-columns: 1fr; } }
+
+    .reason-card {
+      position: relative;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      text-align: left;
+      transition: transform 0.3s var(--ease), border-color 0.25s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-glow);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), 0 0 26px rgba(225, 29, 72, 0.16);
+    }
+
+    .reason-card.is-open {
+      border-color: var(--rose);
+      background: linear-gradient(155deg, rgba(225, 29, 72, 0.22), rgba(22, 6, 13, 0.88));
+      box-shadow: 0 20px 50px rgba(225, 29, 72, 0.24);
+    }
+
+    .reason-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(225, 29, 72, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.38);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      color: var(--rose);
+      margin-bottom: 16px;
+    }
+
+    .reason-title {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--blush);
+      margin-bottom: 6px;
+    }
+
+    .reason-hint {
+      font-size: 12px;
+      color: var(--rosegold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .reason-msg {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      font-size: 14.5px;
+      color: var(--blush);
+      line-height: 1.72;
+      transition: max-height 0.45s var(--ease), opacity 0.35s ease, margin-top 0.35s ease;
+    }
+
+    .reason-card.is-open .reason-msg {
+      max-height: 160px;
+      opacity: 1;
+      margin-top: 14px;
+    }
+
+    /* =========================================================================
+       8. INTERACTIVE LOVE JAR / HEARTBEAT COUNTER
+       ========================================================================= */
+    .jar-panel {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 28px;
+      border-radius: 30px;
+      background: linear-gradient(155deg, rgba(34, 9, 20, 0.82), rgba(14, 4, 9, 0.94));
+      border: 1px solid var(--line-glow);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      .jar-panel { grid-template-columns: 1fr; text-align: center; padding: 28px 20px; }
+    }
+
+    .crystal-jar {
+      position: relative;
+      width: 200px;
+      height: 240px;
+      margin: 0 auto;
+      border-radius: 38px 38px 54px 54px;
+      border: 2px solid rgba(246, 209, 193, 0.42);
+      background: linear-gradient(180deg, rgba(255, 228, 233, 0.08), rgba(225, 29, 72, 0.16));
+      box-shadow: inset 0 0 32px rgba(251, 113, 133, 0.24), 0 0 40px rgba(225, 29, 72, 0.22);
+      overflow: hidden;
+    }
+
+    .jar-lid {
+      width: 112px;
+      height: 18px;
+      margin: 0 auto -2px;
+      border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(90deg, #B88A44, #F6D1C1, #B88A44);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .jar-glow-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 18%;
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.42), rgba(225, 29, 72, 0.72));
+      transition: height 0.5s var(--ease);
+    }
+
+    .jar-mini-heart {
+      position: absolute;
+      font-size: 18px;
+      user-select: none;
+      animation: jarDrop 0.75s var(--spring) forwards;
+    }
+
+    @keyframes jarDrop {
+      0% { transform: translateY(-210px) scale(0.6) rotate(-18deg); opacity: 0; }
+      65% { opacity: 1; }
+      100% { transform: translateY(0) scale(1) rotate(var(--rot, 0deg)); opacity: 0.95; }
+    }
+
+    .jar-counter-num {
+      font-family: var(--serif);
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--champagne);
+    }
+
+    #jar-compliment {
+      min-height: 54px;
+      margin: 14px 0 22px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(12, 3, 7, 0.65);
+      border: 1px solid var(--line);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--blush);
+    }
+
+    /* =========================================================================
+       9. OUR MOMENTS (3 LUXURY POLAROID CARDS)
+       ========================================================================= */
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    @media (max-width: 860px) { .moments-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; } }
+
+    .polaroid {
+      background: linear-gradient(180deg, #FFF7F8 0%, #F9E6EA 100%);
+      color: #2A0B17;
+      border-radius: 20px;
+      padding: 14px 14px 24px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s var(--spring), box-shadow 0.35s ease;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-2deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.5deg); }
+    .polaroid:nth-child(3) { transform: rotate(-1.5deg); }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.02);
+      box-shadow: 0 30px 65px rgba(225, 29, 72, 0.32);
+    }
+
+    .polaroid-art {
+      height: 220px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .art-1 { background: radial-gradient(circle at 30% 30%, #FB7185, #9F1239 65%, #2D0B19 100%); }
+    .art-2 { background: radial-gradient(circle at 70% 30%, #F6D1C1, #E11D48 60%, #1F0712 100%); }
+    .art-3 { background: radial-gradient(circle at 50% 25%, #FDA4AF, #BE123C 62%, #19050E 100%); }
+
+    .polaroid-art .big-h {
+      font-size: 62px;
+      color: rgba(255, 245, 247, 0.92);
+      text-shadow: 0 0 28px rgba(255, 228, 233, 0.8);
+      animation: heartbeat 2.4s ease-in-out infinite;
+    }
+
+    .polaroid-caption {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      color: #2A0B17;
+    }
+
+    .polaroid-note {
+      font-size: 13px;
+      text-align: center;
+      color: #6B2940;
+      margin-top: 4px;
+    }
+
+    /* =========================================================================
+       10. ROMANTIC FINALE FOOTER
+       ========================================================================= */
+    .footer {
+      padding: 68px 0 48px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, transparent, rgba(22, 6, 13, 0.92));
+    }
+
+    .footer-script {
+      font-family: var(--script);
+      font-size: clamp(2.8rem, 7vw, 4.4rem);
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body class="intro-active">
+
+  <!-- Ambient Floating Background Hearts -->
+  <div id="ambient-hearts" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       1. SIGNATURE CINEMATIC INTRO (SWIRLING HEARTS FROM ONE POINT -> BIG HEART)
+       ========================================================================= -->
+  <div id="intro-overlay" role="dialog" aria-label="Romantic Intro for Jayda">
+    <canvas id="intro-canvas"></canvas>
+
+    <button id="skip-intro-btn" type="button">Skip &rarr;</button>
+
+    <div id="intro-center-text" class="intro-center-text">
+      <div class="intro-name rosegold-text">Jayda</div>
+      <div class="intro-phrase">love you ro7y &hearts;</div>
+    </div>
+
+    <div id="intro-cta-wrap" class="intro-cta-wrap">
+      <button id="open-world-btn" type="button" class="btn-rose">
+        <span>Open Your World &hearts;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. MAIN WEBSITE SHELL
+       ========================================================================= -->
+  <div id="page-shell">
+    <!-- Floating Glassmorphic Navbar -->
+    <header class="nav-shell">
+      <nav class="navbar" aria-label="Primary Navigation">
+        <a href="#top" class="brand">Jayda <span>&hearts;</span></a>
+
+        <div class="nav-links">
+          <a href="#letter">Letter</a>
+          <a href="#reasons">Reasons</a>
+          <a href="#love-jar">Love Jar</a>
+          <a href="#moments">Moments</a>
+        </div>
+
+        <div class="nav-actions">
+          <button id="music-toggle-btn" type="button" class="icon-pill" aria-pressed="false" title="Toggle Romantic Music Box">
+            <span id="music-ico">&#9835;</span>
+            <span class="hide-sm" id="music-lbl">Music Off</span>
+          </button>
+          <button id="nav-replay-btn" type="button" class="icon-pill">
+            <span>&hearts;</span>
+            <span class="hide-sm">Replay Intro</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- =====================================================================
+           HERO SECTION
+           ===================================================================== -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="eyebrow-pill">FOREVER MY FAVORITE PERSON &hearts;</div>
+              <h1 class="hero-name rosegold-text">Jayda</h1>
+              <div class="hero-phrase">love you ro7y &hearts;</div>
+              <p class="hero-desc">
+                I built this little corner of the universe just for you — a place filled with every heartbeat, every smile you give me, and all the reasons you mean the world to me.
+              </p>
+              <div class="hero-ctas">
+                <a href="#letter" class="btn-rose">Read My Letter &hearts;</a>
+                <a href="#love-jar" class="btn-glass">Open Love Jar</a>
+              </div>
+            </div>
+
+            <!-- Interactive Glowing Beating Heart Medallion -->
+            <div class="medallion-col">
+              <div id="medallion-stage" class="medallion-stage">
+                <div class="medallion-ring"></div>
+                <button id="heart-medallion-btn" type="button" aria-label="Tap for a romantic whisper">
+                  <svg width="86" height="86" viewBox="0 0 24 24" fill="url(#heartGrad)" style="filter:drop-shadow(0 0 18px rgba(225,29,72,0.85));">
+                    <defs>
+                      <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFE4E9" />
+                        <stop offset="35%" stop-color="#FB7185" />
+                        <stop offset="100%" stop-color="#E11D48" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                </button>
+              </div>
+              <div id="whisper-box">love you ro7y &hearts;</div>
+              <span style="font-size:12px;color:var(--muted);">Tap the heart for a sweet whisper</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           WAX-SEALED LOVE LETTER SECTION
+           ===================================================================== -->
+      <section id="letter" class="section">
+        <div class="container">
+          <div class="sec-head">
+            <div class="sec-eyebrow">Sealed With Love</div>
+            <h2 class="sec-title">A Letter For You, Jayda</h2>
+            <p class="sec-sub">Tap the glowing wax seal to open your letter.</p>
+          </div>
+
+          <div class="letter-stage">
+            <div id="envelope-wrap" class="envelope-wrap">
+              <div class="envelope-body">
+                <div class="envelope-flap"></div>
+
+                <!-- Closed Envelope Front -->
+                <div class="envelope-closed-front">
+                  <button id="wax-seal-btn" type="button" aria-label="Open love letter">&hearts;</button>
+                  <div class="serif" style="font-size:22px;color:var(--champagne);">For My Dearest Jayda</div>
+                  <div style="font-size:12.5px;color:var(--muted);">Tap the heart seal to open</div>
+                </div>
+
+                <!-- Opened Letter Paper -->
+                <div class="letter-paper">
+                  <div class="letter-top-bar">
+                    <span style="font-size:12px;font-weight:700;color:#9F1239;letter-spacing:0.08em;text-transform:uppercase;">From My Heart</span>
+                    <button id="letter-lang-btn" type="button" class="letter-lang-btn">اقرأها بالعربي &hearts;</button>
+                  </div>
+
+                  <div id="letter-en">
+                    <div class="letter-salutation">My Dearest Jayda,</div>
+                    <p class="letter-body">
+                      From the moment you walked into my life, everything became brighter, softer, and infinitely more meaningful. You are the calm in my loudest days, the prettiest smile I ever get to see, and the person my heart chooses over and over again.<br /><br />
+                      Thank you for being you — so kind, so warm, and so effortlessly wonderful. No matter how many days pass, my promise stays the same: I will always cherish you, protect your smile, and love you more with every heartbeat.
+                    </p>
+                    <div class="letter-sign">Forever yours &mdash; love you ro7y &hearts;</div>
+                  </div>
+
+                  <div id="letter-ar" class="ar" style="display:none;">
+                    <div class="ar" style="font-size:26px;font-weight:800;color:#BE123C;margin-bottom:12px;">يا روح قلبي چايدا،</div>
+                    <p class="letter-body ar">
+                      من أول يوم دخلتي فيه حياتي وكل حاجة فيها بقت أحلى وأهدى وليها طعم تاني. إنتي أحلى ضحكة بشوفها، وأكتر مكان بحس فيه بالأمان والراحة، والشخص اللي قلبي بيختاره كل يوم من جديد.<br /><br />
+                      شكراً إنك موجودة في حياتي بكل طيبتك وجمالك وحنيتك. مهما عدّت الأيام والسنين، وعدي ليكي هيفضل واحد: هفضل دايماً أحبك وأحافظ على ضحكتك وأختارك إنتي وبس.
+                    </p>
+                    <div class="ar" style="font-size:19px;font-weight:800;color:#BE123C;">بحبك يا روحي للأبد &mdash; love you ro7y &hearts;</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           REASONS I LOVE YOU (6 INTERACTIVE CARDS)
+           ===================================================================== -->
+      <section id="reasons" class="section">
+        <div class="container">
+          <div class="sec-head">
+            <div class="sec-eyebrow">Endless Reasons</div>
+            <h2 class="sec-title">Why My Heart Chose You</h2>
+            <p class="sec-sub">Tap any card to reveal a little piece of my heart.</p>
+          </div>
+
+          <div id="reasons-grid" class="reasons-grid">
+            <article class="reason-card">
+              <div class="reason-ico">&hearts;</div>
+              <h3 class="reason-title">Your Smile</h3>
+              <div class="reason-hint">Tap to reveal</div>
+              <p class="reason-msg">One smile from you is enough to turn my hardest day into the happiest moment of my week.</p>
+            </article>
+
+            <article class="reason-card">
+              <div class="reason-ico">&#10022;</div>
+              <h3 class="reason-title">Your Eyes</h3>
+              <div class="reason-hint">Tap to reveal</div>
+              <p class="reason-msg">I could get lost in your eyes forever — they hold all the warmth and magic I ever dreamed of.</p>
+            </article>
+
+            <article class="reason-card">
+              <div class="reason-ico">&hearts;</div>
+              <h3 class="reason-title">Your Kind Heart</h3>
+              <div class="reason-hint">Tap to reveal</div>
+              <p class="reason-msg">The way you care so deeply and love so purely makes you the rarest, most precious soul I know.</p>
+            </article>
+
+            <article class="reason-card">
+              <div class="reason-ico">&#10022;</div>
+              <h3 class="reason-title">My Safe Place</h3>
+              <div class="reason-hint">Tap to reveal</div>
+              <p class="reason-msg">With you, I never have to pretend. Being beside you feels like home, peace, and everything right.</p>
+            </article>
+
+            <article class="reason-card">
+              <div class="reason-ico">&hearts;</div>
+              <h3 class="reason-title">Our Laughs</h3>
+              <div class="reason-hint">Tap to reveal</div>
+              <p class="reason-msg">Our silly jokes, late-night talks, and endless laughter are my favorite memories in the whole world.</p>
+            </article>
+
+            <article class="reason-card">
+              <div class="reason-ico">&#10022;</div>
+              <h3 class="reason-title">Forever With You</h3>
+              <div class="reason-hint">Tap to reveal</div>
+              <p class="reason-msg">Every future dream I picture has you right next to me. Always and forever, love you ro7y &hearts;.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           INTERACTIVE LOVE JAR / HEARTBEAT COUNTER
+           ===================================================================== -->
+      <section id="love-jar" class="section">
+        <div class="container">
+          <div class="sec-head">
+            <div class="sec-eyebrow">Infinite Love</div>
+            <h2 class="sec-title">Jayda's Love Jar</h2>
+            <p class="sec-sub">Drop as many hearts as you want — my love for you has no limit.</p>
+          </div>
+
+          <div class="jar-panel">
+            <div>
+              <div class="jar-lid"></div>
+              <div id="crystal-jar" class="crystal-jar">
+                <div id="jar-glow-fill" class="jar-glow-fill"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--rose);">Hearts Sent To Ro7y</div>
+              <div id="jar-counter" class="jar-counter-num">12</div>
+              <div id="jar-compliment">"You are the sweetest chapter of my life, Jayda &hearts;"</div>
+              <button id="send-heart-btn" type="button" class="btn-rose">
+                <span>Send a Heart to Ro7y &hearts;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           OUR MOMENTS (3 POLAROID MEMORY CARDS)
+           ===================================================================== -->
+      <section id="moments" class="section">
+        <div class="container">
+          <div class="sec-head">
+            <div class="sec-eyebrow">Sweet Memories</div>
+            <h2 class="sec-title">Our Moments</h2>
+            <p class="sec-sub">Every memory with you is a treasure I keep close to my heart.</p>
+          </div>
+
+          <div class="moments-grid">
+            <!-- TIP: To add your real photo later, replace the .polaroid-art div with:
+                 <img src="photo1.jpg" alt="Our Moment" style="width:100%;height:220px;object-fit:cover;border-radius:14px;margin-bottom:16px;" /> -->
+            <article class="polaroid">
+              <div class="polaroid-art art-1">
+                <span class="big-h">&hearts;</span>
+              </div>
+              <div class="polaroid-caption">The Day Everything Changed</div>
+              <div class="polaroid-note">The moment you became my favorite hello</div>
+            </article>
+
+            <article class="polaroid">
+              <div class="polaroid-art art-2">
+                <span class="big-h">&hearts;</span>
+              </div>
+              <div class="polaroid-caption">My Favorite View</div>
+              <div class="polaroid-note">Anywhere I am, as long as I'm looking at you</div>
+            </article>
+
+            <article class="polaroid">
+              <div class="polaroid-art art-3">
+                <span class="big-h">&hearts;</span>
+              </div>
+              <div class="polaroid-caption">Every Tomorrow With You</div>
+              <div class="polaroid-note">A lifetime of love waiting for us, ro7y</div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================================
+         ROMANTIC FINALE FOOTER
+         ======================================================================= -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-script rosegold-text">Jayda &mdash; love you ro7y &hearts;</div>
+        <button id="footer-replay-btn" type="button" class="btn-glass">
+          <span>Watch Heart Intro Again &hearts;</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       PURE VANILLA ES6 ENGINE (60FPS SWIRLING HEARTS CANVAS + INTERACTIONS)
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. AMBIENT BACKGROUND HEARTS & GLOBAL TAP-TO-SPAWN MINI HEARTS
+         ----------------------------------------------------------------------- */
+      const ambContainer = document.getElementById('ambient-hearts');
+      const isMobile = window.innerWidth < 768;
+      const ambCount = isMobile ? 12 : 22;
+
+      for (let i = 0; i < ambCount; i++) {
+        const h = document.createElement('span');
+        h.className = 'amb-heart';
+        h.innerHTML = '&hearts;';
+        h.style.left = (Math.random() * 100) + '%';
+        h.style.fontSize = (10 + Math.random() * 14) + 'px';
+        h.style.setProperty('--drift', ((Math.random() - 0.5) * 70) + 'px');
+        h.style.animationDuration = (9 + Math.random() * 10) + 's';
+        h.style.animationDelay = (-Math.random() * 12) + 's';
+        ambContainer.appendChild(h);
+      }
+
+      function spawnMiniHearts(x, y, count) {
+        const colors = ['#E11D48', '#FB7185', '#FFE4E9', '#F6D1C1'];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'tap-heart';
+          el.innerHTML = '&hearts;';
+          el.style.left = x + 'px';
+          el.style.top = y + 'px';
+          el.style.fontSize = (11 + Math.random() * 11) + 'px';
+          el.style.color = colors[i % colors.length];
+          el.style.textShadow = '0 0 10px rgba(251, 113, 133, 0.😎';
+          document.body.appendChild(el);
+
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.6;
+          const dist = 28 + Math.random() * 54;
+          const tx = Math.cos(angle) * dist;
+          const ty = Math.sin(angle) * dist - 18;
+
+          if (typeof el.animate === 'function') {
+            const anim = el.animate([
+              { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 1 },
+              { transform: 'translate(calc(-50% + ' + tx + 'px), calc(-50% + ' + ty + 'px)) scale(1.15)', opacity: 0 }
+            ], { duration: 680 + Math.random() * 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+            anim.onfinish = function () { el.remove(); };
+          } else {
+            setTimeout(function () { el.remove(); }, 500);
+          }
+        }
+      }
+
+      document.addEventListener('click', function (e) {
+        spawnMiniHearts(e.clientX, e.clientY, 6);
+      });
+
+      /* -----------------------------------------------------------------------
+         2. SIGNATURE CINEMATIC INTRO: SINGLE-POINT SWIRLING HEARTS -> BIG HEART
+         ----------------------------------------------------------------------- */
+      const overlay = document.getElementById('intro-overlay');
+      const canvas = document.getElementById('intro-canvas');
+      const ctx = canvas.getContext('2d');
+      const introText = document.getElementById('intro-center-text');
+      const introCta = document.getElementById('intro-cta-wrap');
+      const skipBtn = document.getElementById('skip-intro-btn');
+      const openWorldBtn = document.getElementById('open-world-btn');
+
+      let introRaf = 0;
+      let autoExitTimer = 0;
+      let particles = [];
+      let cw = 0;
+      let ch = 0;
+      let introStart = 0;
+      let isExiting = false;
+
+      function resizeIntroCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = Math.floor(cw * dpr);
+        canvas.height = Math.floor(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawTinyHeart(context, x, y, size, color, alpha, rot) {
+        context.save();
+        context.translate(x, y);
+        context.rotate(rot);
+        context.globalAlpha = alpha;
+        context.fillStyle = color;
+        context.beginPath();
+        const s = size * 0.5;
+        context.moveTo(0, s * 0.35);
+        context.bezierCurveTo(-s, -s * 0.55, -s * 1.4, s * 0.6, 0, s * 1.55);
+        context.bezierCurveTo(s * 1.4, s * 0.6, s, -s * 0.55, 0, s * 0.35);
+        context.fill();
+        context.restore();
+      }
+
+      function buildHeartParticles() {
+        particles = [];
+        const count = cw < 640 ? 150 : 250;
+        const scale = Math.min(cw, ch) * (cw < 640 ? 0.023 : 0.024);
+        const palette = ['#E11D48', '#FB7185', '#FFE4E9', '#F6D1C1', '#FDA4AF'];
+
+        for (let i = 0; i < count; i++) {
+          const t = (Math.PI * 2 * i) / count;
+          /* Mathematical Parametric Heart Curve */
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          const spread = 0.92 + Math.random() * 0.16;
+
+          particles.push({
+            tx: hx * scale * spread,
+            ty: hy * scale * spread,
+            delay: 420 + (i / count) * 900,
+            duration: 1150 + Math.random() * 350,
+            swirlTurns: (Math.random() > 0.5 ? 1 : -1) * (1.4 + Math.random() * 1.2),
+            size: (cw < 640 ? 6.5 : 😎 + Math.random() * 6,
+            color: palette[i % palette.length],
+            phase: Math.random() * Math.PI * 2,
+            rot: (Math.random() - 0.5) * 0.6
+          });
+        }
+      }
+
+      function finishIntro() {
+        if (isExiting) return;
+        isExiting = true;
+        clearTimeout(autoExitTimer);
+        spawnMiniHearts(cw / 2, ch / 2, 18);
+        overlay.classList.add('is-hidden');
+        document.body.classList.remove('intro-active');
+        setTimeout(function () {
+          if (introRaf) {
+            cancelAnimationFrame(introRaf);
+            introRaf = 0;
+          }
+        }, 850);
+      }
+
+      function renderIntroFrame(now) {
+        const elapsed = now - introStart;
+        ctx.clearRect(0, 0, cw, ch);
+
+        const cx = cw / 2;
+        const cy = ch * 0.47;
+
+        /* Phase 1: Single Luminous Pulsing Core at Center */
+        const coreAlpha = elapsed < 1400 ? Math.min(1, elapsed / 350) : Math.max(0.18, 1 - (elapsed - 1400) / 1400);
+        const corePulse = 1 + Math.sin(elapsed * 0.008) * 0.16;
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 70 * corePulse);
+        grad.addColorStop(0, 'rgba(255, 228, 233, ' + (0.9 * coreAlpha) + ')');
+        grad.addColorStop(0.35, 'rgba(251, 113, 133, ' + (0.55 * coreAlpha) + ')');
+        grad.addColorStop(1, 'rgba(225, 29, 72, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 70 * corePulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        /* Gentle heartbeat once assembled */
+        const beat = elapsed > 2250 ? (1 + Math.sin((elapsed - 2250) * 0.0052) * 0.035) : 1;
+
+        /* Phase 2: Small hearts spiral out from center & form the big heart */
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (elapsed < p.delay) continue;
+          const raw = Math.min(1, (elapsed - p.delay) / p.duration);
+          const eased = 1 - Math.pow(1 - raw, 3);
+
+          /* Swirling orbital angle that unwinds smoothly to 0 */
+          const swirlAngle = (1 - eased) * Math.PI * 2 * p.swirlTurns;
+          const cosA = Math.cos(swirlAngle);
+          const sinA = Math.sin(swirlAngle);
+
+          const rx = (p.tx * eased * cosA - p.ty * eased * sinA) * beat;
+          const ry = (p.tx * eased * sinA + p.ty * eased * cosA) * beat;
+
+          const shimmer = 0.72 + Math.sin(elapsed * 0.004 + p.phase) * 0.28;
+          drawTinyHeart(ctx, cx + rx, cy + ry, p.size * (0.65 + 0.35 * eased), p.color, shimmer, p.rot * (1 - eased));
+        }
+
+        /* Phase 3 & 4: Reveal Calligraphic Name & Open Button */
+        if (elapsed > 2250 && !introText.classList.contains('show')) {
+          introText.classList.add('show');
+        }
+        if (elapsed > 3150 && !introCta.classList.contains('show')) {
+          introCta.classList.add('show');
+        }
+
+        if (!isExiting) {
+          introRaf = requestAnimationFrame(renderIntroFrame);
+        }
+      }
+
+      function startIntro() {
+        isExiting = false;
+        clearTimeout(autoExitTimer);
+        if (introRaf) cancelAnimationFrame(introRaf);
+
+        document.body.classList.add('intro-active');
+        overlay.classList.remove('is-hidden');
+        introText.classList.remove('show');
+        introCta.classList.remove('show');
+
+        resizeIntroCanvas();
+        buildHeartParticles();
+        introStart = performance.now();
+        introRaf = requestAnimationFrame(renderIntroFrame);
+
+        /* Automatic graceful transition after 5.8s failsafe */
+        autoExitTimer = setTimeout(finishIntro, 5800);
+      }
+
+      window.addEventListener('resize', function () {
+        if (!isExiting) {
+          resizeIntroCanvas();
+          buildHeartParticles();
+        }
+      });
+
+      skipBtn.addEventListener('click', finishIntro);
+      openWorldBtn.addEventListener('click', finishIntro);
+      canvas.addEventListener('click', function () {
+        if (performance.now() - introStart > 2200) finishIntro();
+      });
+
+      document.getElementById('nav-replay-btn').addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        startIntro();
+      });
+      document.getElementById('footer-replay-btn').addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        startIntro();
+      });
+
+      startIntro();
+
+      /* -----------------------------------------------------------------------
+         3. OPTIONAL ROMANTIC MUSIC-BOX CHIMES (PURE WEB AUDIO API, OFF BY DEFAULT)
+         ----------------------------------------------------------------------- */
+      const musicBtn = document.getElementById('music-toggle-btn');
+      const musicLbl = document.getElementById('music-lbl');
+      let audioCtx = null;
+      let musicTimer = 0;
+      let musicOn = false;
+      let noteIdx = 0;
+      const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46, 523.25, 659.25, 783.99, 1046.5];
+
+      function playChime(freq) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.15);
+      }
+
+      musicBtn.addEventListener('click', function () {
+        try {
+          if (!musicOn) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!audioCtx && AC) audioCtx = new AC();
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            musicOn = true;
+            musicBtn.classList.add('active');
+            musicBtn.setAttribute('aria-pressed', 'true');
+            musicLbl.textContent = 'Music On';
+            playChime(melody[noteIdx % melody.length]);
+            noteIdx++;
+            musicTimer = setInterval(function () {
+              playChime(melody[noteIdx % melody.length]);
+              noteIdx++;
+            }, 680);
+          } else {
+            musicOn = false;
+            clearInterval(musicTimer);
+            musicBtn.classList.remove('active');
+            musicBtn.setAttribute('aria-pressed', 'false');
+            musicLbl.textContent = 'Music Off';
+          }
+        } catch (err) {
+          /* Ignore audio restriction errors gracefully */
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         4. HERO BEATING HEART MEDALLION WHISPERS
+         ----------------------------------------------------------------------- */
+      const whispers = [
+        'love you ro7y ♥',
+        'You are my favorite place',
+        'Every heartbeat is yours, Jayda',
+        'My prettiest blessing ♥',
+        'Always & forever, ro7y'
+      ];
+      let whisperIdx = 0;
+      const medallionBtn = document.getElementById('heart-medallion-btn');
+      const medallionStage = document.getElementById('medallion-stage');
+      const whisperBox = document.getElementById('whisper-box');
+
+      medallionBtn.addEventListener('click', function (e) {
+        const rip = document.createElement('span');
+        rip.className = 'medallion-ripple';
+        medallionStage.appendChild(rip);
+        setTimeout(function () { rip.remove(); }, 920);
+
+        const r = medallionBtn.getBoundingClientRect();
+        spawnMiniHearts(r.left + r.width / 2, r.top + r.height / 2, 12);
+
+        whisperBox.classList.add('fading');
+        setTimeout(function () {
+          whisperIdx = (whisperIdx + 1) % whispers.length;
+          whisperBox.textContent = whispers[whisperIdx];
+          whisperBox.classList.remove('fading');
+        }, 220);
+      });
+
+      /* -----------------------------------------------------------------------
+         5. WAX-SEALED LOVE LETTER & LANGUAGE SWITCH
+         ----------------------------------------------------------------------- */
+      const envelopeWrap = document.getElementById('envelope-wrap');
+      const waxSealBtn = document.getElementById('wax-seal-btn');
+      const letterLangBtn = document.getElementById('letter-lang-btn');
+      const letterEn = document.getElementById('letter-en');
+      const letterAr = document.getElementById('letter-ar');
+      let letterIsAr = false;
+
+      waxSealBtn.addEventListener('click', function (e) {
+        envelopeWrap.classList.add('is-open');
+        const r = waxSealBtn.getBoundingClientRect();
+        spawnMiniHearts(r.left + r.width / 2, r.top + r.height / 2, 14);
+      });
+
+      letterLangBtn.addEventListener('click', function () {
+        letterIsAr = !letterIsAr;
+        letterEn.style.display = letterIsAr ? 'none' : 'block';
+        letterAr.style.display = letterIsAr ? 'block' : 'none';
+        letterLangBtn.textContent = letterIsAr ? 'Read in English ♥' : 'اقرأها بالعربي ♥';
+      });
+
+      /* -----------------------------------------------------------------------
+         6. REASONS I LOVE YOU CARDS
+         ----------------------------------------------------------------------- */
+      document.getElementById('reasons-grid').addEventListener('click', function (e) {
+        const card = e.target.closest('.reason-card');
+        if (!card) return;
+        card.classList.toggle('is-open');
+        const hint = card.querySelector('.reason-hint');
+        if (hint) hint.textContent = card.classList.contains('is-open') ? 'Opened ♥' : 'Tap to reveal';
+      });
+
+      /* -----------------------------------------------------------------------
+         7. INTERACTIVE LOVE JAR
+         ----------------------------------------------------------------------- */
+      const jar = document.getElementById('crystal-jar');
+      const jarFill = document.getElementById('jar-glow-fill');
+      const jarCounter = document.getElementById('jar-counter');
+      const jarCompliment = document.getElementById('jar-compliment');
+      const sendHeartBtn = document.getElementById('send-heart-btn');
+
+      const compliments = [
+        '"You are the sweetest chapter of my life, Jayda ♥"',
+        '"Every day with you feels like magic, ro7y ♥"',
+        '"My heart smiles every time I hear your name ♥"',
+        '"You are prettier than every sunset I have ever seen ♥"',
+        '"No one in this world compares to you, Jayda ♥"',
+        '"Forever isn\'t even long enough with you, love you ro7y ♥"'
+      ];
+      let jarCount = 12;
+
+      sendHeartBtn.addEventListener('click', function () {
+        jarCount += 1;
+        jarCounter.textContent = String(jarCount);
+        const fillPct = Math.min(88, 18 + (jarCount - 12) * 3.5);
+        jarFill.style.height = fillPct + '%';
+        jarCompliment.textContent = compliments[jarCount % compliments.length];
+
+        const mh = document.createElement('span');
+        mh.className = 'jar-mini-heart';
+        mh.innerHTML = '&hearts;';
+        mh.style.left = (16 + Math.random() * 145) + 'px';
+        mh.style.bottom = (8 + Math.random() * Math.min(140, fillPct * 1.5)) + 'px';
+        mh.style.color = ['#FFE4E9', '#FB7185', '#F6D1C1', '#E11D48'][jarCount % 4];
+        mh.style.setProperty('--rot', ((Math.random() - 0.5) * 40) + 'deg');
+        jar.appendChild(mh);
+
+        /* Keep DOM lightweight if she taps 50+ times */
+        const allJarHearts = jar.querySelectorAll('.jar-mini-heart');
+        if (allJarHearts.length > 35) allJarHearts[0].remove();
+      });
+    })();
+  </script>
+</body>
+</html>
