@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lolaa — My Forever &amp; Always ♥</title>
+  <meta name="description" content="A luxury 60FPS haute-couture velvet romance experience dedicated to Lolaa — My Forever & Always ♥" />
+
+  <!-- Non-blocking Google Fonts with font-display: swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. HAUTE-COUTURE VELVET ROMANCE TOKENS & 60FPS RESET
+       ========================================================================= */
+    :root {
+      --bg-obsidian: #070306;
+      --bg-velvet: #15050b;
+      --bg-burgundy: #2a0612;
+      --rg-champagne: #f3c6b8;
+      --rg-rose: #e6a89c;
+      --warm-gold: #f5d6a7;
+      --crimson: #d91c48;
+      --ivory: #fff7f5;
+      --muted: #d6b6be;
+      --border: rgba(243, 198, 184, 0.22);
+      --border-strong: rgba(245, 214, 167, 0.52);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --font-script: 'Great Vibes', Georgia, cursive;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-ar: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: var(--font-ar);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(42, 6, 18, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at 85% 28%, rgba(243, 198, 184, 0.1) 0%, transparent 42%),
+        radial-gradient(circle at 50% 68%, rgba(42, 6, 18, 0.58) 0%, transparent 52%),
+        radial-gradient(circle at 20% 92%, rgba(217, 28, 72, 0.14) 0%, transparent 46%);
+    }
+
+    body.intro-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-obsidian); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--warm-gold), var(--crimson));
+      border-radius: 999px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .script { font-family: var(--font-script); font-weight: 400; }
+    .serif { font-family: var(--font-serif); }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+    .rg-text {
+      background: linear-gradient(115deg, #fff7f5 0%, var(--warm-gold) 32%, var(--rg-champagne) 68%, #fff7f5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Rich translucent velvet surface (no heavy backdrop-filter on mobile) */
+    .velvet-card {
+      background: linear-gradient(155deg, rgba(42, 6, 18, 0.88) 0%, rgba(15, 4, 9, 0.96) 100%);
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+    }
+
+    @media (min-width: 769px) and (hover: hover) {
+      .velvet-card {
+        background: linear-gradient(155deg, rgba(42, 6, 18, 0.72) 0%, rgba(15, 4, 9, 0.88) 100%);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+    }
+
+    /* =========================================================================
+       2. BUTTONS (GPU-ONLY TRANSFORMS)
+       ========================================================================= */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--crimson) 0%, #7d0e2b 100%);
+      border: 1px solid rgba(245, 214, 167, 0.65);
+      color: var(--ivory);
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px -6px rgba(217, 28, 72, 0.62);
+      transition: transform 0.2s var(--spring), opacity 0.2s ease;
+      will-change: transform;
+    }
+    .btn-primary:hover { transform: translate3d(0, -2px, 0) scale(1.03); }
+    .btn-primary:active { transform: scale(0.96); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: rgba(42, 6, 18, 0.72);
+      border: 1px solid var(--border);
+      color: var(--rg-champagne);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease;
+      will-change: transform;
+    }
+    .btn-ghost:hover {
+      border-color: var(--warm-gold);
+      transform: translate3d(0, -2px, 0);
+    }
+    .btn-ghost:active { transform: scale(0.96); }
+
+    /* =========================================================================
+       3. FAST CINEMATIC INTRO — "THE HEART BLOOM" (~1.4s FORMATION)
+       ========================================================================= */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      direction: ltr;
+    }
+    #intro-overlay.is-hidden {
+      display: none !important;
+    }
+
+    .velvet-curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.6%;
+      background: radial-gradient(circle at center, #230610 0%, #070306 78%);
+      z-index: 1;
+      transition: transform 0.78s var(--ease);
+      will-change: transform;
+    }
+    .curtain-left { left: 0; border-right: 1px solid rgba(245, 214, 167, 0.24); }
+    .curtain-right { right: 0; border-left: 1px solid rgba(245, 214, 167, 0.24); }
+    #intro-overlay.is-parting .curtain-left { transform: translate3d(-105%, 0, 0); }
+    #intro-overlay.is-parting .curtain-right { transform: translate3d(105%, 0, 0); }
+
+    #intro-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+    #intro-overlay.is-parting #intro-canvas,
+    #intro-overlay.is-parting .intro-center,
+    #intro-overlay.is-parting .intro-cta-wrap {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-center {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      pointer-events: none;
+      padding: 0 16px;
+      margin-top: -10px;
+      transition: opacity 0.35s ease, transform 0.4s var(--ease);
+    }
+
+    .intro-name {
+      font-family: var(--font-script);
+      font-size: clamp(4.2rem, 15vw, 7rem);
+      line-height: 0.96;
+      text-shadow: 0 4px 26px rgba(217, 28, 72, 0.65);
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.92);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .intro-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.15rem, 3.6vw, 1.7rem);
+      color: var(--warm-gold);
+      margin-top: 4px;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.5s var(--ease) 0.1s, transform 0.5s var(--ease) 0.1s;
+    }
+    .intro-sub-ar {
+      font-family: var(--font-ar);
+      font-size: clamp(1.05rem, 3vw, 1.3rem);
+      font-weight: 700;
+      color: var(--rg-champagne);
+      margin-top: 4px;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.5s var(--ease) 0.18s, transform 0.5s var(--ease) 0.18s;
+    }
+
+    .intro-center.show .intro-name,
+    .intro-center.show .intro-sub,
+    .intro-center.show .intro-sub-ar {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .intro-cta-wrap {
+      position: relative;
+      z-index: 8;
+      margin-top: 24px;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .intro-cta-wrap.show {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+
+    /* =========================================================================
+       4. SUBTLE FLOATING TOP BAR
+       ========================================================================= */
+    .top-bar-wrap {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      z-index: 500;
+      width: min(760px, calc(100vw - 24px));
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px 8px 16px;
+      border-radius: 999px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--crimson), #6e0a24);
+      border: 1px solid var(--warm-gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+    .brand-word {
+      font-family: var(--font-script);
+      font-size: 26px;
+      line-height: 1;
+      color: var(--warm-gold);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rg-champagne);
+      background: rgba(255, 247, 245, 0.06);
+      border: 1px solid rgba(243, 198, 184, 0.22);
+      transition: transform 0.2s var(--ease), border-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .pill-btn:hover { border-color: var(--warm-gold); color: var(--ivory); }
+    .pill-btn:active { transform: scale(0.95); }
+
+    /* =========================================================================
+       5. SECTIONS & SHARED HEADINGS
+       ========================================================================= */
+    main {
+      position: relative;
+      z-index: 2;
+      padding-top: 76px;
+    }
+
+    .chapter {
+      padding: 72px 0;
+    }
+    @media (max-width: 640px) {
+      .chapter { padding: 54px 0; }
+    }
+
+    .ch-head {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 36px;
+    }
+    .ch-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-gold);
+    }
+    .ch-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.18;
+      margin-top: 6px;
+    }
+    html[dir="rtl"] .ch-title {
+      font-family: var(--font-ar);
+      font-weight: 800;
+    }
+    .ch-sub {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* =========================================================================
+       CHAPTER 1 — HEARTBEAT MEDALLION
+       ========================================================================= */
+    .hero-sec {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 46px 0 64px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(217, 28, 72, 0.16);
+      border: 1px solid rgba(245, 214, 167, 0.36);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--warm-gold);
+      margin-bottom: 14px;
+    }
+
+    .hero-name {
+      font-family: var(--font-script);
+      font-size: clamp(4.6rem, 16vw, 8.2rem);
+      line-height: 0.96;
+      display: block;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      color: var(--rg-champagne);
+      max-width: 520px;
+      margin: 10px auto 34px;
+    }
+
+    .medallion-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .medallion-wrap {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      display: grid;
+      place-items: center;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 214, 167, 0.35);
+      pointer-events: none;
+      animation: ringPulse 2.4s var(--ease) infinite;
+      will-change: transform, opacity;
+    }
+    .pulse-ring.r2 { animation-delay: 1.2s; }
+
+    @keyframes ringPulse {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.32); opacity: 0; }
+    }
+
+    .medallion-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .ring-bg {
+      fill: none;
+      stroke: rgba(243, 198, 184, 0.16);
+      stroke-width: 3.5;
+    }
+    .ring-fg {
+      fill: none;
+      stroke: url(#goldArc);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-dasharray: 565.48;
+      stroke-dashoffset: 565.48;
+    }
+
+    #medallion-btn {
+      position: relative;
+      z-index: 3;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(217, 28, 72, 0.42), #18050c 82%);
+      border: 1.5px solid rgba(245, 214, 167, 0.56);
+      box-shadow: 0 12px 32px rgba(217, 28, 72, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      touch-action: none;
+      transition: transform 0.18s var(--spring);
+      will-change: transform;
+    }
+    #medallion-btn.is-holding { transform: scale(0.93); }
+
+    .med-heart {
+      font-size: 36px;
+      color: var(--rg-champagne);
+      animation: heartBeat 1.4s ease-in-out infinite;
+      will-change: transform;
+    }
+    #medallion-btn.is-holding .med-heart {
+      animation-duration: 0.55s;
+      color: #ff4d79;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      20% { transform: scale(1.22); }
+      38% { transform: scale(1); }
+      55% { transform: scale(1.12); }
+    }
+
+    .med-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.3;
+      pointer-events: none;
+    }
+
+    .bpm-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--warm-gold);
+      letter-spacing: 0.06em;
+    }
+
+    .vow-reveal {
+      max-width: 520px;
+      padding: 18px 24px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(217, 28, 72, 0.22), rgba(245, 214, 167, 0.1));
+      border: 1px solid var(--border-strong);
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--spring);
+    }
+    .vow-reveal.revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* =========================================================================
+       CHAPTER 2 — "OPEN WHEN..." VELVET ENVELOPE VAULT
+       ========================================================================= */
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    @media (max-width: 640px) {
+      .vault-grid { grid-template-columns: 1fr; }
+    }
+
+    .env-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.24s var(--spring), border-color 0.22s ease;
+      will-change: transform;
+    }
+    .env-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 50px;
+      background: linear-gradient(180deg, rgba(245, 214, 167, 0.12), transparent);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      pointer-events: none;
+    }
+    .env-card:hover {
+      transform: translate3d(0, -4px, 0);
+      border-color: var(--border-strong);
+    }
+    .env-card:active { transform: scale(0.97); }
+
+    .mini-seal {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, var(--warm-gold), var(--crimson) 62%, #59071a 100%);
+      border: 1.5px solid var(--warm-gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-script);
+      font-size: 26px;
+      color: var(--ivory);
+    }
+
+    .env-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ivory);
+      margin-bottom: 4px;
+    }
+    .env-hint {
+      font-size: 12.5px;
+      color: var(--rg-rose);
+    }
+
+    /* =========================================================================
+       CHAPTER 3 — 3D LOVE DECK (6 FLIP CARDS)
+       ========================================================================= */
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .counter-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(217, 28, 72, 0.18);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--warm-gold);
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 880px) {
+      .flip-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .flip-grid { grid-template-columns: 1fr; }
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 224px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s var(--ease);
+      will-change: transform;
+    }
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      padding: 22px 18px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .flip-front {
+      background: linear-gradient(155deg, #270713 0%, #110409 100%);
+      border: 1px solid var(--border);
+    }
+    .flip-back {
+      background: linear-gradient(155deg, #35091a 0%, #16040b 100%);
+      border: 1px solid var(--border-strong);
+      transform: rotateY(180deg);
+    }
+    .roman-num {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      color: var(--warm-gold);
+      margin-bottom: 8px;
+    }
+    .card-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(217, 28, 72, 0.2);
+      border: 1px solid rgba(245, 214, 167, 0.4);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      color: var(--rg-champagne);
+      margin-bottom: 12px;
+    }
+
+    /* =========================================================================
+       CHAPTER 4 — "CONSTELLATION OF LOLAA" (INTERACTIVE 60FPS SKY)
+       ========================================================================= */
+    .sky-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      border-radius: 26px;
+      padding: 18px 16px 22px;
+      background: radial-gradient(circle at 50% 40%, rgba(42, 6, 18, 0.72), #090307 72%);
+      border: 1px solid var(--border);
+      transition: border-color 0.4s ease;
+    }
+    .sky-shell.all-lit {
+      border-color: var(--warm-gold);
+    }
+    .sky-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 8px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--warm-gold);
+    }
+    .sky-box {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #070206;
+    }
+    @media (max-width: 480px) {
+      .sky-box { height: 265px; }
+    }
+    #sky-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+    .sky-note {
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(21, 5, 11, 0.92);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    /* =========================================================================
+       CHAPTER 5 — THE ROYAL WAX-SEALED LETTER (SEAL "L")
+       ========================================================================= */
+    .letter-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .royal-env {
+      position: relative;
+      border-radius: 26px;
+      padding: 28px 20px;
+      overflow: hidden;
+      perspective: 900px;
+    }
+    .royal-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(180deg, #3c0b1e 0%, #200510 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.6s var(--ease), opacity 0.4s ease;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .royal-env.opened .royal-flap {
+      transform: rotateX(180deg);
+      opacity: 0.16;
+    }
+
+    .seal-stage {
+      position: relative;
+      z-index: 4;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding-top: 28px;
+      text-align: center;
+    }
+    .royal-env.opened .seal-stage { display: none; }
+
+    #wax-seal-btn {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, var(--warm-gold), var(--crimson) 56%, #66071d 100%);
+      border: 2px solid var(--warm-gold);
+      box-shadow: 0 10px 28px rgba(217, 28, 72, 0.72);
+      font-family: var(--font-script);
+      font-size: 46px;
+      color: var(--ivory);
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s var(--spring), opacity 0.25s ease;
+    }
+    #wax-seal-btn:hover { transform: scale(1.08); }
+    #wax-seal-btn.cracking { transform: scale(1.3); opacity: 0; }
+
+    .parchment {
+      display: none;
+      position: relative;
+      z-index: 5;
+      background: linear-gradient(180deg, #fff9f6 0%, #fcece6 100%);
+      color: #240612;
+      border-radius: 18px;
+      padding: 26px 22px;
+      border: 1px solid rgba(125, 14, 43, 0.25);
+      animation: unfold 0.5s var(--ease) forwards;
+    }
+    .royal-env.opened .parchment { display: block; }
+
+    @keyframes unfold {
+      0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.97); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .inline-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(36, 6, 18, 0.08);
+      margin-bottom: 18px;
+    }
+    .inline-tab {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #5b1830;
+    }
+    .inline-tab.active {
+      background: #2a0612;
+      color: var(--ivory);
+    }
+
+    /* =========================================================================
+       GRAND FINALE — CERTIFICATE OF ETERNAL LOVE + HEART FIREWORKS
+       ========================================================================= */
+    .finale-box {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 42px 22px;
+      border-radius: 28px;
+      text-align: center;
+    }
+    .finale-btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    #certificate-card {
+      display: none;
+      margin-top: 26px;
+      padding: 28px 20px;
+      border-radius: 22px;
+      background: linear-gradient(150deg, #270613 0%, #100308 100%);
+      border: 2px solid var(--warm-gold);
+      box-shadow: inset 0 0 0 5px rgba(245, 214, 167, 0.14);
+      animation: unfold 0.5s var(--spring) forwards;
+    }
+    #certificate-card.show { display: block; }
+
+    .cert-seal {
+      width: 58px;
+      height: 58px;
+      margin: 12px auto 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff7f5, var(--warm-gold) 45%, #8a5a18 100%);
+      color: #2a0612;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-script);
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    /* Modal for Open When Envelopes */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 9400;
+      background: rgba(7, 3, 6, 0.84);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .modal-bg.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #fff9f6 0%, #fcece6 100%);
+      color: #240612;
+      padding: 24px 22px;
+      border: 1.5px solid var(--warm-gold);
+      transform: translate3d(0, 14px, 0) scale(0.96);
+      transition: transform 0.28s var(--spring);
+    }
+    .modal-bg.open .modal-box {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9200;
+      pointer-events: none;
+    }
+
+    footer {
+      padding: 40px 0 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body class="intro-locked">
+
+  <!-- Optional Silent-Safe Audio (Hidden unless song.mp3 plays cleanly) -->
+  <audio id="bg-music" src="song.mp3" loop preload="none"></audio>
+
+  <!-- 60FPS Heart Fireworks Canvas (Active Only During Celebration) -->
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================================
+       1. FAST CINEMATIC INTRO — "THE HEART BLOOM"
+       ========================================================================= -->
+  <div id="intro-overlay" role="dialog" aria-label="Intro for Lolaa">
+    <div class="velvet-curtain curtain-left" aria-hidden="true"></div>
+    <div class="velvet-curtain curtain-right" aria-hidden="true"></div>
+    <canvas id="intro-canvas"></canvas>
+
+    <div id="intro-center" class="intro-center">
+      <div class="intro-name rg-text">Lolaa</div>
+      <div class="intro-sub">My Forever &amp; Always &hearts;</div>
+      <div class="intro-sub-ar">يا كل دنيتي ♥</div>
+    </div>
+
+    <div id="intro-cta-wrap" class="intro-cta-wrap">
+      <button id="enter-heart-btn" type="button" class="btn-primary">
+        <span>Enter My Heart, Lolaa &hearts;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. SUBTLE TOP BAR
+       ========================================================================= -->
+  <header class="top-bar-wrap">
+    <nav class="top-bar velvet-card" aria-label="Controls">
+      <a href="#ch-heartbeat" class="brand-link">
+        <span class="brand-badge">L&hearts;</span>
+        <span class="brand-word">Lolaa</span>
+      </a>
+
+      <div class="top-actions">
+        <button id="music-btn" type="button" class="pill-btn" style="display:none;" aria-pressed="false">
+          <span>&#9834;</span>
+          <span id="music-lbl">Music</span>
+        </button>
+        <button id="lang-toggle-btn" type="button" class="pill-btn">English</button>
+        <button id="replay-intro-btn" type="button" class="pill-btn" aria-label="Replay Intro" title="Replay Intro">
+          <span>&#10227;</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================================
+       MAIN EXPERIENCE
+       ========================================================================= -->
+  <main>
+
+    <!-- CHAPTER 1 — HEARTBEAT MEDALLION -->
+    <section id="ch-heartbeat" class="hero-sec">
+      <div class="container">
+        <div class="hero-eyebrow" data-ar="مُهدى بالكامل إلى لولا ♥" data-en="DEDICATED EXCLUSIVELY TO LOLAA ♥">مُهدى بالكامل إلى لولا ♥</div>
+        <h1 class="hero-name rg-text ltr">Lolaa</h1>
+        <p class="hero-lead" data-ar="في وسط دوشة العالم كله، إنتي هدوئي وأماني وكل دنيتي يا لولا ♥" data-en="In a world full of noise, you are my calm, my magic, and my forever, Lolaa ♥">
+          في وسط دوشة العالم كله، إنتي هدوئي وأماني وكل دنيتي يا لولا ♥
+        </p>
+
+        <div class="medallion-zone">
+          <div class="medallion-wrap">
+            <span class="pulse-ring" aria-hidden="true"></span>
+            <span class="pulse-ring r2" aria-hidden="true"></span>
+            <svg class="medallion-svg" viewBox="0 0 196 196" aria-hidden="true">
+              <defs>
+                <linearGradient id="goldArc" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f5d6a7" />
+                  <stop offset="55%" stop-color="#f3c6b8" />
+                  <stop offset="100%" stop-color="#d91c48" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="98" cy="98" r="90" />
+              <circle id="med-arc" class="ring-fg" cx="98" cy="98" r="90" />
+            </svg>
+
+            <button id="medallion-btn" type="button" oncontextmenu="return false" aria-label="Hold to feel my heartbeat">
+              <span class="med-heart">&hearts;</span>
+              <span class="med-lbl" data-ar="اضغطي مطوّلاً لسماع نبض قلبي ♥" data-en="Hold To Feel My Heartbeat ♥">اضغطي مطوّلاً لسماع نبض قلبي ♥</span>
+            </button>
+          </div>
+
+          <div id="bpm-text" class="bpm-pill ltr">72 BPM &bull; 0%</div>
+
+          <div id="vow-reveal" class="vow-reveal">
+            <div style="font-size:17px;font-weight:800;color:var(--warm-gold);margin-bottom:4px;"
+                 data-ar="كل نبضة في قلبي بتنادي باسمك إنتي وبس يا لولا ♥"
+                 data-en="Every single beat of my heart belongs only to you, Lolaa ♥">
+              كل نبضة في قلبي بتنادي باسمك إنتي وبس يا لولا ♥
+            </div>
+            <div style="font-size:14px;color:var(--rg-champagne);"
+                 data-ar="وعد هفضل أختارك وأحبك في كل يوم وفي كل عمر."
+                 data-en="I promise to choose you and cherish you in every lifetime.">
+              وعد هفضل أختارك وأحبك في كل يوم وفي كل عمر.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 — "OPEN WHEN..." VELVET ENVELOPE VAULT -->
+    <section id="ch-vault" class="chapter">
+      <div class="container">
+        <div class="ch-head">
+          <div class="ch-kicker" data-ar="الفصل الثاني — خزنة الظروف" data-en="Chapter II — Sealed For Every Mood">الفصل الثاني — خزنة الظروف</div>
+          <h2 class="ch-title" data-ar="افتحيها لما..." data-en="Open When...">افتحيها لما...</h2>
+          <p class="ch-sub" data-ar="4 ظروف مخملية مختومة ليكي، افتحي أي ظرف في اللحظة اللي تحتاجيني فيها." data-en="Four sealed velvet envelopes waiting for whenever your heart needs me.">
+            4 ظروف مخملية مختومة ليكي، افتحي أي ظرف في اللحظة اللي تحتاجيني فيها.
+          </p>
+        </div>
+
+        <div id="vault-grid" class="vault-grid">
+          <button type="button" class="env-card velvet-card" data-env="0">
+            <div class="mini-seal">L</div>
+            <div class="env-title" data-ar="افتحيها لما أوحشك" data-en="Open when you miss me">افتحيها لما أوحشك</div>
+            <div class="env-hint" data-ar="اضغطي لفتح الظرف ♥" data-en="Tap to unseal ♥">اضغطي لفتح الظرف ♥</div>
+          </button>
+
+          <button type="button" class="env-card velvet-card" data-env="1">
+            <div class="mini-seal">L</div>
+            <div class="env-title" data-ar="افتحيها لما تكوني تعبانة" data-en="Open when you're tired">افتحيها لما تكوني تعبانة</div>
+            <div class="env-hint" data-ar="اضغطي لفتح الظرف ♥" data-en="Tap to unseal ♥">اضغطي لفتح الظرف ♥</div>
+          </button>
+
+          <button type="button" class="env-card velvet-card" data-env="2">
+            <div class="mini-seal">L</div>
+            <div class="env-title" data-ar="افتحيها لما مش عارفة تنامي" data-en="Open when you can't sleep">افتحيها لما مش عارفة تنامي</div>
+            <div class="env-hint" data-ar="اضغطي لفتح الظرف ♥" data-en="Tap to unseal ♥">اضغطي لفتح الظرف ♥</div>
+          </button>
+
+          <button type="button" class="env-card velvet-card" data-env="3">
+            <div class="mini-seal">L</div>
+            <div class="env-title" data-ar="افتحيها لما تحبي تبتسمي" data-en="Open when you want to smile">افتحيها لما تحبي تبتسمي</div>
+            <div class="env-hint" data-ar="اضغطي لفتح الظرف ♥" data-en="Tap to unseal ♥">اضغطي لفتح الظرف ♥</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 — 3D LOVE DECK (6 FLIP CARDS) -->
+    <section id="ch-deck" class="chapter">
+      <div class="container">
+        <div class="ch-head">
+          <div class="ch-kicker" data-ar="الفصل الثالث — كروت الحب ثلاثية الأبعاد" data-en="Chapter III — 3D Love Deck">الفصل الثالث — كروت الحب ثلاثية الأبعاد</div>
+          <h2 class="ch-title" data-ar="تفاصيل صغيرة بعشقها فيكي" data-en="Little Things I Adore">تفاصيل صغيرة بعشقها فيكي</h2>
+          <p class="ch-sub" data-ar="اضغطي على أي كارت عشان يتقلب وتقري رسالته." data-en="Tap any velvet card to flip it and read what my heart keeps for you.">
+            اضغطي على أي كارت عشان يتقلب وتقري رسالته.
+          </p>
+          <div class="deck-controls">
+            <span id="deck-counter" class="counter-pill">0 / 6 &hearts;</span>
+            <button id="flip-all-btn" type="button" class="pill-btn" data-ar="اقلبي الكل" data-en="Flip All">اقلبي الكل</button>
+          </div>
+        </div>
+
+        <div id="flip-grid" class="flip-grid"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 — "CONSTELLATION OF LOLAA" -->
+    <section id="ch-sky" class="chapter">
+      <div class="container">
+        <div class="ch-head">
+          <div class="ch-kicker" data-ar="الفصل الرابع — مكتوب في النجوم" data-en="Chapter IV — Written In Starlight">الفصل الرابع — مكتوب في النجوم</div>
+          <h2 class="ch-title" data-ar="سماء نجوم لولا" data-en="Constellation of Lolaa">سماء نجوم لولا</h2>
+          <p class="ch-sub" data-ar="اضغطي على الـ 7 نجوم الذهبية عشان توصّليهم ببعض وتكتشفي الرسالة السرية." data-en="Tap all 7 golden stars to connect the constellation and unlock the secret message.">
+            اضغطي على الـ 7 نجوم الذهبية عشان توصّليهم ببعض وتكتشفي الرسالة السرية.
+          </p>
+        </div>
+
+        <div id="sky-shell" class="sky-shell">
+          <div class="sky-bar">
+            <span data-ar="سماء لولا ♥" data-en="Lolaa's Sky ♥">سماء لولا ♥</span>
+            <span id="sky-counter" class="ltr">0 / 7</span>
+          </div>
+          <div class="sky-box">
+            <canvas id="sky-canvas"></canvas>
+          </div>
+          <div class="sky-note">
+            <div id="sky-note-title" style="font-size:17px;font-weight:800;color:var(--warm-gold);margin-bottom:4px;"
+                 data-ar="اضغطي على أي نجمة ذهبية فوق ♥" data-en="Tap Any Golden Star Above ♥">
+              اضغطي على أي نجمة ذهبية فوق ♥
+            </div>
+            <div id="sky-note-body" style="font-size:14.5px;color:var(--rg-champagne);"
+                 data-ar="كل نجمة شايلة كلمة من قلبي ليكي يا لولا." data-en="Each star holds a secret note written for you, Lolaa.">
+              كل نجمة شايلة كلمة من قلبي ليكي يا لولا.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 — THE ROYAL WAX-SEALED LETTER (SEAL "L") -->
+    <section id="ch-letter" class="chapter">
+      <div class="container">
+        <div class="ch-head">
+          <div class="ch-kicker" data-ar="الفصل الخامس — مختومة بالشمع" data-en="Chapter V — Sealed With Love">الفصل الخامس — مختومة بالشمع</div>
+          <h2 class="ch-title" data-ar="الرسالة الملكية" data-en="The Royal Wax-Sealed Letter">الرسالة الملكية</h2>
+          <p class="ch-sub" data-ar="اضغطي على ختم الشمع بحرف L عشان تفتحي رسالتك." data-en="Tap the embossed crimson & gold 'L' wax seal to unfold your letter.">
+            اضغطي على ختم الشمع بحرف L عشان تفتحي رسالتك.
+          </p>
+        </div>
+
+        <div class="letter-wrap">
+          <div id="royal-env" class="royal-env velvet-card">
+            <div class="royal-flap"></div>
+
+            <div class="seal-stage">
+              <button id="wax-seal-btn" type="button" aria-label="Open wax sealed letter">L</button>
+              <div style="font-size:20px;font-weight:800;color:var(--warm-gold);" data-ar="إلى حبيبتي لولا ♥" data-en="For My Forever, Lolaa ♥">إلى حبيبتي لولا ♥</div>
+              <div style="font-size:12.5px;color:var(--muted);" data-ar="اضغطي على الختم لفتح الرسالة" data-en="Tap the wax seal to open">اضغطي على الختم لفتح الرسالة</div>
+            </div>
+
+            <div class="parchment">
+              <div class="inline-tabs" role="tablist">
+                <button type="button" class="inline-tab active" data-letter-lang="ar">مصري &hearts;</button>
+                <button type="button" class="inline-tab" data-letter-lang="en">English &hearts;</button>
+              </div>
+
+              <div id="letter-ar" dir="rtl">
+                <div style="font-size:21px;font-weight:800;color:#7d0e2b;margin-bottom:10px;">يا أغلى وأجمل لولا في الدنيا،</div>
+                <p style="font-size:15px;line-height:1.95;color:#2b0815;margin-bottom:16px;">
+                  من يوم ما دخلتي حياتي وكل حاجة فيها بقى ليها نور ومعنى تاني. إنتي مش بس حبيبتي، إنتي راحتي اللي برجع لها من تعب اليوم كله، وأحلى ضحكة بتطمن قلبي، وأجمل نعمة بدعي ربنا دايماً يحفظها ليا.<br /><br />
+                  عايزك دايماً واثقة إنك أجمل اختيار اختاره قلبي، وإني هفضل جنبك وفي ضهرك، وبحبك النهاردة أكتر من إمبارح، وبكرة أكتر من النهاردة… يا كل دنيتي يا لولا.
+                </p>
+                <div style="font-size:16px;font-weight:800;color:#7d0e2b;">حبيبك للأبد &mdash; Forever Yours &hearts;</div>
+              </div>
+
+              <div id="letter-en" dir="ltr" style="display:none;">
+                <div class="serif" style="font-style:italic;font-size:26px;font-weight:700;color:#7d0e2b;margin-bottom:10px;">My Dearest Lolaa,</div>
+                <p style="font-size:15px;line-height:1.85;color:#2b0815;margin-bottom:16px;">
+                  Since the day you walked into my life, every ordinary moment turned into something worth keeping forever. You are the soft peace my heart runs to, the prettiest smile my eyes ever get to see, and the person I would choose in every single lifetime.<br /><br />
+                  No matter how many seasons pass, my promise stays untouched: I will always protect your smile, cherish your heart, and love you deeper with every passing day.
+                </p>
+                <div class="serif" style="font-style:italic;font-size:19px;font-weight:700;color:#7d0e2b;">Always &amp; Forever Yours, Lolaa &hearts;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAND FINALE — CERTIFICATE OF ETERNAL LOVE -->
+    <section id="ch-finale" class="chapter">
+      <div class="container">
+        <div class="finale-box velvet-card">
+          <div class="ch-kicker" data-ar="النهاية السعيدة — سؤال واحد" data-en="Grand Finale — One Question">النهاية السعيدة — سؤال واحد</div>
+          <h2 class="ch-title" style="margin-top:8px;" data-ar="هتفضلي ليا للأبد يا لولا؟ ♥" data-en="Will you be mine forever, Lolaa? ♥">هتفضلي ليا للأبد يا لولا؟ ♥</h2>
+
+          <div class="finale-btns">
+            <button id="yes-forever-btn" type="button" class="btn-primary">
+              <span data-ar="أيوه، للأبد ♥" data-en="Yes, Forever ♥">أيوه، للأبد ♥</span>
+            </button>
+            <button id="playful-btn" type="button" class="btn-ghost">
+              <span data-ar="خليني أفكر 🙈" data-en="Let me think 🙈">خليني أفكر 🙈</span>
+            </button>
+          </div>
+
+          <div id="certificate-card">
+            <div style="font-size:11px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:var(--warm-gold);"
+                 data-ar="شهادة الحب الأبدي" data-en="CERTIFICATE OF ETERNAL LOVE">شهادة الحب الأبدي</div>
+            <div class="script rg-text ltr" style="font-size:clamp(3.2rem, 11vw, 4.8rem);line-height:1.02;margin-top:4px;">Lolaa</div>
+            <p style="font-size:15.5px;color:var(--ivory);margin:8px auto 6px;max-width:440px;"
+               data-ar="مُصدّقة رسمياً: قلبي ملك لـ لولا وبس، النهاردة وبكرة وللأبد ♥"
+               data-en="Officially certified: My heart belongs exclusively to Lolaa, today and forever ♥">
+              مُصدّقة رسمياً: قلبي ملك لـ لولا وبس، النهاردة وبكرة وللأبد ♥
+            </p>
+            <div style="font-size:12.5px;font-weight:700;color:var(--rg-champagne);margin-top:6px;"
+                 data-ar="صلاحية الشهادة: للأبد ودائماً" data-en="Valid: Forever & Always">صلاحية الشهادة: للأبد ودائماً</div>
+            <div class="cert-seal">L</div>
+            <button id="replay-fw-btn" type="button" class="btn-ghost" style="margin-top:16px;padding:8px 18px;font-size:12px;"
+                    data-ar="✨ إعادة الاحتفال" data-en="✨ Replay Fireworks">✨ إعادة الاحتفال</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="script rg-text ltr" style="font-size:40px;line-height:1.05;">Lolaa</div>
+      <div class="serif ltr" style="font-style:italic;font-size:15.5px;color:var(--warm-gold);margin-top:4px;">My Forever &amp; Always &hearts;</div>
+    </footer>
+  </main>
+
+  <!-- Modal for "Open When..." Envelopes -->
+  <div id="env-modal" class="modal-bg" role="dialog" aria-modal="true" aria-label="Open When Letter">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+        <h3 id="modal-title" style="font-size:20px;font-weight:800;color:#7d0e2b;">Open when...</h3>
+        <button id="modal-close" type="button" style="width:32px;height:32px;border-radius:50%;background:rgba(36,6,18,0.1);color:#240612;font-size:18px;font-weight:700;" aria-label="Close">&times;</button>
+      </div>
+      <p id="modal-body" style="font-size:15.5px;line-height:1.9;color:#2b0815;"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ULTRA-FAST 60FPS VANILLA JS ENGINE
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+      let currentLang = 'ar';
+
+      /* -----------------------------------------------------------------------
+         1. PRE-RENDERED OFFSCREEN HEART & SPARKLE SPRITES (ZERO SHADOWBLUR)
+         ----------------------------------------------------------------------- */
+      function makeHeartSprite(fill, halo) {
+        const s = 40;
+        const c = document.createElement('canvas');
+        c.width = s; c.height = s;
+        const ctx = c.getContext('2d');
+        const cx = s / 2, cy = s / 2;
+
+        const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, 19);
+        g.addColorStop(0, halo);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 19, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(cx, cy - 2);
+        ctx.scale(0.72, 0.72);
+        ctx.beginPath();
+        ctx.moveTo(0, 4);
+        ctx.bezierCurveTo(-12, -8, -16, 4, 0, 16);
+        ctx.bezierCurveTo(16, 4, 12, -8, 0, 4);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.restore();
+        return c;
+      }
+
+      const SPRITES = [
+        makeHeartSprite('#d91c48', 'rgba(217, 28, 72, 0.45)'),
+        makeHeartSprite('#f3c6b8', 'rgba(243, 198, 184, 0.45)'),
+        makeHeartSprite('#f5d6a7', 'rgba(245, 214, 167, 0.45)'),
+        makeHeartSprite('#fff7f5', 'rgba(255, 247, 245, 0.42)')
+      ];
+
+      /* -----------------------------------------------------------------------
+         2. OPTIONAL SILENT-SAFE AUDIO (song.mp3)
+         ----------------------------------------------------------------------- */
+      const bgMusic = document.getElementById('bg-music');
+      const musicBtn = document.getElementById('music-btn');
+      const musicLbl = document.getElementById('music-lbl');
+      let fadeRaf = 0;
+
+      function fadeVolume(target, ms) {
+        if (fadeRaf) cancelAnimationFrame(fadeRaf);
+        const start = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - start) / ms);
+          try { bgMusic.volume = target * p; } catch (e) {}
+          if (p < 1 && !bgMusic.paused) fadeRaf = requestAnimationFrame(step);
+          else fadeRaf = 0;
+        }
+        fadeRaf = requestAnimationFrame(step);
+      }
+
+      function tryPlayMusic() {
+        if (!bgMusic || !bgMusic.paused) return;
+        try {
+          bgMusic.volume = 0;
+          const p = bgMusic.play();
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
+              musicBtn.style.display = 'inline-flex';
+              musicBtn.setAttribute('aria-pressed', 'true');
+              musicLbl.textContent = 'Pause';
+              fadeVolume(0.6, 1000);
+            }).catch(function () {
+              musicBtn.style.display = 'none';
+            });
+          }
+        } catch (e) {
+          musicBtn.style.display = 'none';
+        }
+      }
+
+      musicBtn.addEventListener('click', function () {
+        if (bgMusic.paused) {
+          bgMusic.play().then(function () {
+            musicBtn.setAttribute('aria-pressed', 'true');
+            musicLbl.textContent = 'Pause';
+            fadeVolume(0.6, 400);
+          }).catch(function () {});
+        } else {
+          if (fadeRaf) cancelAnimationFrame(fadeRaf);
+          bgMusic.pause();
+          musicBtn.setAttribute('aria-pressed', 'false');
+          musicLbl.textContent = 'Music';
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         3. FAST CINEMATIC INTRO — "THE HEART BLOOM" (~1.4s FORMATION)
+         ----------------------------------------------------------------------- */
+      const introOverlay = document.getElementById('intro-overlay');
+      const introCanvas = document.getElementById('intro-canvas');
+      const ictx = introCanvas.getContext('2d');
+      const introCenter = document.getElementById('intro-center');
+      const introCtaWrap = document.getElementById('intro-cta-wrap');
+      const enterBtn = document.getElementById('enter-heart-btn');
+
+      let iw = 0, ih = 0, introRaf = 0, introStart = 0, introFailsafe = 0;
+      let introPts = [], isBursting = false, burstStart = 0, introClosed = false;
+
+      function resizeIntro() {
+        iw = Math.max(window.innerWidth || 360, 320);
+        ih = Math.max(window.innerHeight || 600, 520);
+        introCanvas.width = Math.floor(iw * DPR);
+        introCanvas.height = Math.floor(ih * DPR);
+        ictx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+
+      function buildIntroPts() {
+        introPts = [];
+        const isMob = iw < 768;
+        const count = isMob ? 85 : 170;
+        const scale = Math.min(iw, ih) * (isMob ? 0.0245 : 0.0255);
+
+        for (let i = 0; i < count; i++) {
+          const t = (Math.PI * 2 * i) / count;
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          const layer = i % 3 === 0 ? 0.85 : (0.95 + Math.random() * 0.12);
+
+          introPts.push({
+            tx: hx * scale * layer,
+            ty: hy * scale * layer,
+            ang: Math.random() * Math.PI * 2,
+            rad: Math.min(iw, ih) * (0.22 + Math.random() * 0.14),
+            dir: i % 2 === 0 ? 1 : -1,
+            delay: (i / count) * 180,
+            sprite: SPRITES[i % SPRITES.length],
+            size: (isMob ? 17 : 21) + Math.random() * 8,
+            phase: Math.random() * Math.PI * 2,
+            svx: (Math.random() - 0.5) * 20,
+            svy: (Math.random() - 0.5) * 20,
+            x: 0, y: 0
+          });
+        }
+      }
+
+      function stopIntro() {
+        if (introRaf) { cancelAnimationFrame(introRaf); introRaf = 0; }
+        clearTimeout(introFailsafe);
+      }
+
+      function renderIntro(now) {
+        if (introClosed) return;
+        const elapsed = now - introStart;
+        ictx.clearRect(0, 0, iw, ih);
+
+        const cx = iw / 2;
+        const cy = ih * 0.46;
+
+        /* Phase 1: Luminous rose-gold center star */
+        if (elapsed < 900) {
+          const a = elapsed < 320 ? Math.min(1, elapsed / 150) : Math.max(0, 1 - (elapsed - 320) / 580);
+          const r = 46 * (1 + Math.sin(elapsed * 0.018) * 0.2);
+          const g = ictx.createRadialGradient(cx, cy, 0, cx, cy, r);
+          g.addColorStop(0, 'rgba(255, 247, 245, ' + a + ')');
+          g.addColorStop(0.45, 'rgba(245, 214, 167, ' + (0.7 * a) + ')');
+          g.addColorStop(1, 'rgba(217, 28, 72, 0)');
+          ictx.fillStyle = g;
+          ictx.beginPath();
+          ictx.arc(cx, cy, r, 0, Math.PI * 2);
+          ictx.fill();
+        }
+
+        const beat = (elapsed > 1400 && !isBursting) ? (1 + Math.sin((elapsed - 1400) * 0.006) * 0.036) : 1;
+        const bT = isBursting ? Math.min(1, (now - burstStart) / 360) : 0;
+
+        for (let i = 0; i < introPts.length; i++) {
+          const p = introPts[i];
+          const lt = elapsed - 180 - p.delay;
+          if (lt < 0) continue;
+
+          if (isBursting) {
+            p.x += p.svx * (1 + bT * 2);
+            p.y += p.svy * (1 + bT * 2);
+            ictx.globalAlpha = Math.max(0, 1 - bT);
+            ictx.drawImage(p.sprite, cx + p.x - p.size * 0.5, cy + p.y - p.size * 0.5, p.size, p.size);
+            continue;
+          }
+
+          if (lt < 540) {
+            const u = lt / 540;
+            const eOut = 1 - Math.pow(1 - u, 3);
+            const a = p.ang + u * Math.PI * 1.8 * p.dir;
+            p.x = Math.cos(a) * p.rad * eOut;
+            p.y = Math.sin(a) * p.rad * eOut;
+            const ds = p.size * (0.5 + 0.5 * eOut);
+            ictx.globalAlpha = 0.92;
+            ictx.drawImage(p.sprite, cx + p.x - ds * 0.5, cy + p.y - ds * 0.5, ds, ds);
+          } else {
+            const u2 = Math.min(1, (lt - 540) / 620);
+            const eIO = u2 < 0.5 ? 4 * u2 * u2 * u2 : 1 - Math.pow(-2 * u2 + 2, 3) / 2;
+            const sA = p.ang + Math.PI * 1.8 * p.dir;
+            const sx = Math.cos(sA) * p.rad;
+            const sy = Math.sin(sA) * p.rad;
+            p.x = (sx + (p.tx - sx) * eIO) * beat;
+            p.y = (sy + (p.ty - sy) * eIO) * beat;
+            ictx.globalAlpha = 0.72 + Math.sin(elapsed * 0.005 + p.phase) * 0.28;
+            ictx.drawImage(p.sprite, cx + p.x - p.size * 0.5, cy + p.y - p.size * 0.5, p.size, p.size);
+          }
+        }
+        ictx.globalAlpha = 1;
+
+        if (elapsed > 1150 && !isBursting && !introCenter.classList.contains('show')) {
+          introCenter.classList.add('show');
+        }
+        if (elapsed > 1400 && !isBursting && !introCtaWrap.classList.contains('show')) {
+          introCtaWrap.classList.add('show');
+        }
+
+        introRaf = requestAnimationFrame(renderIntro);
+      }
+
+      function startIntro() {
+        stopIntro();
+        introClosed = false;
+        isBursting = false;
+        document.body.classList.add('intro-locked');
+        introOverlay.classList.remove('is-hidden', 'is-parting');
+        introCenter.classList.remove('show');
+        introCtaWrap.classList.remove('show');
+
+        resizeIntro();
+        buildIntroPts();
+        introStart = performance.now();
+        introRaf = requestAnimationFrame(renderIntro);
+
+        /* Hard failsafe so CTA is always guaranteed */
+        introFailsafe = setTimeout(function () {
+          introCenter.classList.add('show');
+          introCtaWrap.classList.add('show');
+        }, 1900);
+      }
+
+      enterBtn.addEventListener('click', function () {
+        if (isBursting || introClosed) return;
+        tryPlayMusic();
+        isBursting = true;
+        burstStart = performance.now();
+        introCenter.classList.remove('show');
+        introCtaWrap.classList.remove('show');
+
+        setTimeout(function () {
+          introOverlay.classList.add('is-parting');
+          document.body.classList.remove('intro-locked');
+          setTimeout(function () {
+            introClosed = true;
+            introOverlay.classList.add('is-hidden');
+            stopIntro();
+          }, 780);
+        }, 280);
+      });
+
+      document.getElementById('replay-intro-btn').addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        startIntro();
+      });
+
+      window.addEventListener('resize', function () {
+        if (!introClosed) { resizeIntro(); buildIntroPts(); }
+      }, { passive: true });
+
+      startIntro();
+
+      /* -----------------------------------------------------------------------
+         4. CHAPTER 1 — HEARTBEAT MEDALLION (~2.2s HOLD)
+         ----------------------------------------------------------------------- */
+      const medBtn = document.getElementById('medallion-btn');
+      const medArc = document.getElementById('med-arc');
+      const bpmText = document.getElementById('bpm-text');
+      const vowReveal = document.getElementById('vow-reveal');
+      const ARC_LEN = 565.48;
+
+      let holding = false, holdPct = 0, holdRaf = 0, lastHoldT = 0, unlocked = false;
+
+      function tickHold(now) {
+        const dt = lastHoldT ? Math.min(50, now - lastHoldT) : 16;
+        lastHoldT = now;
+
+        if (holding) {
+          holdPct = Math.min(100, holdPct + (dt / 22));
+          const bpm = Math.round(72 + (holdPct * 0.62));
+          bpmText.textContent = bpm + ' BPM • ' + Math.round(holdPct) + '%';
+
+          if (holdPct >= 100 && !unlocked) {
+            unlocked = true;
+            holding = false;
+            medBtn.classList.remove('is-holding');
+            vowReveal.classList.add('revealed');
+            if (navigator.vibrate) try { navigator.vibrate([40, 60, 80]); } catch (e) {}
+          }
+        } else if (!unlocked && holdPct > 0) {
+          holdPct = Math.max(0, holdPct - (dt / 10));
+          const bpm = Math.round(72 + (holdPct * 0.62));
+          bpmText.textContent = bpm + ' BPM • ' + Math.round(holdPct) + '%';
+        }
+
+        medArc.style.strokeDashoffset = String(ARC_LEN * (1 - holdPct / 100));
+
+        if (holding || (!unlocked && holdPct > 0)) {
+          holdRaf = requestAnimationFrame(tickHold);
+        } else {
+          holdRaf = 0;
+          lastHoldT = 0;
+        }
+      }
+
+      function beginHold(e) {
+        if (e.cancelable) e.preventDefault();
+        unlocked = false;
+        holding = true;
+        medBtn.classList.add('is-holding');
+        if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
+        if (!holdRaf) {
+          lastHoldT = performance.now();
+          holdRaf = requestAnimationFrame(tickHold);
+        }
+      }
+      function endHold() {
+        holding = false;
+        medBtn.classList.remove('is-holding');
+      }
+
+      medBtn.addEventListener('mousedown', beginHold);
+      medBtn.addEventListener('touchstart', beginHold, { passive: false });
+      window.addEventListener('mouseup', endHold);
+      window.addEventListener('touchend', endHold);
+      window.addEventListener('touchcancel', endHold);
+
+      /* -----------------------------------------------------------------------
+         5. CHAPTER 2 — "OPEN WHEN..." VELVET ENVELOPE VAULT
+         ----------------------------------------------------------------------- */
+      const ENVELOPES = [
+        {
+          arTitle: 'افتحيها لما أوحشك ♥',
+          enTitle: 'Open when you miss me ♥',
+          ar: 'يا روح قلبي يا لولا، لو وحشتك في أي لحظة افتكري إنك عمرك ما بتغيبي عن بالي ثانية واحدة. غمضي عينك ثواني وهتحسي إني جنبك وماسك إيدك… ومفيش أي مسافة في الدنيا تقدر تبعد قلبي عنك ♥',
+          en: 'Whenever you miss me, Lolaa, close your eyes for a second and remember you never leave my mind for a single heartbeat. No distance can ever change how close you are to my soul ♥'
+        },
+        {
+          arTitle: 'افتحيها لما تكوني تعبانة ♥',
+          enTitle: "Open when you're tired ♥",
+          ar: 'ألف سلامة على قلبك الجميل يا لولا… أي حاجة تعباكي أو مزعلاكي هتعدي، وإنتي مش لوحدك أبداً. أنا دايماً سندك وضهرك، وهفضل أسمعك وأطبطب عليكي لحد ما ضحكتك الحلوة ترجع تنور الدنيا تاني ♥',
+          en: 'Take a deep breath, my sweet Lolaa. Whatever made today heavy will fade, and you never have to carry it alone. Lean on me whenever you need — I am always right here to protect your peace ♥'
+        },
+        {
+          arTitle: 'افتحيها لما مش عارفة تنامي ♥',
+          enTitle: "Open when you can't sleep ♥",
+          ar: 'لو الليل طويل عليكي يا لولا ومش عارفة تنامي، افتكري إن في قلب بيدعيلك وبيفكر فيكي في اللحظة دي بالظبط. سيبي كل هموم بكرة على الله ونامي وإنتي مطمنة إني جنبك دايماً ♥',
+          en: 'When the night feels too quiet and sleep won’t come, remember there is a heart thinking of you right now. Let go of tomorrow’s worries, Lolaa, and rest knowing you are deeply loved ♥'
+        },
+        {
+          arTitle: 'افتحيها لما تحبي تبتسمي ♥',
+          enTitle: 'Open when you want to smile ♥',
+          ar: 'عارفة إن ضحكتك لوحدها كفيلة تخليني أنسى كل هموم الدنيا؟ دلوقتي حالاً اضحكي الضحكة اللي بتخطف قلبي دي، عشان إنتي أحلى وأرق بنوتة شافتها عيني في الكون كله ♥',
+          en: 'Did you know your smile is my favorite sight in the entire world? Let yourself smile right now, Lolaa — because you are effortlessly radiant, endlessly precious, and completely adored ♥'
+        }
+      ];
+
+      const envModal = document.getElementById('env-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      let openEnvIdx = -1;
+
+      function renderModal() {
+        if (openEnvIdx < 0) return;
+        const item = ENVELOPES[openEnvIdx];
+        modalTitle.textContent = currentLang === 'ar' ? item.arTitle : item.enTitle;
+        modalBody.textContent = currentLang === 'ar' ? item.ar : item.en;
+      }
+
+      document.getElementById('vault-grid').addEventListener('click', function (e) {
+        const card = e.target.closest('.env-card');
+        if (!card) return;
+        openEnvIdx = Number(card.getAttribute('data-env'));
+        renderModal();
+        envModal.classList.add('open');
+      });
+
+      document.getElementById('modal-close').addEventListener('click', function () {
+        envModal.classList.remove('open');
+      });
+      envModal.addEventListener('click', function (e) {
+        if (e.target === envModal) envModal.classList.remove('open');
+      });
+
+      /* -----------------------------------------------------------------------
+         6. CHAPTER 3 — 3D LOVE DECK (6 INTERACTIVE FLIP CARDS)
+         ----------------------------------------------------------------------- */
+      const LOVE_CARDS = [
+        { num: 'I', arT: 'ضحكتك', enT: 'Your Smile', arB: 'ضحكتك هي أجمل حاجة بشوفها وبتنور يومي كله في ثانية ♥', enB: 'Your smile alone turns my hardest day into my favorite memory ♥' },
+        { num: 'II', arT: 'عيونك', enT: 'Your Eyes', arB: 'عيونك فيها سحر وهدوء يخطفوا قلبي كل مرة أبصلك فيها ♥', enB: 'One glance into your eyes and the whole world falls softly quiet ♥' },
+        { num: 'III', arT: 'صوتك وضحكك', enT: 'Your Laugh', arB: 'صوت ضحكتك هو أحلى لحن في الدنيا ونفسي أسمعه طول عمري ♥', enB: 'Your laugh is my favorite melody — I would do anything to hear it ♥' },
+        { num: 'IV', arT: 'هدوئي وأماني', enT: 'My Peace', arB: 'معاكي يا لولا قلبي لقى أمانه وراحته اللي ملقتهمش في أي مكان ♥', enB: 'With you, Lolaa, my heart finally found its calm and its home ♥' },
+        { num: 'V', arT: 'كل تفصيلة فيكي', enT: 'Every Little Detail', arB: 'بحب تفاصيلك الصغيرة اللي حتى إنتي مش واخدة بالك منها ♥', enB: 'I adore the tiny details about you that you don’t even notice ♥' },
+        { num: 'VI', arT: 'للأبد معاكي', enT: 'Forever With You', arB: 'كل حلم بحلمه لبكرة إنتي فيه معايا يا كل دنيتي ♥', enB: 'Every future I dream of begins and ends with your hand in mine ♥' }
+      ];
+
+      const flipGrid = document.getElementById('flip-grid');
+      const deckCounter = document.getElementById('deck-counter');
+      const flipAllBtn = document.getElementById('flip-all-btn');
+      const flipped = new Set();
+
+      function renderCards() {
+        flipGrid.innerHTML = LOVE_CARDS.map(function (c, i) {
+          const isFlipped = flipped.has(i) ? ' is-flipped' : '';
+          return (
+            '<div class="flip-card' + isFlipped + '" data-idx="' + i + '">' +
+              '<div class="flip-inner">' +
+                '<div class="flip-face flip-front">' +
+                  '<div class="roman-num">' + c.num + '</div>' +
+                  '<div class="card-emblem">&hearts;</div>' +
+                  '<div style="font-size:19px;font-weight:800;color:var(--ivory);">' + (currentLang === 'ar' ? c.arT : c.enT) + '</div>' +
+                '</div>' +
+                '<div class="flip-face flip-back">' +
+                  '<div style="font-size:15.5px;font-weight:700;color:var(--rg-champagne);line-height:1.7;">' + (currentLang === 'ar' ? c.arB : c.enB) + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        deckCounter.textContent = flipped.size + ' / 6 ♥';
+      }
+
+      flipGrid.addEventListener('click', function (e) {
+        const card = e.target.closest('.flip-card');
+        if (!card) return;
+        const i = Number(card.getAttribute('data-idx'));
+        if (flipped.has(i)) flipped.delete(i);
+        else flipped.add(i);
+        card.classList.toggle('is-flipped');
+        deckCounter.textContent = flipped.size + ' / 6 ♥';
+      });
+
+      flipAllBtn.addEventListener('click', function () {
+        const allOpen = flipped.size === LOVE_CARDS.length;
+        flipped.clear();
+        if (!allOpen) LOVE_CARDS.forEach(function (_, i) { flipped.add(i); });
+        renderCards();
+      });
+
+      renderCards();
+
+      /* -----------------------------------------------------------------------
+         7. CHAPTER 4 — "CONSTELLATION OF LOLAA" (INTERSECTION-OBSERVER 60FPS)
+         ----------------------------------------------------------------------- */
+      const skyShell = document.getElementById('sky-shell');
+      const skyCanvas = document.getElementById('sky-canvas');
+      const sctx = skyCanvas.getContext('2d');
+      const skyCounter = document.getElementById('sky-counter');
+      const skyNoteTitle = document.getElementById('sky-note-title');
+      const skyNoteBody = document.getElementById('sky-note-body');
+
+      const CONSTELLATION = [
+        { rx: 0.50, ry: 0.32, arT: 'النجمة الأولى — أماني', enT: 'Star I — My Peace', arB: 'وجودك جنبي بيطمني ويملى حياتي هدوء يا لولا ♥', enB: 'Your presence fills my whole world with peace, Lolaa ♥' },
+        { rx: 0.32, ry: 0.22, arT: 'النجمة التانية — فرحتي', enT: 'Star II — My Joy', arB: 'إنتي السبب الحقيقي ورا كل ضحكة حلوة في يومي ♥', enB: 'You are the sweetest reason behind every smile in my day ♥' },
+        { rx: 0.18, ry: 0.42, arT: 'النجمة التالتة — فخري', enT: 'Star III — My Pride', arB: 'دايماً فخور بيكي وبجمال قلبك وروحك النقية ♥', enB: 'I am endlessly proud of the incredible person you are ♥' },
+        { rx: 0.50, ry: 0.80, arT: 'النجمة الرابعة — وعدي', enT: 'Star IV — My Promise', arB: 'وعد هفضل ماسك إيدك في الحلوة والمرة للأبد ♥', enB: 'I promise to hold your hand through every season ♥' },
+        { rx: 0.82, ry: 0.42, arT: 'النجمة الخامسة — اختياري', enT: 'Star V — My Choice', arB: 'من بين الدنيا كلها، قلبي مختارش غيرك إنتي ♥', enB: 'Out of billions of people, it has always been only you ♥' },
+        { rx: 0.68, ry: 0.22, arT: 'النجمة السادسة — نوري', enT: 'Star VI — My Light', arB: 'إنتي النور اللي بيضوي أيامي كل يوم يا لولا ♥', enB: 'Even on the darkest nights, you are my brightest star ♥' },
+        { rx: 0.50, ry: 0.55, arT: 'النجمة السابعة — كل دنيتي', enT: 'Star VII — My Forever', arB: 'نورتي السما كلها… إنتي سمايا وكل دنيتي يا لولا ♥', enB: 'You lit up the whole sky — you are my forever, Lolaa ♥' }
+      ];
+
+      let sw = 0, sh = 0, skyRaf = 0, skyVisible = false;
+      const bgStars = [];
+      const litOrder = [];
+      let lastStarIdx = -1;
+
+      function initSky() {
+        const rect = skyCanvas.parentElement.getBoundingClientRect();
+        sw = Math.max(rect.width, 280);
+        sh = Math.max(rect.height, 240);
+        skyCanvas.width = Math.floor(sw * DPR);
+        skyCanvas.height = Math.floor(sh * DPR);
+        sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+        if (bgStars.length === 0) {
+          const n = sw < 520 ? 36 : 64;
+          for (let i = 0; i < n; i++) {
+            bgStars.push({ x: Math.random(), y: Math.random(), r: 0.8 + Math.random() * 1.4, ph: Math.random() * 6.28 });
+          }
+        }
+      }
+
+      function renderSky(now) {
+        if (!skyVisible) { skyRaf = 0; return; }
+        sctx.clearRect(0, 0, sw, sh);
+
+        /* Twinkling background stars */
+        for (let i = 0; i < bgStars.length; i++) {
+          const st = bgStars[i];
+          const a = 0.25 + 0.55 * Math.abs(Math.sin(now * 0.0018 + st.ph));
+          sctx.fillStyle = 'rgba(255, 247, 245, ' + a + ')';
+          sctx.beginPath();
+          sctx.arc(st.x * sw, st.y * sh, st.r, 0, Math.PI * 2);
+          sctx.fill();
+        }
+
+        /* Connected rose-gold constellation lines */
+        if (litOrder.length > 1) {
+          sctx.strokeStyle = 'rgba(245, 214, 167, 0.78)';
+          sctx.lineWidth = 1.6;
+          sctx.beginPath();
+          for (let i = 0; i < litOrder.length; i++) {
+            const pt = CONSTELLATION[litOrder[i]];
+            if (i === 0) sctx.moveTo(pt.rx * sw, pt.ry * sh);
+            else sctx.lineTo(pt.rx * sw, pt.ry * sh);
+          }
+          sctx.stroke();
+        }
+
+        /* 7 Special Golden Constellation Stars */
+        for (let i = 0; i < CONSTELLATION.length; i++) {
+          const pt = CONSTELLATION[i];
+          const x = pt.rx * sw, y = pt.ry * sh;
+          const isLit = litOrder.indexOf(i) !== -1;
+          const pulse = 1 + Math.sin(now * 0.004 + i) * 0.16;
+
+          /* Soft halo */
+          const g = sctx.createRadialGradient(x, y, 1, x, y, (isLit ? 20 : 14) * pulse);
+          g.addColorStop(0, isLit ? 'rgba(245, 214, 167, 0.85)' : 'rgba(243, 198, 184, 0.45)');
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          sctx.fillStyle = g;
+          sctx.beginPath();
+          sctx.arc(x, y, (isLit ? 20 : 14) * pulse, 0, Math.PI * 2);
+          sctx.fill();
+
+          sctx.fillStyle = isLit ? '#fff7f5' : '#f5d6a7';
+          sctx.beginPath();
+          sctx.arc(x, y, isLit ? 5.5 : 4.2, 0, Math.PI * 2);
+          sctx.fill();
+        }
+
+        skyRaf = requestAnimationFrame(renderSky);
+      }
+
+      function updateSkyNote() {
+        if (lastStarIdx < 0) return;
+        const item = CONSTELLATION[lastStarIdx];
+        if (litOrder.length === 7) {
+          skyNoteTitle.textContent = currentLang === 'ar' ? '✨ اكتملت سماء لولا (7 / 7) ♥' : '✨ Constellation Complete (7 / 7) ♥';
+          skyNoteBody.textContent = currentLang === 'ar' ? 'نورتي كل النجوم… إنتي سمايا وكل دنيتي يا لولا ♥' : 'You lit up every star — you are my whole sky, Lolaa ♥';
+        } else {
+          skyNoteTitle.textContent = currentLang === 'ar' ? item.arT : item.enT;
+          skyNoteBody.textContent = currentLang === 'ar' ? item.arB : item.enB;
+        }
+      }
+
+      skyCanvas.addEventListener('click', function (e) {
+        const rect = skyCanvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        let hit = -1, bestD = 34;
+        for (let i = 0; i < CONSTELLATION.length; i++) {
+          const d = Math.hypot(mx - CONSTELLATION[i].rx * sw, my - CONSTELLATION[i].ry * sh);
+          if (d < bestD) { bestD = d; hit = i; }
+        }
+        if (hit === -1) return;
+
+        lastStarIdx = hit;
+        if (litOrder.indexOf(hit) === -1) {
+          litOrder.push(hit);
+          skyCounter.textContent = litOrder.length + ' / 7';
+          if (litOrder.length === 7) skyShell.classList.add('all-lit');
+        }
+        updateSkyNote();
+      });
+
+      initSky();
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          skyVisible = entries[0].isIntersecting;
+          if (skyVisible && !skyRaf) {
+            initSky();
+            skyRaf = requestAnimationFrame(renderSky);
+          }
+        }, { threshold: 0.05 }).observe(skyShell);
+      } else {
+        skyVisible = true;
+        skyRaf = requestAnimationFrame(renderSky);
+      }
+
+      /* -----------------------------------------------------------------------
+         8. CHAPTER 5 — ROYAL WAX-SEALED LETTER (SEAL "L")
+         ----------------------------------------------------------------------- */
+      const royalEnv = document.getElementById('royal-env');
+      const waxBtn = document.getElementById('wax-seal-btn');
+      const letterAr = document.getElementById('letter-ar');
+      const letterEn = document.getElementById('letter-en');
+
+      waxBtn.addEventListener('click', function () {
+        waxBtn.classList.add('cracking');
+        setTimeout(function () { royalEnv.classList.add('opened'); }, 220);
+      });
+
+      document.querySelectorAll('[data-letter-lang]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('[data-letter-lang]').forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          const isAr = tab.getAttribute('data-letter-lang') === 'ar';
+          letterAr.style.display = isAr ? 'block' : 'none';
+          letterEn.style.display = isAr ? 'none' : 'block';
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         9. GRAND FINALE — CERTIFICATE + AUTO-STOPPING 60FPS HEART FIREWORKS
+         ----------------------------------------------------------------------- */
+      const yesBtn = document.getElementById('yes-forever-btn');
+      const playfulBtn = document.getElementById('playful-btn');
+      const certCard = document.getElementById('certificate-card');
+      const replayFwBtn = document.getElementById('replay-fw-btn');
+      const fwCanvas = document.getElementById('fireworks-canvas');
+      const fctx = fwCanvas.getContext('2d');
+
+      let playfulConverted = false;
+      playfulBtn.addEventListener('click', function () {
+        if (!playfulConverted) {
+          playfulConverted = true;
+          playfulBtn.className = 'btn-primary';
+          playfulBtn.innerHTML = '<span>' + (currentLang === 'ar' ? 'دايماً أيوه ♥' : 'Always Yes ♥') + '</span>';
+        } else {
+          celebrate();
+        }
+      });
+
+      yesBtn.addEventListener('click', celebrate);
+      replayFwBtn.addEventListener('click', celebrate);
+
+      let fwPts = [], fwRaf = 0, fwTimers = [];
+
+      function resizeFw() {
+        fwCanvas.width = Math.floor(window.innerWidth * DPR);
+        fwCanvas.height = Math.floor(window.innerHeight * DPR);
+        fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+
+      function spawnBurst() {
+        if (document.hidden) return;
+        const w = window.innerWidth, h = window.innerHeight;
+        const cx = w * (0.2 + Math.random() * 0.6);
+        const cy = h * (0.18 + Math.random() * 0.42);
+        const count = w < 768 ? 16 : 26;
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const spd = 2.2 + Math.random() * 3.6;
+          fwPts.push({
+            x: cx, y: cy,
+            vx: Math.cos(a) * spd,
+            vy: Math.sin(a) * spd - 1.3,
+            sprite: SPRITES[i % SPRITES.length],
+            size: 16 + Math.random() * 10,
+            alpha: 1,
+            decay: 0.016 + Math.random() * 0.01
+          });
+        }
+        if (!fwRaf) fwRaf = requestAnimationFrame(renderFw);
+      }
+
+      function renderFw() {
+        const w = window.innerWidth, h = window.innerHeight;
+        if (document.hidden || fwPts.length === 0) {
+          fctx.clearRect(0, 0, w, h);
+          fwRaf = 0;
+          return;
+        }
+        fctx.clearRect(0, 0, w, h);
+        for (let i = fwPts.length - 1; i >= 0; i--) {
+          const p = fwPts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.07;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) fwPts.splice(i, 1);
+          else {
+            fctx.globalAlpha = p.alpha;
+            fctx.drawImage(p.sprite, p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+          }
+        }
+        fctx.globalAlpha = 1;
+        fwRaf = requestAnimationFrame(renderFw);
+      }
+
+      function celebrate() {
+        certCard.classList.add('show');
+        resizeFw();
+        fwTimers.forEach(clearTimeout);
+        fwTimers = [];
+        [0, 260, 580, 960, 1400].forEach(function (d) {
+          fwTimers.push(setTimeout(spawnBurst, d));
+        });
+        /* Auto-stop fireworks after 4.5s to save battery */
+        fwTimers.push(setTimeout(function () {
+          fwPts = [];
+          if (fwRaf) { cancelAnimationFrame(fwRaf); fwRaf = 0; }
+          fctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }, 4500));
+      }
+
+      /* -----------------------------------------------------------------------
+         10. BILINGUAL مصري / ENGLISH SWITCHER
+         ----------------------------------------------------------------------- */
+      const langBtn = document.getElementById('lang-toggle-btn');
+      langBtn.addEventListener('click', function () {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        langBtn.textContent = currentLang === 'ar' ? 'English' : 'مصري';
+
+        document.querySelectorAll('[data-ar][data-en]').forEach(function (el) {
+          el.textContent = el.getAttribute('data-' + currentLang);
+        });
+        renderCards();
+        renderModal();
+        updateSkyNote();
+        if (playfulConverted) {
+          playfulBtn.innerHTML = '<span>' + (currentLang === 'ar' ? 'دايماً أيوه ♥' : 'Always Yes ♥') + '</span>';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
