@@ -1,96 +1,69 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>MIRAG | ميراچ — فخامة الطبيعة لشعر حريري وصحي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MIRAJ | ميراچ — الفخامة الطبيعية للعناية بالشعر</title>
 
-  <!-- Google Fonts: Cairo & Tajawal (Arabic) + Cinzel & Cormorant Garamond (Luxury Display) -->
+  <!-- خطوط عربية وإنجليزية فاخرة -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@500;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Custom Luxury Palette -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#040c09',
-            emeraldDark: '#071712',
-            emeraldRich: '#0d261e',
-            gold: '#d8b36a',
-            goldLight: '#f3dca3',
-            goldDeep: '#b68d40',
-            ivory: '#f7f3eb',
-          },
-          fontFamily: {
-            arabic: ['Cairo', 'Tajawal', 'sans-serif'],
-            luxury: ['Cinzel', 'Cormorant Garamond', 'Georgia', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <!-- Three.js r128 CDN -->
+  <!-- مكتبة Three.js لعرض العلبة 3D -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
-    /* =========================================================
-       1. ROOT LAYOUT SAFETY (ZERO HORIZONTAL OVERFLOW, NO 100vw)
-       ========================================================= */
-    *,
-    *::before,
-    *::after {
+    :root {
+      --bg-dark: #060d0b;
+      --bg-panel: #0c1915;
+      --bg-card: rgba(16, 33, 27, 0.78);
+      --gold: #d4af37;
+      --gold-light: #f3dc8a;
+      --gold-dark: #9c7a1c;
+      --text-main: #f6f2e8;
+      --text-muted: #b5c0ba;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --shadow-gold: 0 12px 35px rgba(212, 175, 55, 0.16);
+      --radius: 20px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html,
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-dark);
+    }
+
     body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100%;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top center, #0f241d 0%, var(--bg-dark) 58%);
+      color: var(--text-main);
+      line-height: 1.7;
       overflow-x: hidden;
-      overflow-x: clip;
-      background-color: #040c09;
-      color: #f7f3eb;
-      font-family: 'Cairo', 'Tajawal', sans-serif;
+      min-height: 100vh;
     }
 
-    body.intro-active {
+    body.intro-locked {
       overflow: hidden;
-      height: 100%;
+      height: 100dvh;
     }
 
-    /* Luxury Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #040c09;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #f3dca3, #b68d40);
-      border-radius: 999px;
+    .brand-en {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
     }
 
-    /* Champagne Gold Gradient Text */
-    .text-gold-gradient {
-      background: linear-gradient(135deg, #f3dca3 0%, #d8b36a 45%, #fff5d6 72%, #b68d40 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* =========================================================
-       2. BULLETPROOF FULL-SCREEN 3D INTRO OVERLAY
-       ========================================================= */
+    /* =========================================
+       شاشة الإنترو 3D — معزولة بـ LTR لتغطية 100% بدون انقسام
+    ========================================= */
     #intro-overlay {
       position: fixed;
       top: 0;
@@ -99,1744 +72,1680 @@
       bottom: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       z-index: 99999;
-      direction: ltr;
-      margin: 0;
-      padding: 0;
+      background: radial-gradient(circle at 50% 45%, #122b22 0%, #060d0b 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 45%, #16362b 0%, #0a1b15 55%, #040b08 100%);
       opacity: 1;
-      transition: opacity 0.65s ease;
+      visibility: visible;
+      transition: opacity 0.75s var(--ease), visibility 0.75s var(--ease), transform 0.75s var(--ease);
     }
 
-    #intro-overlay.intro-fade-out {
+    #intro-overlay.hidden {
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
+      transform: scale(1.04);
     }
 
-    #intro-webgl-wrapper {
+    #intro-canvas-wrap {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       z-index: 1;
     }
 
-    #intro-webgl-wrapper canvas,
-    #hero-webgl-wrapper canvas {
-      display: block;
-      width: 100% !important;
-      height: 100% !important;
+    #intro-canvas {
       position: absolute;
       top: 0;
       left: 0;
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
     }
 
-    #intro-ui-layer {
-      position: absolute;
-      inset: 0;
+    .intro-ui {
+      position: relative;
       z-index: 2;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 28px 20px;
+      width: 100%;
+      max-width: 440px;
+      padding: 0 24px 42px;
+      text-align: center;
       pointer-events: none;
     }
 
-    /* Pure CSS 3D/SVG Luxury Fallback Jar (shown only if WebGL fails) */
-    .css-jar-fallback {
+    .intro-brand {
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      font-weight: 800;
+      background: linear-gradient(120deg, var(--gold-dark), var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 8px 30px rgba(212, 175, 55, 0.25);
+      margin-bottom: 4px;
+    }
+
+    .intro-sub {
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .intro-bar-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .intro-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
+      border-radius: 99px;
+      transition: width 0.08s linear;
+    }
+
+    #skip-intro-btn {
+      pointer-events: auto;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #skip-intro-btn:hover {
+      background: rgba(212, 175, 55, 0.24);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+    }
+
+    #skip-intro-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* بديل أنيق في حال عدم تحميل Three.js */
+    .fallback-jar {
       display: none;
       position: absolute;
-      top: 50%;
+      top: 40%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 180px;
-      height: 180px;
-      perspective: 900px;
-    }
-
-    .css-jar-spin {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
+      width: 150px;
+      height: 150px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #163d30, #071410);
+      border: 2px solid var(--gold);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 0 25px rgba(212, 175, 55, 0.25);
       align-items: center;
       justify-content: center;
-      animation: fallbackSpin 3s linear infinite;
-    }
-
-    @keyframes fallbackSpin {
-      0% { transform: rotateY(0deg); }
-      100% { transform: rotateY(360deg); }
-    }
-
-    .css-jar-lid {
-      width: 136px;
-      height: 36px;
-      border-radius: 12px 12px 4px 4px;
-      background: linear-gradient(90deg, #b68d40, #f3dca3, #d8b36a, #fff6d9, #b68d40);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
-    }
-
-    .css-jar-body {
-      width: 152px;
-      height: 106px;
-      margin-top: -2px;
-      border-radius: 14px 14px 30px 30px;
-      background: linear-gradient(130deg, #06140f, #113226 50%, #040c09 100%);
-      border: 1px solid rgba(216, 179, 106, 0.55);
-      display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.75);
+      animation: floatSpin 2.6s ease-in-out infinite;
     }
 
-    /* =========================================================
-       3. GLASSMORPHISM & UNIVERSAL INTERACTIVE ANIMATIONS
-       ========================================================= */
-    .glass-card {
-      background: linear-gradient(145deg, rgba(13, 38, 30, 0.72), rgba(4, 12, 9, 0.92));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(216, 179, 106, 0.22);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.32s ease,
-                  box-shadow 0.32s ease;
+    .fallback-jar.active {
+      display: flex;
     }
 
-    .glass-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(243, 220, 163, 0.65);
-      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.62), 0 0 26px rgba(216, 179, 106, 0.16);
+    @keyframes floatSpin {
+      0%, 100% { transform: translate(-50%, -52%) rotateY(-12deg); }
+      50% { transform: translate(-50%, -46%) rotateY(12deg); }
     }
 
-    .glass-card:active {
-      transform: scale(0.98);
-    }
-
-    /* Shimmer Sweep + Magnetic Lift + Tactile Press */
-    .btn-luxury {
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.28s ease,
-                  border-color 0.28s ease,
-                  background-color 0.28s ease,
-                  color 0.28s ease;
-    }
-
-    .btn-luxury::before {
-      content: '';
-      position: absolute;
+    /* =========================================
+       شريط التنقل العلوي
+    ========================================= */
+    .navbar {
+      position: sticky;
       top: 0;
-      left: -135%;
-      width: 65%;
-      height: 100%;
-      background: linear-gradient(
-        115deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.38) 50%,
-        transparent 100%
-      );
-      transform: skewX(-22deg);
-      transition: left 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 13, 11, 0.8);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
     }
 
-    .btn-luxury:hover::before {
-      left: 155%;
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .btn-luxury:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 26px rgba(216, 179, 106, 0.26);
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold-light);
     }
 
-    .btn-luxury:active {
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #08120e;
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text strong {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+    }
+
+    .logo-text span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    .nav-link:hover {
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .nav-link:active {
       transform: scale(0.95);
     }
 
-    /* Click Ripple Circle */
-    .ripple-dot {
+    /* =========================================
+       أزرار تفاعلية بأنيميشن لمعة ذهبية
+    ========================================= */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), background 0.28s ease;
+    }
+
+    .btn::after {
+      content: "";
       position: absolute;
-      border-radius: 50%;
-      background: rgba(243, 220, 163, 0.45);
-      transform: scale(0);
-      animation: rippleExpand 0.55s ease-out forwards;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.6s ease;
+    }
+
+    .btn:hover::after {
+      left: 140%;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      color: #08120e;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.32);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 14px 34px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-outline {
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.18);
+    }
+
+    /* =========================================
+       الحاويات والأقسام
+    ========================================= */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(120deg, #fff, var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* =========================================
+       القسم الرئيسي (Hero + علبة 3D تفاعلية)
+    ========================================= */
+    .hero {
+      padding: 44px 0 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.25;
+      font-weight: 800;
+      margin: 14px 0 18px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 520px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      transition: transform 0.28s var(--ease), border-color 0.28s ease;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--gold-light);
+    }
+
+    .stat-box span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .hero-stage {
+      position: relative;
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.14), rgba(10, 22, 18, 0.9) 70%);
+      border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      height: 440px;
+      overflow: hidden;
+      box-shadow: var(--shadow-gold);
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .hero-stage:active {
+      cursor: grabbing;
+    }
+
+    #hero-canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    .stage-controls {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 5;
+      width: max-content;
+    }
+
+    .stage-pill {
+      background: rgba(6, 13, 11, 0.78);
+      backdrop-filter: blur(8px);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), background 0.25s ease;
+    }
+
+    .stage-pill:hover {
+      background: rgba(212, 175, 55, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .stage-pill:active {
+      transform: scale(0.94);
+    }
+
+    .drag-hint {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(6, 13, 11, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
       pointer-events: none;
     }
 
-    @keyframes rippleExpand {
-      to {
-        transform: scale(3.5);
-        opacity: 0;
-      }
+    /* =========================================
+       قسم تفاصيل المنتج والمكونات (Details)
+    ========================================= */
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
     }
 
-    /* Nav Active Indicator */
-    .nav-link {
+    .ingredient-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: var(--radius);
+      padding: 24px;
+      cursor: pointer;
       position: relative;
-      transition: color 0.25s ease;
-    }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 0;
-      height: 2px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #d8b36a, #f3dca3);
-      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .nav-link:hover::after,
-    .nav-link.active::after {
-      width: 100%;
-    }
-    .nav-link.active {
-      color: #f3dca3;
+      overflow: hidden;
+      transition: transform 0.32s var(--ease), border-color 0.32s ease, box-shadow 0.32s ease;
     }
 
-    /* Scroll Reveal with Guaranteed Visibility */
+    .ingredient-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .ingredient-card:active {
+      transform: scale(0.97);
+    }
+
+    .ing-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      margin-bottom: 16px;
+    }
+
+    .ingredient-card h3 {
+      font-size: 1.18rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .ingredient-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .ing-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* =========================================
+       قسم النتائج (Results)
+    ========================================= */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #08120e;
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+    }
+
+    .filter-btn:active {
+      transform: scale(0.95);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .result-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .result-card.hide {
+      display: none;
+    }
+
+    .result-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .result-card:active {
+      transform: scale(0.97);
+    }
+
+    .result-img-wrap {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      background: #0e201a;
+    }
+
+    .result-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+      display: block;
+    }
+
+    .result-card:hover .result-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .result-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(6, 13, 11, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .result-body {
+      padding: 18px;
+    }
+
+    .result-body h3 {
+      font-size: 1.06rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .result-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       قسم أرقام التواصل (Contact — خانه منفصلة)
+    ========================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .contact-card {
+      background: linear-gradient(155deg, rgba(18, 38, 31, 0.92), rgba(8, 17, 14, 0.96));
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: var(--shadow-gold);
+      transition: transform 0.3s var(--ease), border-color 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-light);
+    }
+
+    .contact-role {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .contact-number {
+      direction: ltr;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .contact-actions .btn {
+      padding: 10px 16px;
+      font-size: 0.88rem;
+    }
+
+    /* =========================================
+       التذييل (Footer)
+    ========================================= */
+    footer {
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      padding: 36px 20px;
+      text-align: center;
+      background: rgba(4, 9, 8, 0.85);
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* =========================================
+       النوافذ المنبثقة (Modal + Lightbox + Toast)
+    ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 6, 0.82);
+      backdrop-filter: blur(10px);
+      z-index: 50000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      background: #0d1d17;
+      border: 1px solid var(--gold);
+      border-radius: 24px;
+      padding: 28px;
+      position: relative;
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.32s var(--ease);
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(212, 175, 55, 0.28);
+      transform: rotate(90deg);
+    }
+
+    .lightbox-box {
+      max-width: 680px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .lightbox-box img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #08120e;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      z-index: 60000;
+      transition: transform 0.35s var(--ease);
+      pointer-events: none;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* أنيميشن الظهور عند التمرير */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(26px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
     }
+
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Modals & Lightbox */
-    .modal-backdrop {
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-    .modal-backdrop.active {
-      opacity: 1;
-      visibility: visible;
-    }
-    .modal-content {
-      transform: scale(0.92) translateY(16px);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .modal-backdrop.active .modal-content {
-      transform: scale(1) translateY(0);
-    }
-
-    /* Toast Notification */
-    #toast {
-      transform: translate(-50%, 140%);
-      opacity: 0;
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-    }
-    #toast.show {
-      transform: translate(-50%, 0);
-      opacity: 1;
-    }
-
-    /* Filter Tab Active State */
-    .filter-tab.active-tab {
-      background: linear-gradient(135deg, #d8b36a, #f3dca3);
-      color: #040c09;
-      border-color: #f3dca3;
-      box-shadow: 0 8px 22px rgba(216, 179, 106, 0.3);
-    }
-
-    /* Ambient Glow Blobs */
-    .ambient-glow {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(95px);
-      pointer-events: none;
-      z-index: 0;
+    /* التجاوب مع الشاشات الصغيرة */
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-stage {
+        height: 360px;
+      }
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
-<body class="intro-active bg-obsidian text-ivory antialiased selection:bg-gold/30 selection:text-goldLight">
+<body class="intro-locked">
 
   <!-- =========================================================
-       1. UNIFIED FULL-SCREEN 3D INTRO OVERLAY (BULLETPROOF)
-       ========================================================= -->
-  <div id="intro-overlay" aria-label="شاشة الترحيب">
-    <!-- Full-Bleed WebGL Canvas Wrapper -->
-    <div id="intro-webgl-wrapper">
+       1. شاشة الإنترو 3D السريعة والفاخرة (100% Fullscreen)
+  ========================================================== -->
+  <div id="intro-overlay" dir="ltr" aria-label="MIRAJ 3D Intro">
+    <div id="intro-canvas-wrap">
       <canvas id="intro-canvas"></canvas>
-
-      <!-- Automatic CSS-3D Fallback if WebGL unavailable -->
-      <div id="intro-fallback" class="css-jar-fallback">
-        <div class="css-jar-spin">
-          <div class="css-jar-lid"></div>
-          <div class="css-jar-body">
-            <span class="font-luxury text-goldLight text-xl tracking-widest font-bold">MIRAG</span>
-            <span class="text-gold text-sm font-bold mt-0.5">ميراچ</span>
-            <span class="text-[8px] text-ivory/75 tracking-widest mt-1">BOTANICAL HAIR CREAM</span>
-          </div>
-        </div>
+      <div id="fallback-jar" class="fallback-jar">
+        <span class="brand-en" style="color:#f3dc8a;font-size:1.35rem;font-weight:800;">MIRAJ</span>
+        <span style="color:#d4af37;font-size:0.9rem;margin-top:4px;">ميراچ</span>
       </div>
     </div>
 
-    <!-- Centered Overlay UI Layer -->
-    <div id="intro-ui-layer">
-      <!-- Top Bar: Brand Badge + Skip Button -->
-      <div class="w-full max-w-6xl flex items-center justify-between" dir="rtl">
-        <span class="px-3.5 py-1.5 rounded-full border border-gold/35 bg-obsidian/55 text-goldLight text-xs font-semibold backdrop-blur-md">
-          ✦ فخامة العناية بالشعر
-        </span>
-
-        <button
-          id="skip-intro-btn"
-          type="button"
-          style="pointer-events: auto;"
-          class="btn-luxury px-5 py-2.5 rounded-full border border-gold/50 bg-obsidian/70 text-goldLight text-sm font-bold backdrop-blur-md hover:border-goldLight hover:bg-emeraldRich cursor-pointer"
-        >
-          تخطي الإنترو ✕
-        </button>
+    <div class="intro-ui">
+      <div class="intro-brand brand-en">MIRAJ</div>
+      <div class="intro-sub">ميراچ — إكسير الفخامة الطبيعية للشعر</div>
+      <div class="intro-bar-track">
+        <div class="intro-bar-fill" id="intro-progress"></div>
       </div>
-
-      <!-- Bottom Brand Wordmark & Smooth Progress Bar -->
-      <div class="w-full flex flex-col items-center text-center pb-2" dir="rtl">
-        <h1 class="font-luxury text-4xl sm:text-5xl tracking-[0.28em] text-gold-gradient font-bold drop-shadow-lg">
-          MIRAG
-        </h1>
-        <p class="text-goldLight/95 text-lg sm:text-xl font-bold mt-1">
-          ميراچ — كريم الشعر الفاخر
-        </p>
-        <p class="text-ivory/65 text-xs sm:text-sm mt-1">
-          نعومة طبيعية • لمعان حريري • تغذية عميقة
-        </p>
-
-        <!-- Smooth Gold Progress Bar -->
-        <div class="w-60 sm:w-72 h-1.5 bg-white/15 rounded-full overflow-hidden mt-5">
-          <div
-            id="intro-progress-fill"
-            class="h-full w-0 rounded-full"
-            style="background: linear-gradient(90deg, #b68d40, #f3dca3, #d8b36a);"
-          ></div>
-        </div>
-      </div>
+      <button id="skip-intro-btn" type="button">تخطي الإنترو</button>
     </div>
   </div>
 
   <!-- =========================================================
-       2. STICKY GLASSMORPHIC NAVBAR
-       ========================================================= -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-xl border-b border-gold/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Brand Logo -->
-      <a href="#home" class="group flex items-center gap-3 focus:outline-none">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emeraldRich to-obsidian border border-gold/50 flex items-center justify-center shadow-lg group-hover:border-goldLight transition-transform duration-300 group-hover:scale-105">
-          <span class="font-luxury text-goldLight font-bold text-xl">M</span>
-        </div>
-        <div class="flex flex-col leading-tight">
-          <span class="font-luxury text-xl tracking-[0.2em] text-gold-gradient font-bold">MIRAG</span>
-          <span class="text-xs text-ivory/75 font-medium">ميراچ | عناية فاخرة</span>
+       2. شريط التنقل
+  ========================================================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="logo">
+        <div class="logo-badge">M</div>
+        <div class="logo-text">
+          <strong class="brand-en">MIRAJ</strong>
+          <span>ميراچ للعناية الفاخرة</span>
         </div>
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
-        <a href="#home" data-section="home" class="nav-link active text-ivory/85 hover:text-goldLight py-2">الرئيسية</a>
-        <a href="#details" data-section="details" class="nav-link text-ivory/85 hover:text-goldLight py-2">تفاصيل المنتج</a>
-        <a href="#results" data-section="results" class="nav-link text-ivory/85 hover:text-goldLight py-2">النتائج</a>
-        <a href="#contact" data-section="contact" class="nav-link text-ivory/85 hover:text-goldLight py-2">تواصل معنا</a>
+      <nav class="nav-links">
+        <a href="#details" class="nav-link">تفاصيل المنتج</a>
+        <a href="#results" class="nav-link">نتائج المنتج</a>
+        <a href="#contact" class="nav-link">تواصل معنا</a>
       </nav>
 
-      <!-- Replay Intro + Order CTA + Mobile Menu -->
-      <div class="flex items-center gap-2.5">
-        <button
-          id="nav-replay-btn"
-          type="button"
-          class="btn-luxury hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-gold/40 bg-emeraldDark/70 text-goldLight text-xs font-bold hover:border-goldLight cursor-pointer"
-        >
-          <span>✦ إعادة الإنترو</span>
-        </button>
-
-        <a
-          href="#contact"
-          class="btn-luxury hidden lg:inline-flex items-center px-5 py-2.5 rounded-full bg-gradient-to-l from-gold via-goldLight to-gold text-obsidian font-extrabold text-xs shadow-lg"
-        >
-          اطلب الآن
-        </a>
-
-        <button
-          id="mobile-menu-btn"
-          type="button"
-          aria-label="فتح القائمة"
-          class="btn-luxury md:hidden p-3 rounded-xl border border-gold/35 bg-emeraldDark/80 text-goldLight cursor-pointer"
-        >
-          <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="md:hidden max-h-0 overflow-hidden transition-all duration-300 bg-obsidian/95 border-b border-gold/15">
-      <div class="px-5 py-4 flex flex-col gap-2">
-        <a href="#home" class="mobile-link btn-luxury py-3 px-4 rounded-xl text-ivory/90 hover:bg-emeraldDark hover:text-goldLight font-semibold">الرئيسية</a>
-        <a href="#details" class="mobile-link btn-luxury py-3 px-4 rounded-xl text-ivory/90 hover:bg-emeraldDark hover:text-goldLight font-semibold">تفاصيل المنتج</a>
-        <a href="#results" class="mobile-link btn-luxury py-3 px-4 rounded-xl text-ivory/90 hover:bg-emeraldDark hover:text-goldLight font-semibold">النتائج</a>
-        <a href="#contact" class="mobile-link btn-luxury py-3 px-4 rounded-xl text-ivory/90 hover:bg-emeraldDark hover:text-goldLight font-semibold">تواصل معنا</a>
-        <button
-          id="mobile-replay-btn"
-          type="button"
-          class="btn-luxury py-3 px-4 rounded-xl border border-gold/40 bg-emeraldDark/70 text-goldLight font-bold text-center cursor-pointer mt-1"
-        >
-          ✦ إعادة تشغيل الإنترو 3D
-        </button>
-      </div>
+      <a href="#contact" class="btn btn-gold" style="padding:9px 18px;font-size:0.88rem;">اطلب الآن</a>
     </div>
   </header>
 
   <!-- =========================================================
-       3. HERO SECTION & INTERACTIVE 3D MIRAG JAR
-       ========================================================= -->
-  <section id="home" class="relative min-h-screen pt-28 pb-16 flex items-center overflow-hidden">
-    <div class="ambient-glow w-80 h-80 bg-emeraldRich/80 top-16 -right-24"></div>
-    <div class="ambient-glow w-72 h-72 bg-gold/15 bottom-10 -left-24"></div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- Brand Copy (Right Column in RTL) -->
-        <div class="lg:col-span-6 text-center lg:text-right space-y-6">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/35 bg-emeraldDark/75 text-goldLight text-xs sm:text-sm font-semibold">
-            <span class="w-2 h-2 rounded-full bg-goldLight animate-pulse"></span>
-            <span>كريم MIRAG (ميراچ) الفاخر للعناية بالشعر</span>
-          </div>
-
-          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
-            <span class="block text-ivory">نعومة طبيعية</span>
-            <span class="block text-gold-gradient mt-2">ولمعان حريري فاخر</span>
-          </h2>
-
-          <p class="text-ivory/80 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-            تركيبة نباتية غنية بأفخر الزيوت الطبيعية لتمنح شعرك ترطيباً عميقاً، انسيابية فائقة، وحماية متكاملة من الهيشان والتقصف بدون أي ثقل أو ملمس دهني.
+       3. القسم الرئيسي (Hero) + علبة MIRAJ التفاعلية 3D
+  ========================================================== -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal visible">
+          <span class="section-tag">تركيبة نباتية فاخرة • 100% طبيعية</span>
+          <h1 class="hero-title">
+            اكتشف فخامة النعومة مع كريم <span class="brand-en">MIRAJ</span> ميراچ
+          </h1>
+          <p class="hero-text">
+            تركيبة ملكية غنية بالزيوت الطبيعية النقية تمنح شعرك انسيابية حريرية، لمعاناً صحياً، وترطيباً عميقاً يدوم طوال اليوم بدون أي ثقل أو مواد كيميائية قاسية.
           </p>
 
-          <!-- Primary & Secondary CTAs -->
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
-            <a
-              href="#details"
-              class="btn-luxury w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-l from-gold via-goldLight to-gold text-obsidian font-extrabold text-base shadow-xl text-center"
-            >
-              اكتشف التفاصيل
-            </a>
-            <a
-              href="#contact"
-              class="btn-luxury w-full sm:w-auto px-8 py-4 rounded-2xl border border-gold/50 bg-emeraldDark/70 text-goldLight font-bold text-base hover:bg-emeraldRich text-center"
-            >
-              اطلب الآن / تواصل معنا
-            </a>
+          <div class="hero-actions">
+            <a href="#details" class="btn btn-gold">استكشف المكونات</a>
+            <a href="#results" class="btn btn-outline">شاهد النتائج</a>
           </div>
 
-          <!-- Trust Badges (Demo Data) -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t border-gold/15 max-w-xl mx-auto lg:mx-0">
-            <div class="p-3.5 rounded-2xl bg-emeraldDark/55 border border-gold/15 flex items-center justify-center lg:justify-start gap-2.5">
-              <span class="text-goldLight text-lg">🌿</span>
-              <span class="text-xs sm:text-sm font-bold text-ivory">طبيعي 100%</span>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>100%</strong>
+              <span>زيوت طبيعية</span>
             </div>
-            <div class="p-3.5 rounded-2xl bg-emeraldDark/55 border border-gold/15 flex items-center justify-center lg:justify-start gap-2.5">
-              <span class="text-goldLight text-lg">✨</span>
-              <span class="text-xs sm:text-sm font-bold text-ivory">خالي من السلفات والبارابين</span>
+            <div class="stat-box">
+              <strong>+6</strong>
+              <span>مكونات فعالة</span>
             </div>
-            <div class="p-3.5 rounded-2xl bg-emeraldDark/55 border border-gold/15 flex items-center justify-center lg:justify-start gap-2.5">
-              <span class="text-goldLight text-lg">💎</span>
-              <span class="text-xs sm:text-sm font-bold text-ivory">مناسب لجميع أنواع الشعر</span>
+            <div class="stat-box">
+              <strong>24 ساعة</strong>
+              <span>نعومة ولمعان</span>
             </div>
           </div>
-          <p class="text-[11px] text-ivory/50 text-center lg:text-right">
-            * المواصفات والبيانات المعروضة تجريبية لحين استلام تفاصيل المنتج النهائية.
+        </div>
+
+        <!-- منصة العرض ثلاثية الأبعاد التفاعلية -->
+        <div class="hero-stage reveal visible" id="hero-stage" dir="ltr">
+          <canvas id="hero-canvas"></canvas>
+          <div class="drag-hint" dir="rtl">اسحب لتدوير العلبة 360°</div>
+          <div class="stage-controls" dir="rtl">
+            <button class="stage-pill" id="spin-360-btn" type="button">تدوير 360°</button>
+            <button class="stage-pill" id="zoom-toggle-btn" type="button">تقريب التفاصيل</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. قسم Details — تفاصيل ومكونات المنتج (تجريبية قابلة للتعديل)
+    ========================================================== -->
+    <section id="details">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Product Details</span>
+          <h2 class="section-title">تفاصيل ومكونات كريم ميراچ (MIRAJ)</h2>
+          <p class="section-desc">
+            بيانات تجريبية لمكونات فاخرة — اضغط على أي مكون لعرض تفاصيله الكاملة وفوائده للشعر.
           </p>
         </div>
 
-        <!-- Interactive 3D MIRAG Jar Viewer (Left Column in RTL) -->
-        <div class="lg:col-span-6 flex flex-col items-center">
-          <div class="relative w-full max-w-lg rounded-3xl glass-card p-4 overflow-hidden">
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(216,179,106,0.16),transparent_65%)] pointer-events-none"></div>
+        <div class="ingredients-grid" id="ingredients-grid">
+          <!-- يتم تعبئتها تلقائياً من مصفوفة INGREDIENTS أسفل الكود لتسهيل التعديل -->
+        </div>
+      </div>
+    </section>
 
-            <!-- Strict LTR Full-Size 3D Stage -->
-            <div
-              id="hero-webgl-wrapper"
-              dir="ltr"
-              class="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden cursor-grab active:cursor-grabbing"
-            >
-              <canvas id="hero-canvas"></canvas>
+    <!-- =========================================================
+         5. قسم Results — نتائج المنتج (صور تجريبية لشعر ناعم طبيعي)
+    ========================================================== -->
+    <section id="results">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Product Results</span>
+          <h2 class="section-title">نتائج استخدام كريم ميراچ</h2>
+          <p class="section-desc">
+            صور تجريبية لشعر ناعم طبيعي وصحي لحين إضافة صور نتائج المنتج الفعلية. اضغط على أي صورة للتكبير.
+          </p>
+        </div>
 
-              <!-- Automatic CSS Fallback -->
-              <div id="hero-fallback" class="css-jar-fallback">
-                <div class="css-jar-spin">
-                  <div class="css-jar-lid"></div>
-                  <div class="css-jar-body">
-                    <span class="font-luxury text-goldLight text-xl tracking-widest font-bold">MIRAG</span>
-                    <span class="text-gold text-sm font-bold mt-0.5">ميراچ</span>
-                  </div>
-                </div>
-              </div>
+        <div class="filter-bar reveal">
+          <button class="filter-btn active" data-filter="all" type="button">الكل</button>
+          <button class="filter-btn" data-filter="smooth" type="button">نعومة وانسيابية</button>
+          <button class="filter-btn" data-filter="shine" type="button">لمعان طبيعي</button>
+          <button class="filter-btn" data-filter="repair" type="button">ترطيب وتقوية</button>
+        </div>
+
+        <div class="results-grid" id="results-grid">
+          <!-- يتم تعبئتها تلقائياً من مصفوفة RESULTS أسفل الكود لتسهيل التعديل -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. قسم التواصل — خانة منفصلة لرقمين تجريبيين
+    ========================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Contact Us</span>
+          <h2 class="section-title">تواصل معنا للطلب والاستفسار</h2>
+          <p class="section-desc">
+            رقمان تجريبيان في خانة مستقلة مع إمكانية الاتصال المباشر أو المراسلة عبر واتساب أو نسخ الرقم بضغطة واحدة.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- الرقم التجريبي الأول (عدّل الرقم هنا لاحقاً) -->
+          <div class="contact-card reveal">
+            <span class="contact-role">خدمة العملاء والطلبات — رقم 1</span>
+            <div class="contact-number">+20 100 000 0001</div>
+            <div class="contact-actions">
+              <a href="tel:+201000000001" class="btn btn-gold">اتصال مباشر</a>
+              <a href="https://wa.me/201000000001" target="_blank" rel="noopener" class="btn btn-outline">واتساب</a>
+              <button class="btn btn-outline copy-btn" data-number="+201000000001" type="button">نسخ الرقم</button>
             </div>
+          </div>
 
-            <!-- Interactive 3D Controls Bar -->
-            <div class="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-2.5">
-              <span class="text-xs text-ivory/75 font-medium">
-                ✦ اسحب لتدوير العلبة بحرية
-              </span>
-              <div class="flex items-center gap-2">
-                <button
-                  id="hero-spin-btn"
-                  type="button"
-                  class="btn-luxury px-4 py-2 rounded-xl border border-gold/40 bg-obsidian/75 text-goldLight text-xs font-bold hover:border-goldLight cursor-pointer"
-                >
-                  تدوير 360°
-                </button>
-                <button
-                  id="hero-zoom-btn"
-                  type="button"
-                  class="btn-luxury px-4 py-2 rounded-xl border border-gold/40 bg-obsidian/75 text-goldLight text-xs font-bold hover:border-goldLight cursor-pointer"
-                >
-                  تكبير التفاصيل
-                </button>
-              </div>
+          <!-- الرقم التجريبي الثاني (عدّل الرقم هنا لاحقاً) -->
+          <div class="contact-card reveal">
+            <span class="contact-role">المبيعات والمتابعة — رقم 2</span>
+            <div class="contact-number">+20 100 000 0002</div>
+            <div class="contact-actions">
+              <a href="tel:+201000000002" class="btn btn-gold">اتصال مباشر</a>
+              <a href="https://wa.me/201000000002" target="_blank" rel="noopener" class="btn btn-outline">واتساب</a>
+              <button class="btn btn-outline copy-btn" data-number="+201000000002" type="button">نسخ الرقم</button>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- =========================================================
-       4. PRODUCT DETAILS & INGREDIENTS (#details)
-       <!-- عدل مكونات وتفاصيل المنتج التجريبية من هنا لاحقاً -->
-       ========================================================= -->
-  <section id="details" class="relative py-24 bg-gradient-to-b from-obsidian via-emeraldDark/60 to-obsidian">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Header -->
-      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-        <span class="inline-block px-4 py-1 rounded-full border border-gold/35 bg-gold/10 text-goldLight text-xs font-semibold mb-4">
-          بيانات ومكونات تجريبية قابلة للتعديل
-        </span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ivory">
-          تفاصيل ومكونات <span class="text-gold-gradient">المنتج</span>
-        </h2>
-        <p class="text-ivory/75 mt-4 text-base sm:text-lg">
-          نخبة من 6 مكونات طبيعية فاخرة. اضغط على أي مكون لاستعراض فوائده الكاملة ونسبته التقريبية.
-        </p>
-      </div>
-
-      <!-- Quick Product Specs Bar -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12 reveal">
-        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/35 flex items-center justify-center text-2xl shrink-0">🧴</div>
-          <div>
-            <p class="text-xs text-goldLight font-bold">الحجم التجريبي</p>
-            <p class="text-base font-extrabold text-ivory mt-0.5">200 مل</p>
-          </div>
-        </div>
-        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/35 flex items-center justify-center text-2xl shrink-0">💧</div>
-          <div>
-            <p class="text-xs text-goldLight font-bold">القوام</p>
-            <p class="text-base font-extrabold text-ivory mt-0.5">خفيف وسريع الامتصاص</p>
-          </div>
-        </div>
-        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/35 flex items-center justify-center text-2xl shrink-0">🌸</div>
-          <div>
-            <p class="text-xs text-goldLight font-bold">الرائحة</p>
-            <p class="text-base font-extrabold text-ivory mt-0.5">عطرية فاخرة وثابتة</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6 Interactive Ingredient Cards -->
-      <div id="ingredients-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-        <!-- Rendered dynamically -->
-      </div>
-
-      <!-- Interactive 3-Step "طريقة الاستخدام" -->
-      <div class="mt-16 reveal">
-        <div class="glass-card rounded-3xl p-6 sm:p-8">
-          <div class="text-center mb-7">
-            <span class="text-gold text-xs font-bold tracking-widest uppercase">How To Use</span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-goldLight mt-1">طريقة الاستخدام</h3>
-          </div>
-
-          <!-- Step Selector Buttons -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-            <button
-              type="button"
-              onclick="selectUsageStep(0)"
-              id="usage-btn-0"
-              class="btn-luxury py-3.5 px-4 rounded-2xl border border-goldLight bg-gradient-to-l from-gold to-goldLight text-obsidian font-extrabold text-sm cursor-pointer"
-            >
-              1. تجهيز الشعر
-            </button>
-            <button
-              type="button"
-              onclick="selectUsageStep(1)"
-              id="usage-btn-1"
-              class="btn-luxury py-3.5 px-4 rounded-2xl border border-gold/30 bg-obsidian/70 text-ivory font-bold text-sm hover:border-goldLight cursor-pointer"
-            >
-              2. التوزيع المتساوي
-            </button>
-            <button
-              type="button"
-              onclick="selectUsageStep(2)"
-              id="usage-btn-2"
-              class="btn-luxury py-3.5 px-4 rounded-2xl border border-gold/30 bg-obsidian/70 text-ivory font-bold text-sm hover:border-goldLight cursor-pointer"
-            >
-              3. التمشيط والتألق
-            </button>
-          </div>
-
-          <!-- Animated Step Content Box -->
-          <div id="usage-content-box" class="p-6 rounded-2xl bg-obsidian/75 border border-gold/25 transition-all duration-300">
-            <h4 id="usage-step-title" class="text-lg sm:text-xl font-bold text-goldLight"></h4>
-            <p id="usage-step-desc" class="text-sm sm:text-base text-ivory/80 mt-2 leading-relaxed"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       5. RESULTS SECTION (#results)
-       <!-- عدل صور النتائج والتقييمات التجريبية من هنا لاحقاً -->
-       ========================================================= -->
-  <section id="results" class="relative py-24 bg-obsidian">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Header -->
-      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
-        <span class="inline-block px-4 py-1 rounded-full border border-gold/35 bg-gold/10 text-goldLight text-xs font-semibold mb-4">
-          صور تجريبية لحين إضافة صور المنتج والعملاء الحقيقية
-        </span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ivory">
-          نتائج <span class="text-gold-gradient">المنتج</span>
-        </h2>
-        <p class="text-ivory/75 mt-4 text-base sm:text-lg">
-          شعر ناعم، انسيابي، وصحي بمظهر طبيعي تماماً. اضغط على أي صورة لمعاينتها بالحجم الكامل.
-        </p>
-      </div>
-
-      <!-- Animated Filter Tabs -->
-      <div class="flex flex-wrap items-center justify-center gap-3 mb-10 reveal">
-        <button type="button" onclick="filterResults('all', this)" class="filter-tab active-tab btn-luxury px-5 py-2.5 rounded-full border border-gold/35 bg-emeraldDark/70 text-ivory text-sm font-bold cursor-pointer">
-          الكل
-        </button>
-        <button type="button" onclick="filterResults('softness', this)" class="filter-tab btn-luxury px-5 py-2.5 rounded-full border border-gold/35 bg-emeraldDark/70 text-ivory text-sm font-bold cursor-pointer">
-          نعومة فائقة
-        </button>
-        <button type="button" onclick="filterResults('shine', this)" class="filter-tab btn-luxury px-5 py-2.5 rounded-full border border-gold/35 bg-emeraldDark/70 text-ivory text-sm font-bold cursor-pointer">
-          لمعان طبيعي
-        </button>
-        <button type="button" onclick="filterResults('frizz', this)" class="filter-tab btn-luxury px-5 py-2.5 rounded-full border border-gold/35 bg-emeraldDark/70 text-ivory text-sm font-bold cursor-pointer">
-          ضد الهيشان
-        </button>
-      </div>
-
-      <!-- Results Gallery Grid -->
-      <div id="results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-        <!-- Rendered dynamically -->
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       6. DEDICATED CONTACT SECTION (#contact — TWO DEMO NUMBERS)
-       <!-- عدل أرقام التواصل التجريبية من هنا لاحقاً -->
-       ========================================================= -->
-  <section id="contact" class="relative py-24 bg-gradient-to-t from-emeraldDark/80 via-obsidian to-obsidian overflow-hidden">
-    <div class="ambient-glow w-96 h-96 bg-gold/10 bottom-0 left-1/2 -translate-x-1/2"></div>
-
-    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-        <span class="inline-block px-4 py-1 rounded-full border border-gold/35 bg-gold/10 text-goldLight text-xs font-semibold mb-4">
-          خانة التواصل • أرقام تجريبية قابلة للتعديل
-        </span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ivory">
-          تواصل معنا <span class="text-gold-gradient">مباشرة</span>
-        </h2>
-        <p class="text-ivory/75 mt-4 text-base sm:text-lg">
-          فريق ميراچ جاهز للرد على طلباتكم واستفساراتكم عبر الاتصال أو الواتساب.
-        </p>
-      </div>
-
-      <!-- Two Dedicated Contact Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
-        <!-- Card 1: Orders & Sales -->
-        <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3.5 py-1 rounded-full bg-gold/15 border border-gold/35 text-goldLight text-xs font-bold">
-                رقم تجريبي 1
-              </span>
-              <span class="text-2xl">📞</span>
-            </div>
-            <h3 class="text-xl font-bold text-ivory">قسم الطلبات والمبيعات</h3>
-            <p class="text-sm text-ivory/70 mt-1">للحجز السريع ومعرفة الأسعار وتفاصيل الشحن</p>
-
-            <div dir="ltr" class="my-6 py-4 px-5 rounded-2xl bg-obsidian/80 border border-gold/25 text-center">
-              <span class="font-luxury text-2xl sm:text-3xl tracking-wider text-gold-gradient font-bold">
-                +20 100 000 0001
-              </span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2.5">
-            <a
-              href="tel:+201000000001"
-              class="btn-luxury py-3 px-2 rounded-xl bg-gradient-to-l from-gold to-goldLight text-obsidian font-extrabold text-xs sm:text-sm text-center"
-            >
-              اتصال مباشر
-            </a>
-            <a
-              href="https://wa.me/201000000001"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-luxury py-3 px-2 rounded-xl bg-emeraldRich border border-gold/40 text-goldLight font-bold text-xs sm:text-sm text-center hover:bg-emeraldDark"
-            >
-              واتساب
-            </a>
-            <button
-              type="button"
-              onclick="copyPhone('+20 100 000 0001')"
-              class="btn-luxury py-3 px-2 rounded-xl bg-obsidian/85 border border-gold/30 text-ivory font-semibold text-xs sm:text-sm text-center hover:border-goldLight cursor-pointer"
-            >
-              نسخ الرقم
-            </button>
-          </div>
-        </div>
-
-        <!-- Card 2: Inquiries & Customer Service -->
-        <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3.5 py-1 rounded-full bg-gold/15 border border-gold/35 text-goldLight text-xs font-bold">
-                رقم تجريبي 2
-              </span>
-              <span class="text-2xl">💬</span>
-            </div>
-            <h3 class="text-xl font-bold text-ivory">الاستفسارات وخدمة العملاء</h3>
-            <p class="text-sm text-ivory/70 mt-1">لمساعدتك في اختيار روتين العناية الأنسب لشعرك</p>
-
-            <div dir="ltr" class="my-6 py-4 px-5 rounded-2xl bg-obsidian/80 border border-gold/25 text-center">
-              <span class="font-luxury text-2xl sm:text-3xl tracking-wider text-gold-gradient font-bold">
-                +20 111 000 0002
-              </span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2.5">
-            <a
-              href="tel:+201110000002"
-              class="btn-luxury py-3 px-2 rounded-xl bg-gradient-to-l from-gold to-goldLight text-obsidian font-extrabold text-xs sm:text-sm text-center"
-            >
-              اتصال مباشر
-            </a>
-            <a
-              href="https://wa.me/201110000002"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-luxury py-3 px-2 rounded-xl bg-emeraldRich border border-gold/40 text-goldLight font-bold text-xs sm:text-sm text-center hover:bg-emeraldDark"
-            >
-              واتساب
-            </a>
-            <button
-              type="button"
-              onclick="copyPhone('+20 111 000 0002')"
-              class="btn-luxury py-3 px-2 rounded-xl bg-obsidian/85 border border-gold/30 text-ivory font-semibold text-xs sm:text-sm text-center hover:border-goldLight cursor-pointer"
-            >
-              نسخ الرقم
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       7. LUXURY FOOTER
-       ========================================================= -->
-  <footer class="border-t border-gold/15 bg-obsidian py-12 text-center">
-    <div class="max-w-7xl mx-auto px-4 flex flex-col items-center gap-4">
-      <p class="font-luxury text-2xl sm:text-3xl tracking-[0.26em] text-gold-gradient font-bold">
-        MIRAG | ميراچ
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-ivory/70">
-        <a href="#home" class="hover:text-goldLight transition-colors">الرئيسية</a>
-        <a href="#details" class="hover:text-goldLight transition-colors">تفاصيل المنتج</a>
-        <a href="#results" class="hover:text-goldLight transition-colors">النتائج</a>
-        <a href="#contact" class="hover:text-goldLight transition-colors">تواصل معنا</a>
-      </div>
-      <p class="text-ivory/55 text-xs">
-        فخامة الطبيعة لشعر حريري وصحي &copy; <span id="year-span"></span>
-      </p>
-
-      <button
-        id="footer-replay-btn"
-        type="button"
-        class="btn-luxury mt-1 px-6 py-2.5 rounded-full border border-gold/45 bg-emeraldDark/70 text-goldLight text-xs sm:text-sm font-bold hover:border-goldLight cursor-pointer"
-      >
-        ✦ إعادة تشغيل الإنترو 3D
-      </button>
+       7. التذييل + زر إعادة تشغيل الإنترو
+  ========================================================== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="brand-en" style="color:var(--gold-light);font-size:1.3rem;font-weight:800;">MIRAJ</div>
+      <button id="replay-intro-btn" class="btn btn-outline" type="button">إعادة تشغيل الإنترو 3D</button>
+      <p class="footer-copy">© 2026 MIRAJ (ميراچ). جميع الحقوق محفوظة — نسخة عرض تجريبية.</p>
     </div>
   </footer>
 
-  <!-- =========================================================
-       INGREDIENT DETAIL MODAL
-       ========================================================= -->
-  <div id="ingredient-modal" class="modal-backdrop fixed inset-0 z-[100] bg-obsidian/85 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="modal-content glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
-      <button id="close-ing-modal" type="button" aria-label="إغلاق" class="btn-luxury absolute top-5 left-5 w-10 h-10 rounded-full bg-obsidian/85 border border-gold/40 text-goldLight flex items-center justify-center cursor-pointer">
-        ✕
-      </button>
+  <!-- نافذة تفاصيل المكون -->
+  <div class="modal-backdrop" id="ingredient-modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="close-ing-modal" type="button" aria-label="إغلاق">×</button>
+      <div id="ing-modal-icon" class="ing-icon"></div>
+      <h3 id="ing-modal-title" style="color:var(--gold-light);font-size:1.4rem;margin-bottom:8px;"></h3>
+      <p id="ing-modal-en" class="brand-en" style="color:var(--gold);font-size:0.8rem;margin-bottom:14px;"></p>
+      <p id="ing-modal-desc" style="color:var(--text-main);margin-bottom:16px;"></p>
+      <div id="ing-modal-benefit" style="padding:14px;border-radius:14px;background:rgba(212,175,55,0.1);border:1px solid var(--border-gold);color:var(--gold-light);font-size:0.92rem;"></div>
+    </div>
+  </div>
 
-      <div class="flex items-center gap-4 mb-4">
-        <div id="m-ing-icon" class="w-16 h-16 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-3xl shrink-0"></div>
-        <div>
-          <span id="m-ing-en" class="font-luxury text-xs tracking-widest text-gold uppercase"></span>
-          <h3 id="m-ing-title" class="text-2xl font-extrabold text-ivory mt-0.5"></h3>
-          <span id="m-ing-pct" class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-gold/15 text-goldLight text-xs font-bold"></span>
-        </div>
-      </div>
-
-      <p id="m-ing-desc" class="text-ivory/80 leading-relaxed text-sm sm:text-base mt-3"></p>
-
-      <div class="mt-5 pt-4 border-t border-gold/15">
-        <h4 class="text-xs font-bold text-goldLight mb-2.5">أبرز الفوائد للشعر:</h4>
-        <ul id="m-ing-benefits" class="space-y-2 text-sm text-ivory/85"></ul>
+  <!-- نافذة تكبير صور النتائج (Lightbox) -->
+  <div class="modal-backdrop" id="lightbox-modal" aria-hidden="true">
+    <div class="modal-box lightbox-box">
+      <button class="modal-close" id="close-lightbox" type="button" aria-label="إغلاق">×</button>
+      <img id="lightbox-img" src="" alt="نتيجة كريم ميراچ" />
+      <h3 id="lightbox-title" style="color:var(--gold-light);margin-bottom:6px;"></h3>
+      <p id="lightbox-desc" style="color:var(--text-muted);font-size:0.92rem;"></p>
+      <div class="lightbox-nav">
+        <button class="btn btn-outline" id="lb-prev" type="button" style="padding:8px 18px;">السابق</button>
+        <button class="btn btn-outline" id="lb-next" type="button" style="padding:8px 18px;">التالي</button>
       </div>
     </div>
   </div>
 
-  <!-- =========================================================
-       RESULTS LIGHTBOX MODAL (NEXT / PREV / CLOSE)
-       ========================================================= -->
-  <div id="lightbox-modal" class="modal-backdrop fixed inset-0 z-[100] bg-obsidian/92 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="modal-content relative max-w-3xl w-full rounded-3xl overflow-hidden glass-card">
-      <button id="close-lb-modal" type="button" aria-label="إغلاق" class="btn-luxury absolute top-4 left-4 z-30 w-11 h-11 rounded-full bg-obsidian/85 border border-gold/45 text-goldLight flex items-center justify-center cursor-pointer">
-        ✕
-      </button>
+  <!-- إشعار النسخ -->
+  <div id="toast">تم نسخ الرقم بنجاح ✓</div>
 
-      <button id="lb-prev" type="button" aria-label="السابق" class="btn-luxury absolute top-1/2 -translate-y-1/2 right-3 z-30 w-11 h-11 rounded-full bg-obsidian/80 border border-gold/40 text-goldLight flex items-center justify-center text-lg cursor-pointer">
-        →
-      </button>
-      <button id="lb-next" type="button" aria-label="التالي" class="btn-luxury absolute top-1/2 -translate-y-1/2 left-3 z-30 w-11 h-11 rounded-full bg-obsidian/80 border border-gold/40 text-goldLight flex items-center justify-center text-lg cursor-pointer">
-        ←
-      </button>
-
-      <img id="lb-img" src="" alt="نتيجة كريم ميراچ" class="w-full max-h-[65vh] object-cover block bg-emeraldDark" />
-      <div class="p-5 sm:p-6 bg-obsidian/95 border-t border-gold/20 flex items-center justify-between gap-4">
-        <div>
-          <h3 id="lb-title" class="text-lg sm:text-xl font-bold text-goldLight"></h3>
-          <p id="lb-review" class="text-xs sm:text-sm text-ivory/80 mt-1"></p>
-        </div>
-        <span id="lb-counter" class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-goldLight text-xs font-bold shrink-0"></span>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       FLOATING GOLD TOAST NOTIFICATION
-       ========================================================= -->
-  <div id="toast" class="fixed bottom-6 left-1/2 z-[110] px-6 py-3.5 rounded-2xl bg-gradient-to-l from-gold to-goldLight text-obsidian font-extrabold text-sm shadow-2xl flex items-center gap-2 pointer-events-none">
-    <span>✓</span>
-    <span id="toast-msg">تم نسخ الرقم بنجاح</span>
-  </div>
-
-  <!-- =========================================================
-       JAVASCRIPT: BULLETPROOF 3D ENGINE, INTRO & INTERACTIONS
-       ========================================================= -->
   <script>
     /* =========================================================
-       1. EDITABLE DEMO DATA (عدل البيانات والصور لاحقاً من هنا)
-       ========================================================= */
+       بيانات المنتج التجريبية — يمكنك تعديلها بسهولة لاحقاً
+    ========================================================== */
     const INGREDIENTS = [
       {
-        title: 'زيت جوز الهند البكر',
-        en: 'Virgin Coconut Oil',
-        pct: 'تركيز تجريبي: 22%',
-        icon: '🥥',
-        short: 'ترطيب عميق وتقليل التقصف مع لمعان حريري طبيعي.',
-        desc: 'يتغلغل زيت جوز الهند البكر بعمق داخل ألياف الشعر لتعويض الرطوبة المفقودة وحماية البروتين الطبيعي للشعرة.',
-        benefits: [
-          'يرطب الشعر الجاف بعمق دون أي ملمس دهني.',
-          'يقلل من تقصف الأطراف وتكسر الشعر.',
-          'يمنح نعومة فائقة وسهولة في التصفيف.'
-        ]
+        icon: "🥥",
+        name: "زيت جوز الهند البكر",
+        en: "Virgin Coconut Oil",
+        short: "يتغلغل بعمق داخل ألياف الشعر لتقليل الهيشان ومنح نعومة فورية.",
+        full: "زيت جوز الهند البكر المعصور على البارد غني بحمض اللوريك الذي يرتبط ببروتين الشعر الطبيعي، مما يحمي الخصلات من الجفاف والتقصف ويتركها ناعمة كالحرير.",
+        benefit: "الفائدة الأساسية: تغذية عميقة وحماية من فقدان البروتين."
       },
       {
-        title: 'زيت الروزماري الطبيعي',
-        en: 'Rosemary Oil',
-        pct: 'تركيز تجريبي: 15%',
-        icon: '🌿',
-        short: 'تقوية البصيلات وتنشيط فروة الرأس لحيوية وكثافة أعلى.',
-        desc: 'يساعد زيت الروزماري النقي على تنشيط الدورة الدموية ودعم قوة خصلات الشعر لتبدو أكثر امتلاءً وصحة.',
-        benefits: [
-          'يقوي بصيلات الشعر ويقلل التساقط.',
-          'يمنح الشعر حيوية وكثافة طبيعية.',
-          'يترك رائحة عشبية منعشة وراقية.'
-        ]
+        icon: "🌿",
+        name: "زيت الروزماري النقي",
+        en: "Pure Rosemary Oil",
+        short: "ينشط فروة الرأس ويدعم كثافة الشعر وحيويته بشكل طبيعي.",
+        full: "مستخلص إكليل الجبل (الروزماري) النقي يساعد على تحسين الدورة الدموية في فروة الرأس، مما يعزز قوة البصيلات ويمنح الشعر مظهراً أكثر امتلاءً وحيوية.",
+        benefit: "الفائدة الأساسية: تقوية الجذور وتقليل التساقط."
       },
       {
-        title: 'زيت الأرجان المغربي',
-        en: 'Moroccan Argan Oil',
-        pct: 'تركيز تجريبي: 18%',
-        icon: '✨',
-        short: 'لمعان حريري ومقاومة فائقة للهيشان والتطاير.',
-        desc: 'يُعرف بالذهب السائل؛ يغلف الشعرة بطبقة حريرية خفيفة تعكس الضوء وتتحكم في الهيشان لساعات طويلة.',
-        benefits: [
-          'يقضي على الهيشان والتطاير من أول استخدام.',
-          'يمنح بريقاً طبيعياً جذاباً تحت الإضاءة.',
-          'يحمي الأطراف من الجفاف والتلف.'
-        ]
+        icon: "✨",
+        name: "زيت الأرجان المغربي",
+        en: "Moroccan Argan Oil",
+        short: "يُعرف بالذهب السائل؛ يمنح لمعاناً طبيعياً فاخراً بدون ملمس دهني.",
+        full: "غني بالأحماض الدهنية الأساسية ومضادات الأكسدة التي تغلف الشعرة بطبقة حريرية خفيفة تحميها من الحرارة والرطوبة وتبرز لمعانها الطبيعي.",
+        benefit: "الفائدة الأساسية: لمعان فوري وتحكم مثالي بالتجعد."
       },
       {
-        title: 'زيت الجوجوبا الذهبي',
-        en: 'Golden Jojoba Oil',
-        pct: 'تركيز تجريبي: 15%',
-        icon: '💧',
-        short: 'توازن طبيعي ونعومة خفيفة بدون أي ثقل على الشعر.',
-        desc: 'يشبه الزيوت الطبيعية لفروة الرأس، مما يجعله سريع الامتصاص ويمنح ترطيباً متوازناً يحافظ على حركة الشعر.',
-        benefits: [
-          'امتصاص فوري بدون ملمس لزج أو ثقيل.',
-          'يفك التشابك بلطف دون شد الشعر.',
-          'مناسب للاستخدام اليومي لجميع أنواع الشعر.'
-        ]
+        icon: "💧",
+        name: "زيت الجوجوبا الذهبي",
+        en: "Golden Jojoba Oil",
+        short: "يحاكي الزيوت الطبيعية للشعر لترطيب متوازن وخفيف للغاية.",
+        full: "بفضل تركيبته المشابهة للزيوت الطبيعية في فروة الرأس، يمنح زيت الجوجوبا ترطيباً متوازناً يسهل التصفيف ويجعل الشعر انسيابياً دون إثقاله.",
+        benefit: "الفائدة الأساسية: ترطيب متوازن وسهولة في التصفيف."
       },
       {
-        title: 'زبدة الشيا الخام',
-        en: 'Raw Shea Butter',
-        pct: 'تركيز تجريبي: 18%',
-        icon: '🧈',
-        short: 'تغذية مكثفة وحماية طبيعية من الحرارة والعوامل الخارجية.',
-        desc: 'غنية بالأحماض الدهنية والفيتامينات التي تغذي الشعر المجهد وتعيد له المرونة والانسيابية.',
-        benefits: [
-          'تحبس الرطوبة داخل الشعرة طوال اليوم.',
-          'توفر طبقة حماية ضد الحرارة والجفاف.',
-          'تعيد الحيوية للشعر المصبوغ أو المجهد.'
-        ]
+        icon: "🧈",
+        name: "زبدة الشيا الخام",
+        en: "Raw Shea Butter",
+        short: "تُرمم الأطراف الجافة والمتقصفة وتمنح ملمساً مخملياً ناعماً.",
+        full: "زبدة الشيا الطبيعية الغنية بفيتامينات A و E تعمل كدرع مرطب يعيد للشعر المجهد مرونته الطبيعية ويحافظ على رطوبته لساعات طويلة.",
+        benefit: "الفائدة الأساسية: إصلاح الجفاف وتنعيم الأطراف المتقصفة."
       },
       {
-        title: 'فيتامين E وزيت اللوز الحلو',
-        en: 'Vitamin E & Sweet Almond',
-        pct: 'تركيز تجريبي: 12%',
-        icon: '🛡️',
-        short: 'مرونة وحيوية طبيعية مع حماية مضادة للأكسدة.',
-        desc: 'مزيج مغذٍ يجمع بين مضادات الأكسدة القوية في فيتامين E وخفة زيت اللوز الحلو لدعم مرونة ولمعان الشعر.',
-        benefits: [
-          'يحمي الشعر من أضرار الشمس والتلوث.',
-          'يزيد من مرونة الشعرة ويمنع التقصف.',
-          'يحافظ على مظهر صحي ولامع باستمرار.'
-        ]
+        icon: "🛡️",
+        name: "فيتامين E الطبيعي",
+        en: "Natural Vitamin E",
+        short: "مضاد أكسدة قوي يحمي لون الشعر ولمعانه من العوامل البيئية.",
+        full: "يساعد فيتامين E على حماية ألياف الشعر من الأكسدة والتلف الناتج عن الشمس والحرارة، ليبقى الشعر صحياً، مرناً، وذا مظهر طبيعي نابض بالحياة.",
+        benefit: "الفائدة الأساسية: حماية يومية ومظهر صحي مستمر."
       }
     ];
 
-    const USAGE_STEPS = [
-      {
-        title: 'الخطوة الأولى: تجهيز الشعر',
-        desc: 'بعد غسل الشعر وتجفيفه بلطف بالمنشفة ليبقى رطباً قليلاً (أو على شعر جاف للتحكم السريع في الهيشان)، قسّمي شعرك لأجزاء متساوية.'
-      },
-      {
-        title: 'الخطوة الثانية: التوزيع المتساوي',
-        desc: 'ضعي كمية مناسبة من كريم MIRAG بين راحتي يديك ووزعيها بنعومة من منتصف الشعر حتى الأطراف مع التركيز على الأماكن الجافة.'
-      },
-      {
-        title: 'الخطوة الثالثة: التمشيط والتألق',
-        desc: 'مشطي شعرك بمشط واسع الأسنان لتوزيع الكريم بالكامل، واستمتعي بنعومة حريرية ولمعان طبيعي يدوم طوال اليوم بدون شطف.'
-      }
-    ];
-
+    /* صور تجريبية لشعر ناعم طبيعي (استبدل الروابط بصور منتجك الحقيقية لاحقاً) */
     const RESULTS = [
       {
-        cat: 'softness',
-        title: 'نعومة فائقة وانسيابية طبيعية',
-        review: '«بعد أسبوعين من الاستخدام لاحظت فرقاً واضحاً في نعومة الشعر وسهولة التسريح.» — تقييم تجريبي',
-        img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=85',
-        fallback: 'linear-gradient(135deg, #0d261e, #1a4738, #071712)'
+        category: "smooth",
+        tag: "نعومة وانسيابية",
+        title: "انسيابية طبيعية من أول أسبوع",
+        desc: "مظهر شعر ناعم وخفيف بدون أي تكتل أو ملمس دهني.",
+        img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80"
       },
       {
-        cat: 'shine',
-        title: 'لمعان طبيعي صحي بدون دهون',
-        review: '«قوام خفيف جداً ويمتصه الشعر بسرعة ويترك لمعة طبيعية رائعة.» — تقييم تجريبي',
-        img: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=85',
-        fallback: 'linear-gradient(135deg, #0a2019, #204a3b, #040c09)'
+        category: "shine",
+        tag: "لمعان طبيعي",
+        title: "لمعان صحي تحت الضوء الطبيعي",
+        desc: "تغذية عميقة بزيت الأرجان وجوز الهند لإبراز حيوية الشعر.",
+        img: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80"
       },
       {
-        cat: 'frizz',
-        title: 'تحكم مثالي ضد الهيشان والتطاير',
-        review: '«الهيشان اختفى تماماً حتى في الجو الرطب وأطراف شعري أصبحت أهدأ بكثير.» — تقييم تجريبي',
-        img: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=85',
-        fallback: 'linear-gradient(135deg, #0d261e, #1b3d32, #040c09)'
+        category: "repair",
+        tag: "ترطيب وتقوية",
+        title: "وداعاً للهيشان وجفاف الأطراف",
+        desc: "أطراف مرطبة ومتماسكة بفضل زبدة الشيا وزيت الجوجوبا.",
+        img: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80"
       },
       {
-        cat: 'softness',
-        title: 'ترطيب عميق وحيوية للأطراف',
-        review: '«شعري كان جافاً جداً ومع ميراچ رجعت له الحيوية والانسيابية.» — تقييم تجريبي',
-        img: 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=85',
-        fallback: 'linear-gradient(135deg, #102e24, #1f4f3e, #040c09)'
-      },
-      {
-        cat: 'frizz',
-        title: 'مظهر مرتب وانسيابي طوال اليوم',
-        review: '«رائحة فاخرة وثبات ممتاز للنعومة من الصباح حتى المساء.» — تقييم تجريبي',
-        img: 'https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=900&q=85',
-        fallback: 'linear-gradient(135deg, #071712, #183d30, #040c09)'
-      },
-      {
-        cat: 'shine',
-        title: 'بريق طبيعي وملمس حريري',
-        review: '«أفضل كريم طبيعي جربته؛ يعطي مظهر شعر صحي ولامع بدون أي ثقل.» — تقييم تجريبي',
-        img: 'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=900&q=85',
-        fallback: 'linear-gradient(135deg, #0d261e, #244d3e, #040c09)'
+        category: "smooth",
+        tag: "نعومة وانسيابية",
+        title: "تصفيف أسهل ومظهر طبيعي يومي",
+        desc: "شعر منساب ومرن يحافظ على نعومته طوال اليوم.",
+        img: "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=800&q=80"
       }
     ];
 
     /* =========================================================
-       2. RENDER UI SECTIONS & INTERACTIVE CONTROLS
-       ========================================================= */
-    function renderIngredients() {
-      const grid = document.getElementById('ingredients-grid');
-      grid.innerHTML = INGREDIENTS.map(
-        (item, idx) => `
-          <button
-            type="button"
-            onclick="openIngredientModal(${idx})"
-            class="glass-card btn-luxury text-right rounded-3xl p-6 flex flex-col justify-between cursor-pointer group focus:outline-none"
-          >
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300">
-                  ${item.icon}
-                </div>
-                <span class="font-luxury text-[11px] tracking-widest text-gold uppercase">${item.en}</span>
-              </div>
-              <h3 class="text-xl font-bold text-ivory group-hover:text-goldLight transition-colors">${item.title}</h3>
-              <p class="text-sm text-ivory/75 mt-2 leading-relaxed">${item.short}</p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-bold text-goldLight">
-              <span>عرض التفاصيل والنسبة</span>
-              <span class="group-hover:-translate-x-1 transition-transform">←</span>
-            </div>
-          </button>
-        `
-      ).join('');
-    }
+       توليد كروت المكونات والنتائج
+    ========================================================== */
+    const ingGrid = document.getElementById("ingredients-grid");
+    INGREDIENTS.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "ingredient-card reveal";
+      card.innerHTML = `
+        <div class="ing-icon">${item.icon}</div>
+        <h3>${item.name}</h3>
+        <p>${item.short}</p>
+        <span class="ing-more">عرض التفاصيل ←</span>
+      `;
+      card.addEventListener("click", () => openIngredientModal(index));
+      ingGrid.appendChild(card);
+    });
 
-    function selectUsageStep(index) {
-      const step = USAGE_STEPS[index];
-      if (!step) return;
-      document.getElementById('usage-step-title').textContent = step.title;
-      document.getElementById('usage-step-desc').textContent = step.desc;
+    const resultsGrid = document.getElementById("results-grid");
+    RESULTS.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "result-card reveal";
+      card.dataset.category = item.category;
+      card.innerHTML = `
+        <div class="result-img-wrap">
+          <img src="${item.img}" alt="${item.title}" loading="lazy" />
+          <span class="result-badge">${item.tag}</span>
+        </div>
+        <div class="result-body">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+        </div>
+      `;
+      card.addEventListener("click", () => openLightbox(index));
+      resultsGrid.appendChild(card);
+    });
 
-      [0, 1, 2].forEach((i) => {
-        const btn = document.getElementById('usage-btn-' + i);
-        if (i === index) {
-          btn.className = 'btn-luxury py-3.5 px-4 rounded-2xl border border-goldLight bg-gradient-to-l from-gold to-goldLight text-obsidian font-extrabold text-sm cursor-pointer';
-        } else {
-          btn.className = 'btn-luxury py-3.5 px-4 rounded-2xl border border-gold/30 bg-obsidian/70 text-ivory font-bold text-sm hover:border-goldLight cursor-pointer';
-        }
+    /* فلاتر النتائج */
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".result-card").forEach((card) => {
+          card.classList.toggle("hide", filter !== "all" && card.dataset.category !== filter);
+        });
       });
-    }
+    });
 
-    let currentFilteredResults = [...RESULTS];
-
-    function renderResults(list) {
-      currentFilteredResults = list;
-      const grid = document.getElementById('results-grid');
-      grid.innerHTML = list.map(
-        (item, idx) => `
-          <div
-            onclick="openLightbox(${idx})"
-            class="glass-card btn-luxury group rounded-3xl overflow-hidden cursor-pointer flex flex-col"
-            role="button"
-            tabindex="0"
-          >
-            <div class="relative aspect-[4/3] overflow-hidden" style="background: ${item.fallback};">
-              <img
-                src="${item.img}"
-                alt="${item.title}"
-                loading="lazy"
-                onerror="this.style.display='none';"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent"></div>
-              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-obsidian/75 border border-gold/35 text-goldLight text-[11px] font-semibold backdrop-blur-md">
-                صورة تجريبية
-              </span>
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/75 border border-gold/35 text-ivory text-[11px] font-semibold backdrop-blur-md">
-                معاينة ⤢
-              </span>
-            </div>
-            <div class="p-5">
-              <h3 class="text-base sm:text-lg font-bold text-goldLight group-hover:text-ivory transition-colors">${item.title}</h3>
-              <p class="text-xs sm:text-sm text-ivory/75 mt-1.5 line-clamp-2">${item.review}</p>
-            </div>
-          </div>
-        `
-      ).join('');
-    }
-
-    function filterResults(category, btnEl) {
-      document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active-tab'));
-      if (btnEl) btnEl.classList.add('active-tab');
-      const filtered = category === 'all' ? RESULTS : RESULTS.filter((r) => r.cat === category);
-      renderResults(filtered);
-    }
-
-    /* =========================================================
-       3. MODALS, LIGHTBOX & COPY TOAST
-       ========================================================= */
-    const ingModal = document.getElementById('ingredient-modal');
-    const lbModal = document.getElementById('lightbox-modal');
-    let lbIndex = 0;
-
+    /* نافذة تفاصيل المكون */
+    const ingModal = document.getElementById("ingredient-modal");
     function openIngredientModal(idx) {
       const item = INGREDIENTS[idx];
-      if (!item) return;
-      document.getElementById('m-ing-icon').textContent = item.icon;
-      document.getElementById('m-ing-en').textContent = item.en;
-      document.getElementById('m-ing-title').textContent = item.title;
-      document.getElementById('m-ing-pct').textContent = item.pct;
-      document.getElementById('m-ing-desc').textContent = item.desc;
-      document.getElementById('m-ing-benefits').innerHTML = item.benefits
-        .map((b) => <li class="flex items-start gap-2"><span class="text-goldLight">✦</span><span>${b}</span></li>)
-        .join('');
-      ingModal.classList.add('active');
+      document.getElementById("ing-modal-icon").textContent = item.icon;
+      document.getElementById("ing-modal-title").textContent = item.name;
+      document.getElementById("ing-modal-en").textContent = item.en;
+      document.getElementById("ing-modal-desc").textContent = item.full;
+      document.getElementById("ing-modal-benefit").textContent = item.benefit;
+      ingModal.classList.add("open");
+      ingModal.setAttribute("aria-hidden", "false");
     }
 
-    function closeIngredientModal() {
-      ingModal.classList.remove('active');
-    }
+    document.getElementById("close-ing-modal").addEventListener("click", () => {
+      ingModal.classList.remove("open");
+      ingModal.setAttribute("aria-hidden", "true");
+    });
+    ingModal.addEventListener("click", (e) => {
+      if (e.target === ingModal) ingModal.classList.remove("open");
+    });
 
-    function updateLightbox() {
-      const item = currentFilteredResults[lbIndex];
-      if (!item) return;
-      const img = document.getElementById('lb-img');
-      img.style.display = 'block';
-      img.src = item.img;
-      img.onerror = function () { this.style.display = 'none'; };
-      document.getElementById('lb-title').textContent = item.title;
-      document.getElementById('lb-review').textContent = item.review;
-      document.getElementById('lb-counter').textContent = (lbIndex + 1) + ' / ' + currentFilteredResults.length;
+    /* نافذة تكبير صور النتائج */
+    const lbModal = document.getElementById("lightbox-modal");
+    let currentLbIndex = 0;
+    function renderLightbox() {
+      const item = RESULTS[currentLbIndex];
+      document.getElementById("lightbox-img").src = item.img;
+      document.getElementById("lightbox-title").textContent = item.title;
+      document.getElementById("lightbox-desc").textContent = item.desc;
     }
-
     function openLightbox(idx) {
-      lbIndex = idx;
-      updateLightbox();
-      lbModal.classList.add('active');
+      currentLbIndex = idx;
+      renderLightbox();
+      lbModal.classList.add("open");
+      lbModal.setAttribute("aria-hidden", "false");
     }
-
-    function closeLightbox() {
-      lbModal.classList.remove('active');
-    }
-
-    document.getElementById('close-ing-modal').addEventListener('click', closeIngredientModal);
-    ingModal.addEventListener('click', (e) => { if (e.target === ingModal) closeIngredientModal(); });
-
-    document.getElementById('close-lb-modal').addEventListener('click', closeLightbox);
-    lbModal.addEventListener('click', (e) => { if (e.target === lbModal) closeLightbox(); });
-
-    document.getElementById('lb-prev').addEventListener('click', (e) => {
-      e.stopPropagation();
-      lbIndex = (lbIndex - 1 + currentFilteredResults.length) % currentFilteredResults.length;
-      updateLightbox();
+    document.getElementById("close-lightbox").addEventListener("click", () => {
+      lbModal.classList.remove("open");
     });
-    document.getElementById('lb-next').addEventListener('click', (e) => {
-      e.stopPropagation();
-      lbIndex = (lbIndex + 1) % currentFilteredResults.length;
-      updateLightbox();
+    lbModal.addEventListener("click", (e) => {
+      if (e.target === lbModal) lbModal.classList.remove("open");
+    });
+    document.getElementById("lb-prev").addEventListener("click", () => {
+      currentLbIndex = (currentLbIndex - 1 + RESULTS.length) % RESULTS.length;
+      renderLightbox();
+    });
+    document.getElementById("lb-next").addEventListener("click", () => {
+      currentLbIndex = (currentLbIndex + 1) % RESULTS.length;
+      renderLightbox();
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeIngredientModal();
-        closeLightbox();
-      } else if (lbModal.classList.contains('active')) {
-        if (e.key === 'ArrowLeft') {
-          lbIndex = (lbIndex + 1) % currentFilteredResults.length;
-          updateLightbox();
-        } else if (e.key === 'ArrowRight') {
-          lbIndex = (lbIndex - 1 + currentFilteredResults.length) % currentFilteredResults.length;
-          updateLightbox();
-        }
-      }
-    });
-
+    /* نسخ أرقام التواصل مع إشعار */
+    const toast = document.getElementById("toast");
     let toastTimer = null;
     function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.add('show');
+      toast.textContent = msg;
+      toast.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
-    function copyPhone(num) {
-      try {
-        const input = document.createElement('input');
-        input.value = num;
-        document.body.appendChild(input);
-        input.select();
-        input.setSelectionRange(0, 99999);
-        document.execCommand('copy');
-        document.body.removeChild(input);
-        showToast('تم نسخ الرقم بنجاح');
-      } catch (e) {
-        showToast('الرقم: ' + num);
-      }
-    }
-
-    /* =========================================================
-       4. MOBILE DRAWER, RIPPLE EFFECT & SCROLL NAV
-       ========================================================= */
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const openIcon = document.getElementById('menu-open-icon');
-    const closeIcon = document.getElementById('menu-close-icon');
-    let menuOpen = false;
-
-    function setMenu(state) {
-      menuOpen = state;
-      mobileMenu.style.maxHeight = menuOpen ? '360px' : '0px';
-      openIcon.classList.toggle('hidden', menuOpen);
-      closeIcon.classList.toggle('hidden', !menuOpen);
-    }
-
-    mobileBtn.addEventListener('click', () => setMenu(!menuOpen));
-    document.querySelectorAll('.mobile-link').forEach((l) => l.addEventListener('click', () => setMenu(false)));
-
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('.btn-luxury');
-      if (!btn) return;
-      const rect = btn.getBoundingClientRect();
-      const dot = document.createElement('span');
-      const size = Math.max(rect.width, rect.height);
-      dot.style.width = dot.style.height = size + 'px';
-      dot.style.left = e.clientX - rect.left - size / 2 + 'px';
-      dot.style.top = e.clientY - rect.top - size / 2 + 'px';
-      dot.className = 'ripple-dot';
-      btn.appendChild(dot);
-      setTimeout(() => dot.remove(), 600);
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const num = btn.dataset.number;
+        try {
+          await navigator.clipboard.writeText(num);
+        } catch {
+          const tmp = document.createElement("textarea");
+          tmp.value = num;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand("copy");
+          document.body.removeChild(tmp);
+        }
+        showToast("تم نسخ الرقم: " + num);
+      });
     });
 
-    const sectionIds = ['home', 'details', 'results', 'contact'];
-    window.addEventListener('scroll', () => {
-      let current = 'home';
-      const pos = window.scrollY + 180;
-      sectionIds.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= pos) current = id;
+    /* أنيميشن الظهور عند التمرير */
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObs.unobserve(entry.target);
+        }
       });
-      document.querySelectorAll('.nav-link').forEach((a) => {
-        a.classList.toggle('active', a.dataset.section === current);
-      });
-    }, { passive: true });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
 
     /* =========================================================
-       5. HIGH-RES PROCEDURAL TEXTURES & LATHE 3D CREAM JAR
-       ========================================================= */
-    function createWrapLabelTexture() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 2048;
-      canvas.height = 512;
-      const ctx = canvas.getContext('2d');
+       بناء علبة كريم MIRAJ ثلاثية الأبعاد بـ Three.js
+    ========================================================== */
+    function createLabelTexture() {
+      const c = document.createElement("canvas");
+      c.width = 1024;
+      c.height = 512;
+      const ctx = c.getContext("2d");
 
-      // Deep emerald-black glossy background
-      const bg = ctx.createLinearGradient(0, 0, 2048, 512);
-      bg.addColorStop(0, '#040e0a');
-      bg.addColorStop(0.25, '#0b221a');
-      bg.addColorStop(0.5, '#05120d');
-      bg.addColorStop(0.75, '#0b221a');
-      bg.addColorStop(1, '#040e0a');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, 2048, 512);
+      const grad = ctx.createLinearGradient(0, 0, 1024, 512);
+      grad.addColorStop(0, "#0a1f18");
+      grad.addColorStop(0.5, "#113328");
+      grad.addColorStop(1, "#081712");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1024, 512);
 
-      // Champagne-gold metallic gradient
-      const gold = ctx.createLinearGradient(0, 0, 2048, 0);
-      gold.addColorStop(0, '#b68d40');
-      gold.addColorStop(0.25, '#f3dca3');
-      gold.addColorStop(0.5, '#fff5d6');
-      gold.addColorStop(0.75, '#d8b36a');
-      gold.addColorStop(1, '#b68d40');
+      // خطوط ذهبية علوية وسفلية
+      ctx.strokeStyle = "#e6c667";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(24, 28, 976, 456);
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.45)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(42, 46, 940, 420);
 
-      // Ornamental top & bottom gold borders
-      ctx.fillStyle = gold;
-      ctx.fillRect(0, 26, 2048, 8);
-      ctx.fillRect(0, 44, 2048, 2);
-      ctx.fillRect(0, 466, 2048, 2);
-      ctx.fillRect(0, 478, 2048, 8);
+      // اسم MIRAJ على الوجه الأمامي والخلفي لتظهر بوضوح أثناء الدوران
+      [256, 768].forEach((cx) => {
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#f4dc8c";
+        ctx.font = "700 84px Cinzel, Georgia, serif";
+        ctx.fillText("MIRAJ", cx, 225);
 
-      // Front & Back crisp branding (upright, unmirrored)
-      [512, 1536].forEach((cx) => {
-        ctx.textAlign = 'center';
+        ctx.fillStyle = "#d4af37";
+        ctx.font = "700 44px Cairo, Arial, sans-serif";
+        ctx.fillText("ميراچ", cx, 295);
 
-        // Decorative crest line
-        ctx.strokeStyle = 'rgba(243, 220, 163, 0.5)';
-        ctx.lineWidth = 2;
+        ctx.fillStyle = "rgba(246, 242, 232, 0.85)";
+        ctx.font = "600 22px Cinzel, Georgia, serif";
+        ctx.fillText("LUXURY BOTANICAL HAIR CREAM", cx, 355);
+
         ctx.beginPath();
-        ctx.moveTo(cx - 190, 108);
-        ctx.lineTo(cx + 190, 108);
+        ctx.moveTo(cx - 110, 385);
+        ctx.lineTo(cx + 110, 385);
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 2;
         ctx.stroke();
-
-        // MIRAG
-        ctx.fillStyle = gold;
-        ctx.font = 'bold 104px Cinzel, Georgia, serif';
-        ctx.fillText('MIRAG', cx, 228);
-
-        // ميراچ
-        ctx.fillStyle = '#f3dca3';
-        ctx.font = 'bold 62px Cairo, sans-serif';
-        ctx.fillText('ميراچ', cx, 316);
-
-        // Subtitle
-        ctx.fillStyle = 'rgba(247, 243, 235, 0.88)';
-        ctx.font = '600 24px Cinzel, sans-serif';
-        ctx.fillText('LUXURY BOTANICAL HAIR CREAM', cx, 392);
       });
 
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.anisotropy = 8;
-      tex.flipY = true;
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
       return tex;
     }
 
-    function createLidCrestTexture() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 512;
-      canvas.height = 512;
-      const ctx = canvas.getContext('2d');
+    function createCapEmblemTexture() {
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext("2d");
 
       const rad = ctx.createRadialGradient(256, 256, 20, 256, 256, 256);
-      rad.addColorStop(0, '#f3dca3');
-      rad.addColorStop(0.55, '#d8b36a');
-      rad.addColorStop(1, '#9c7730');
+      rad.addColorStop(0, "#f5df96");
+      rad.addColorStop(0.65, "#cfa434");
+      rad.addColorStop(1, "#8d6b14");
       ctx.fillStyle = rad;
       ctx.fillRect(0, 0, 512, 512);
 
-      // Minimal golden M crest
-      ctx.strokeStyle = 'rgba(4, 12, 9, 0.45)';
-      ctx.lineWidth = 6;
+      ctx.strokeStyle = "rgba(80, 55, 5, 0.55)";
+      ctx.lineWidth = 8;
       ctx.beginPath();
-      ctx.arc(256, 256, 170, 0, Math.PI * 2);
+      ctx.arc(256, 256, 190, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(4, 12, 9, 0.65)';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.font = 'bold 170px Cinzel, Georgia, serif';
-      ctx.fillText('M', 256, 266);
+      ctx.fillStyle = "#5c4206";
+      ctx.font = "800 180px Cinzel, Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("M", 256, 268);
 
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.anisotropy = 8;
-      return tex;
+      return new THREE.CanvasTexture(c);
     }
 
-    function buildLuxuryMiragJar() {
+    function buildMirajJar() {
       const group = new THREE.Group();
 
-      // 1. Authentic Cosmetic Jar Profile using LatheGeometry (rounded bevels & shoulders)
-      const lathePts = [
-        new THREE.Vector2(0.0, -0.82),
-        new THREE.Vector2(0.92, -0.82),
-        new THREE.Vector2(1.06, -0.76),
-        new THREE.Vector2(1.16, -0.60),
-        new THREE.Vector2(1.18, 0.36),
-        new THREE.Vector2(1.13, 0.50),
-        new THREE.Vector2(1.04, 0.55),
-        new THREE.Vector2(0.0, 0.55)
-      ];
-      const jarBodyGeo = new THREE.LatheGeometry(lathePts, 64);
-      const jarBodyMat = new THREE.MeshStandardMaterial({
-        color: 0x071712,
-        roughness: 0.14,
+      // جسم العلبة الزمردي الزجاجي
+      const bodyGeo = new THREE.CylinderGeometry(1.18, 1.08, 1.35, 64);
+      const bodyMat = new THREE.MeshStandardMaterial({
+        color: 0x0b261d,
         metalness: 0.35,
+        roughness: 0.2
       });
-      const jarBody = new THREE.Mesh(jarBodyGeo, jarBodyMat);
-      group.add(jarBody);
+      const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+      bodyMesh.position.y = -0.25;
+      group.add(bodyMesh);
 
-      // 2. Wrap-Around High-Res Label Sleeve (clean UV cylinder)
-      const labelGeo = new THREE.CylinderGeometry(1.188, 1.178, 0.92, 64, 1, true);
+      // ملصق MIRAJ الملفوف حول العلبة
+      const labelGeo = new THREE.CylinderGeometry(1.192, 1.115, 1.02, 64, 1, true);
       const labelMat = new THREE.MeshStandardMaterial({
-        map: createWrapLabelTexture(),
-        roughness: 0.24,
-        metalness: 0.3,
+        map: createLabelTexture(),
+        metalness: 0.25,
+        roughness: 0.35
       });
       const labelMesh = new THREE.Mesh(labelGeo, labelMat);
-      labelMesh.position.y = -0.12;
+      labelMesh.position.y = -0.26;
       group.add(labelMesh);
 
-      // 3. Brushed Champagne-Gold Metallic Material
+      // حلقة ذهبية فاصلة بين الجسم والغطاء
+      const ringGeo = new THREE.TorusGeometry(1.18, 0.045, 24, 64);
       const goldMat = new THREE.MeshStandardMaterial({
-        color: 0xd8b36a,
-        roughness: 0.22,
-        metalness: 0.9,
+        color: 0xe6c15a,
+        metalness: 0.88,
+        roughness: 0.22
       });
+      const ringMesh = new THREE.Mesh(ringGeo, goldMat);
+      ringMesh.rotation.x = Math.PI / 2;
+      ringMesh.position.y = 0.43;
+      group.add(ringMesh);
 
-      // Gleaming Gold Neck Ring
-      const neckRing = new THREE.Mesh(new THREE.TorusGeometry(1.10, 0.042, 20, 64), goldMat);
-      neckRing.rotation.x = Math.PI / 2;
-      neckRing.position.y = 0.54;
-      group.add(neckRing);
+      // الغطاء الذهبي المعدني الفاخر
+      const lidGeo = new THREE.CylinderGeometry(1.2, 1.22, 0.56, 64);
+      const lidMesh = new THREE.Mesh(lidGeo, goldMat);
+      lidMesh.position.y = 0.72;
+      group.add(lidMesh);
 
-      // Screw Lid with Subtle Ridged Rim Collar
-      const lidBody = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.15, 0.38, 64), goldMat);
-      lidBody.position.y = 0.76;
-      group.add(lidBody);
-
-      const lidRidge = new THREE.Mesh(new THREE.TorusGeometry(1.135, 0.018, 12, 64), goldMat);
-      lidRidge.rotation.x = Math.PI / 2;
-      lidRidge.position.y = 0.84;
-      group.add(lidRidge);
-
-      // Top Metallic Cap Emblem with Minimal "M" Crest
-      const capTopGeo = new THREE.CylinderGeometry(1.06, 1.12, 0.06, 64);
-      const capTopMat = new THREE.MeshStandardMaterial({
-        map: createLidCrestTexture(),
-        roughness: 0.25,
-        metalness: 0.85,
+      // شعار M المحفور أعلى الغطاء
+      const topGeo = new THREE.CircleGeometry(1.17, 64);
+      const topMat = new THREE.MeshStandardMaterial({
+        map: createCapEmblemTexture(),
+        metalness: 0.82,
+        roughness: 0.26
       });
-      const capTop = new THREE.Mesh(capTopGeo, capTopMat);
-      capTop.position.y = 0.98;
-      group.add(capTop);
+      const topMesh = new THREE.Mesh(topGeo, topMat);
+      topMesh.rotation.x = -Math.PI / 2;
+      topMesh.position.y = 1.005;
+      group.add(topMesh);
 
-      // 4. Soft Shadow Disc Underneath
-      const shadowGeo = new THREE.CircleGeometry(1.35, 48);
-      const shadowMat = new THREE.MeshBasicMaterial({
-        color: 0x000000,
-        transparent: true,
-        opacity: 0.38,
-      });
-      const shadowDisc = new THREE.Mesh(shadowGeo, shadowMat);
-      shadowDisc.rotation.x = -Math.PI / 2;
-      shadowDisc.position.y = -0.96;
-      group.add(shadowDisc);
+      // قاعدة ذهبية سفلية أنيقة
+      const baseGeo = new THREE.CylinderGeometry(1.08, 1.04, 0.1, 64);
+      const baseMesh = new THREE.Mesh(baseGeo, goldMat);
+      baseMesh.position.y = -0.96;
+      group.add(baseMesh);
 
-      // 5. Floating Golden Shimmer Dust Particles
-      const pCount = 54;
-      const pGeo = new THREE.BufferGeometry();
-      const positions = new Float32Array(pCount * 3);
-      for (let i = 0; i < pCount; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const radius = 1.45 + Math.random() * 1.1;
-        positions[i * 3] = Math.cos(angle) * radius;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 2.4;
-        positions[i * 3 + 2] = Math.sin(angle) * radius;
-      }
-      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      const pMat = new THREE.PointsMaterial({
-        color: 0xf3dca3,
-        size: 0.055,
-        transparent: true,
-        opacity: 0.82,
-      });
-      const particles = new THREE.Points(pGeo, pMat);
-      group.add(particles);
-
-      group.rotation.x = 0.16;
-      return { group, particles };
+      return group;
     }
 
-    /* Bulletproof Three.js Viewer Factory (Per-Frame + ResizeObserver Size Sync) */
-    function createJarViewer(wrapperId, canvasId, fallbackId, options = {}) {
-      const wrapper = document.getElementById(wrapperId);
-      const canvas = document.getElementById(canvasId);
-      const fallback = document.getElementById(fallbackId);
+    function addStudioLights(scene) {
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
 
-      try {
-        if (typeof THREE === 'undefined' || !wrapper || !canvas) {
-          throw new Error('WebGL or Three.js unavailable');
-        }
+      const keyLight = new THREE.DirectionalLight(0xfff1cc, 1.45);
+      keyLight.position.set(4, 6, 5);
+      scene.add(keyLight);
 
-        const renderer = new THREE.WebGLRenderer({
-          canvas,
-          antialias: true,
-          alpha: true,
-          powerPreference: 'high-performance',
-        });
+      const rimLight = new THREE.PointLight(0xd4af37, 1.6, 20);
+      rimLight.position.set(-4, 2, -3);
+      scene.add(rimLight);
 
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-        camera.position.set(0, 0.35, options.baseZ || 5.2);
-
-        // Studio 3-Point Lighting
-        scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-
-        const keyLight = new THREE.DirectionalLight(0xfff1cc, 1.95);
-        keyLight.position.set(4, 5, 5);
-        scene.add(keyLight);
-
-        const rimLight = new THREE.DirectionalLight(0x1f7a5a, 1.35);
-        rimLight.position.set(-4, 2, -4);
-        scene.add(rimLight);
-
-        const fillLight = new THREE.DirectionalLight(0xd8e8ff, 0.85);
-        fillLight.position.set(-3, -2, 4);
-        scene.add(fillLight);
-
-        const { group, particles } = buildLuxuryMiragJar();
-        scene.add(group);
-
-        // Exact Per-Frame & ResizeObserver Pixel Buffer Sync (Prevents Half-Screen Cutoff!)
-        function syncRendererSize() {
-          const rect = wrapper.getBoundingClientRect();
-          if (rect.width <= 0 || rect.height <= 0) return;
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          renderer.setPixelRatio(dpr);
-          const targetW = Math.round(rect.width * dpr);
-          const targetH = Math.round(rect.height * dpr);
-          if (canvas.width !== targetW || canvas.height !== targetH) {
-            renderer.setSize(rect.width, rect.height, false);
-            camera.aspect = rect.width / rect.height;
-            camera.updateProjectionMatrix();
-          }
-        }
-
-        syncRendererSize();
-        window.addEventListener('resize', syncRendererSize);
-        if ('ResizeObserver' in window) {
-          new ResizeObserver(syncRendererSize).observe(wrapper);
-        }
-
-        // Interactive Controls for Hero Jar
-        let isDragging = false;
-        let prevX = 0;
-        let prevY = 0;
-        let targetRotY = 0;
-        let targetRotX = 0.16;
-        let targetCamZ = options.baseZ || 5.2;
-
-        if (options.interactive) {
-          const onStart = (x, y) => { isDragging = true; prevX = x; prevY = y; };
-          const onMove = (x, y) => {
-            if (!isDragging) return;
-            targetRotY += (x - prevX) * 0.012;
-            targetRotX = Math.max(-0.45, Math.min(0.65, targetRotX + (y - prevY) * 0.008));
-            prevX = x;
-            prevY = y;
-          };
-          const onEnd = () => { isDragging = false; };
-
-          canvas.addEventListener('mousedown', (e) => onStart(e.clientX, e.clientY));
-          window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
-          window.addEventListener('mouseup', onEnd);
-
-          canvas.addEventListener('touchstart', (e) => {
-            if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
-          }, { passive: true });
-          canvas.addEventListener('touchmove', (e) => {
-            if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
-          }, { passive: true });
-          canvas.addEventListener('touchend', onEnd);
-        }
-
-        let running = false;
-        let rafId = null;
-        let spinStartTime = performance.now();
-
-        function animate(now) {
-          if (!running) return;
-          rafId = requestAnimationFrame(animate);
-
-          // Check size every single frame so iframe resizes NEVER clip the canvas
-          syncRendererSize();
-
-          const t = now * 0.001;
-          if (options.interactive) {
-            if (!isDragging) targetRotY += 0.007;
-            group.rotation.y += (targetRotY - group.rotation.y) * 0.1;
-            group.rotation.x += (targetRotX - group.rotation.x) * 0.1;
-            camera.position.z += (targetCamZ - camera.position.z) * 0.08;
-          } else {
-            // Fast-to-luxurious decelerating 360° spin for Intro
-            const elapsed = Math.min(1, (now - spinStartTime) / 2800);
-            const easeOut = 1 - Math.pow(1 - elapsed, 3);
-            group.rotation.y = easeOut * Math.PI * 2.25;
-          }
-
-          group.position.y = Math.sin(t * 2.2) * 0.06;
-          particles.rotation.y -= 0.005;
-
-          renderer.render(scene, camera);
-        }
-
-        return {
-          start: () => {
-            if (running) return;
-            running = true;
-            spinStartTime = performance.now();
-            syncRendererSize();
-            rafId = requestAnimationFrame(animate);
-          },
-          stop: () => {
-            running = false;
-            if (rafId) cancelAnimationFrame(rafId);
-          },
-          triggerSpin360: () => {
-            targetRotY += Math.PI * 2;
-          },
-          toggleZoom: () => {
-            const zoomed = targetCamZ < 4.5;
-            targetCamZ = zoomed ? (options.baseZ || 5.2) : 3.9;
-            return !zoomed;
-          }
-        };
-      } catch (err) {
-        if (canvas) canvas.style.display = 'none';
-        if (fallback) fallback.style.display = 'block';
-        return {
-          start: () => {},
-          stop: () => {},
-          triggerSpin360: () => {},
-          toggleZoom: () => false
-        };
-      }
+      const fillLight = new THREE.PointLight(0x46b590, 0.9, 18);
+      fillLight.position.set(0, -3, 4);
+      scene.add(fillLight);
     }
 
     /* =========================================================
-       6. INTRO LIFECYCLE (2.8s RAF + 3.5s SAFETY TIMEOUT)
-       ========================================================= */
-    const introOverlay = document.getElementById('intro-overlay');
-    const progressFill = document.getElementById('intro-progress-fill');
-    let introViewer = null;
-    let heroViewer = null;
-    let introActive = false;
-    let progressRaf = null;
-    let safetyTimer = null;
+       إدارة الإنترو 3D السلس (بدون أي انقسام أو تعليق)
+    ========================================================== */
+    const introOverlay = document.getElementById("intro-overlay");
+    const introProgress = document.getElementById("intro-progress");
+    const introCanvas = document.getElementById("intro-canvas");
+    const skipIntroBtn = document.getElementById("skip-intro-btn");
+    const replayIntroBtn = document.getElementById("replay-intro-btn");
 
-    function closeIntro() {
-      if (!introActive) return;
-      introActive = false;
-      clearTimeout(safetyTimer);
-      if (progressRaf) cancelAnimationFrame(progressRaf);
+    let introRunning = false;
+    let introRaf = null;
+    let introRenderer = null;
+    let introScene = null;
+    let introCamera = null;
+    let introJar = null;
+    let introParticles = null;
+    let introStartTime = 0;
+    const INTRO_DURATION = 2600; // إنترو سريع وسلس (2.6 ثانية)
 
-      introOverlay.classList.add('intro-fade-out');
-      document.body.classList.remove('intro-active');
+    function resizeIntroRenderer() {
+      if (!introRenderer || !introCamera) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      introCamera.aspect = w / h;
+      introCamera.updateProjectionMatrix();
+      introRenderer.setSize(w, h, false);
+    }
 
-      setTimeout(() => {
-        introOverlay.style.display = 'none';
-        if (introViewer) introViewer.stop();
-        // Start Hero 3D viewer once intro closes to keep GPU at 60fps
-        if (heroViewer) heroViewer.start();
-      }, 650);
+    function initIntroScene() {
+      if (typeof THREE === "undefined") {
+        document.getElementById("fallback-jar").classList.add("active");
+        return false;
+      }
+      if (!introRenderer) {
+        introRenderer = new THREE.WebGLRenderer({ canvas: introCanvas, antialias: true, alpha: true });
+        introRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        introScene = new THREE.Scene();
+        introCamera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+        introCamera.position.set(0, 0.55, 5.2);
+        introCamera.lookAt(0, -0.1, 0);
+
+        addStudioLights(introScene);
+        introJar = buildMirajJar();
+        introScene.add(introJar);
+
+        // جزيئات ذهبية خفيفة حول العلبة
+        const count = 90;
+        const pos = new Float32Array(count * 3);
+        for (let i = 0; i < count; i++) {
+          const r = 1.8 + Math.random() * 2.5;
+          const angle = Math.random() * Math.PI * 2;
+          pos[i * 3] = Math.cos(angle) * r;
+          pos[i * 3 + 1] = (Math.random() - 0.5) * 3.5;
+          pos[i * 3 + 2] = Math.sin(angle) * r;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        const pMat = new THREE.PointsMaterial({ color: 0xf3dc8a, size: 0.045, transparent: true, opacity: 0.8 });
+        introParticles = new THREE.Points(pGeo, pMat);
+        introScene.add(introParticles);
+      }
+      resizeIntroRenderer();
+      return true;
+    }
+
+    function finishIntro() {
+      introRunning = false;
+      cancelAnimationFrame(introRaf);
+      introProgress.style.width = "100%";
+      introOverlay.classList.add("hidden");
+      document.body.classList.remove("intro-locked");
     }
 
     function startIntro() {
-      clearTimeout(safetyTimer);
-      if (progressRaf) cancelAnimationFrame(progressRaf);
-      if (heroViewer) heroViewer.stop();
+      introOverlay.classList.remove("hidden");
+      document.body.classList.add("intro-locked");
+      introProgress.style.width = "0%";
+      introRunning = true;
+      introStartTime = performance.now();
 
-      introActive = true;
-      document.body.classList.add('intro-active');
-      introOverlay.style.display = 'block';
-      // Force reflow so fade transition resets cleanly
-      void introOverlay.offsetWidth;
-      introOverlay.classList.remove('intro-fade-out');
-      progressFill.style.width = '0%';
-
-      if (introViewer) introViewer.start();
-
-      const duration = 2800;
-      const startTime = performance.now();
+      const hasWebGL = initIntroScene();
 
       function tick(now) {
-        if (!introActive) return;
-        const pct = Math.min(100, ((now - startTime) / duration) * 100);
-        progressFill.style.width = pct + '%';
-        if (pct < 100) {
-          progressRaf = requestAnimationFrame(tick);
+        if (!introRunning) return;
+        const elapsed = now - introStartTime;
+        const t = Math.min(elapsed / INTRO_DURATION, 1);
+        introProgress.style.width = (t * 100).toFixed(1) + "%";
+
+        if (hasWebGL && introJar) {
+          // حركة دوران فاخرة وسلسة مع دخول ناعم
+          const easeOut = 1 - Math.pow(1 - t, 3);
+          introJar.rotation.y = easeOut * Math.PI * 2.15;
+          introJar.rotation.x = 0.16 * Math.sin(t * Math.PI);
+          introJar.position.y = 0.25 + Math.sin(t * Math.PI * 2) * 0.08;
+          const sc = 0.72 + easeOut * 0.3;
+          introJar.scale.set(sc, sc, sc);
+          if (introParticles) introParticles.rotation.y = t * 0.9;
+          introRenderer.render(introScene, introCamera);
+        }
+
+        if (t >= 1) {
+          finishIntro();
         } else {
-          closeIntro();
+          introRaf = requestAnimationFrame(tick);
         }
       }
-      progressRaf = requestAnimationFrame(tick);
 
-      // Guaranteed safety timeout so intro can NEVER freeze or get stuck
-      safetyTimer = setTimeout(closeIntro, 3500);
+      cancelAnimationFrame(introRaf);
+      introRaf = requestAnimationFrame(tick);
     }
 
-    document.getElementById('skip-intro-btn').addEventListener('click', closeIntro);
-
-    function replayIntro() {
-      setMenu(false);
-      window.scrollTo({ top: 0, behavior: 'instant' });
+    skipIntroBtn.addEventListener("click", finishIntro);
+    replayIntroBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
       startIntro();
-    }
-
-    document.getElementById('nav-replay-btn').addEventListener('click', replayIntro);
-    document.getElementById('mobile-replay-btn').addEventListener('click', replayIntro);
-    document.getElementById('footer-replay-btn').addEventListener('click', replayIntro);
+    });
+    window.addEventListener("resize", resizeIntroRenderer);
 
     /* =========================================================
-       7. SCROLL REVEAL & INITIALIZATION
-       ========================================================= */
-    function initScrollReveal() {
-      const els = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) {
-        els.forEach((el) => el.classList.add('visible'));
-        return;
-      }
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08 }
-      );
-      els.forEach((el) => obs.observe(el));
+       منصة العلبة 3D التفاعلية في القسم الرئيسي (Hero)
+    ========================================================== */
+    function initHero3D() {
+      if (typeof THREE === "undefined") return;
+      const stage = document.getElementById("hero-stage");
+      const canvas = document.getElementById("hero-canvas");
 
-      // Fallback safety: ensure all sections are visible if observer misses any
-      setTimeout(() => {
-        els.forEach((el) => el.classList.add('visible'));
-      }, 4500);
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+      let targetZ = 4.6;
+      camera.position.set(0, 0.65, targetZ);
+      camera.lookAt(0, 0, 0);
+
+      addStudioLights(scene);
+      const jar = buildMirajJar();
+      scene.add(jar);
+
+      function syncHeroSize() {
+        const rect = stage.getBoundingClientRect();
+        const w = Math.max(rect.width, 1);
+        const h = Math.max(rect.height, 1);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+      syncHeroSize();
+      new ResizeObserver(syncHeroSize).observe(stage);
+
+      let isDragging = false;
+      let prevX = 0;
+      let prevY = 0;
+      let rotY = 0;
+      let rotX = 0.18;
+      let extraSpin = 0;
+
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".stage-pill")) return;
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        rotY += (e.clientX - prevX) * 0.012;
+        rotX = Math.max(-0.35, Math.min(0.65, rotX + (e.clientY - prevY) * 0.008));
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+      window.addEventListener("pointerup", () => { isDragging = false; });
+
+      document.getElementById("spin-360-btn").addEventListener("click", () => {
+        extraSpin += Math.PI * 2;
+      });
+
+      let zoomed = false;
+      document.getElementById("zoom-toggle-btn").addEventListener("click", (e) => {
+        zoomed = !zoomed;
+        targetZ = zoomed ? 3.45 : 4.6;
+        e.target.textContent = zoomed ? "إرجاع العرض" : "تقريب التفاصيل";
+      });
+
+      function animateHero(time) {
+        requestAnimationFrame(animateHero);
+        if (!isDragging) rotY += 0.006;
+        if (extraSpin > 0.01) {
+          const step = extraSpin * 0.09;
+          rotY += step;
+          extraSpin -= step;
+        }
+        jar.rotation.y += (rotY - jar.rotation.y) * 0.12;
+        jar.rotation.x += (rotX - jar.rotation.x) * 0.12;
+        jar.position.y = Math.sin(time * 0.0018) * 0.07;
+        camera.position.z += (targetZ - camera.position.z) * 0.1;
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animateHero);
     }
 
-    window.onload = function () {
-      document.getElementById('year-span').textContent = new Date().getFullYear();
-
-      renderIngredients();
-      selectUsageStep(0);
-      renderResults(RESULTS);
-      initScrollReveal();
-
-      introViewer = createJarViewer('intro-webgl-wrapper', 'intro-canvas', 'intro-fallback', {
-        interactive: false,
-        baseZ: 5.0
-      });
-
-      heroViewer = createJarViewer('hero-webgl-wrapper', 'hero-canvas', 'hero-fallback', {
-        interactive: true,
-        baseZ: 5.1
-      });
-
-      document.getElementById('hero-spin-btn').addEventListener('click', () => {
-        if (heroViewer) heroViewer.triggerSpin360();
-      });
-
-      const zoomBtn = document.getElementById('hero-zoom-btn');
-      zoomBtn.addEventListener('click', () => {
-        if (!heroViewer) return;
-        const isZoomed = heroViewer.toggleZoom();
-        zoomBtn.textContent = isZoomed ? 'إعادة الحجم' : 'تكبير التفاصيل';
-      });
-
-      // Launch the full-screen 3D intro
+    // تشغيل الإنترو ومنصة الـ 3D فور تحميل الصفحة
+    window.addEventListener("DOMContentLoaded", () => {
       startIntro();
-    };
+      initHero3D();
+    });
   </script>
 </body>
 </html>
