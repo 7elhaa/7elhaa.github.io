@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SPIDER GYM | Unleash Your Power</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+
+ background:#080808;color:white;
+
+ font-family:Arial,sans-serif;
+
+ overflow-x:hidden;
+
+}
+
+:root{--red:#ed2029}
+
+a{text-decoration:none;color:white}
+
+button{cursor:pointer}
+
+/* 3D INTRO */
+
+#intro{
+
+ position:fixed;inset:0;background:#050505;
+
+ z-index:1000;display:flex;align-items:center;
+
+ justify-content:center;flex-direction:column;
+
+ animation:hideIntro 1s ease 3.5s forwards;
+
+}
+
+.spider-logo{
+
+ font-size:clamp(55px,12vw,110px);
+
+ font-weight:1000;letter-spacing:10px;
+
+ color:white;
+
+ text-shadow:0 0 25px #ed2029;
+
+ animation:logo3d 2s ease infinite alternate;
+
+}
+
+.spider-logo span{color:var(--red)}
+
+.intro-line{
+
+ width:0;height:3px;background:var(--red);
+
+ animation:line 2s ease forwards;
+
+}
+
+#intro p{margin-top:20px;letter-spacing:5px;color:#aaa}
+
+@keyframes logo3d{
+
+ from{transform:perspective(500px) rotateY(-20deg) scale(.8)}
+
+ to{transform:perspective(500px) rotateY(20deg) scale(1.1)}
+
+}
+
+@keyframes line{to{width:250px}}
+
+@keyframes hideIntro{
+
+ to{opacity:0;visibility:hidden;pointer-events:none}
+
+}
+
+/* NAVBAR */
+
+nav{
+
+ display:flex;justify-content:space-between;
+
+ align-items:center;padding:22px 8%;
+
+ position:sticky;top:0;background:#080808ed;
+
+ z-index:50;border-bottom:1px solid #222;
+
+}
+
+.logo{font-size:27px;font-weight:1000;letter-spacing:3px}
+
+.logo span{color:var(--red)}
+
+nav ul{display:flex;gap:30px;list-style:none}
+
+nav ul a:hover{color:var(--red)}
+
+.menu{display:none;background:none;color:white;border:0;font-size:25px}
+
+/* HERO */
+
+.hero{
+
+ min-height:90vh;display:flex;align-items:center;
+
+ padding:8%;position:relative;overflow:hidden;
+
+ background:radial-gradient(ellipse at 80% 50%,#4d1014,#080808 65%);
+
+}
+
+.hero:after{
+
+ content:"SPIDER";position:absolute;
+
+ right:-5%;top:35%;font-size:18vw;
+
+ font-weight:1000;color:#ffffff08;
+
+ transform:rotate(-10deg);
+
+}
+
+.hero-content{position:relative;z-index:2;animation:appear 1.5s}
+
+.hero small{color:var(--red);letter-spacing:6px}
+
+.hero h1{font-size:clamp(55px,10vw,115px);line-height:.95;margin:25px 0;font-weight:1000}
+
+.hero h1 span{color:var(--red)}
+
+.hero p{color:#aaa;line-height:1.8;max-width:480px}
+
+.btn{
+
+ display:inline-block;padding:16px 30px;
+
+ background:var(--red);color:white;
+
+ font-weight:bold;border:1px solid var(--red);
+
+ transition:.3s;margin-top:25px;
+
+}
+
+.btn:hover{background:transparent;transform:translateY(-5px);box-shadow:0 0 25px #ed202966}
+
+.outline{background:transparent;margin-left:10px}
+
+/* SECTIONS */
+
+section:not(.hero){padding:90px 8%}
+
+.heading{text-align:center;margin-bottom:45px}
+
+.heading small{color:var(--red);letter-spacing:5px}
+
+.heading h2{font-size:45px;margin-top:12px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+
+.card{
+
+ background:#151515;padding:35px 25px;
+
+ border:1px solid #292929;transition:.4s;
+
+}
+
+.card:hover{transform:translateY(-12px);border-color:var(--red);box-shadow:0 10px 35px #ed202922}
+
+.card .emoji{font-size:40px}
+
+.card h3{margin:20px 0 12px}
+
+.card p{color:#999;line-height:1.7;font-size:14px}
+
+.number{font-size:45px;color:var(--red);font-weight:900}
+
+/* CONTACT */
+
+#contact{background:#111}
+
+.contact-box{max-width:600px;margin:auto}
+
+input,textarea{
+
+ width:100%;padding:16px;margin:10px 0;
+
+ background:#080808;border:1px solid #333;
+
+ color:white;font-size:15px;outline:none;
+
+}
+
+input:focus,textarea:focus{border-color:var(--red)}
+
+textarea{resize:vertical}
+
+footer{text-align:center;padding:35px;color:#888;background:#050505}
+
+footer span{color:var(--red)}
+
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+
+.reveal.show{opacity:1;transform:translateY(0)}
+
+@keyframes appear{
+
+ from{opacity:0;transform:translateY(50px)}
+
+ to{opacity:1;transform:translateY(0)}
+
+}
+
+@media(max-width:700px){
+
+ nav ul{
+
+ display:none;position:absolute;top:70px;left:0;
+
+ width:100%;background:#111;padding:25px;
+
+ flex-direction:column;text-align:center;
+
+ }
+
+ nav ul.active{display:flex}
+
+ .menu{display:block}
+
+ .hero{min-height:80vh}
+
+ .hero h1{font-size:65px}
+
+ section:not(.hero){padding:65px 6%}
+
+ .heading h2{font-size:35px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<div id="intro">
+
+ <div class="spider-logo">SPIDER<span>.</span></div>
+
+ <div class="intro-line"></div>
+
+ <p>UNLEASH YOUR POWER</p>
+
+</div>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+ <div class="logo">SPIDER<span>.</span></div>
+
+ <button class="menu" onclick="toggleMenu()">☰</button>
+
+ <ul id="navLinks">
+
+  <li><a href="#home">HOME</a></li>
+
+  <li><a href="#about">ABOUT</a></li>
+
+  <li><a href="#training">TRAINING</a></li>
+
+  <li><a href="#plans">PLANS</a></li>
+
+  <li><a href="#contact">CONTACT</a></li>
+
+ </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+ <div class="hero-content">
+
+  <small>NO LIMITS. NO EXCUSES.</small>
+
+  <h1>UNLEASH<br>YOUR <span>POWER.</span></h1>
+
+  <p>
+
+   Your journey starts here.
+
+   Build strength, develop discipline,
+
+   and become the strongest version of yourself.
+
+  </p>
+
+  <a href="#plans" class="btn">EXPLORE PLANS ↗</a>
+
+  <a href="#contact" class="btn outline">JOIN US</a>
+
+ </div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+ <div class="heading reveal">
+
+  <small>BUILT DIFFERENT</small>
+
+  <h2>WHY SPIDER?</h2>
+
+ </div>
+
+ <div class="cards">
+
+  <div class="card reveal">
+
+   <div class="emoji">🏋️</div>
+
+   <h3>PRO EQUIPMENT</h3>
+
+   <p>Professional equipment for every level of training.</p>
+
+  </div>
+
+  <div class="card reveal">
+
+   <div class="emoji">⚡</div>
+
+   <h3>ELITE TRAINING</h3>
+
+   <p>Train with guidance and work towards your goals.</p>
+
+  </div>
+
+  <div class="card reveal">
+
+   <div class="emoji">🔥</div>
+
+   <h3>STRONG COMMUNITY</h3>
+
+   <p>Stay motivated and grow with the Spider community.</p>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- TRAINING -->
+
+<section id="training">
+
+ <div class="heading reveal">
+
+  <small>YOUR NEXT LEVEL</small>
+
+  <h2>OUR TRAINING</h2>
+
+ </div>
+
+ <div class="cards">
+
+  <div class="card reveal">
+
+   <div class="emoji">💪</div>
+
+   <h3>STRENGTH</h3>
+
+   <p>Develop strength with structured resistance training.</p>
+
+  </div>
+
+  <div class="card reveal">
+
+   <div class="emoji">🏃</div>
+
+   <h3>CARDIO</h3>
+
+   <p>Improve endurance and overall fitness.</p>
+
+  </div>
+
+  <div class="card reveal">
+
+   <div class="emoji">🏆</div>
+
+   <h3>PERSONAL TRAINING</h3>
+
+   <p>Get guidance with a training plan built around your goals.</p>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- PLANS -->
+
+<section id="plans">
+
+ <div class="heading reveal">
+
+  <small>CHOOSE YOUR LEVEL</small>
+
+  <h2>MEMBERSHIPS</h2>
+
+ </div>
+
+ <div class="cards">
+
+  <div class="card reveal">
+
+   <div class="number">01</div>
+
+   <h3>MONTHLY</h3>
+
+   <p>Flexible monthly membership.</p>
+
+   <a href="#contact" class="btn">CHOOSE PLAN</a>
+
+  </div>
+
+  <div class="card reveal">
+
+   <div class="number">02</div>
+
+   <h3>QUARTERLY</h3>
+
+   <p>Three months of training.</p>
+
+   <a href="#contact" class="btn">CHOOSE PLAN</a>
+
+  </div>
+
+  <div class="card reveal">
+
+   <div class="number">03</div>
+
+   <h3>YEARLY</h3>
+
+   <p>Your long-term fitness journey.</p>
+
+   <a href="#contact" class="btn">CHOOSE PLAN</a>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+ <div class="heading reveal">
+
+  <small>LET'S GET STRONGER</small>
+
+  <h2>CONTACT US</h2>
+
+ </div>
+
+ <div class="contact-box reveal">
+
+  <form id="contactForm">
+
+   <input id="name" placeholder="Your Name" required>
+
+   <input id="email" type="email" placeholder="Your Email" required>
+
+   <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+
+   <button class="btn" type="submit">SEND MESSAGE ↗</button>
+
+  </form>
+
+ </div>
+
+</section>
+
+<footer>
+
+ <div class="logo">SPIDER<span>.</span></div>
+
+ <p>UNLEASH YOUR POWER.</p>
+
+ <p>© 2026 SPIDER GYM. ALL RIGHTS RESERVED.</p>
+
+</footer>
+
+<script>
+
+// MOBILE MENU
+
+function toggleMenu(){
+
+ document.getElementById("navLinks").classList.toggle("active");
+
+}
+
+// CLOSE MENU AFTER CLICK
+
+document.querySelectorAll("#navLinks a").forEach(link=>{
+
+ link.addEventListener("click",()=>{
+
+  document.getElementById("navLinks").classList.remove("active");
+
+ });
+
+});
+
+// SCROLL ANIMATION
+
+const observer=new IntersectionObserver(entries=>{
+
+ entries.forEach(entry=>{
+
+  if(entry.isIntersecting){
+
+   entry.target.classList.add("show");
+
+  }
+
+ });
+
+},{threshold:.15});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+
+ observer.observe(el);
+
+});
+
+// CONTACT FORM
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ // CHANGE THIS TO YOUR WHATSAPP NUMBER
+
+ const phone="201000000000";
+
+ const name=document.getElementById("name").value;
+
+ const email=document.getElementById("email").value;
+
+ const message=document.getElementById("message").value;
+
+ const text=`Hello Spider Gym!
+
+Name: ${name}
+
+Email: ${email}
+
+Message: ${message}`;
+
+ window.open(
+
+  "https://wa.me/"+phone+"?text="+encodeURIComponent(text),
+
+  "_blank"
+
+ );
+
+});
+
+</script>
+
+</body>
+
+</html>
