@@ -3,7 +3,9 @@
 <html lang="ar" dir="rtl">
 
 <head>
+
 <meta name="google-site-verification" content="Y_e6FuHgzs2eXu7Zo7-_5cuW-GS31FhZMgCOoKKffgk" />
+
 <meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,7 +60,7 @@ body{
 
 button{font:inherit;cursor:pointer;color:inherit}
 
-/* ===== PREMIUM INTRO ===== */
+/* ===== ORIGINAL PREMIUM INTRO ===== */
 
 #intro{
 
@@ -212,17 +214,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 }
 
-@keyframes typeArabic{
+@keyframes typeArabic{to{clip-path:inset(0 0 0 0)}}
 
-  to{clip-path:inset(0 0 0 0)}
-
-}
-
-@keyframes typeEnglish{
-
-  to{clip-path:inset(0 0 0 0)}
-
-}
+@keyframes typeEnglish{to{clip-path:inset(0 0 0 0)}}
 
 .intro-ar:after,.intro-en:after{
 
@@ -260,21 +254,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 }
 
-@keyframes cursorArabic{
+@keyframes cursorArabic{0%,90%{opacity:1}100%{opacity:0}}
 
-  0%,90%{opacity:1}
-
-  100%{opacity:0}
-
-}
-
-@keyframes cursorEnglish{
-
-  0%,90%{opacity:1}
-
-  100%{opacity:0}
-
-}
+@keyframes cursorEnglish{0%,90%{opacity:1}100%{opacity:0}}
 
 .intro-art{
 
@@ -440,7 +422,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 @keyframes glowMove{to{transform:translate(15vw,10vh) scale(1.2)}}
 
-/* ===== DASHBOARD ===== */
+/* ===== APP LAYOUT ===== */
 
 .app{display:flex;min-height:100vh}
 
@@ -692,55 +674,55 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 .top-actions{display:flex;align-items:center;gap:10px}
 
-.circle-btn,.user-chip{
+.lang-switch{
 
-  border:1px solid #1a3d5d;
+  display:flex;
+
+  align-items:center;
+
+  gap:5px;
+
+  padding:4px;
+
+  border:1px solid #1a4567;
+
+  border-radius:22px;
 
   background:#0b1d34;
 
-  border-radius:50%;
+}
 
-  width:40px;
+.lang-switch button{
 
-  height:40px;
+  border:0;
 
-  display:grid;
+  background:transparent;
 
-  place-items:center;
+  color:#91aac6;
 
-  color:#d6eaff;
+  border-radius:16px;
 
-  position:relative;
+  padding:5px 10px;
+
+  font:800 11px Arial;
 
   transition:.2s;
 
 }
 
-.circle-btn:hover,.user-chip:hover{
+.lang-switch button.active{
 
-  border-color:var(--cyan);
+  color:#031426;
 
-  box-shadow:0 0 18px #0acfff33;
-
-}
-
-.notify-dot{
-
-  position:absolute;
-
-  width:7px;height:7px;
-
-  border-radius:50%;
-
-  background:#ff647f;
-
-  top:8px;right:9px;
+  background:linear-gradient(90deg,#16d9ff,#18edc0);
 
 }
 
 .user-chip{
 
-  width:auto;
+  border:1px solid #1a3d5d;
+
+  background:#0b1d34;
 
   border-radius:22px;
 
@@ -748,15 +730,21 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   display:flex;
 
+  align-items:center;
+
   gap:9px;
 
   font-size:11px;
+
+  height:40px;
 
 }
 
 .avatar{
 
-  width:27px;height:27px;
+  width:27px;
+
+  height:27px;
 
   border-radius:50%;
 
@@ -922,217 +910,615 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 @keyframes float{50%{translate:0 -13px;rotate:20deg}}
 
-/* STATISTICS */
+/* MAIN CHOICES */
 
-.stats{
+.section-title{
+
+  margin:24px 0 14px;
+
+  font-size:19px;
+
+  font-weight:900;
+
+}
+
+.section-subtitle{
+
+  color:var(--muted);
+
+  font-size:12px;
+
+  margin-top:-9px;
+
+  margin-bottom:18px;
+
+}
+
+.choice-grid{
 
   display:grid;
 
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
 
-  gap:14px;
+  gap:18px;
 
-  margin-bottom:17px;
+  margin-bottom:20px;
 
 }
 
-.stat{
-
-  min-height:125px;
-
-  padding:17px;
-
-  border:1px solid #16436b;
-
-  border-radius:18px;
-
-  background:linear-gradient(145deg,#102b49,#07182d);
-
-  box-shadow:inset 0 1px #ffffff0c,0 12px 28px #0003;
+.choice-card{
 
   position:relative;
 
+  min-height:225px;
+
+  border:1px solid #1a5278;
+
+  border-radius:22px;
+
+  padding:25px;
+
+  text-align:right;
+
   overflow:hidden;
 
-  transition:.3s;
+  background:linear-gradient(145deg,#102d4d,#07182d);
+
+  transition:.35s;
+
+  animation:cardIn .65s both;
 
 }
 
-.stat:after{
+.choice-card:nth-child(2){animation-delay:.12s}
+
+.choice-card:before{
 
   content:"";
 
   position:absolute;
 
-  width:100px;height:100px;
+  width:190px;
+
+  height:190px;
 
   border-radius:50%;
 
-  background:#00cfff18;
+  background:#0b9fff20;
 
-  filter:blur(30px);
+  filter:blur(35px);
 
-  left:-20px;bottom:-30px;
+  left:-45px;
 
-}
+  bottom:-80px;
 
-.stat:hover{transform:translateY(-5px);border-color:#16d9ff88}
-
-.stat-top{display:flex;justify-content:space-between;align-items:center}
-
-.stat-label{font-size:12px;color:#b4cbe0}
-
-.stat-icon{font-size:25px;color:var(--cyan);text-shadow:0 0 15px #00cfff88}
-
-.stat-number{font-size:28px;font-weight:900;margin-top:7px}
-
-.stat-change{font-size:11px;color:var(--green);position:absolute;left:15px;top:15px}
-
-/* LOWER PANELS */
-
-.lower{
-
-  display:grid;
-
-  grid-template-columns:1.2fr 1fr .62fr;
-
-  gap:14px;
-
-  align-items:stretch;
+  transition:.4s;
 
 }
 
-.panel{
+.choice-card:hover{
 
-  border:1px solid #16436b;
+  transform:translateY(-7px);
 
-  border-radius:19px;
+  border-color:var(--cyan);
 
-  background:linear-gradient(145deg,#0c203a,#07172b);
-
-  padding:17px;
-
-  box-shadow:0 15px 35px #0004,inset 0 1px #ffffff0b;
-
-  min-width:0;
-
-  transition:.3s;
+  box-shadow:0 15px 40px #00aaff20;
 
 }
 
-.panel:hover{border-color:#167db2}
+.choice-card:hover:before{transform:scale(1.4)}
 
-.panel-head{
+.choice-icon{
+
+  font-size:43px;
+
+  margin-bottom:8px;
+
+  display:block;
+
+  filter:drop-shadow(0 0 12px #00cfff55);
+
+}
+
+.choice-card h2{font-size:23px;margin:0 0 7px}
+
+.choice-card p{
+
+  color:#a9bfd6;
+
+  font-size:12px;
+
+  line-height:1.9;
+
+  max-width:420px;
+
+}
+
+.choice-link{
+
+  display:inline-block;
+
+  margin-top:8px;
+
+  color:var(--green);
+
+  font-size:12px;
+
+  font-weight:800;
+
+}
+
+/* PAGES */
+
+.page{display:none;animation:pageIn .4s ease}
+
+.page.active{display:block}
+
+@keyframes pageIn{
+
+  from{opacity:0;transform:translateY(12px)}
+
+  to{opacity:1;transform:translateY(0)}
+
+}
+
+@keyframes cardIn{
+
+  from{opacity:0;transform:translateY(18px)}
+
+  to{opacity:1;transform:translateY(0)}
+
+}
+
+/* SUB NAV */
+
+.subnav{
 
   display:flex;
 
-  justify-content:space-between;
+  flex-wrap:wrap;
 
-  align-items:center;
+  gap:9px;
 
-  gap:10px;
-
-  margin-bottom:16px;
+  margin:18px 0;
 
 }
 
-.panel-head h2{font-size:14px;margin:0}
+.subnav button{
 
-.panel-head h2 span{color:var(--cyan)}
+  border:1px solid #1b4568;
 
-.period{
+  background:#0a1d34;
 
-  color:#9ab4cd;
+  color:#a9bfd6;
 
-  font-size:10px;
+  border-radius:13px;
 
-  border:1px solid #1c466b;
+  padding:10px 19px;
 
-  padding:5px 9px;
+  font-size:12px;
 
-  border-radius:15px;
-
-}
-
-.chart{width:100%;height:225px;overflow:visible}
-
-.chart-grid path{stroke:#24415d;stroke-width:1;opacity:.6}
-
-.chart-area{fill:url(#area)}
-
-.chart-line{
-
-  fill:none;
-
-  stroke:#13d9ff;
-
-  stroke-width:3;
-
-  stroke-linecap:round;
-
-  filter:drop-shadow(0 0 5px #00cfff);
+  transition:.25s;
 
 }
 
-.chart-dot circle{fill:#25eaff;stroke:#fff;stroke-width:1.5}
+.subnav button.active,.subnav button:hover{
 
-.chart-label{fill:#9cb3ca;font:11px Cairo;text-anchor:middle}
+  color:white;
 
-.service-grid{
+  border-color:#16d9ff;
+
+  background:linear-gradient(100deg,#0cc9c433,#087de733);
+
+  box-shadow:0 0 18px #00cfff19;
+
+}
+
+.subsection{display:none;animation:pageIn .35s ease}
+
+.subsection.active{display:block}
+
+/* PRICING */
+
+.pricing-grid{
 
   display:grid;
 
   grid-template-columns:repeat(3,minmax(0,1fr));
 
-  gap:9px;
+  gap:15px;
+
+  align-items:stretch;
+
+  margin-top:18px;
 
 }
 
-.service{
+.plan{
 
-  min-height:105px;
+  position:relative;
 
-  border:1px solid #17466e;
+  padding:22px 19px;
 
-  border-radius:14px;
+  border:1px solid #1b4568;
 
-  background:linear-gradient(145deg,#112c4c,#081a30);
+  border-radius:19px;
+
+  background:linear-gradient(150deg,#102946,#07182d);
 
   display:flex;
 
   flex-direction:column;
 
-  align-items:center;
+  transition:.3s;
 
-  justify-content:center;
+  overflow:hidden;
 
-  gap:5px;
+  animation:cardIn .6s both;
 
-  padding:9px 4px;
+}
+
+.plan:hover{
+
+  transform:translateY(-6px);
+
+  border-color:#1aaee8;
+
+  box-shadow:0 15px 35px #008cff20;
+
+}
+
+.plan.pro{
+
+  border:2px solid #168fff;
+
+  background:linear-gradient(150deg,#123c63,#09203b);
+
+  transform:scale(1.035);
+
+  box-shadow:0 0 30px #078cff25;
+
+}
+
+.plan.pro:hover{transform:scale(1.035) translateY(-6px)}
+
+.plan-badge{
+
+  display:inline-block;
+
+  width:max-content;
+
+  padding:5px 11px;
+
+  border-radius:20px;
+
+  background:#078cff25;
+
+  border:1px solid #168fff88;
+
+  color:#7ddaff;
+
+  font-size:10px;
+
+  margin-bottom:12px;
+
+}
+
+.plan h3{font-size:20px;margin:0 0 5px}
+
+.plan-description{
+
+  color:#b6cce0;
+
+  font-size:11px;
+
+  line-height:1.9;
+
+  min-height:62px;
+
+}
+
+.price{
+
+  font-size:28px;
+
+  font-weight:900;
+
+  margin:12px 0 3px;
+
+  color:white;
+
+}
+
+.price small{font-size:11px;color:#9bb5ce;font-weight:500}
+
+.plan hr{
+
+  width:100%;
+
+  border:0;
+
+  border-top:1px solid #244564;
+
+  margin:13px 0;
+
+}
+
+.plan ul{
+
+  list-style:none;
+
+  padding:0;
+
+  margin:0 0 18px;
+
+  flex:1;
+
+}
+
+.plan li{
+
+  font-size:11px;
+
+  color:#d3e3f1;
+
+  padding:7px 0;
+
+  border-bottom:1px solid #ffffff0a;
+
+}
+
+.plan li:before{
+
+  content:"✓";
+
+  color:var(--green);
+
+  margin-left:8px;
+
+  font-weight:900;
+
+}
+
+.plan-button{
+
+  width:100%;
+
+  border:1px solid #167fba;
+
+  background:#0d3150;
+
+  border-radius:12px;
+
+  padding:10px;
+
+  font-size:12px;
+
+  font-weight:800;
 
   transition:.25s;
 
-  box-shadow:inset 0 1px #ffffff0a;
-
 }
 
-.service:hover{
+.plan-button:hover{
 
-  transform:translateY(-5px) scale(1.02);
+  background:linear-gradient(90deg,#0789c9,#08bca9);
 
   border-color:var(--cyan);
 
-  box-shadow:0 0 20px #00cfff24;
+}
+
+.pro .plan-button{
+
+  background:linear-gradient(90deg,#0789c9,#08bca9);
+
+  border-color:#16d9ff;
+
+  box-shadow:0 0 20px #00cfff25;
 
 }
 
-.sico{font-size:27px;color:var(--cyan);text-shadow:0 0 14px #00cfff88}
+/* TOOLS */
 
-.service strong{font-size:11px}
+.tools-grid{
 
-.service small{font-size:9px;color:var(--muted)}
+  display:grid;
 
-/* SMALLER 3D AI ROBOT */
+  grid-template-columns:repeat(3,minmax(0,1fr));
+
+  gap:13px;
+
+  margin-top:16px;
+
+}
+
+.tool-card{
+
+  border:1px solid #17466e;
+
+  border-radius:16px;
+
+  background:linear-gradient(145deg,#112c4c,#081a30);
+
+  padding:18px;
+
+  min-height:145px;
+
+  transition:.3s;
+
+  animation:cardIn .5s both;
+
+}
+
+.tool-card:hover{
+
+  transform:translateY(-5px);
+
+  border-color:var(--cyan);
+
+  box-shadow:0 10px 25px #00cfff19;
+
+}
+
+.tool-icon{
+
+  font-size:27px;
+
+  color:var(--cyan);
+
+  margin-bottom:8px;
+
+}
+
+.tool-card h3{font-size:13px;margin:0 0 6px}
+
+.tool-card p{
+
+  color:#9db5cc;
+
+  font-size:10px;
+
+  line-height:1.8;
+
+  margin:0;
+
+}
+
+/* BRANDS */
+
+.brand-hero{
+
+  padding:25px;
+
+  border:1px solid #12618b;
+
+  border-radius:20px;
+
+  background:
+
+    radial-gradient(ellipse at 15% 80%,#006ecb55,transparent 40%),
+
+    linear-gradient(110deg,#061a36,#092b42);
+
+  margin-bottom:18px;
+
+}
+
+.brand-hero h2{font-size:23px;margin:0 0 8px}
+
+.brand-hero p{
+
+  color:#b9cee1;
+
+  font-size:12px;
+
+  line-height:1.9;
+
+  max-width:650px;
+
+}
+
+.brand-main{
+
+  border:1px solid #168fff;
+
+  background:linear-gradient(145deg,#10375b,#081a30);
+
+  border-radius:20px;
+
+  padding:23px;
+
+  margin-bottom:17px;
+
+  box-shadow:0 0 25px #078cff18;
+
+  transition:.3s;
+
+}
+
+.brand-main:hover{transform:translateY(-4px);box-shadow:0 12px 35px #078cff25}
+
+.brand-main h3{font-size:19px;margin:0 0 8px}
+
+.brand-main p{
+
+  color:#b9cee1;
+
+  font-size:12px;
+
+  line-height:1.9;
+
+  max-width:800px;
+
+}
+
+.brand-tags{
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:7px;
+
+  margin:14px 0;
+
+}
+
+.brand-tags span{
+
+  background:#0a2945;
+
+  border:1px solid #1b587c;
+
+  color:#bceeff;
+
+  border-radius:20px;
+
+  padding:6px 10px;
+
+  font-size:10px;
+
+}
+
+.brand-tools{
+
+  display:grid;
+
+  grid-template-columns:repeat(3,minmax(0,1fr));
+
+  gap:13px;
+
+}
+
+.brand-tool{
+
+  border:1px solid #17466e;
+
+  border-radius:16px;
+
+  padding:17px;
+
+  background:linear-gradient(145deg,#112c4c,#081a30);
+
+  transition:.3s;
+
+}
+
+.brand-tool:hover{
+
+  transform:translateY(-5px);
+
+  border-color:var(--cyan);
+
+}
+
+.brand-tool .tool-icon{font-size:25px}
+
+.brand-tool h3{font-size:12px;margin:0 0 6px}
+
+.brand-tool p{font-size:10px;color:#9db5cc;line-height:1.8;margin:0}
+
+/* ===== ORIGINAL 3D ROBOT - PRESERVED ===== */
 
 .bot-panel{
 
@@ -1149,6 +1535,12 @@ button{font:inherit;cursor:pointer;color:inherit}
   overflow:hidden;
 
   background:radial-gradient(ellipse at 50% 70%,#075b9477,transparent 60%),linear-gradient(145deg,#0a2441,#061426);
+
+  border:1px solid #16436b;
+
+  border-radius:19px;
+
+  margin-top:20px;
 
 }
 
@@ -1332,6 +1724,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 @keyframes eyeBlink{0%,45%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
 
+/* TOAST */
+
 .toast{
 
   position:fixed;
@@ -1370,11 +1764,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 @media(max-width:1050px){
 
-  .lower{grid-template-columns:1fr 1fr}
+  .pricing-grid{grid-template-columns:1fr 1fr}
 
-  .bot-panel{grid-column:span 2;min-height:220px}
+  .plan.pro{transform:none}
 
-  .stats{gap:9px}
+  .plan.pro:hover{transform:translateY(-6px)}
 
 }
 
@@ -1396,15 +1790,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   .topbar{height:43px;margin-bottom:12px}
 
-  .search{width:52%;height:37px}
+  .search{width:40%;height:37px}
 
   .top-actions{gap:5px}
-
-  .circle-btn{width:34px;height:34px}
 
   .user-chip{padding:0 7px;font-size:0}
 
   .user-chip .avatar{font-size:13px}
+
+  .lang-switch button{padding:5px 8px}
 
   .hero{min-height:190px;border-radius:16px}
 
@@ -1420,41 +1814,25 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   .hero-check span{font-size:47px}
 
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .choice-grid{grid-template-columns:1fr;gap:11px}
 
-  .stat{min-height:100px;padding:12px}
+  .choice-card{min-height:190px;padding:19px}
 
-  .stat-number{font-size:22px}
+  .choice-card h2{font-size:20px}
 
-  .stat-label{font-size:10px}
+  .pricing-grid{grid-template-columns:1fr;gap:13px}
 
-  .stat-icon{font-size:21px}
+  .plan.pro{transform:none}
 
-  .stat-change{font-size:9px;left:10px;top:10px}
+  .plan.pro:hover{transform:translateY(-5px)}
 
-  .lower{grid-template-columns:1fr;gap:10px}
+  .tools-grid,.brand-tools{grid-template-columns:1fr 1fr;gap:8px}
 
-  .bot-panel{grid-column:auto;min-height:205px}
+  .tool-card,.brand-tool{padding:13px}
 
-  .bot-speech{
+  .bot-panel{min-height:205px}
 
-    top:12px;
-
-    right:7px;
-
-    font-size:9px;
-
-    padding:5px 7px;
-
-  }
-
-  .chart{height:185px}
-
-  .service-grid{gap:7px}
-
-  .service{min-height:90px}
-
-  .panel{padding:12px}
+  .bot-speech{top:12px;right:7px;font-size:9px;padding:5px 7px}
 
   .intro-brand{top:5%;right:5%}
 
@@ -1465,6 +1843,14 @@ button{font:inherit;cursor:pointer;color:inherit}
   .intro-art{height:62vh;width:100vw}
 
   .intro-caption{bottom:7%;font-size:8px;letter-spacing:2px}
+
+}
+
+@media(max-width:390px){
+
+  .tools-grid,.brand-tools{grid-template-columns:1fr}
+
+  .search{width:34%}
 
 }
 
@@ -1488,7 +1874,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 <body>
 
-<!-- INTRO -->
+<!-- ORIGINAL INTRO -->
 
 <section id="intro">
 
@@ -1660,8 +2046,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 </section>
 
-<!-- DASHBOARD -->
-
 <div class="app">
 
   <aside class="sidebar">
@@ -1674,23 +2058,27 @@ button{font:inherit;cursor:pointer;color:inherit}
 
     </div>
 
-    <div class="nav-label">القائمة الرئيسية</div>
+    <div class="nav-label" data-ar="القائمة الرئيسية" data-en="MAIN MENU">القائمة الرئيسية</div>
 
     <nav class="nav">
 
-      <button class="active" data-page="الرئيسية"><span class="ico">⌂</span><span>الرئيسية</span></button>
+      <button class="active" data-page="home">
 
-      <button data-page="حلّلي الرد"><span class="ico">▤</span><span>حلّلي الرد</span></button>
+        <span class="ico">⌂</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span>
 
-      <button data-page="حلّلي الشكاوى"><span class="ico">⬡</span><span>حلّلي الشكاوى</span></button>
+      </button>
 
-      <button data-page="حلّلي المبيعات"><span class="ico">▥</span><span>حلّلي المبيعات</span></button>
+      <button data-page="teachers">
 
-      <button data-page="حلّلي المتابعة"><span class="ico">◷</span><span>حلّلي المتابعة</span></button>
+        <span class="ico">🎓</span><span data-ar="قسم المسترات" data-en="Teachers">قسم المسترات</span>
 
-      <button data-page="حلّلي العملاء"><span class="ico">♧</span><span>حلّلي العملاء</span></button>
+      </button>
 
-      <button data-page="حلّلي الأتمتة"><span class="ico">ϟ</span><span>حلّلي الأتمتة</span></button>
+      <button data-page="brands">
+
+        <span class="ico">👕</span><span data-ar="قسم البراندات" data-en="Brands">قسم البراندات</span>
+
+      </button>
 
     </nav>
 
@@ -1698,7 +2086,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
       <strong>♛</strong>
 
-      <p>معًا نحو نجاح أكبر<br>حلّها ... دايمًا معاك</p>
+      <p data-ar="معًا نحو نجاح أكبر<br>حلّها ... دايمًا معاك" data-en="Together towards greater success<br>7ELHA is always with you">معًا نحو نجاح أكبر<br>حلّها ... دايمًا معاك</p>
 
     </div>
 
@@ -1708,17 +2096,21 @@ button{font:inherit;cursor:pointer;color:inherit}
 
     <header class="topbar">
 
-      <label class="search">⌕ <input placeholder="ابحث في المنصة..."></label>
+      <label class="search">⌕ <input id="searchInput" placeholder="ابحث في المنصة..."></label>
 
       <div class="top-actions">
 
-        <button class="circle-btn" aria-label="الإشعارات">♧<i class="notify-dot"></i></button>
+        <div class="lang-switch">
 
-        <button class="circle-btn" id="theme" aria-label="الإضاءة">☼</button>
+          <button class="active" id="arBtn" onclick="setLanguage('ar')">AR</button>
+
+          <button id="enBtn" onclick="setLanguage('en')">EN</button>
+
+        </div>
 
         <button class="user-chip">
 
-          <span>مرحبًا بك<br><b>مستخدم تجريبي</b></span>
+          <span data-ar="مرحبًا بك<br><b>مستخدم تجريبي</b>" data-en="Welcome<br><b>Demo User</b>">مرحبًا بك<br><b>مستخدم تجريبي</b></span>
 
           <span class="avatar">●</span>
 
@@ -1728,169 +2120,69 @@ button{font:inherit;cursor:pointer;color:inherit}
 
     </header>
 
-    <section class="hero">
+    <!-- HOME -->
 
-      <div class="floating-cube cube1"></div>
+    <section class="page active" id="home">
 
-      <div class="floating-cube cube2"></div>
+      <section class="hero">
 
-      <div class="floating-cube cube3"></div>
+        <div class="floating-cube cube1"></div>
 
-      <div class="hero-copy">
+        <div class="floating-cube cube2"></div>
 
-        <div class="eyebrow">منصة واحدة. إمكانيات أكبر.</div>
+        <div class="floating-cube cube3"></div>
 
-        <h1>أهلاً بيك في حلّها 👋</h1>
+        <div class="hero-copy">
 
-        <p>خلّي شغلك أذكى، أسرع، وأسهل.</p>
+          <div class="eyebrow" data-ar="منصة واحدة. إمكانيات أكبر." data-en="ONE PLATFORM. MORE POSSIBILITIES.">منصة واحدة. إمكانيات أكبر.</div>
 
-        <button class="hero-cta" onclick="notify('أهلاً بيك في حلّها!')">ابدأ الآن　➜</button>
+          <h1 data-ar="أهلاً بيك في حلّها 👋" data-en="Welcome to 7ELHA 👋">أهلاً بيك في حلّها 👋</h1>
+
+          <p data-ar="خلّي شغلك أذكى، أسرع، وأسهل." data-en="Make your work smarter, faster and easier.">خلّي شغلك أذكى، أسرع، وأسهل.</p>
+
+          <button class="hero-cta" onclick="goPage('teachers')" data-ar="اكتشف خدماتنا ←" data-en="Explore our services →">اكتشف خدماتنا ←</button>
+
+        </div>
+
+        <div class="hero-check"><span>✓</span></div>
+
+      </section>
+
+      <h2 class="section-title" data-ar="ابدأ رحلتك مع حلّها" data-en="Choose your section">ابدأ رحلتك مع حلّها</h2>
+
+      <p class="section-subtitle" data-ar="اختار القسم المناسب لنشاطك واكتشف الأدوات المصممة لمساعدتك." data-en="Choose the section that fits your business and explore its tools.">اختار القسم المناسب لنشاطك واكتشف الأدوات المصممة لمساعدتك.</p>
+
+      <div class="choice-grid">
+
+        <button class="choice-card" onclick="goPage('teachers')">
+
+          <span class="choice-icon">🎓</span>
+
+          <h2 data-ar="قسم المسترات" data-en="Teachers Section">قسم المسترات</h2>
+
+          <p data-ar="أدوات ذكاء اصطناعي تساعدك في تصحيح الواجبات والامتحانات، تحليل نتائج الطلاب، ومتابعة العملية التعليمية بسهولة." data-en="AI tools to help with homework and exam correction, student performance analysis and educational follow-up.">أدوات ذكاء اصطناعي تساعدك في تصحيح الواجبات والامتحانات، تحليل نتائج الطلاب، ومتابعة العملية التعليمية بسهولة.</p>
+
+          <span class="choice-link" data-ar="استكشف قسم المسترات ←" data-en="Explore Teachers →">استكشف قسم المسترات ←</span>
+
+        </button>
+
+        <button class="choice-card" onclick="goPage('brands')">
+
+          <span class="choice-icon">👕</span>
+
+          <h2 data-ar="قسم البراندات" data-en="Brands Section">قسم البراندات</h2>
+
+          <p data-ar="حلول ذكية لبراندات الملابس تساعدك في خدمة العملاء، زيادة المبيعات، متابعة الطلبات وتحليل أداء نشاطك." data-en="Smart solutions for clothing brands to manage customers, increase sales, track orders and analyze performance.">حلول ذكية لبراندات الملابس تساعدك في خدمة العملاء، زيادة المبيعات، متابعة الطلبات وتحليل أداء نشاطك.</p>
+
+          <span class="choice-link" data-ar="استكشف قسم البراندات ←" data-en="Explore Brands →">استكشف قسم البراندات ←</span>
+
+        </button>
 
       </div>
 
-      <div class="hero-check"><span>✓</span></div>
+      <!-- ORIGINAL ROBOT PRESERVED -->
 
-    </section>
-
-    <section class="stats">
-
-      <article class="stat">
-
-        <div class="stat-top"><span class="stat-label">رسائل العملاء</span><span class="stat-icon">✉</span></div>
-
-        <div class="stat-number">1,284</div>
-
-        <div class="stat-change">↑ 12%</div>
-
-      </article>
-
-      <article class="stat">
-
-        <div class="stat-top"><span class="stat-label">الردود التلقائية</span><span class="stat-icon">●●●</span></div>
-
-        <div class="stat-number">956</div>
-
-        <div class="stat-change">↑ 18%</div>
-
-      </article>
-
-      <article class="stat">
-
-        <div class="stat-top"><span class="stat-label">طلبات المتابعة</span><span class="stat-icon">◷</span></div>
-
-        <div class="stat-number">148</div>
-
-        <div class="stat-change">↑ 8%</div>
-
-      </article>
-
-      <article class="stat">
-
-        <div class="stat-top"><span class="stat-label">فرص المبيعات</span><span class="stat-icon">▥</span></div>
-
-        <div class="stat-number">73</div>
-
-        <div class="stat-change">↑ 15%</div>
-
-      </article>
-
-    </section>
-
-    <section class="lower">
-
-      <article class="panel">
-
-        <div class="panel-head">
-
-          <h2>نشاطك الأخير <span>⌁</span></h2>
-
-          <span class="period">آخر 7 أيام　⌄</span>
-
-        </div>
-
-        <svg class="chart" viewBox="0 0 520 230" preserveAspectRatio="none">
-
-          <defs>
-
-            <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-
-              <stop offset="0" stop-color="#08cfff" stop-opacity=".3"/>
-
-              <stop offset="1" stop-color="#08cfff" stop-opacity="0"/>
-
-            </linearGradient>
-
-          </defs>
-
-          <g class="chart-grid">
-
-            <path d="M45 25H505M45 75H505M45 125H505M45 175H505M45 215H505"/>
-
-            <path d="M45 25V215M120 25V215M195 25V215M270 25V215M345 25V215M420 25V215M495 25V215"/>
-
-          </g>
-
-          <path class="chart-area" d="M45 170 C80 150 90 130 120 135 S170 165 195 145 S245 105 270 112 S320 150 345 128 S395 70 420 85 S470 42 495 35 L495 215 L45 215Z"/>
-
-          <path class="chart-line" d="M45 170 C80 150 90 130 120 135 S170 165 195 145 S245 105 270 112 S320 150 345 128 S395 70 420 85 S470 42 495 35"/>
-
-          <g class="chart-dot">
-
-            <circle cx="45" cy="170" r="4"/><circle cx="120" cy="135" r="4"/>
-
-            <circle cx="195" cy="145" r="4"/><circle cx="270" cy="112" r="4"/>
-
-            <circle cx="345" cy="128" r="4"/><circle cx="420" cy="85" r="4"/>
-
-            <circle cx="495" cy="35" r="5"/>
-
-          </g>
-
-          <g class="chart-label">
-
-            <text x="45" y="228">الجمعة</text><text x="120" y="228">السبت</text>
-
-            <text x="195" y="228">الأحد</text><text x="270" y="228">الإثنين</text>
-
-            <text x="345" y="228">الثلاثاء</text><text x="420" y="228">الأربعاء</text>
-
-            <text x="495" y="228">الخميس</text>
-
-          </g>
-
-        </svg>
-
-      </article>
-
-      <article class="panel">
-
-        <div class="panel-head">
-
-          <h2>خدمات حلّها الذكية <span>✣</span></h2>
-
-          <span class="period">عرض الكل　➜</span>
-
-        </div>
-
-        <div class="service-grid">
-
-          <button class="service" data-service="حلّلي الرد"><span class="sico">▤</span><strong>حلّلي الرد</strong><small>ردود ذكية</small></button>
-
-          <button class="service" data-service="حلّلي الشكاوى"><span class="sico">⬡</span><strong>حلّلي الشكاوى</strong><small>إدارة المشكلات</small></button>
-
-          <button class="service" data-service="حلّلي المبيعات"><span class="sico">▥</span><strong>حلّلي المبيعات</strong><small>فرص البيع</small></button>
-
-          <button class="service" data-service="حلّلي المتابعة"><span class="sico">◷</span><strong>حلّلي المتابعة</strong><small>متابعة تلقائية</small></button>
-
-          <button class="service" data-service="حلّلي العملاء"><span class="sico">♧</span><strong>حلّلي العملاء</strong><small>بيانات العملاء</small></button>
-
-          <button class="service" data-service="حلّلي الأتمتة"><span class="sico">ϟ</span><strong>حلّلي الأتمتة</strong><small>مهام تلقائية</small></button>
-
-        </div>
-
-      </article>
-
-      <article class="panel bot-panel">
+      <article class="bot-panel">
 
         <div class="bot">
 
@@ -1916,6 +2208,236 @@ button{font:inherit;cursor:pointer;color:inherit}
 
     </section>
 
+    <!-- TEACHERS -->
+
+    <section class="page" id="teachers">
+
+      <section class="hero">
+
+        <div class="floating-cube cube1"></div>
+
+        <div class="floating-cube cube2"></div>
+
+        <div class="hero-copy">
+
+          <div class="eyebrow" data-ar="حلول ذكية للمدرسين" data-en="SMART SOLUTIONS FOR TEACHERS">حلول ذكية للمدرسين</div>
+
+          <h1 data-ar="خلّي التدريس أسهل مع حلّها" data-en="Make teaching easier with 7ELHA">خلّي التدريس أسهل مع حلّها</h1>
+
+          <p data-ar="وفّر وقتك وركّز على نجاح طلابك." data-en="Save time and focus on your students' success.">وفّر وقتك وركّز على نجاح طلابك.</p>
+
+        </div>
+
+        <div class="hero-check"><span>✓</span></div>
+
+      </section>
+
+      <h2 class="section-title" data-ar="قسم المسترات" data-en="Teachers Section">قسم المسترات</h2>
+
+      <p class="section-subtitle" data-ar="اختار الباقات أو استكشف كل الأدوات المتاحة." data-en="Choose a plan or explore all available tools.">اختار الباقات أو استكشف كل الأدوات المتاحة.</p>
+
+      <div class="subnav">
+
+        <button class="active" onclick="teacherTab('plans',this)" data-ar="الباقات" data-en="Plans">الباقات</button>
+
+        <button onclick="teacherTab('teacherTools',this)" data-ar="الأدوات والمميزات" data-en="Tools & Features">الأدوات والمميزات</button>
+
+      </div>
+
+      <!-- PLANS -->
+
+      <div class="subsection active" id="plans">
+
+        <div class="pricing-grid">
+
+          <article class="plan">
+
+            <span class="plan-badge" data-ar="بداية ذكية" data-en="Smart Start">بداية ذكية</span>
+
+            <h3>Starter</h3>
+
+            <p class="plan-description" data-ar="ابدأ بتنظيم شغلك التعليمي ووفّر وقتك في التصحيح، مع متابعة واضحة لمستوى طلابك." data-en="Organize your teaching work, save correction time and understand your students' performance.">ابدأ بتنظيم شغلك التعليمي ووفّر وقتك في التصحيح، مع متابعة واضحة لمستوى طلابك.</p>
+
+            <div class="price">400 <small>جنيه / شهريًا</small></div>
+
+            <hr>
+
+            <ul>
+
+              <li data-ar="المصحح الذكي" data-en="Smart homework corrector">المصحح الذكي</li>
+
+              <li data-ar="تحليل نتائج الطلاب" data-en="Student results analysis">تحليل نتائج الطلاب</li>
+
+              <li data-ar="تحديد الأسئلة الخاطئة" data-en="Identify incorrect answers">تحديد الأسئلة الخاطئة</li>
+
+              <li data-ar="توضيح سبب الخطأ والإجابة الصحيحة" data-en="Explain mistakes and correct answers">توضيح سبب الخطأ والإجابة الصحيحة</li>
+
+            </ul>
+
+            <button class="plan-button" onclick="notifyPlan()" data-ar="اشترك في Starter" data-en="Choose Starter">اشترك في Starter</button>
+
+          </article>
+
+          <article class="plan pro">
+
+            <span class="plan-badge" data-ar="الأكثر تميزًا" data-en="Most Popular">الأكثر تميزًا</span>
+
+            <h3>Pro</h3>
+
+            <p class="plan-description" data-ar="كل مميزات Starter، مع أدوات أقوى لتصحيح الامتحانات وإنشائها ومتابعة اشتراكات طلابك." data-en="Everything in Starter, plus exam paper correction, exam creation and subscription tracking.">كل مميزات Starter، مع أدوات أقوى لتصحيح الامتحانات وإنشائها ومتابعة اشتراكات طلابك.</p>
+
+            <div class="price">700 <small>جنيه / شهريًا</small></div>
+
+            <hr>
+
+            <ul>
+
+              <li data-ar="كل مميزات Starter" data-en="Everything in Starter">كل مميزات Starter</li>
+
+              <li data-ar="تصحيح ورق الامتحانات المصوّر" data-en="Image-based exam paper correction">تصحيح ورق الامتحانات المصوّر</li>
+
+              <li data-ar="منشئ الامتحانات" data-en="Exam creator">منشئ الامتحانات</li>
+
+              <li data-ar="مساعد حل الواجبات" data-en="Homework assistant">مساعد حل الواجبات</li>
+
+              <li data-ar="متابعة الاشتراكات" data-en="Subscription tracking">متابعة الاشتراكات</li>
+
+            </ul>
+
+            <button class="plan-button" onclick="notifyPlan()" data-ar="اختار Pro وطور شغلك" data-en="Choose Pro">اختار Pro وطور شغلك</button>
+
+          </article>
+
+          <article class="plan">
+
+            <span class="plan-badge" data-ar="التجربة المتكاملة" data-en="Complete Experience">التجربة المتكاملة</span>
+
+            <h3>Advanced</h3>
+
+            <p class="plan-description" data-ar="ارتقِ بإدارة طلابك مع كل مميزات Pro، بالإضافة إلى التواصل الذكي والتقارير والمساعد الصوتي." data-en="Upgrade your student management with everything in Pro, plus smart assistance, parent reports and voice support.">ارتقِ بإدارة طلابك مع كل مميزات Pro، بالإضافة إلى التواصل الذكي والتقارير والمساعد الصوتي.</p>
+
+            <div class="price">1000 <small>جنيه / شهريًا</small></div>
+
+            <hr>
+
+            <ul>
+
+              <li data-ar="كل مميزات Pro" data-en="Everything in Pro">كل مميزات Pro</li>
+
+              <li data-ar="مساعد الطلاب على واتساب والمنصة" data-en="Student assistant on WhatsApp and platform">مساعد الطلاب على واتساب والمنصة</li>
+
+              <li data-ar="تقارير أولياء الأمور" data-en="Parent reports">تقارير أولياء الأمور</li>
+
+              <li data-ar="المساعد الصوتي للطلاب" data-en="Student voice assistant">المساعد الصوتي للطلاب</li>
+
+            </ul>
+
+            <button class="plan-button" onclick="notifyPlan()" data-ar="اشترك في Advanced" data-en="Choose Advanced">اشترك في Advanced</button>
+
+          </article>
+
+        </div>
+
+      </div>
+
+      <!-- TEACHER TOOLS -->
+
+      <div class="subsection" id="teacherTools">
+
+        <h2 class="section-title" data-ar="أدوات المسترات" data-en="Teachers Tools">أدوات المسترات</h2>
+
+        <p class="section-subtitle" data-ar="كل أداة بتساعدك في جزء من شغلك التعليمي." data-en="Each tool helps with a different part of your teaching workflow.">كل أداة بتساعدك في جزء من شغلك التعليمي.</p>
+
+        <div class="tools-grid">
+
+          <article class="tool-card"><div class="tool-icon">✍</div><h3 data-ar="المصحح الذكي" data-en="Smart Corrector">المصحح الذكي</h3><p data-ar="تصحيح إجابات الطلاب وتقييمها بشكل منظم." data-en="Correct and evaluate student answers in an organized way.">تصحيح إجابات الطلاب وتقييمها بشكل منظم.</p></article>
+
+          <article class="tool-card"><div class="tool-icon">📊</div><h3 data-ar="تحليل نتائج الطلاب" data-en="Student Results Analysis">تحليل نتائج الطلاب</h3><p data-ar="اعرف مستوى كل طالب والأسئلة التي أخطأ فيها وسبب الخطأ." data-en="Understand each student's performance and mistakes.">اعرف مستوى كل طالب والأسئلة التي أخطأ فيها وسبب الخطأ.</p></article>
+
+          <article class="tool-card"><div class="tool-icon">📄</div><h3 data-ar="تصحيح ورق الامتحانات المصوّر" data-en="Image Exam Correction">تصحيح ورق الامتحانات المصوّر</h3><p data-ar="قراءة أوراق الإجابة المصوّرة والمساعدة في تصحيحها، مع مراجعة الحالات غير الواضحة." data-en="Read and help correct photographed answer sheets, with review for unclear cases.">قراءة أوراق الإجابة المصوّرة والمساعدة في تصحيحها، مع مراجعة الحالات غير الواضحة.</p></article>
+
+          <article class="tool-card"><div class="tool-icon">📝</div><h3 data-ar="منشئ الامتحانات" data-en="Exam Creator">منشئ الامتحانات</h3><p data-ar="إنشاء امتحانات وأسئلة متنوعة حسب المادة والمستوى." data-en="Create exams and varied questions by subject and level.">إنشاء امتحانات وأسئلة متنوعة حسب المادة والمستوى.</p></article>
+
+          <article class="tool-card"><div class="tool-icon">📚</div><h3 data-ar="مساعد حل الواجبات" data-en="Homework Assistant">مساعد حل الواجبات</h3><p data-ar="مساعدة الطلاب في فهم الواجبات والوصول للحلول." data-en="Help students understand assignments and reach solutions.">مساعدة الطلاب في فهم الواجبات والوصول للحلول.</p></article>
+
+          <article class="tool-card"><div class="tool-icon">💳</div><h3 data-ar="متابعة الاشتراكات" data-en="Subscription Tracking">متابعة الاشتراكات</h3><p data-ar="تنظيم بيانات اشتراكات الطلاب ومتابعة حالتها." data-en="Organize student subscription information and track status.">تنظيم بيانات اشتراكات الطلاب ومتابعة حالتها.</p></article>
+
+          <article class="tool-card"><div class="tool-icon">💬</div><h3 data-ar="مساعد الطلاب" data-en="Student Assistant">مساعد الطلاب</h3><p data-ar="مساعد ذكي للرد على استفسارات الطلاب عبر واتساب والمنصة." data-en="An assistant that responds to student questions on WhatsApp and the platform.">مساعد ذكي للرد على استفسارات الطلاب عبر واتساب والمنصة.</p></article>
+
+          <article class="tool-card"><div class="tool-icon">👨‍👩‍👧</div><h3 data-ar="تقارير أولياء الأمور" data-en="Parent Reports">تقارير أولياء الأمور</h3><p data-ar="تقارير توضح مستوى الطالب وتقدمه ونتائجه." data-en="Reports showing student performance, progress and results.">تقارير توضح مستوى الطالب وتقدمه ونتائجه.</p></article>
+
+          <article class="tool-card"><div class="tool-icon">🎙</div><h3 data-ar="المساعد الصوتي للطلاب" data-en="Student Voice Assistant">المساعد الصوتي للطلاب</h3><p data-ar="تفاعل صوتي يساعد الطلاب في الاستفسارات والتعلم." data-en="Voice interaction to support student questions and learning.">تفاعل صوتي يساعد الطلاب في الاستفسارات والتعلم.</p></article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- BRANDS -->
+
+    <section class="page" id="brands">
+
+      <section class="brand-hero">
+
+        <h2 data-ar="حلول ذكية لبراندك 👕" data-en="Smart solutions for your brand 👕">حلول ذكية لبراندك 👕</h2>
+
+        <p data-ar="خلّي إدارة براند الملابس أسهل. أدوات حلّها تساعدك في التعامل مع العملاء، تنظيم الطلبات، فهم المبيعات وتحسين تجربة الشراء." data-en="Make managing your clothing brand easier. 7ELHA helps you handle customers, organize orders, understand sales and improve shopping experiences.">خلّي إدارة براند الملابس أسهل. أدوات حلّها تساعدك في التعامل مع العملاء، تنظيم الطلبات، فهم المبيعات وتحسين تجربة الشراء.</p>
+
+      </section>
+
+      <h2 class="section-title" data-ar="خدمات البراندات" data-en="Brand Services">خدمات البراندات</h2>
+
+      <p class="section-subtitle" data-ar="حلول مستقلة تساعدك تدير نشاطك وتطوره." data-en="Independent solutions to manage and grow your business.">حلول مستقلة تساعدك تدير نشاطك وتطوره.</p>
+
+      <article class="brand-main">
+
+        <span class="plan-badge" data-ar="الخدمة الرئيسية" data-en="Main Service">الخدمة الرئيسية</span>
+
+        <h3 data-ar="👕 مدير علاقات العملاء الذكي" data-en="👕 Smart Customer Relations Manager">👕 مدير علاقات العملاء الذكي</h3>
+
+        <p data-ar="موظف ذكي لبراندك يتعامل مع العملاء من أول الاستفسار لحد إتمام الطلب وما بعد الشراء، ويساعدك في خدمة العملاء والمبيعات والمتابعة واسترجاع العملاء المترددين." data-en="An intelligent brand employee that handles customers from their first inquiry through purchase and after-sales, supporting customer service, sales, follow-up and recovering hesitant customers.">موظف ذكي لبراندك يتعامل مع العملاء من أول الاستفسار لحد إتمام الطلب وما بعد الشراء، ويساعدك في خدمة العملاء والمبيعات والمتابعة واسترجاع العملاء المترددين.</p>
+
+        <div class="brand-tags">
+
+          <span data-ar="خدمة العملاء" data-en="Customer Service">خدمة العملاء</span>
+
+          <span data-ar="مساعد المبيعات" data-en="Sales Assistant">مساعد المبيعات</span>
+
+          <span data-ar="متعدد اللغات" data-en="Multilingual">متعدد اللغات</span>
+
+          <span data-ar="متابعة تلقائية" data-en="Automatic Follow-up">متابعة تلقائية</span>
+
+          <span data-ar="استقبال الطلبات" data-en="Order Reception">استقبال الطلبات</span>
+
+          <span data-ar="استرجاع العملاء المترددين" data-en="Recover Hesitant Customers">استرجاع العملاء المترددين</span>
+
+        </div>
+
+        <button class="plan-button" onclick="notifyPlan()" data-ar="اكتشف الخدمة" data-en="Explore Service">اكتشف الخدمة</button>
+
+      </article>
+
+      <h2 class="section-title" data-ar="أدوات إضافية للبراندات" data-en="More Brand Tools">أدوات إضافية للبراندات</h2>
+
+      <div class="brand-tools">
+
+        <article class="brand-tool"><div class="tool-icon">📦</div><h3 data-ar="متابعة حالة الطلبات" data-en="Order Tracking">متابعة حالة الطلبات</h3><p data-ar="متابعة حالة الطلبات ومساعدة العملاء في معرفة آخر تحديث." data-en="Track order status and help customers get updates.">متابعة حالة الطلبات ومساعدة العملاء في معرفة آخر تحديث.</p></article>
+
+        <article class="brand-tool"><div class="tool-icon">⭐</div><h3 data-ar="تحليل آراء العملاء" data-en="Customer Feedback Analysis">تحليل آراء العملاء</h3><p data-ar="تحليل التقييمات والتعليقات واستخراج نقاط القوة والمشكلات." data-en="Analyze reviews and feedback to identify strengths and issues.">تحليل التقييمات والتعليقات واستخراج نقاط القوة والمشكلات.</p></article>
+
+        <article class="brand-tool"><div class="tool-icon">📈</div><h3 data-ar="تحليل المبيعات" data-en="Sales Analysis">تحليل المبيعات</h3><p data-ar="فهم أداء المنتجات والمبيعات واكتشاف فرص النمو." data-en="Understand product and sales performance and identify growth opportunities.">فهم أداء المنتجات والمبيعات واكتشاف فرص النمو.</p></article>
+
+        <article class="brand-tool"><div class="tool-icon">👥</div><h3 data-ar="تصنيف العملاء الذكي" data-en="Smart Customer Segmentation">تصنيف العملاء الذكي</h3><p data-ar="تقسيم العملاء حسب سلوكهم واهتماماتهم الشرائية." data-en="Group customers based on behavior and purchasing interests.">تقسيم العملاء حسب سلوكهم واهتماماتهم الشرائية.</p></article>
+
+        <article class="brand-tool"><div class="tool-icon">🎯</div><h3 data-ar="تحليل أداء خدمة العملاء" data-en="Customer Service Performance">تحليل أداء خدمة العملاء</h3><p data-ar="قياس جودة الردود وسرعة التعامل مع استفسارات العملاء." data-en="Measure response quality and customer service speed.">قياس جودة الردود وسرعة التعامل مع استفسارات العملاء.</p></article>
+
+        <article class="brand-tool"><div class="tool-icon">🎙</div><h3 data-ar="موظف خدمة عملاء صوتي" data-en="Voice Customer Service Agent">موظف خدمة عملاء صوتي</h3><p data-ar="مساعد صوتي للتعامل مع استفسارات العملاء ومكالماتهم." data-en="A voice assistant for customer inquiries and calls.">مساعد صوتي للتعامل مع استفسارات العملاء ومكالماتهم.</p></article>
+
+      </div>
+
+    </section>
+
   </main>
 
 </div>
@@ -1924,15 +2446,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 <script>
 
-const intro = document.getElementById('intro');
+const intro=document.getElementById('intro');
 
-/* إخفاء الانترو بعد 3.1 ثانية */
+/* الانترو الأصلي: ثانيتان */
 
-setTimeout(() => {
+setTimeout(()=>{
 
   intro.classList.add('done');
 
-}, 3100);
+},2000);
 
 function notify(message){
 
@@ -1948,7 +2470,23 @@ function notify(message){
 
     toast.classList.remove('show');
 
-  },2200);
+  },2300);
+
+}
+
+function goPage(page){
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+  document.getElementById(page).classList.add('active');
+
+  document.querySelectorAll('.nav button').forEach(b=>{
+
+    b.classList.toggle('active',b.dataset.page===page);
+
+  });
+
+  window.scrollTo({top:0,behavior:'smooth'});
 
 }
 
@@ -1956,33 +2494,89 @@ document.querySelectorAll('.nav button').forEach(button=>{
 
   button.addEventListener('click',()=>{
 
-    document.querySelectorAll('.nav button').forEach(item=>{
-
-      item.classList.remove('active');
-
-    });
-
-    button.classList.add('active');
-
-    notify('تم اختيار '+button.dataset.page+' — القسم قيد التجهيز');
+    goPage(button.dataset.page);
 
   });
 
 });
 
-document.querySelectorAll('[data-service]').forEach(button=>{
+function teacherTab(tab,button){
 
-  button.addEventListener('click',()=>{
+  document.querySelectorAll('#teachers .subsection').forEach(section=>{
 
-    notify('قسم '+button.dataset.service+' قيد التجهيز');
+    section.classList.remove('active');
 
   });
 
-});
+  document.getElementById(tab).classList.add('active');
 
-document.getElementById('theme').addEventListener('click',()=>{
+  document.querySelectorAll('#teachers .subnav button').forEach(b=>{
 
-  notify('الهوية الحالية Dark Navy');
+    b.classList.remove('active');
+
+  });
+
+  button.classList.add('active');
+
+}
+
+function notifyPlan(){
+
+  const language=document.documentElement.lang;
+
+  notify(language==='ar'
+
+    ? 'سيتم تفعيل الاشتراك عند ربط نظام الدفع.'
+
+    : 'Subscription will be activated after payment integration.');
+
+}
+
+/* Language switch */
+
+function setLanguage(lang){
+
+  document.documentElement.lang=lang;
+
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+
+  document.querySelectorAll('[data-ar][data-en]').forEach(element=>{
+
+    element.innerHTML=element.getAttribute('data-'+lang);
+
+  });
+
+  document.getElementById('arBtn').classList.toggle('active',lang==='ar');
+
+  document.getElementById('enBtn').classList.toggle('active',lang==='en');
+
+  document.getElementById('searchInput').placeholder=
+
+    lang==='ar'?'ابحث في المنصة...':'Search the platform...';
+
+  document.querySelectorAll('.nav button').forEach(button=>{
+
+    button.style.textAlign=lang==='ar'?'right':'left';
+
+  });
+
+}
+
+/* Search within visible section */
+
+document.getElementById('searchInput').addEventListener('input',function(){
+
+  const query=this.value.trim().toLowerCase();
+
+  const activePage=document.querySelector('.page.active');
+
+  if(!activePage)return;
+
+  activePage.querySelectorAll('.tool-card,.brand-tool,.plan,.choice-card').forEach(card=>{
+
+    card.style.display=card.innerText.toLowerCase().includes(query)?'':'none';
+
+  });
 
 });
 
