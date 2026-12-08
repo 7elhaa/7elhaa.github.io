@@ -1873,7 +1873,45 @@ document.getElementById('theme').addEventListener('click',()=>{
 });
 
 </script>
+/* ===== 7ELHA INTRO FINAL TOUCH ===== */
 
+.intro-ar {
+
+  font-size: clamp(22px, 2.5vw, 29px) !important;
+
+  font-weight: 900 !important;
+
+  letter-spacing: 0 !important;
+
+  font-family: 'Cairo', sans-serif !important;
+
+  animation: typeArabic 1.35s cubic-bezier(.22,.75,.2,1) .15s forwards !important;
+
+  text-shadow: 0 0 18px #13cfff99, 0 0 30px #078cff44;
+
+}
+
+.intro-en {
+
+  animation: typeEnglish .85s cubic-bezier(.22,.75,.2,1) 1.35s forwards !important;
+
+}
+
+.intro-ar:after {
+
+  animation: cursorArabic 1.35s ease .15s forwards !important;
+
+}
+
+.intro-en:after {
+
+  animation: cursorEnglish .85s ease 1.35s forwards !important;
+
+}
+
+#intro {
+
+  transition: opacity .65s ease, visibility .65s ease !important;
 </body>
 
 </html>
