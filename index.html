@@ -58,7 +58,7 @@ body{
 
 button{font:inherit;cursor:pointer;color:inherit}
 
-/* ===== INTRO ===== */
+/* ===== PREMIUM INTRO ===== */
 
 #intro{
 
@@ -76,11 +76,19 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   background:radial-gradient(ellipse at center,#0a2440,#061529 55%,#020916);
 
-  transition:opacity .7s ease,visibility .7s ease;
+  transition:opacity .55s ease,visibility .55s ease;
 
 }
 
-#intro.done{opacity:0;visibility:hidden;pointer-events:none}
+#intro.done{
+
+  opacity:0;
+
+  visibility:hidden;
+
+  pointer-events:none;
+
+}
 
 .intro-grid{
 
@@ -120,7 +128,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   top:25%;
 
-  animation:glowMove 10s ease-in-out infinite alternate;
+  animation:glowMove 8s ease-in-out infinite alternate;
 
 }
 
@@ -128,13 +136,21 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   position:absolute;
 
-  top:7%;
+  top:6%;
 
   right:7%;
 
   z-index:5;
 
   text-align:right;
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:flex-start;
+
+  gap:0;
 
 }
 
@@ -144,21 +160,25 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   white-space:nowrap;
 
-  font-size:clamp(19px,2.2vw,26px);
-
-  font-weight:800;
-
-  color:#f5fbff;
-
-  text-shadow:0 0 16px #13cfff88;
-
-  clip-path:inset(0 100% 0 0);
-
-  animation:typeArabic 1.6s cubic-bezier(.22,.75,.2,1) .25s forwards;
+  display:inline-block;
 
   position:relative;
 
-  padding-left:3px;
+  font-family:'Cairo',sans-serif;
+
+  font-size:clamp(31px,3.6vw,38px);
+
+  font-weight:900;
+
+  line-height:1.5;
+
+  color:#ffffff;
+
+  text-shadow:0 0 12px #13cfffaa,0 0 28px #078cff77;
+
+  clip-path:inset(0 0 0 100%);
+
+  animation:typeArabic 1.05s cubic-bezier(.2,.8,.2,1) .12s forwards;
 
 }
 
@@ -170,21 +190,25 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   white-space:nowrap;
 
-  font:800 clamp(10px,1.2vw,14px) Arial,sans-serif;
+  display:inline-block;
 
-  letter-spacing:4px;
+  position:relative;
+
+  font:900 16px Arial,sans-serif;
+
+  letter-spacing:5px;
 
   color:var(--green);
 
-  text-shadow:0 0 14px #18edc088;
+  text-shadow:0 0 14px #18edc088,0 0 24px #18edc055;
 
   clip-path:inset(0 100% 0 0);
 
-  animation:typeEnglish 1s cubic-bezier(.22,.75,.2,1) 1.9s forwards;
+  animation:typeEnglish .75s cubic-bezier(.2,.8,.2,1) 1.25s forwards;
 
-  margin-top:5px;
+  margin-top:0;
 
-  padding-left:3px;
+  padding-right:2px;
 
 }
 
@@ -206,29 +230,39 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   position:absolute;
 
-  left:0;
+  top:17%;
 
-  top:15%;
-
-  height:75%;
+  height:65%;
 
   width:2px;
 
   background:var(--cyan);
 
-  box-shadow:0 0 10px var(--cyan);
+  box-shadow:0 0 12px var(--cyan);
 
   opacity:0;
 
 }
 
-.intro-ar:after{animation:cursorArabic 1.6s ease .25s forwards}
+.intro-ar:after{
 
-.intro-en:after{animation:cursorEnglish 1s ease 1.9s forwards}
+  right:0;
+
+  animation:cursorArabic 1.05s ease .12s forwards;
+
+}
+
+.intro-en:after{
+
+  left:0;
+
+  animation:cursorEnglish .75s ease 1.25s forwards;
+
+}
 
 @keyframes cursorArabic{
 
-  0%,95%{opacity:1}
+  0%,90%{opacity:1}
 
   100%{opacity:0}
 
@@ -236,7 +270,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 @keyframes cursorEnglish{
 
-  0%,95%{opacity:1}
+  0%,90%{opacity:1}
 
   100%{opacity:0}
 
@@ -254,7 +288,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 }
 
-.intro-art svg{width:100%;height:100%;overflow:visible}
+.intro-art svg{
+
+  width:100%;
+
+  height:100%;
+
+  overflow:visible;
+
+}
 
 .stream{
 
@@ -264,15 +306,43 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   stroke-dasharray:15 20;
 
-  animation:flow 5s linear infinite;
+  animation:flow 4s linear infinite;
 
 }
 
-.stream.blue{stroke:#159fff;stroke-width:2.4;filter:url(#blueGlow)}
+.stream.blue{
 
-.stream.blue2{stroke:#29d7ff;stroke-width:1.3;opacity:.65;animation-duration:7s}
+  stroke:#159fff;
 
-.stream.green{stroke:#20efb8;stroke-width:2.5;filter:url(#greenGlow);animation-duration:6s}
+  stroke-width:2.4;
+
+  filter:url(#blueGlow);
+
+}
+
+.stream.blue2{
+
+  stroke:#29d7ff;
+
+  stroke-width:1.3;
+
+  opacity:.65;
+
+  animation-duration:5s;
+
+}
+
+.stream.green{
+
+  stroke:#20efb8;
+
+  stroke-width:2.5;
+
+  filter:url(#greenGlow);
+
+  animation-duration:4.5s;
+
+}
 
 .orbit{
 
@@ -288,17 +358,25 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   transform-origin:500px 300px;
 
-  animation:spin 45s linear infinite;
+  animation:spin 35s linear infinite;
 
 }
 
-.orbit.reverse{stroke:#1ae4c2;animation-direction:reverse;animation-duration:36s}
+.orbit.reverse{
+
+  stroke:#1ae4c2;
+
+  animation-direction:reverse;
+
+  animation-duration:30s;
+
+}
 
 .core{
 
   transform-origin:500px 300px;
 
-  animation:pulse 6s ease-in-out infinite;
+  animation:pulse 4s ease-in-out infinite;
 
 }
 
@@ -320,7 +398,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   filter:url(#greenGlow);
 
-  animation:drawCheck 1.5s cubic-bezier(.3,.7,.2,1) .5s forwards;
+  animation:drawCheck 1s cubic-bezier(.3,.7,.2,1) .2s forwards;
 
 }
 
@@ -344,7 +422,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   opacity:0;
 
-  animation:fadeIn 1s 1.5s forwards;
+  animation:fadeIn .7s 1.5s forwards;
 
 }
 
@@ -1054,13 +1132,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 .service small{font-size:9px;color:var(--muted)}
 
-/* 3D AI ROBOT */
+/* SMALLER 3D AI ROBOT */
 
 .bot-panel{
 
   position:relative;
 
-  min-height:290px;
+  min-height:250px;
 
   display:flex;
 
@@ -1078,15 +1156,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   position:relative;
 
-  width:145px;
+  width:116px;
 
-  height:190px;
+  height:155px;
 
   z-index:2;
 
   animation:robotFloat 4s ease-in-out infinite;
 
-  filter:drop-shadow(0 15px 18px #00bfff44);
+  filter:drop-shadow(0 12px 15px #00bfff44);
 
 }
 
@@ -1094,11 +1172,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   position:absolute;
 
-  top:10px;left:19px;
+  top:8px;left:15px;
 
-  width:108px;height:100px;
+  width:86px;height:80px;
 
-  border-radius:38px;
+  border-radius:30px;
 
   background:linear-gradient(145deg,#d7f7ff 0%,#4b9cc8 22%,#123b69 65%,#071a32);
 
@@ -1114,9 +1192,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   position:absolute;
 
-  inset:17px 12px;
+  inset:14px 10px;
 
-  border-radius:27px;
+  border-radius:22px;
 
   background:linear-gradient(145deg,#06182f,#020a18);
 
@@ -1128,7 +1206,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   align-items:center;
 
-  gap:20px;
+  gap:15px;
 
   box-shadow:inset 0 0 20px #008cff55;
 
@@ -1136,7 +1214,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 .bot-eye{
 
-  width:12px;height:18px;
+  width:10px;height:15px;
 
   border-radius:50%;
 
@@ -1152,9 +1230,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   position:absolute;
 
-  top:45px;
+  top:36px;
 
-  width:17px;height:37px;
+  width:13px;height:29px;
 
   border-radius:9px;
 
@@ -1164,19 +1242,19 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 }
 
-.bot-ear.left{left:7px}
+.bot-ear.left{left:5px}
 
-.bot-ear.right{right:7px}
+.bot-ear.right{right:5px}
 
 .bot-body{
 
   position:absolute;
 
-  top:112px;left:35px;
+  top:91px;left:28px;
 
-  width:77px;height:70px;
+  width:62px;height:56px;
 
-  border-radius:25px 25px 17px 17px;
+  border-radius:20px 20px 14px 14px;
 
   background:linear-gradient(145deg,#e5faff,#579ec8 35%,#0b3155 75%);
 
@@ -1192,7 +1270,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   position:absolute;
 
-  width:18px;height:8px;
+  width:14px;height:7px;
 
   border-radius:10px;
 
@@ -1200,7 +1278,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   box-shadow:0 0 12px #00dfff;
 
-  top:25px;left:28px;
+  top:20px;left:23px;
 
 }
 
@@ -1208,9 +1286,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   position:absolute;
 
-  bottom:26px;
+  bottom:23px;
 
-  width:190px;height:36px;
+  width:155px;height:28px;
 
   border-radius:50%;
 
@@ -1226,25 +1304,31 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   position:absolute;
 
-  top:20px;right:12px;
+  top:15px;right:8px;
 
   border:1px solid #19cfff;
 
-  border-radius:14px;
+  border-radius:12px;
 
   background:#0b2a49;
 
-  padding:8px 10px;
+  padding:6px 8px;
 
   font-size:10px;
 
+  line-height:1.7;
+
   box-shadow:0 0 18px #00cfff22;
+
+  z-index:3;
+
+  white-space:nowrap;
 
 }
 
 .bot-speech b{color:var(--green)}
 
-@keyframes robotFloat{50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes robotFloat{50%{transform:translateY(-7px) rotate(1deg)}}
 
 @keyframes eyeBlink{0%,45%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
 
@@ -1288,7 +1372,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   .lower{grid-template-columns:1fr 1fr}
 
-  .bot-panel{grid-column:span 2;min-height:230px}
+  .bot-panel{grid-column:span 2;min-height:220px}
 
   .stats{gap:9px}
 
@@ -1350,7 +1434,19 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   .lower{grid-template-columns:1fr;gap:10px}
 
-  .bot-panel{grid-column:auto}
+  .bot-panel{grid-column:auto;min-height:205px}
+
+  .bot-speech{
+
+    top:12px;
+
+    right:7px;
+
+    font-size:9px;
+
+    padding:5px 7px;
+
+  }
 
   .chart{height:185px}
 
@@ -1362,9 +1458,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   .intro-brand{top:5%;right:5%}
 
-  .intro-ar{font-size:19px}
+  .intro-ar{font-size:30px}
 
-  .intro-en{font-size:9px;letter-spacing:3px}
+  .intro-en{font-size:14px;letter-spacing:4px}
 
   .intro-art{height:62vh;width:100vw}
 
@@ -1374,7 +1470,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 @media(prefers-reduced-motion:reduce){
 
-  ,::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  ,::before,*::after{
+
+    animation-duration:.01ms!important;
+
+    transition-duration:.01ms!important;
+
+    scroll-behavior:auto!important;
+
+  }
 
 }
 
@@ -1394,7 +1498,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   <div class="intro-brand">
 
-    <div class="intro-ar">حلّهـا</div>
+    <div class="intro-ar">حلّها</div>
 
     <div class="intro-en">7ELHA</div>
 
@@ -1654,7 +1758,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 
         <div class="stat-top"><span class="stat-label">رسائل العملاء</span><span class="stat-icon">✉</span></div>
 
-        <div class="stat-number">1,284</div><div class="stat-change">↑ 12%</div>
+        <div class="stat-number">1,284</div>
+
+        <div class="stat-change">↑ 12%</div>
 
       </article>
 
@@ -1662,7 +1768,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 
         <div class="stat-top"><span class="stat-label">الردود التلقائية</span><span class="stat-icon">●●●</span></div>
 
-        <div class="stat-number">956</div><div class="stat-change">↑ 18%</div>
+        <div class="stat-number">956</div>
+
+        <div class="stat-change">↑ 18%</div>
 
       </article>
 
@@ -1670,7 +1778,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 
         <div class="stat-top"><span class="stat-label">طلبات المتابعة</span><span class="stat-icon">◷</span></div>
 
-        <div class="stat-number">148</div><div class="stat-change">↑ 8%</div>
+        <div class="stat-number">148</div>
+
+        <div class="stat-change">↑ 8%</div>
 
       </article>
 
@@ -1678,7 +1788,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 
         <div class="stat-top"><span class="stat-label">فرص المبيعات</span><span class="stat-icon">▥</span></div>
 
-        <div class="stat-number">73</div><div class="stat-change">↑ 15%</div>
+        <div class="stat-number">73</div>
+
+        <div class="stat-change">↑ 15%</div>
 
       </article>
 
@@ -1798,7 +1910,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
         <div class="bot-platform"></div>
 
-        <div class="bot-speech">مع حلّها... <b>كل شيء أبسط</b></div>
+        <div class="bot-speech">مع حلّها... <b>كل حاجة أسهل</b></div>
 
       </article>
 
@@ -1812,13 +1924,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 <script>
 
-const intro=document.getElementById('intro');
+const intro = document.getElementById('intro');
 
-setTimeout(()=>{
+/* إخفاء الانترو بعد 3.1 ثانية */
+
+setTimeout(() => {
 
   intro.classList.add('done');
 
-},4500);
+}, 3100);
 
 function notify(message){
 
@@ -1873,45 +1987,7 @@ document.getElementById('theme').addEventListener('click',()=>{
 });
 
 </script>
-/* ===== 7ELHA INTRO FINAL TOUCH ===== */
 
-.intro-ar {
-
-  font-size: clamp(22px, 2.5vw, 29px) !important;
-
-  font-weight: 900 !important;
-
-  letter-spacing: 0 !important;
-
-  font-family: 'Cairo', sans-serif !important;
-
-  animation: typeArabic 1.35s cubic-bezier(.22,.75,.2,1) .15s forwards !important;
-
-  text-shadow: 0 0 18px #13cfff99, 0 0 30px #078cff44;
-
-}
-
-.intro-en {
-
-  animation: typeEnglish .85s cubic-bezier(.22,.75,.2,1) 1.35s forwards !important;
-
-}
-
-.intro-ar:after {
-
-  animation: cursorArabic 1.35s ease .15s forwards !important;
-
-}
-
-.intro-en:after {
-
-  animation: cursorEnglish .85s ease 1.35s forwards !important;
-
-}
-
-#intro {
-
-  transition: opacity .65s ease, visibility .65s ease !important;
 </body>
 
 </html>
