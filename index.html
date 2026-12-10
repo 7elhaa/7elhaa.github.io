@@ -972,6 +972,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 .choice-card:nth-child(2){animation-delay:.12s}
 
+.choice-card:nth-child(3){animation-delay:.24s}
+
 .choice-card:before{
 
   content:"";
@@ -1518,6 +1520,18 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 .brand-tool p{font-size:10px;color:#9db5cc;line-height:1.8;margin:0}
 
+.brand-subscribe-note{
+
+  text-align:center;
+
+  color:#91aac6;
+
+  font-size:10px;
+
+  margin:7px 0 0;
+
+}
+
 /* ===== ORIGINAL 3D ROBOT - PRESERVED ===== */
 
 .bot-panel{
@@ -1724,6 +1738,268 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 @keyframes eyeBlink{0%,45%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
 
+/* REFERRALS */
+
+.referral-reward,
+
+.referral-link-card{
+
+  border:1px solid #17618a;
+
+  border-radius:20px;
+
+  padding:24px;
+
+  margin:18px 0;
+
+  background:linear-gradient(145deg,#10375b,#081a30);
+
+  box-shadow:0 10px 30px #0003;
+
+}
+
+.referral-reward{
+
+  text-align:center;
+
+  background:
+
+    radial-gradient(ellipse at 50% 0%,#078cff30,transparent 55%),
+
+    linear-gradient(145deg,#10375b,#081a30);
+
+}
+
+.referral-gift{
+
+  font-size:48px;
+
+  margin-bottom:10px;
+
+  filter:drop-shadow(0 0 15px #16d9ff66);
+
+}
+
+.referral-reward h2{
+
+  font-size:24px;
+
+  margin:10px 0;
+
+}
+
+.referral-reward>p,
+
+.referral-link-card>p{
+
+  color:#a9bfd6;
+
+  font-size:12px;
+
+  line-height:1.9;
+
+}
+
+.referral-progress-heading{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  max-width:600px;
+
+  margin:28px auto 10px;
+
+  font-size:13px;
+
+}
+
+#referralCount{
+
+  color:var(--green);
+
+  direction:ltr;
+
+}
+
+.referral-progress{
+
+  max-width:600px;
+
+  height:12px;
+
+  margin:auto;
+
+  background:#061326;
+
+  border:1px solid #1b4568;
+
+  border-radius:20px;
+
+  overflow:hidden;
+
+}
+
+#referralProgressFill{
+
+  width:0%;
+
+  height:100%;
+
+  background:linear-gradient(90deg,#078cff,#18edc0);
+
+  border-radius:20px;
+
+  transition:width .5s ease;
+
+}
+
+.referral-steps{
+
+  display:grid;
+
+  grid-template-columns:repeat(3,minmax(0,1fr));
+
+  gap:12px;
+
+  margin-top:25px;
+
+}
+
+.referral-step{
+
+  background:#081d34;
+
+  border:1px solid #1b4568;
+
+  border-radius:14px;
+
+  padding:15px 10px;
+
+}
+
+.referral-step span{
+
+  display:grid;
+
+  place-items:center;
+
+  width:34px;
+
+  height:34px;
+
+  margin:0 auto 9px;
+
+  border-radius:50%;
+
+  color:#031426;
+
+  background:linear-gradient(135deg,#16d9ff,#18edc0);
+
+  font-weight:900;
+
+}
+
+.referral-step p{
+
+  font-size:11px;
+
+  line-height:1.8;
+
+  color:#c5d9e9;
+
+  margin:0;
+
+}
+
+.referral-link-card h3{
+
+  font-size:17px;
+
+  margin:0;
+
+}
+
+.referral-link-row{
+
+  display:flex;
+
+  gap:10px;
+
+  margin-top:15px;
+
+}
+
+.referral-link-row input{
+
+  flex:1;
+
+  min-width:0;
+
+  border:1px solid #1b5277;
+
+  background:#061326;
+
+  border-radius:12px;
+
+  padding:11px;
+
+  color:var(--green);
+
+  font-size:12px;
+
+  direction:ltr;
+
+  text-align:left;
+
+}
+
+.referral-link-row button{
+
+  width:auto;
+
+  min-width:115px;
+
+}
+
+.referral-status{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:8px;
+
+  margin-top:17px;
+
+  color:#ffd77a;
+
+  font-size:11px;
+
+}
+
+.referral-status p{margin:0}
+
+.referral-note{
+
+  color:#91aac6;
+
+  font-size:10px;
+
+  line-height:1.9;
+
+  padding:12px;
+
+  border:1px solid #244564;
+
+  border-radius:12px;
+
+  background:#0a1b33;
+
+}
+
 /* TOAST */
 
 .toast{
@@ -1843,6 +2119,14 @@ button{font:inherit;cursor:pointer;color:inherit}
   .intro-art{height:62vh;width:100vw}
 
   .intro-caption{bottom:7%;font-size:8px;letter-spacing:2px}
+
+  .referral-steps{grid-template-columns:1fr}
+
+  .referral-link-row{flex-direction:column}
+
+  .referral-link-row button{width:100%}
+
+  .referral-reward,.referral-link-card{padding:17px}
 
 }
 
@@ -2080,6 +2364,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 
       </button>
 
+      <button data-page="referrals">
+
+        <span class="ico">🎁</span><span data-ar="الإحالات والمكافآت" data-en="Referrals & Rewards">الإحالات والمكافآت</span>
+
+      </button>
+
     </nav>
 
     <div class="side-promo">
@@ -2175,6 +2465,18 @@ button{font:inherit;cursor:pointer;color:inherit}
           <p data-ar="حلول ذكية لبراندات الملابس تساعدك في خدمة العملاء، زيادة المبيعات، متابعة الطلبات وتحليل أداء نشاطك." data-en="Smart solutions for clothing brands to manage customers, increase sales, track orders and analyze performance.">حلول ذكية لبراندات الملابس تساعدك في خدمة العملاء، زيادة المبيعات، متابعة الطلبات وتحليل أداء نشاطك.</p>
 
           <span class="choice-link" data-ar="استكشف قسم البراندات ←" data-en="Explore Brands →">استكشف قسم البراندات ←</span>
+
+        </button>
+
+        <button class="choice-card" onclick="goPage('referrals')">
+
+          <span class="choice-icon">🎁</span>
+
+          <h2 data-ar="الإحالات والمكافآت" data-en="Referrals & Rewards">الإحالات والمكافآت</h2>
+
+          <p data-ar="ادعُ شخصين للاشتراك في حلّها واحصل على شهر مجاني في باقة Pro." data-en="Invite two people to subscribe to 7ELHA and get one free month of Pro.">ادعُ شخصين للاشتراك في حلّها واحصل على شهر مجاني في باقة Pro.</p>
+
+          <span class="choice-link" data-ar="اعرف تفاصيل المكافأة ←" data-en="Explore rewards →">اعرف تفاصيل المكافأة ←</span>
 
         </button>
 
@@ -2414,7 +2716,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 
         </div>
 
-        <button class="plan-button" onclick="notifyPlan()" data-ar="اكتشف الخدمة" data-en="Explore Service">اكتشف الخدمة</button>
+        <button class="plan-button" onclick="notifyPlan()" data-ar="اشترك في الخدمة" data-en="Subscribe to Service">اشترك في الخدمة</button>
+
+        <p class="brand-subscribe-note" data-ar="وفّر وقت ومجهود" data-en="Save time and effort">وفّر وقت ومجهود</p>
 
       </article>
 
@@ -2435,6 +2739,100 @@ button{font:inherit;cursor:pointer;color:inherit}
         <article class="brand-tool"><div class="tool-icon">🎙</div><h3 data-ar="موظف خدمة عملاء صوتي" data-en="Voice Customer Service Agent">موظف خدمة عملاء صوتي</h3><p data-ar="مساعد صوتي للتعامل مع استفسارات العملاء ومكالماتهم." data-en="A voice assistant for customer inquiries and calls.">مساعد صوتي للتعامل مع استفسارات العملاء ومكالماتهم.</p></article>
 
       </div>
+
+    </section>
+
+    <!-- REFERRALS -->
+
+    <section class="page" id="referrals">
+
+      <section class="brand-hero">
+
+        <h2 data-ar="هات اتنين يشتركوا واشترك ببلاش 🎁" data-en="Invite two people and get a free month 🎁">هات اتنين يشتركوا واشترك ببلاش 🎁</h2>
+
+        <p data-ar="شارك رابط الدعوة الخاص بيك مع أصحابك. لما شخصين يكملوا اشتراك مدفوع في حلّها، هتكسب شهر مجاني في باقة Pro." data-en="Share your personal invitation link. When two people complete a paid subscription to 7ELHA, you'll earn one free month of Pro.">شارك رابط الدعوة الخاص بيك مع أصحابك. لما شخصين يكملوا اشتراك مدفوع في حلّها، هتكسب شهر مجاني في باقة Pro.</p>
+
+      </section>
+
+      <article class="referral-reward">
+
+        <div class="referral-gift">🎁</div>
+
+        <span class="plan-badge" data-ar="مكافأتك" data-en="Your Reward">مكافأتك</span>
+
+        <h2 data-ar="شهر مجاني في باقة Pro" data-en="One Free Month of Pro">شهر مجاني في باقة Pro</h2>
+
+        <p data-ar="ادعُ شخصين، وانتظر إكمال اشتراكهما المدفوع، واستمتع بمكافأتك." data-en="Invite two people, wait for their paid subscriptions to be completed, and enjoy your reward.">ادعُ شخصين، وانتظر إكمال اشتراكهما المدفوع، واستمتع بمكافأتك.</p>
+
+        <div class="referral-progress-heading">
+
+          <strong data-ar="تقدم الإحالات" data-en="Referral Progress">تقدم الإحالات</strong>
+
+          <strong id="referralCount">0 / 2</strong>
+
+        </div>
+
+        <div class="referral-progress">
+
+          <div id="referralProgressFill"></div>
+
+        </div>
+
+        <div class="referral-steps">
+
+          <div class="referral-step">
+
+            <span>1</span>
+
+            <p data-ar="الشخص الأول يكمل اشتراكًا مدفوعًا" data-en="First person completes a paid subscription">الشخص الأول يكمل اشتراكًا مدفوعًا</p>
+
+          </div>
+
+          <div class="referral-step">
+
+            <span>2</span>
+
+            <p data-ar="الشخص الثاني يكمل اشتراكًا مدفوعًا" data-en="Second person completes a paid subscription">الشخص الثاني يكمل اشتراكًا مدفوعًا</p>
+
+          </div>
+
+          <div class="referral-step">
+
+            <span>✓</span>
+
+            <p data-ar="تحصل على شهر مجاني في Pro" data-en="Get one free month of Pro">تحصل على شهر مجاني في Pro</p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article class="referral-link-card">
+
+        <h3 data-ar="رابط الدعوة الخاص بيك" data-en="Your Personal Invitation Link">رابط الدعوة الخاص بيك</h3>
+
+        <p data-ar="انسخ الرابط وشاركه مع أصحابك." data-en="Copy your link and share it with your friends.">انسخ الرابط وشاركه مع أصحابك.</p>
+
+        <div class="referral-link-row">
+
+          <input id="referralLink" type="text" readonly>
+
+          <button class="plan-button" onclick="copyReferralLink()" data-ar="نسخ الرابط" data-en="Copy Link">نسخ الرابط</button>
+
+        </div>
+
+        <div class="referral-status">
+
+          <span>●</span>
+
+          <p data-ar="حالة المكافأة: في انتظار إكمال إحالتين." data-en="Reward status: Waiting for two completed referrals.">حالة المكافأة: في انتظار إكمال إحالتين.</p>
+
+        </div>
+
+      </article>
+
+      <p class="referral-note" data-ar="ملحوظة: عدّاد الإحالات والرابط هنا للعرض التجريبي فقط. تفعيل احتساب الإحالات والتحقق من الاشتراكات وصرف المكافآت يحتاج إلى ربط النظام بقاعدة بيانات ونظام اشتراكات." data-en="Note: The referral counter and link are currently for demonstration only. Actual referral tracking, subscription verification and reward delivery require a backend, database and subscription system.">ملحوظة: عدّاد الإحالات والرابط هنا للعرض التجريبي فقط. تفعيل احتساب الإحالات والتحقق من الاشتراكات وصرف المكافآت يحتاج إلى ربط النظام بقاعدة بيانات ونظام اشتراكات.</p>
 
     </section>
 
@@ -2478,7 +2876,11 @@ function goPage(page){
 
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 
-  document.getElementById(page).classList.add('active');
+  const target=document.getElementById(page);
+
+  if(!target)return;
+
+  target.classList.add('active');
 
   document.querySelectorAll('.nav button').forEach(b=>{
 
@@ -2532,6 +2934,82 @@ function notifyPlan(){
 
 }
 
+/* REFERRAL DEMO */
+
+function createReferralLink(){
+
+  const base=window.location.href.split('#')[0].split('?')[0];
+
+  const link=base+'?ref=7ELHA-DEMO';
+
+  const input=document.getElementById('referralLink');
+
+  if(input){
+
+    input.value=link;
+
+  }
+
+}
+
+async function copyReferralLink(){
+
+  const input=document.getElementById('referralLink');
+
+  if(!input)return;
+
+  const link=input.value;
+
+  try{
+
+    if(navigator.clipboard && window.isSecureContext){
+
+      await navigator.clipboard.writeText(link);
+
+    }else{
+
+      input.focus();
+
+      input.select();
+
+      const copied=document.execCommand('copy');
+
+      if(!copied)throw new Error('Copy failed');
+
+    }
+
+    notify(
+
+      document.documentElement.lang==='ar'
+
+      ?'تم نسخ رابط الدعوة'
+
+      :'Invitation link copied'
+
+    );
+
+  }catch(error){
+
+    input.focus();
+
+    input.select();
+
+    notify(
+
+      document.documentElement.lang==='ar'
+
+      ?'حدد الرابط وانسخه يدويًا'
+
+      :'Select and copy the link manually'
+
+    );
+
+  }
+
+}
+
+createReferralLink();
+
 /* Language switch */
 
 function setLanguage(lang){
@@ -2572,7 +3050,7 @@ document.getElementById('searchInput').addEventListener('input',function(){
 
   if(!activePage)return;
 
-  activePage.querySelectorAll('.tool-card,.brand-tool,.plan,.choice-card').forEach(card=>{
+  activePage.querySelectorAll('.tool-card,.brand-tool,.plan,.choice-card,.referral-reward,.referral-link-card').forEach(card=>{
 
     card.style.display=card.innerText.toLowerCase().includes(query)?'':'none';
 
