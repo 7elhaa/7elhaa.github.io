@@ -3062,7 +3062,478 @@ document.getElementById('searchInput').addEventListener('input',function(){
 });
 
 </script>
+<script>
 
+const SUPABASE_URL = 'https://orhdeqkvkpbbxebkplfs.supabase.co';
+
+const SUPABASE_ANON_KEY = 'sb_publishable_0559rdSa5KB8tr8CpNXFag_kzc8S0yr';
+
+const { createClient } = supabase;
+
+window.supabaseClient = createClient(
+
+  SUPABASE_URL,
+
+  SUPABASE_ANON_KEY
+
+);
+
+console.log('7ELHAA Supabase Connected');
+
+</script>
+ <style>
+
+#accountModal{
+
+  display:none;
+
+  position:fixed;
+
+  inset:0;
+
+  z-index:9999;
+
+  background:#020914dd;
+
+  backdrop-filter:blur(8px);
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:16px;
+
+}
+
+#accountModal.open{display:flex}
+
+.account-box{
+
+  width:100%;
+
+  max-width:420px;
+
+  background:#0a1b33;
+
+  border:1px solid #17618a;
+
+  border-radius:20px;
+
+  padding:25px;
+
+  color:#f4f9ff;
+
+  box-shadow:0 20px 60px #0009;
+
+}
+
+.account-box h2{margin:0 0 8px}
+
+.account-box p{color:#91aac6;font-size:13px}
+
+.account-box input{
+
+  width:100%;
+
+  box-sizing:border-box;
+
+  padding:13px;
+
+  margin:7px 0;
+
+  border-radius:10px;
+
+  border:1px solid #244564;
+
+  background:#061326;
+
+  color:white;
+
+  outline:none;
+
+  font-family:inherit;
+
+}
+
+.account-box button{
+
+  cursor:pointer;
+
+  font-family:inherit;
+
+}
+
+.account-tabs{
+
+  display:flex;
+
+  gap:8px;
+
+  margin:18px 0;
+
+}
+
+.account-tabs button{
+
+  flex:1;
+
+  padding:10px;
+
+  border-radius:10px;
+
+  border:1px solid #244564;
+
+  background:#102746;
+
+  color:white;
+
+}
+
+.account-tabs button.active{
+
+  background:#0875c9;
+
+  border-color:#16d9ff;
+
+}
+
+#accountSubmit{
+
+  width:100%;
+
+  padding:13px;
+
+  margin-top:12px;
+
+  border:0;
+
+  border-radius:11px;
+
+  color:#031426;
+
+  font-weight:900;
+
+  background:linear-gradient(90deg,#16d9ff,#18edc0);
+
+}
+
+#accountMessage{
+
+  min-height:24px;
+
+  margin-top:12px;
+
+  line-height:1.7;
+
+  font-size:12px;
+
+  color:#18edc0;
+
+}
+
+#accountClose{
+
+  float:left;
+
+  border:0;
+
+  background:none;
+
+  color:#91aac6;
+
+  font-size:22px;
+
+}
+
+</style>
+
+<div id="accountModal">
+
+  <div class="account-box">
+
+    <button id="accountClose" type="button">×</button>
+
+    <h2>أهلاً بيك في حلّها 👋</h2>
+
+    <p>سجّل حسابك وابدأ استخدام خدمات المنصة.</p>
+
+    <div class="account-tabs">
+
+      <button type="button" id="signupTab" class="active">إنشاء حساب</button>
+
+      <button type="button" id="loginTab">تسجيل الدخول</button>
+
+    </div>
+
+    <form id="accountForm">
+
+      <div id="signupFields">
+
+        <input id="accountName" type="text" placeholder="الاسم بالكامل" autocomplete="name">
+
+        <input id="accountPhone" type="tel" placeholder="رقم الموبايل" autocomplete="tel">
+
+      </div>
+
+      <input id="accountEmail" type="email" placeholder="البريد الإلكتروني" required autocomplete="email">
+
+      <input id="accountPassword" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" required minlength="6" autocomplete="current-password">
+
+      <button id="accountSubmit" type="submit">إنشاء حساب</button>
+
+      <div id="accountMessage"></div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+
+(function(){
+
+  const client = window.supabaseClient;
+
+  if(!client){
+
+    console.error('Supabase client not found');
+
+    return;
+
+  }
+
+  const modal = document.getElementById('accountModal');
+
+  const form = document.getElementById('accountForm');
+
+  const signupTab = document.getElementById('signupTab');
+
+  const loginTab = document.getElementById('loginTab');
+
+  const signupFields = document.getElementById('signupFields');
+
+  const submit = document.getElementById('accountSubmit');
+
+  const message = document.getElementById('accountMessage');
+
+  const userChip = document.querySelector('.user-chip');
+
+  let mode = 'signup';
+
+  function showModal(){
+
+    modal.classList.add('open');
+
+    message.textContent = '';
+
+  }
+
+  function closeModal(){
+
+    modal.classList.remove('open');
+
+  }
+
+  function setMode(nextMode){
+
+    mode = nextMode;
+
+    const isSignup = mode === 'signup';
+
+    signupFields.style.display = isSignup ? 'block' : 'none';
+
+    signupTab.classList.toggle('active',isSignup);
+
+    loginTab.classList.toggle('active',!isSignup);
+
+    submit.textContent = isSignup ? 'إنشاء حساب' : 'تسجيل الدخول';
+
+    message.textContent = '';
+
+  }
+
+  signupTab.addEventListener('click',()=>setMode('signup'));
+
+  loginTab.addEventListener('click',()=>setMode('login'));
+
+  document.getElementById('accountClose').addEventListener('click',closeModal);
+
+  modal.addEventListener('click',e=>{
+
+    if(e.target === modal) closeModal();
+
+  });
+
+  async function updateUser(){
+
+    const {data:{user}} = await client.auth.getUser();
+
+    if(user){
+
+      const name = user.user_metadata?.full_name || user.email;
+
+      userChip.innerHTML =
+
+        '<span>مرحبًا<br><b></b></span><span class="avatar">●</span>';
+
+      userChip.querySelector('b').textContent = name;
+
+      userChip.title = 'اضغط لتسجيل الخروج';
+
+    }else{
+
+      userChip.innerHTML =
+
+        '<span>مرحبًا بك<br><b>تسجيل الدخول</b></span><span class="avatar">●</span>';
+
+      userChip.title = 'اضغط لتسجيل الدخول';
+
+    }
+
+  }
+
+  userChip.addEventListener('click',async()=>{
+
+    const {data:{user}} = await client.auth.getUser();
+
+    if(user){
+
+      const confirmed = confirm('هل تريد تسجيل الخروج؟');
+
+      if(!confirmed) return;
+
+      const {error} = await client.auth.signOut();
+
+      if(error) alert(error.message);
+
+      else{
+
+        await updateUser();
+
+        alert('تم تسجيل الخروج.');
+
+      }
+
+    }else{
+
+      showModal();
+
+    }
+
+  });
+
+  form.addEventListener('submit',async e=>{
+
+    e.preventDefault();
+
+    message.textContent = 'جاري التنفيذ...';
+
+    submit.disabled = true;
+
+    const email = document.getElementById('accountEmail').value.trim();
+
+    const password = document.getElementById('accountPassword').value;
+
+    try{
+
+      if(mode === 'signup'){
+
+        const fullName = document.getElementById('accountName').value.trim();
+
+        const phone = document.getElementById('accountPhone').value.trim();
+
+        if(!fullName || !phone){
+
+          message.textContent = 'اكتب الاسم ورقم الموبايل.';
+
+          return;
+
+        }
+
+        const {data,error} = await client.auth.signUp({
+
+          email,
+
+          password,
+
+          options:{
+
+            data:{
+
+              full_name:fullName,
+
+              phone:phone
+
+            }
+
+          }
+
+        });
+
+        if(error) throw error;
+
+        if(data.session){
+
+          message.textContent = 'تم إنشاء حسابك بنجاح!';
+
+          await updateUser();
+
+          setTimeout(closeModal,1200);
+
+        }else{
+
+          message.textContent =
+
+            'تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد الحساب ثم سجّل الدخول.';
+
+          setMode('login');
+
+        }
+
+      }else{
+
+        const {error} = await client.auth.signInWithPassword({
+
+          email,
+
+          password
+
+        });
+
+        if(error) throw error;
+
+        message.textContent = 'تم تسجيل الدخول بنجاح!';
+
+        await updateUser();
+
+        setTimeout(closeModal,1000);
+
+      }
+
+    }catch(error){
+
+      message.textContent = 'حصل خطأ: ' + error.message;
+
+    }finally{
+
+      submit.disabled = false;
+
+    }
+
+  });
+
+  client.auth.onAuthStateChange(()=>{
+
+    updateUser();
+
+  });
+
+  updateUser();
+
+})();
+
+</script>
 </body>
 
 </html>
