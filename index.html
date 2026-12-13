@@ -4444,9 +4444,10 @@ const packageSetupPlans = {
 
     'student-results-analysis',
 
-    'image-exam-correction',
+    'exam-paper-correction'
 
-    'exam-creator',
+    'exam-builder'
+
 
     'homework-assistant',
 
@@ -4468,7 +4469,7 @@ const packageSetupPlans = {
 
     'subscription-tracking',
 
-    'student-assistant',
+    'student-chat-assistant'
 
     'parent-reports',
 
@@ -4491,6 +4492,44 @@ function packageEscape(value){
     '"':'&quot;',"'":'&#39;'
 
   }[char]));
+
+}
+
+function openPackageSetup(packageSlug){
+
+  if(!packageSetupPlans[packageSlug]){
+
+    alert('الباقة غير موجودة.');
+
+    return;
+
+  }
+
+  currentPackageSetup = packageSlug;
+
+  const titles = {
+
+    starter: 'إعداد باقة Starter',
+
+    pro: 'إعداد باقة Pro',
+
+    advanced: 'إعداد باقة Advanced'
+
+  };
+
+  document.getElementById('packageSetupTitle').textContent =
+
+    titles[packageSlug];
+
+  document.getElementById('packageSetup').style.display = 'block';
+
+  renderPackageFeatures();
+
+}
+
+function closePackageSetup(){
+
+  document.getElementById('packageSetup').style.display = 'none';
 
 }
 
