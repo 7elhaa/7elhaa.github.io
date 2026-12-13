@@ -4268,9 +4268,9 @@ const packageSetupFeatures = {
 
       {name:'instructions',label:'تعليمات إضافية',type:'textarea'},
 
-      {name:'answer_file',label:'رفع نموذج الإجابة (PDF أو Word)',type:'file'},
+      {name:'answer_file',label:'نموذج الإجابة (ملف PDF/Word أو تصوير الكتاب)',type:'book_or_file'},
 
-      {name:'curriculum_file',label:'رفع ملف المنهج (PDF أو Word)',type:'file'}
+      {name:'curriculum_file',label:'ملف المنهج (ملف PDF/Word أو تصوير الكتاب)',type:'book_or_file'}
 
     ]
 
@@ -4590,6 +4590,9 @@ function closePackageSetup(){
 
 }
 
+
+
+
 function renderPackageFeatures(){
 
   const features = packageSetupPlans[currentPackageSetup];
@@ -4611,6 +4614,66 @@ function renderPackageFeatures(){
       const value = config[field.name] ?? '';
 
       const id = 'setup-' + slug + '-' + field.name;
+
+      if(field.type === 'book_or_file'){
+
+        const savedName = config[field.name + '_name'];
+
+        const modeId = id + '-mode';
+
+        const fileInputId = id + '-file';
+
+        const cameraInputId = id + '-camera';
+
+        return `
+
+          <label for="${id}">${field.label}</label>
+
+          <select id="${modeId}"
+
+            data-feature="${slug}"
+
+            data-field="${field.name}_source"
+
+            onchange="toggleBookSource('${id}')">
+
+            <option value="upload" ${value !== 'camera' ? 'selected' : ''}>رفع ملف (PDF أو Word أو صورة)</option>
+
+            <option value="camera" ${value === 'camera' ? 'selected' : ''}>تصوير الكتاب بالكاميرا (إذا كان الكتاب معروفًا)</option>
+
+          </select>
+
+          <input id="${fileInputId}" type="file"
+
+            style="margin-top:8px;display:${value !== 'camera' ? 'block' : 'none'}"
+
+            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"
+
+            data-feature="${slug}"
+
+            data-field="${field.name}">
+
+          <input id="${cameraInputId}" type="file"
+
+            style="margin-top:8px;display:${value === 'camera' ? 'block' : 'none'}"
+
+            accept="image/*"
+
+            capture="environment"
+
+            data-feature="${slug}"
+
+            data-field="${field.name}">
+
+          <small id="${id}-status" style="display:block;margin-top:6px;color:#18edc0">
+
+            ${savedName ? 'الملف المحفوظ: ' + packageEscape(savedName) : 'لم يتم رفع ملف أو تصوير كتاب بعد'}
+
+          </small>
+
+        `;
+
+      }
 
       if(field.type === 'file'){
 
@@ -4714,6 +4777,34 @@ function renderPackageFeatures(){
 
 }
 
+function toggleBookSource(baseId){
+
+  const modeEl = document.getElementById(baseId + '-mode');
+
+  const fileEl = document.getElementById(baseId + '-file');
+
+  const cameraEl = document.getElementById(baseId + '-camera');
+
+  if(!modeEl || !fileEl || !cameraEl) return;
+
+  const isCamera = modeEl.value === 'camera';
+
+  fileEl.style.display = isCamera ? 'none' : 'block';
+
+  cameraEl.style.display = isCamera ? 'block' : 'none';
+
+  if(isCamera){
+
+    fileEl.value = '';
+
+  }else{
+
+    cameraEl.value = '';
+
+  }
+
+}
+
 async function savePackageSetup(){
 
   const client = window.supabaseClient;
@@ -4782,7 +4873,7 @@ async function savePackageSetup(){
 
       document.querySelectorAll(
 
-        `[data-feature="${slug}"][data-field]`
+        [data-feature="${slug}"][data-field]
 
       ).forEach(input => {
 
@@ -4802,7 +4893,7 @@ async function savePackageSetup(){
 
       const fileInputs = document.querySelectorAll(
 
-        `input[type="file"][data-feature="${slug}"]`
+        input[type="file"][data-feature="${slug}"]
 
       );
 
@@ -4812,9 +4903,29 @@ async function savePackageSetup(){
 
         if(!file) continue;
 
-        if(!/\.(pdf|doc|docx)$/i.test(file.name)){
+        const isBookField =
 
-          throw new Error('ارفع ملفات PDF أو Word فقط.');
+          input.dataset.field === 'answer_file' ||
+
+          input.dataset.field === 'curriculum_file';
+
+        const allowedExt = isBookField
+
+          ? /\.(pdf|doc|docx|jpg|jpeg|png|webp)$/i
+
+          : /\.(pdf|doc|docx)$/i;
+
+        if(!allowedExt.test(file.name)){
+
+          throw new Error(
+
+            isBookField
+
+              ? 'ارفع ملف PDF أو Word أو صورة واضحة للكتاب.'
+
+              : 'ارفع ملفات PDF أو Word فقط.'
+
+          );
 
         }
 
