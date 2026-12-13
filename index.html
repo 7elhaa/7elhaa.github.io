@@ -59,6 +59,16 @@ body{
 
   overflow-x:hidden;
 
+  transition:opacity .25s ease,transform .25s ease;
+
+}
+
+body.lang-animating{
+
+  opacity:.35;
+
+  transform:scale(.995);
+
 }
 
 button{font:inherit;cursor:pointer;color:inherit}
@@ -709,7 +719,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
   font:800 11px Arial;
 
-  transition:.2s;
+  transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease;
 
 }
 
@@ -718,6 +728,10 @@ button{font:inherit;cursor:pointer;color:inherit}
   color:#031426;
 
   background:linear-gradient(90deg,#16d9ff,#18edc0);
+
+  transform:scale(1.06);
+
+  box-shadow:0 0 14px #16d9ff66;
 
 }
 
@@ -2143,7 +2157,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 @media(prefers-reduced-motion:reduce){
 
-  ,::before,*::after{
+  ,::before,::after{
 
     animation-duration:.01ms!important;
 
@@ -2655,8 +2669,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 
         <div class="tools-grid">
 
-       
-
           <article class="tool-card"><div class="tool-icon">📊</div><h3 data-ar="تحليل نتائج الطلاب" data-en="Student Results Analysis">تحليل نتائج الطلاب</h3><p data-ar="اعرف مستوى كل طالب والأسئلة التي أخطأ فيها وسبب الخطأ." data-en="Understand each student's performance and mistakes.">اعرف مستوى كل طالب والأسئلة التي أخطأ فيها وسبب الخطأ.</p></article>
 
           <article class="tool-card"><div class="tool-icon">📄</div><h3 data-ar="تصحيح ورق الامتحانات المصوّر" data-en="Image Exam Correction">تصحيح ورق الامتحانات المصوّر</h3><p data-ar="قراءة أوراق الإجابة المصوّرة والمساعدة في تصحيحها، مع مراجعة الحالات غير الواضحة." data-en="Read and help correct photographed answer sheets, with review for unclear cases.">قراءة أوراق الإجابة المصوّرة والمساعدة في تصحيحها، مع مراجعة الحالات غير الواضحة.</p></article>
@@ -2856,6 +2868,46 @@ setTimeout(()=>{
   intro.classList.add('done');
 
 },2000);
+
+function normalizeDigits(val){
+
+  return String(val ?? '').replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
+
+}
+
+document.addEventListener('input', function(e){
+
+  const el = e.target;
+
+  if(!el) return;
+
+  if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA'){
+
+    const isNumeric = el.type === 'number' || el.inputMode === 'numeric' || el.dataset.digits === 'mixed';
+
+    if(isNumeric){
+
+      const normalized = normalizeDigits(el.value);
+
+      if(normalized !== el.value){
+
+        const start = el.selectionStart;
+
+        el.value = normalized;
+
+        if(typeof start === 'number' && el.setSelectionRange){
+
+          el.setSelectionRange(start, start);
+
+        }
+
+      }
+
+    }
+
+  }
+
+});
 
 function notify(message){
 
@@ -3091,9 +3143,9 @@ async function copyReferralLink(){
 
 createReferralLink();
 
-/* Language switch */
+/* Language switch with smooth animation */
 
-function setLanguage(lang){
+function applyLanguageState(lang){
 
   document.documentElement.lang=lang;
 
@@ -3121,11 +3173,27 @@ function setLanguage(lang){
 
 }
 
+function setLanguage(lang){
+
+  if(document.documentElement.lang === lang) return;
+
+  document.body.classList.add('lang-animating');
+
+  setTimeout(()=>{
+
+    applyLanguageState(lang);
+
+    document.body.classList.remove('lang-animating');
+
+  },140);
+
+}
+
 /* Search within visible section */
 
 document.getElementById('searchInput').addEventListener('input',function(){
 
-  const query=this.value.trim().toLowerCase();
+  const query=normalizeDigits(this.value).trim().toLowerCase();
 
   const activePage=document.querySelector('.page.active');
 
@@ -3133,7 +3201,7 @@ document.getElementById('searchInput').addEventListener('input',function(){
 
   activePage.querySelectorAll('.tool-card,.brand-tool,.plan,.choice-card,.referral-reward,.referral-link-card').forEach(card=>{
 
-    card.style.display=card.innerText.toLowerCase().includes(query)?'':'none';
+    card.style.display=normalizeDigits(card.innerText).toLowerCase().includes(query)?'':'none';
 
   });
 
@@ -3349,7 +3417,7 @@ console.log('7ELHAA Supabase Connected');
 
         <input id="accountName" type="text" placeholder="الاسم بالكامل" autocomplete="name">
 
-        <input id="accountPhone" type="tel" placeholder="رقم الموبايل" autocomplete="tel">
+        <input id="accountPhone" type="tel" inputmode="numeric" placeholder="رقم الموبايل" autocomplete="tel">
 
       </div>
 
@@ -3519,7 +3587,7 @@ console.log('7ELHAA Supabase Connected');
 
         const fullName = document.getElementById('accountName').value.trim();
 
-        const phone = document.getElementById('accountPhone').value.trim();
+        const phone = normalizeDigits(document.getElementById('accountPhone').value.trim());
 
         if(!fullName || !phone){
 
@@ -3672,16 +3740,6 @@ console.log('7ELHAA Supabase Connected');
 
   <p>الهاتف: <a href="tel:01280805489" dir="ltr">01280805489</a></p>
 
-  <p>البريد الإلكتروني:
-
-    <a href="mailto:Mahmoud156@gmail.com">
-
-      Mahmoud156@gmail.com
-
-    </a>
-
-  </p>
-
   <p>7ELHAA AI - حلول ذكية لأعمالك</p>
 
 </section>
@@ -3823,6 +3881,8 @@ console.log('7ELHAA Supabase Connected');
 
   function field(name,label,placeholder,type='text',required=true){
 
+    const numericAttr = type === 'number' ? 'inputmode="numeric" data-digits="mixed"' : '';
+
     return `
 
       <label>${label}</label>
@@ -3832,6 +3892,8 @@ console.log('7ELHAA Supabase Connected');
         name="${name}"
 
         type="${type}"
+
+        ${numericAttr}
 
         placeholder="${placeholder}"
 
@@ -3889,7 +3951,7 @@ console.log('7ELHAA Supabase Connected');
 
         field('product_type','نوع المنتجات أو الخدمات','مثال: ملابس') +
 
-        field('channels','قنوات التواصل','مثال: Instagram و WhatsApp') +
+        field('channels','قنوات التواصل','واتساب فقط') +
 
         field('store_link','رابط المتجر أو صفحة البراند','https://...', 'url',false) +
 
@@ -3955,7 +4017,7 @@ console.log('7ELHAA Supabase Connected');
 
       formData.forEach((value,key)=>{
 
-        details[key] = String(value).trim();
+        details[key] = normalizeDigits(String(value)).trim();
 
       });
 
@@ -4114,6 +4176,50 @@ console.log('7ELHAA Supabase Connected');
 
 }
 
+#packageSetup .field-example-bar{
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  align-items:baseline;
+
+  gap:6px;
+
+  margin:2px 0 7px;
+
+  line-height:1.5;
+
+}
+
+#packageSetup .example-tag{
+
+  font-size:11px;
+
+  font-weight:800;
+
+  color:#16d9ff;
+
+  background:#0b2642;
+
+  border:1px solid #1b5682;
+
+  padding:1px 7px;
+
+  border-radius:6px;
+
+}
+
+#packageSetup .example-small{
+
+  font-size:11.5px;
+
+  color:#9bb5ce;
+
+  font-weight:400;
+
+}
+
 #packageSetup input,
 
 #packageSetup textarea,
@@ -4134,6 +4240,8 @@ console.log('7ELHAA Supabase Connected');
 
   border:1px solid #244568;
 
+  font-family:inherit;
+
 }
 
 #packageSetup textarea{
@@ -4144,13 +4252,47 @@ console.log('7ELHAA Supabase Connected');
 
 }
 
+#packageSetup .feature-flex-note{
+
+  margin-top:22px;
+
+  padding:14px 16px;
+
+  border-radius:13px;
+
+  background:linear-gradient(135deg,#092742,#071a30);
+
+  border:1px solid #18edc066;
+
+  color:#d9f3ec;
+
+  font-size:13px;
+
+  line-height:1.8;
+
+  box-shadow:0 0 22px #18edc012;
+
+}
+
+#packageSetup .feature-flex-note strong{
+
+  color:#18edc0;
+
+  display:block;
+
+  margin-bottom:4px;
+
+  font-size:13.5px;
+
+}
+
 #packageSetup .setup-actions{
 
   display:flex;
 
   gap:10px;
 
-  margin-top:22px;
+  margin-top:16px;
 
 }
 
@@ -4212,11 +4354,20 @@ console.log('7ELHAA Supabase Connected');
 
     <div id="packageFeatures"></div>
 
+    <div class="feature-flex-note">
+
+      <strong>مرونة كاملة في استخدام المميزات:</strong>
+
+      يمكنك استخدام أي ميزة داخل باقتك بشكل مستقل تمامًا حسب احتياجك الفعلي، كما يمكنك تعديل إعدادات وملفات أي ميزة في أي وقت بعد الاشتراك دون قيود.
+
+    </div>
+
     <div class="setup-actions">
 
       <button class="setup-save" type="button" onclick="savePackageSetup()">
 
-    حفظ الإعدادات 
+        حفظ الإعدادات
+
       </button>
 
       <button class="setup-close" type="button" onclick="closePackageSetup()">
@@ -4252,7 +4403,17 @@ const packageSetupFeatures = {
 
       {name:'curriculum',label:'محتوى المنهج والمعلومات المهمة',type:'textarea'},
 
-      {name:'model_answer',label:'نموذج الإجابة النموذجي',type:'textarea'},
+      {
+
+        name:'model_answer',
+
+        label:'نموذج الإجابة النموذجي',
+
+        type:'textarea',
+
+        exampleText:'س1: (أ) لأن... (2 درجة) — س2: القانون هو ... مع ذكر الشرط الأساسي (3 درجات).'
+
+      },
 
       {name:'essay_rule',label:'قاعدة تصحيح الإجابات المقالية',type:'select',
 
@@ -4266,7 +4427,17 @@ const packageSetupFeatures = {
 
        ]},
 
-      {name:'instructions',label:'تعليمات إضافية',type:'textarea'},
+      {
+
+        name:'instructions',
+
+        label:'تعليمات إضافية',
+
+        type:'textarea',
+
+        exampleText:'تغاضَ عن الأخطاء الإملائية البسيطة إذا كان المعنى واضحًا، واخصم نصف درجة إذا نسي الطالب وحدة القياس.'
+
+      },
 
       {name:'answer_file',label:'نموذج الإجابة (ملف PDF/Word أو تصوير الكتاب)',type:'book_or_file'},
 
@@ -4288,7 +4459,17 @@ const packageSetupFeatures = {
 
        options:[['detailed','تحليل تفصيلي'],['simple','تحليل مختصر']]},
 
-      {name:'instructions',label:'تعليمات إضافية',type:'textarea'}
+      {
+
+        name:'instructions',
+
+        label:'تعليمات إضافية',
+
+        type:'textarea',
+
+        exampleText:'حدّد أكثر 3 أسئلة أخطأ فيها الطلاب واكتب سبب التكرار في كل سؤال.'
+
+      }
 
     ]
 
@@ -4308,7 +4489,17 @@ const packageSetupFeatures = {
 
        options:[['review','إحالتها للمراجعة'],['estimate','تقديم تقييم مبدئي مع تنبيه']]},
 
-      {name:'instructions',label:'تعليمات التصحيح',type:'textarea'}
+      {
+
+        name:'instructions',
+
+        label:'تعليمات التصحيح',
+
+        type:'textarea',
+
+        exampleText:'إذا كان خط الطالب غير مقروء في سؤال مقالي، ضع علامة مراجعة بدلًا من خصم الدرجة تلقائيًا.'
+
+      }
 
     ]
 
@@ -4330,7 +4521,19 @@ const packageSetupFeatures = {
 
        options:[['easy','سهل'],['medium','متوسط'],['hard','صعب'],['mixed','متنوع']]},
 
-      {name:'instructions',label:'تعليمات إضافية',type:'textarea'}
+      {name:'exam_pdf',label:'رفع ملف PDF لإنشاء امتحان منه',type:'file',accept:'.pdf'},
+
+      {
+
+        name:'instructions',
+
+        label:'تعليمات إضافية',
+
+        type:'textarea',
+
+        exampleText:'اجعل الامتحان 15 سؤالًا (10 اختيار من متعدد و5 مقالي) وركّز على الدرس الأول والثاني.'
+
+      }
 
     ]
 
@@ -4348,7 +4551,17 @@ const packageSetupFeatures = {
 
       {name:'level',label:'مستوى الشرح',type:'text',placeholder:'مثال: مناسب للمرحلة الإعدادية'},
 
-      {name:'instructions',label:'تعليمات إضافية',type:'textarea'}
+      {
+
+        name:'instructions',
+
+        label:'تعليمات إضافية',
+
+        type:'textarea',
+
+        exampleText:'اسأل الطالب خطوة بخطوة قبل إظهار الناتج النهائي لتشجيعه على التفكير.'
+
+      }
 
     ]
 
@@ -4366,7 +4579,17 @@ const packageSetupFeatures = {
 
       {name:'reminder_days',label:'التنبيه قبل موعد التجديد بعدد أيام',type:'number'},
 
-      {name:'instructions',label:'تعليمات إضافية',type:'textarea'}
+      {
+
+        name:'instructions',
+
+        label:'تعليمات إضافية',
+
+        type:'textarea',
+
+        exampleText:'أرسل تذكيرًا وديًا قبل انتهاء الاشتراك بـ 3 أيام مع توضيح طريقة التجديد.'
+
+      }
 
     ]
 
@@ -4380,13 +4603,25 @@ const packageSetupFeatures = {
 
       {name:'channels',label:'قنوات التواصل',type:'select',
 
-       options:[['whatsapp','واتساب'],['platform','المنصة'],['both','واتساب والمنصة']]},
+       options:[['whatsapp','واتساب']]},
 
       {name:'tone',label:'أسلوب الرد',type:'select',
 
        options:[['friendly','ودود وبسيط'],['formal','رسمي'],['educational','تعليمي ومفصل']]},
 
-      {name:'allowed_topics',label:'الموضوعات التي يساعد فيها',type:'textarea'}
+      {
+
+        name:'allowed_topics',
+
+        label:'الموضوعات التي يساعد فيها',
+
+        type:'textarea',
+
+        placeholder:'مثال: شرح قواعد المنهج، مواعيد الحصص، حل تمارين الواجب...',
+
+        exampleText:'شرح دروس المنهج، الرد على أسئلة الواجب، وتوضيح مواعيد الامتحانات فقط.'
+
+      }
 
     ]
 
@@ -4401,6 +4636,21 @@ const packageSetupFeatures = {
       {name:'report_frequency',label:'تكرار التقارير',type:'select',
 
        options:[['weekly','أسبوعي'],['monthly','شهري'],['on_demand','حسب الطلب']]},
+
+      {
+        name:'on_demand_note',
+
+        label:'تفاصيل طلب التقرير عند الاختيار (حسب الطلب)',
+
+        type:'text',
+
+        showWhenField:'report_frequency',
+
+        showWhenValue:'on_demand',
+
+        exampleText:'إرسال تقرير فوري لولي الأمر بعد كل امتحان شامل أو عند طلب ولي الأمر متابعة مستوى ابنه.'
+
+      },
 
       {name:'report_style',label:'تفاصيل التقرير',type:'select',
 
@@ -4493,6 +4743,48 @@ function packageEscape(value){
     '"':'&quot;',"'":'&#39;'
 
   }[char]));
+
+}
+
+function renderExampleBar(exampleText){
+
+  if(!exampleText) return '';
+
+  return `
+
+    <div class="field-example-bar">
+
+      <span class="example-tag">مثال</span>
+
+      <span class="example-small">${packageEscape(exampleText)}</span>
+
+    </div>
+
+  `;
+
+}
+
+function handleConditionalFields(slug){
+
+  const feature = packageSetupFeatures[slug];
+
+  if(!feature) return;
+
+  feature.fields.forEach(field => {
+
+    if(!field.showWhenField) return;
+
+    const triggerEl = document.getElementById('setup-' + slug + '-' + field.showWhenField);
+
+    const wrapEl = document.getElementById('wrap-' + slug + '-' + field.name);
+
+    if(triggerEl && wrapEl){
+
+      wrapEl.style.display = triggerEl.value === field.showWhenValue ? 'block' : 'none';
+
+    }
+
+  });
 
 }
 
@@ -4590,9 +4882,6 @@ function closePackageSetup(){
 
 }
 
-
-
-
 function renderPackageFeatures(){
 
   const features = packageSetupPlans[currentPackageSetup];
@@ -4615,6 +4904,12 @@ function renderPackageFeatures(){
 
       const id = 'setup-' + slug + '-' + field.name;
 
+      const wrapId = 'wrap-' + slug + '-' + field.name;
+
+      const exampleHtml = renderExampleBar(field.exampleText);
+
+      let fieldBody = '';
+
       if(field.type === 'book_or_file'){
 
         const savedName = config[field.name + '_name'];
@@ -4625,9 +4920,11 @@ function renderPackageFeatures(){
 
         const cameraInputId = id + '-camera';
 
-        return `
+        fieldBody = `
 
           <label for="${id}">${field.label}</label>
+
+          ${exampleHtml}
 
           <select id="${modeId}"
 
@@ -4673,25 +4970,27 @@ function renderPackageFeatures(){
 
         `;
 
-      }
-
-      if(field.type === 'file'){
+      }else if(field.type === 'file'){
 
         const savedName = config[field.name + '_name'];
 
-        return `
+        const acceptAttr = field.accept || '.pdf,.doc,.docx';
+
+        fieldBody = `
 
           <label for="${id}">${field.label}</label>
 
+          ${exampleHtml}
+
           <input id="${id}" type="file"
 
-            accept=".pdf,.doc,.docx"
+            accept="${packageEscape(acceptAttr)}"
 
             data-feature="${slug}"
 
             data-field="${field.name}">
 
-          <small style="color:#18edc0">
+          <small style="display:block;margin-top:6px;color:#18edc0">
 
             ${savedName ? 'الملف المحفوظ: ' + packageEscape(savedName) : 'لم يتم رفع ملف بعد'}
 
@@ -4699,13 +4998,13 @@ function renderPackageFeatures(){
 
         `;
 
-      }
+      }else if(field.type === 'textarea'){
 
-      if(field.type === 'textarea'){
-
-        return `
+        fieldBody = `
 
           <label for="${id}">${field.label}</label>
+
+          ${exampleHtml}
 
           <textarea id="${id}" data-feature="${slug}"
 
@@ -4715,15 +5014,21 @@ function renderPackageFeatures(){
 
         `;
 
-      }
+      }else if(field.type === 'select'){
 
-      if(field.type === 'select'){
+        const changeHandler = field.name === 'report_frequency'
 
-        return `
+          ? onchange="handleConditionalFields('${slug}')"
+
+          : '';
+
+        fieldBody = `
 
           <label for="${id}">${field.label}</label>
 
-          <select id="${id}" data-feature="${slug}" data-field="${field.name}">
+          ${exampleHtml}
+
+          <select id="${id}" data-feature="${slug}" data-field="${field.name}" ${changeHandler}>
 
             ${field.options.map(option =>
 
@@ -4741,23 +5046,33 @@ function renderPackageFeatures(){
 
         `;
 
+      }else{
+
+        const numericAttr = field.type === 'number' ? 'inputmode="numeric" data-digits="mixed"' : '';
+
+        fieldBody = `
+
+          <label for="${id}">${field.label}</label>
+
+          ${exampleHtml}
+
+          <input id="${id}" type="${field.type}"
+
+            ${numericAttr}
+
+            data-feature="${slug}" data-field="${field.name}"
+
+            value="${packageEscape(normalizeDigits(value))}"
+
+            placeholder="${packageEscape(field.placeholder || '')}"
+
+            ${field.required ? 'required' : ''}>
+
+        `;
+
       }
 
-      return `
-
-        <label for="${id}">${field.label}</label>
-
-        <input id="${id}" type="${field.type}"
-
-          data-feature="${slug}" data-field="${field.name}"
-
-          value="${packageEscape(value)}"
-
-          placeholder="${packageEscape(field.placeholder || '')}"
-
-          ${field.required ? 'required' : ''}>
-
-      `;
+      return <div id="${wrapId}">${fieldBody}</div>;
 
     }).join('');
 
@@ -4774,6 +5089,8 @@ function renderPackageFeatures(){
     `;
 
   }).join('');
+
+  features.forEach(slug => handleConditionalFields(slug));
 
 }
 
@@ -4869,23 +5186,33 @@ async function savePackageSetup(){
 
       }
 
-      const config = {...(packageSavedConfigs[slug] || {})};
+      const config = {
+
+        ...(packageSavedConfigs[slug] || {}),
+
+        standalone_ready: true,
+
+        editable_anytime: true
+
+      };
 
       document.querySelectorAll(
 
-        `[data-feature="${slug}"][data-field]`
+        [data-feature="${slug}"][data-field]
 
       ).forEach(input => {
 
         if(input.type !== 'file'){
 
+          const cleanVal = normalizeDigits(input.value).trim();
+
           config[input.dataset.field] =
 
-            input.type === 'number' && input.value !== ''
+            input.type === 'number' && cleanVal !== ''
 
-              ? Number(input.value)
+              ? Number(cleanVal)
 
-              : input.value.trim();
+              : cleanVal;
 
         }
 
@@ -4893,7 +5220,7 @@ async function savePackageSetup(){
 
       const fileInputs = document.querySelectorAll(
 
-        `input[type="file"][data-feature="${slug}"]`
+        input[type="file"][data-feature="${slug}"]
 
       );
 
@@ -4909,11 +5236,17 @@ async function savePackageSetup(){
 
           input.dataset.field === 'curriculum_file';
 
+        const isExamPdfField = input.dataset.field === 'exam_pdf';
+
         const allowedExt = isBookField
 
           ? /\.(pdf|doc|docx|jpg|jpeg|png|webp)$/i
 
-          : /\.(pdf|doc|docx)$/i;
+          : isExamPdfField
+
+            ? /\.pdf$/i
+
+            : /\.(pdf|doc|docx)$/i;
 
         if(!allowedExt.test(file.name)){
 
@@ -4923,7 +5256,11 @@ async function savePackageSetup(){
 
               ? 'ارفع ملف PDF أو Word أو صورة واضحة للكتاب.'
 
-              : 'ارفع ملفات PDF أو Word فقط.'
+              : isExamPdfField
+
+                ? 'ارفع ملف PDF فقط لإنشاء الامتحان منه.'
+
+                : 'ارفع ملفات PDF أو Word فقط.'
 
           );
 
