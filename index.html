@@ -3683,6 +3683,345 @@ console.log('7ELHAA Supabase Connected');
   <p>7ELHAA AI - حلول ذكية لأعمالك</p>
 
 </section>
+ <!-- ===== 7ELHAA SUBSCRIPTION SETUP ===== -->
+
+<style>
+
+#setupModal{
+
+  display:none;position:fixed;inset:0;z-index:99999;
+
+  background:#000b18;backdrop-filter:blur(9px);
+
+  align-items:center;justify-content:center;padding:16px;
+
+}
+
+#setupModal .setup-box{
+
+  width:100%;max-width:480px;max-height:90vh;overflow:auto;
+
+  background:#0a1b33;border:1px solid #16436b;
+
+  border-radius:20px;padding:22px;color:#fff;
+
+  direction:rtl;box-shadow:0 15px 60px #0009;
+
+}
+
+#setupModal h2{color:#16d9ff;margin:0 0 8px}
+
+#setupModal .setup-desc{color:#a9bfd5;font-size:13px;margin-bottom:18px}
+
+#setupModal label{display:block;margin:13px 0 6px;font-size:13px}
+
+#setupModal input,#setupModal select{
+
+  width:100%;box-sizing:border-box;padding:12px;
+
+  border-radius:10px;border:1px solid #244568;
+
+  background:#061326;color:#fff;outline:none;
+
+}
+
+#setupModal input:focus,#setupModal select:focus{
+
+  border-color:#16d9ff;
+
+}
+
+#setupModal .setup-actions{display:flex;gap:10px;margin-top:20px}
+
+#setupModal button{
+
+  padding:12px;border:0;border-radius:10px;cursor:pointer;
+
+  font-weight:bold;flex:1;
+
+}
+
+#setupModal .setup-save{background:#16d9ff;color:#031326}
+
+#setupModal .setup-close{background:#18314e;color:#fff}
+
+#setupModal .setup-status{font-size:13px;margin-top:12px;color:#18edc0}
+
+</style>
+
+<div id="setupModal">
+
+  <div class="setup-box">
+
+    <h2 id="setupTitle">تجهيز اشتراكك</h2>
+
+    <div class="setup-desc" id="setupDescription">
+
+      املأ البيانات التالية لتجهيز الخدمة.
+
+    </div>
+
+    <form id="setupForm">
+
+      <div id="setupFields"></div>
+
+      <div class="setup-actions">
+
+        <button type="submit" class="setup-save" id="setupSave">
+
+          حفظ البيانات
+
+        </button>
+
+        <button type="button" class="setup-close"
+
+          onclick="document.getElementById('setupModal').style.display='none'">
+
+          إغلاق
+
+        </button>
+
+      </div>
+
+      <div id="setupStatus" class="setup-status"></div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+
+(function(){
+
+  const modal = document.getElementById('setupModal');
+
+  const form = document.getElementById('setupForm');
+
+  const fields = document.getElementById('setupFields');
+
+  const status = document.getElementById('setupStatus');
+
+  const saveButton = document.getElementById('setupSave');
+
+  let selectedType = '';
+
+  let selectedSlug = '';
+
+  const teacherPlans = {
+
+    starter: 'باقة المدرسين Starter',
+
+    pro: 'باقة المدرسين Pro',
+
+    advanced: 'باقة المدرسين Advanced'
+
+  };
+
+  function field(name,label,placeholder,type='text',required=true){
+
+    return `
+
+      <label>${label}</label>
+
+      <input
+
+        name="${name}"
+
+        type="${type}"
+
+        placeholder="${placeholder}"
+
+        ${required ? 'required' : ''}
+
+      >
+
+    `;
+
+  }
+
+  window.requestSubscription = function(type,slug){
+
+    selectedType = type;
+
+    selectedSlug = slug;
+
+    status.textContent = '';
+
+    form.reset();
+
+    if(type === 'plan'){
+
+      document.getElementById('setupTitle').textContent =
+
+        teacherPlans[slug] || 'اشتراك المدرسين';
+
+      document.getElementById('setupDescription').textContent =
+
+        'أدخل بياناتك حتى نجهز أدوات الباقة المناسبة لك.';
+
+      fields.innerHTML =
+
+        field('subject','المادة الدراسية','مثال: رياضيات') +
+
+        field('grade','المرحلة أو الصف','مثال: الصف الثالث الثانوي') +
+
+        field('student_count','عدد الطلاب التقريبي','مثال: 100','number') +
+
+        field('whatsapp','رقم واتساب للتواصل','01xxxxxxxxx','tel');
+
+    }else if(type === 'feature' && slug === 'smart-brand-manager'){
+
+      document.getElementById('setupTitle').textContent =
+
+        'مدير علاقات العملاء الذكي';
+
+      document.getElementById('setupDescription').textContent =
+
+        'أدخل بيانات البراند والقنوات التي تريد ربطها بالخدمة.';
+
+      fields.innerHTML =
+
+        field('brand_name','اسم البراند','اسم نشاطك التجاري') +
+
+        field('product_type','نوع المنتجات أو الخدمات','مثال: ملابس') +
+
+        field('channels','قنوات التواصل','مثال: Instagram و WhatsApp') +
+
+        field('store_link','رابط المتجر أو صفحة البراند','https://...', 'url',false) +
+
+        field('whatsapp','رقم التواصل','01xxxxxxxxx','tel');
+
+    }else{
+
+      if(typeof notify === 'function'){
+
+        notify('الخدمة دي غير مجهزة للاستمارة حاليًا');
+
+      }else{
+
+        alert('الخدمة دي غير مجهزة للاستمارة حاليًا');
+
+      }
+
+      return;
+
+    }
+
+    modal.style.display = 'flex';
+
+  };
+
+  form.addEventListener('submit',async function(e){
+
+    e.preventDefault();
+
+    const client = window.supabaseClient;
+
+    if(!client){
+
+      status.textContent = 'تعذر الاتصال بقاعدة البيانات.';
+
+      return;
+
+    }
+
+    saveButton.disabled = true;
+
+    saveButton.textContent = 'جارٍ الحفظ...';
+
+    status.textContent = '';
+
+    try{
+
+      const {data:userData,error:userError} =
+
+        await client.auth.getUser();
+
+      if(userError || !userData.user){
+
+        status.textContent = 'سجل الدخول أولًا حتى نحفظ طلبك.';
+
+        return;
+
+      }
+
+      const formData = new FormData(form);
+
+      const details = {};
+
+      formData.forEach((value,key)=>{
+
+        details[key] = String(value).trim();
+
+      });
+
+      const {error} = await client
+
+        .from('subscription_orders')
+
+        .insert({
+
+          user_id: userData.user.id,
+
+          item_type: selectedType,
+
+          item_slug: selectedSlug,
+
+          details: details,
+
+          status: 'awaiting_payment'
+
+        });
+
+      if(error) throw error;
+
+      status.textContent =
+
+        'تم حفظ بياناتك بنجاح. الدفع لم يتم بعد، وسيتم استكماله عند ربط بوابة الدفع.';
+
+      saveButton.textContent = 'تم الحفظ';
+
+      setTimeout(()=>{
+
+        modal.style.display = 'none';
+
+        form.reset();
+
+        status.textContent = '';
+
+        saveButton.textContent = 'حفظ البيانات';
+
+      },3500);
+
+    }catch(error){
+
+      console.error(error);
+
+      status.textContent =
+
+        'حصلت مشكلة أثناء الحفظ: ' + (error.message || 'حاول مرة أخرى');
+
+    }finally{
+
+      saveButton.disabled = false;
+
+      if(saveButton.textContent === 'جارٍ الحفظ...'){
+
+        saveButton.textContent = 'حفظ البيانات';
+
+      }
+
+    }
+
+  });
+
+})();
+
+</script>
+
+<!-- ===== END SUBSCRIPTION SETUP ===== -->
 </body>
 
 </html>
