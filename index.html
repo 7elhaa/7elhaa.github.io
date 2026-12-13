@@ -2579,7 +2579,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
             </ul>
 
-            <button class="plan-button" onclick="notifyPlan()" data-ar="اشترك في Starter" data-en="Choose Starter">اشترك في Starter</button>
+            <button class="plan-button" onclick="onclick="requestSubscription('plan','starter')"" data-ar="اشترك في Starter" data-en="Choose Starter">اشترك في Starter</button>
 
           </article>
 
@@ -2609,7 +2609,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
             </ul>
 
-            <button class="plan-button" onclick="notifyPlan()" data-ar="اختار Pro وطور شغلك" data-en="Choose Pro">اختار Pro وطور شغلك</button>
+            <button class="plan-button" onclick="onclick="requestSubscription('plan','pro')"" data-ar="اختار Pro وطور شغلك" data-en="Choose Pro">اختار Pro وطور شغلك</button>
 
           </article>
 
@@ -2637,7 +2637,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
             </ul>
 
-            <button class="plan-button" onclick="notifyPlan()" data-ar="اشترك في Advanced" data-en="Choose Advanced">اشترك في Advanced</button>
+            <button class="plan-button" onclick="onclick="requestSubscription('plan','advanced')"" data-ar="اشترك في Advanced" data-en="Choose Advanced">اشترك في Advanced</button>
 
           </article>
 
@@ -2719,7 +2719,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
         </div>
 
-        <button class="plan-button" onclick="notifyPlan()" data-ar="اشترك في الخدمة" data-en="Subscribe to Service">اشترك في الخدمة</button>
+        <button class="plan-button" onclick="onclick="requestSubscription('feature','smart-brand-manager')" data-ar="اشترك في الخدمة" data-en="Subscribe to Service">اشترك في الخدمة</button>
 
         <p class="brand-subscribe-note" data-ar="وفّر وقت ومجهود" data-en="Save time and effort">وفّر وقت ومجهود</p>
 
@@ -2923,9 +2923,87 @@ function teacherTab(tab,button){
 
   button.classList.add('active');
 
-}
+async function requestSubscription(itemType, itemSlug) {
 
-function notifyPlan(){
+  const client = window.supabaseClient;
+
+  const { data: { user }, error: authError } =
+
+    await client.auth.getUser();
+
+  if (authError || !user) {
+
+    notify('سجّل الدخول الأول عشان تقدر تطلب الاشتراك.');
+
+    document.getElementById('accountModal').classList.add('open');
+
+    return;
+
+  }
+
+  const confirmed = confirm(
+
+    'هل تريد إرسال طلب الاشتراك؟ سيتم مراجعته قبل تفعيل الخدمة.'
+
+  );
+
+  if (!confirmed) return;
+
+  try {
+
+    const { data: existing, error: checkError } = await client
+
+      .from('subscription_requests')
+
+      .select('id')
+
+      .eq('user_id', user.id)
+
+      .eq('item_type', itemType)
+
+      .eq('item_slug', itemSlug)
+
+      .eq('status', 'pending')
+
+      .limit(1);
+
+    if (checkError) throw checkError;
+
+    if (existing && existing.length > 0) {
+
+      notify('لديك طلب سابق لهذه الخدمة قيد المراجعة.');
+
+      return;
+
+    }
+
+    const { error } = await client
+
+      .from('subscription_requests')
+
+      .insert({
+
+        user_id: user.id,
+
+        item_type: itemType,
+
+        item_slug: itemSlug
+
+      });
+
+    if (error) throw error;
+
+    notify('تم إرسال طلب الاشتراك بنجاح، وهو الآن قيد المراجعة.');
+
+  } catch (error) {
+
+    console.error('Subscription request error:', error);
+
+    notify('حصل خطأ أثناء إرسال الطلب. حاول مرة أخرى.');
+
+  }
+
+}
 
   const language=document.documentElement.lang;
 
