@@ -2653,7 +2653,21 @@ button{font:inherit;cursor:pointer;color:inherit}
 
         <div class="tools-grid">
 
-          <article class="tool-card"><div class="tool-icon">✍</div><h3 data-ar="المصحح الذكي" data-en="Smart Corrector">المصحح الذكي</h3><p data-ar="تصحيح إجابات الطلاب وتقييمها بشكل منظم." data-en="Correct and evaluate student answers in an organized way.">تصحيح إجابات الطلاب وتقييمها بشكل منظم.</p></article>
+          <article class="tool-card">
+
+  <div class="tool-icon">✍</div>
+
+  <h3 data-ar="المصحح الذكي" data-en="Smart Corrector">المصحح الذكي</h3>
+
+  <p data-ar="تصحيح إجابات الطلاب وتقييمها بشكل منظم." data-en="Correct and evaluate student answers in an organized way.">تصحيح إجابات الطلاب وتقييمها بشكل منظم.</p>
+
+  <button class="plan-button" type="button" onclick="openCorrectorSetup()">
+
+    إعداد المصحح الذكي
+
+  </button>
+
+</article>
 
           <article class="tool-card"><div class="tool-icon">📊</div><h3 data-ar="تحليل نتائج الطلاب" data-en="Student Results Analysis">تحليل نتائج الطلاب</h3><p data-ar="اعرف مستوى كل طالب والأسئلة التي أخطأ فيها وسبب الخطأ." data-en="Understand each student's performance and mistakes.">اعرف مستوى كل طالب والأسئلة التي أخطأ فيها وسبب الخطأ.</p></article>
 
@@ -4022,6 +4036,369 @@ console.log('7ELHAA Supabase Connected');
 </script>
 
 <!-- ===== END SUBSCRIPTION SETUP ===== -->
+ <!-- SMART CORRECTOR SETUP -->
+
+<style>
+
+#correctorSetup{
+
+  display:none;position:fixed;inset:0;z-index:100001;
+
+  background:#000c1c;align-items:center;justify-content:center;
+
+  padding:15px;backdrop-filter:blur(8px);
+
+}
+
+#correctorSetup .corrector-box{
+
+  background:#0a1b33;color:white;width:100%;max-width:500px;
+
+  max-height:90vh;overflow:auto;padding:22px;border-radius:18px;
+
+  border:1px solid #16436b;direction:rtl;
+
+}
+
+#correctorSetup h2{color:#16d9ff;margin-top:0}
+
+#correctorSetup label{display:block;margin:14px 0 6px;font-size:14px}
+
+#correctorSetup input,#correctorSetup textarea,#correctorSetup select{
+
+  width:100%;box-sizing:border-box;padding:12px;border-radius:9px;
+
+  background:#061326;color:white;border:1px solid #244568;
+
+}
+
+#correctorSetup textarea{min-height:90px;resize:vertical}
+
+#correctorSetup button{
+
+  padding:12px;border:0;border-radius:9px;font-weight:bold;cursor:pointer;
+
+}
+
+#correctorSetup .save-corrector{
+
+  background:#16d9ff;color:#031326;width:100%;margin-top:18px;
+
+}
+
+#correctorSetup .close-corrector{
+
+  background:#18314e;color:white;width:100%;margin-top:9px;
+
+}
+
+#correctorStatus{font-size:13px;color:#18edc0;margin-top:12px}
+
+</style>
+
+<div id="correctorSetup">
+
+  <div class="corrector-box">
+
+    <h2>إعداد المصحح الذكي ✍</h2>
+
+    <p>جهّز نموذج الإجابة وقواعد التصحيح الخاصة بك.</p>
+
+    <form id="correctorForm">
+
+      <label>المادة الدراسية</label>
+
+      <input name="subject" required placeholder="مثال: اللغة العربية">
+
+      <label>نموذج الإجابة النموذجي (PDF أو Word)</label>
+
+      <input
+
+        name="answer_file"
+
+        type="file"
+
+        accept=".pdf,.doc,.docx"
+
+      >
+
+      <small id="currentAnswerFile"></small>
+
+      <label>الدرجة النهائية للامتحان</label>
+
+      <input name="total_score" type="number" min="1" required placeholder="مثال: 50">
+
+      <label>قواعد تصحيح الإجابات المقالية</label>
+
+      <select name="essay_rule">
+
+        <option value="exact_close_wrong">
+
+          المطابقة صحيحة، والقريبة صحيحة مع تنبيه، والبعيدة خاطئة
+
+        </option>
+
+        <option value="strict">
+
+          قبول الإجابة المطابقة فقط
+
+        </option>
+
+        <option value="flexible">
+
+          تقييم الإجابة حسب المعنى ومدى صحتها
+
+        </option>
+
+      </select>
+
+      <label>تعليمات إضافية للمصحح</label>
+
+      <textarea name="instructions"
+
+        placeholder="اكتب أي تعليمات خاصة بطريقة التصحيح..."></textarea>
+
+      <button class="save-corrector" id="saveCorrector" type="submit">
+
+        حفظ إعدادات المصحح
+
+      </button>
+
+      <button class="close-corrector" type="button"
+
+        onclick="document.getElementById('correctorSetup').style.display='none'">
+
+        إغلاق
+
+      </button>
+
+      <div id="correctorStatus"></div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+
+async function openCorrectorSetup(){
+
+  const client = window.supabaseClient;
+
+  if(!client){
+
+    alert('تعذر الاتصال بقاعدة البيانات.');
+
+    return;
+
+  }
+
+  const {data,error} = await client.auth.getUser();
+
+  if(error || !data.user){
+
+    alert('سجّل الدخول أولًا.');
+
+    return;
+
+  }
+
+  const form = document.getElementById('correctorForm');
+
+  const status = document.getElementById('correctorStatus');
+
+  form.reset();
+
+  status.textContent = 'جارٍ تحميل إعداداتك...';
+
+  document.getElementById('correctorSetup').style.display = 'flex';
+
+  const {data: saved,error: loadError} = await client
+
+    .from('feature_configs')
+
+    .select('config')
+
+    .eq('user_id',data.user.id)
+
+    .eq('feature_slug','smart-corrector')
+
+    .maybeSingle();
+
+  if(loadError){
+
+    status.textContent = 'تعذر تحميل الإعدادات: ' + loadError.message;
+
+    return;
+
+  }
+
+  const config = saved?.config || {};
+
+  form.elements.subject.value = config.subject || '';
+
+  form.elements.total_score.value = config.total_score || '';
+
+  form.elements.essay_rule.value = config.essay_rule || 'exact_close_wrong';
+
+  form.elements.instructions.value = config.instructions || '';
+
+  document.getElementById('currentAnswerFile').textContent =
+
+    config.file_name ? 'النموذج المحفوظ: ' + config.file_name : 'لم يتم رفع نموذج بعد.';
+
+  status.textContent = '';
+
+}
+
+document.getElementById('correctorForm').addEventListener('submit',async function(e){
+
+  e.preventDefault();
+
+  const client = window.supabaseClient;
+
+  const status = document.getElementById('correctorStatus');
+
+  const button = document.getElementById('saveCorrector');
+
+  button.disabled = true;
+
+  button.textContent = 'جارٍ الحفظ...';
+
+  try{
+
+    const {data:userData,error:userError} = await client.auth.getUser();
+
+    if(userError || !userData.user){
+
+      throw new Error('يجب تسجيل الدخول أولًا.');
+
+    }
+
+    const user = userData.user;
+
+    const form = e.target;
+
+    const file = form.elements.answer_file.files[0];
+
+    const {data: oldData,error: oldError} = await client
+
+      .from('feature_configs')
+
+      .select('config')
+
+      .eq('user_id',user.id)
+
+      .eq('feature_slug','smart-corrector')
+
+      .maybeSingle();
+
+    if(oldError) throw oldError;
+
+    let config = oldData?.config || {};
+
+    let filePath = config.file_path || null;
+
+    let fileName = config.file_name || null;
+
+    if(file){
+
+      const allowed = /\.(pdf|doc|docx)$/i.test(file.name);
+
+      if(!allowed){
+
+        throw new Error('ارفع ملف PDF أو Word فقط.');
+
+      }
+
+      if(file.size > 15 * 1024 * 1024){
+
+        throw new Error('حجم الملف يجب ألا يتجاوز 15 ميجابايت.');
+
+      }
+
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+
+      const newPath = user.id + '/corrector/' + Date.now() + '-' + safeName;
+
+      const {error: uploadError} = await client.storage
+
+        .from('7elhaa-corrector')
+
+        .upload(newPath,file);
+
+      if(uploadError) throw uploadError;
+
+      filePath = newPath;
+
+      fileName = file.name;
+
+    }
+
+    if(!filePath){
+
+      throw new Error('ارفع نموذج الإجابة أولًا.');
+
+    }
+
+    config = {
+
+      subject: form.elements.subject.value.trim(),
+
+      total_score: Number(form.elements.total_score.value),
+
+      essay_rule: form.elements.essay_rule.value,
+
+      instructions: form.elements.instructions.value.trim(),
+
+      file_path: filePath,
+
+      file_name: fileName
+
+    };
+
+    const {error: saveError} = await client
+
+      .from('feature_configs')
+
+      .upsert({
+
+        user_id:user.id,
+
+        feature_slug:'smart-corrector',
+
+        config:config,
+
+        updated_at:new Date().toISOString()
+
+      },{onConflict:'user_id,feature_slug'});
+
+    if(saveError) throw saveError;
+
+    status.textContent = 'تم حفظ إعدادات المصحح ونموذج الإجابة بنجاح ❤️';
+
+    document.getElementById('currentAnswerFile').textContent =
+
+      'النموذج المحفوظ: ' + fileName;
+
+  }catch(error){
+
+    status.textContent = 'حصل خطأ: ' + error.message;
+
+  }finally{
+
+    button.disabled = false;
+
+    button.textContent = 'حفظ إعدادات المصحح';
+
+  }
+
+});
+
+</script>
+
+<!-- END SMART CORRECTOR SETUP -->
 </body>
 
 </html>
