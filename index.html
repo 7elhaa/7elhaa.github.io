@@ -2579,7 +2579,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
             </ul>
 
-       <button class="plan-button" onclick="requestSubscription('plan','starter')" data-ar="اشترك في Starter" data-en="Choose Starter">اشترك في Starter</button>
+       <button class="plan-button" onclick="openPackageSetup('starter')" data-ar="اشترك في Starter" data-en="Choose Starter">اشترك في Starter</button>
           </article>
 
           <article class="plan pro">
@@ -2653,21 +2653,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
         <div class="tools-grid">
 
-          <article class="tool-card">
-
-  <div class="tool-icon">✍</div>
-
-  <h3 data-ar="المصحح الذكي" data-en="Smart Corrector">المصحح الذكي</h3>
-
-  <p data-ar="تصحيح إجابات الطلاب وتقييمها بشكل منظم." data-en="Correct and evaluate student answers in an organized way.">تصحيح إجابات الطلاب وتقييمها بشكل منظم.</p>
-
-  <button class="plan-button" type="button" onclick="openCorrectorSetup()">
-
-    إعداد المصحح الذكي
-
-  </button>
-
-</article>
+       
 
           <article class="tool-card"><div class="tool-icon">📊</div><h3 data-ar="تحليل نتائج الطلاب" data-en="Student Results Analysis">تحليل نتائج الطلاب</h3><p data-ar="اعرف مستوى كل طالب والأسئلة التي أخطأ فيها وسبب الخطأ." data-en="Understand each student's performance and mistakes.">اعرف مستوى كل طالب والأسئلة التي أخطأ فيها وسبب الخطأ.</p></article>
 
@@ -4036,159 +4022,613 @@ console.log('7ELHAA Supabase Connected');
 </script>
 
 <!-- ===== END SUBSCRIPTION SETUP ===== -->
- <!-- SMART CORRECTOR SETUP -->
+ <!-- PACKAGE SETUP PAGE -->
 
 <style>
 
-#correctorSetup{
+#packageSetup{
 
-  display:none;position:fixed;inset:0;z-index:100001;
+  display:none;
 
-  background:#000c1c;align-items:center;justify-content:center;
+  position:fixed;
 
-  padding:15px;backdrop-filter:blur(8px);
+  inset:0;
 
-}
+  z-index:100000;
 
-#correctorSetup .corrector-box{
+  background:#030c1b;
 
-  background:#0a1b33;color:white;width:100%;max-width:500px;
+  color:#fff;
 
-  max-height:90vh;overflow:auto;padding:22px;border-radius:18px;
+  overflow-y:auto;
 
-  border:1px solid #16436b;direction:rtl;
+  padding:20px;
 
-}
-
-#correctorSetup h2{color:#16d9ff;margin-top:0}
-
-#correctorSetup label{display:block;margin:14px 0 6px;font-size:14px}
-
-#correctorSetup input,#correctorSetup textarea,#correctorSetup select{
-
-  width:100%;box-sizing:border-box;padding:12px;border-radius:9px;
-
-  background:#061326;color:white;border:1px solid #244568;
+  direction:rtl;
 
 }
 
-#correctorSetup textarea{min-height:90px;resize:vertical}
+#packageSetup .setup-container{
 
-#correctorSetup button{
+  max-width:750px;
 
-  padding:12px;border:0;border-radius:9px;font-weight:bold;cursor:pointer;
+  margin:25px auto;
 
-}
+  background:#0a1b33;
 
-#correctorSetup .save-corrector{
+  border:1px solid #16436b;
 
-  background:#16d9ff;color:#031326;width:100%;margin-top:18px;
+  border-radius:18px;
 
-}
-
-#correctorSetup .close-corrector{
-
-  background:#18314e;color:white;width:100%;margin-top:9px;
+  padding:22px;
 
 }
 
-#correctorStatus{font-size:13px;color:#18edc0;margin-top:12px}
+#packageSetup h2{
+
+  color:#16d9ff;
+
+  margin-top:0;
+
+}
+
+#packageSetup .setup-intro{
+
+  color:#b9cce0;
+
+  line-height:1.8;
+
+}
+
+#packageSetup .setup-section{
+
+  margin-top:22px;
+
+  padding:16px;
+
+  background:#061326;
+
+  border:1px solid #183858;
+
+  border-radius:13px;
+
+}
+
+#packageSetup .setup-section h3{
+
+  color:#18edc0;
+
+  margin-top:0;
+
+}
+
+#packageSetup label{
+
+  display:block;
+
+  margin:13px 0 6px;
+
+  font-size:14px;
+
+}
+
+#packageSetup input,
+
+#packageSetup textarea,
+
+#packageSetup select{
+
+  width:100%;
+
+  box-sizing:border-box;
+
+  padding:12px;
+
+  border-radius:9px;
+
+  background:#030c1b;
+
+  color:#fff;
+
+  border:1px solid #244568;
+
+}
+
+#packageSetup textarea{
+
+  min-height:85px;
+
+  resize:vertical;
+
+}
+
+#packageSetup .setup-actions{
+
+  display:flex;
+
+  gap:10px;
+
+  margin-top:22px;
+
+}
+
+#packageSetup .setup-actions button{
+
+  flex:1;
+
+  padding:13px;
+
+  border:0;
+
+  border-radius:9px;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+}
+
+#packageSetup .setup-save{
+
+  background:#16d9ff;
+
+  color:#031326;
+
+}
+
+#packageSetup .setup-close{
+
+  background:#18314e;
+
+  color:#fff;
+
+}
+
+#packageSetupStatus{
+
+  margin-top:14px;
+
+  color:#18edc0;
+
+  font-size:14px;
+
+}
 
 </style>
 
-<div id="correctorSetup">
+<div id="packageSetup">
 
-  <div class="corrector-box">
+  <div class="setup-container">
 
-    <h2>إعداد المصحح الذكي ✍</h2>
+    <h2 id="packageSetupTitle">إعداد الباقة</h2>
 
-    <p>جهّز نموذج الإجابة وقواعد التصحيح الخاصة بك.</p>
+    <p class="setup-intro">
 
-    <form id="correctorForm">
+      جهّز مميزات باقتك مرة واحدة. يمكنك تعديل الإعدادات والملفات لاحقًا من حسابك.
 
-      <label>المادة الدراسية</label>
+    </p>
 
-      <input name="subject" required placeholder="مثال: اللغة العربية">
+    <div id="packageFeatures"></div>
 
-      <label>نموذج الإجابة النموذجي (PDF أو Word)</label>
+    <div class="setup-actions">
 
-      <input
+      <button class="setup-save" type="button" onclick="savePackageSetup()">
 
-        name="answer_file"
-
-        type="file"
-
-        accept=".pdf,.doc,.docx"
-
-      >
-
-      <small id="currentAnswerFile"></small>
-
-      <label>الدرجة النهائية للامتحان</label>
-
-      <input name="total_score" type="number" min="1" required placeholder="مثال: 50">
-
-      <label>قواعد تصحيح الإجابات المقالية</label>
-
-      <select name="essay_rule">
-
-        <option value="exact_close_wrong">
-
-          المطابقة صحيحة، والقريبة صحيحة مع تنبيه، والبعيدة خاطئة
-
-        </option>
-
-        <option value="strict">
-
-          قبول الإجابة المطابقة فقط
-
-        </option>
-
-        <option value="flexible">
-
-          تقييم الإجابة حسب المعنى ومدى صحتها
-
-        </option>
-
-      </select>
-
-      <label>تعليمات إضافية للمصحح</label>
-
-      <textarea name="instructions"
-
-        placeholder="اكتب أي تعليمات خاصة بطريقة التصحيح..."></textarea>
-
-      <button class="save-corrector" id="saveCorrector" type="submit">
-
-        حفظ إعدادات المصحح
-
+    حفظ الإعدادات 
       </button>
 
-      <button class="close-corrector" type="button"
-
-        onclick="document.getElementById('correctorSetup').style.display='none'">
+      <button class="setup-close" type="button" onclick="closePackageSetup()">
 
         إغلاق
 
       </button>
 
-      <div id="correctorStatus"></div>
+    </div>
 
-    </form>
+    <div id="packageSetupStatus"></div>
 
   </div>
 
 </div>
 
-<script>
+<!-- END PACKAGE SETUP PAGE -->
+ <script>
 
-async function openCorrectorSetup(){
+// ===== PACKAGE SETUP SYSTEM =====
+
+const packageSetupFeatures = {
+
+  'smart-corrector': {
+
+    title: 'المصحح الذكي',
+
+    fields: [
+
+      {name:'subject',label:'المادة الدراسية',type:'text',required:true},
+
+      {name:'total_score',label:'الدرجة النهائية للامتحان',type:'number'},
+
+      {name:'curriculum',label:'محتوى المنهج والمعلومات المهمة',type:'textarea'},
+
+      {name:'model_answer',label:'نموذج الإجابة النموذجي',type:'textarea'},
+
+      {name:'essay_rule',label:'قاعدة تصحيح الإجابات المقالية',type:'select',
+
+       options:[
+
+         ['exact_close_wrong','المطابقة صحيحة والقريبة صحيحة مع تنبيه والبعيدة خاطئة'],
+
+         ['strict','قبول الإجابة المطابقة فقط'],
+
+         ['flexible','التقييم حسب المعنى ومدى صحة الإجابة']
+
+       ]},
+
+      {name:'instructions',label:'تعليمات إضافية',type:'textarea'},
+
+      {name:'answer_file',label:'رفع نموذج الإجابة (PDF أو Word)',type:'file'},
+
+      {name:'curriculum_file',label:'رفع ملف المنهج (PDF أو Word)',type:'file'}
+
+    ]
+
+  },
+
+  'student-results-analysis': {
+
+    title:'تحليل نتائج الطلاب',
+
+    fields:[
+
+      {name:'pass_mark',label:'درجة النجاح',type:'number'},
+
+      {name:'analysis_style',label:'طريقة التحليل',type:'select',
+
+       options:[['detailed','تحليل تفصيلي'],['simple','تحليل مختصر']]},
+
+      {name:'instructions',label:'تعليمات إضافية',type:'textarea'}
+
+    ]
+
+  },
+
+  'image-exam-correction': {
+
+    title:'تصحيح ورق الامتحانات المصوّر',
+
+    fields:[
+
+      {name:'paper_type',label:'نوع ورق الإجابة',type:'select',
+
+       options:[['printed','مطبوعة'],['handwritten','بخط اليد'],['both','النوعان']]},
+
+      {name:'review_uncertain',label:'التعامل مع الإجابات غير الواضحة',type:'select',
+
+       options:[['review','إحالتها للمراجعة'],['estimate','تقديم تقييم مبدئي مع تنبيه']]},
+
+      {name:'instructions',label:'تعليمات التصحيح',type:'textarea'}
+
+    ]
+
+  },
+
+  'exam-creator': {
+
+    title:'منشئ الامتحانات',
+
+    fields:[
+
+      {name:'subject',label:'المادة الدراسية',type:'text'},
+
+      {name:'grade',label:'الصف الدراسي',type:'text'},
+
+      {name:'question_types',label:'أنواع الأسئلة المطلوبة',type:'textarea',placeholder:'اختيار من متعدد، مقالي، صح وخطأ...'},
+
+      {name:'difficulty',label:'مستوى الصعوبة',type:'select',
+
+       options:[['easy','سهل'],['medium','متوسط'],['hard','صعب'],['mixed','متنوع']]},
+
+      {name:'instructions',label:'تعليمات إضافية',type:'textarea'}
+
+    ]
+
+  },
+
+  'homework-assistant': {
+
+    title:'مساعد حل الواجبات',
+
+    fields:[
+
+      {name:'response_style',label:'أسلوب المساعدة',type:'select',
+
+       options:[['explain','شرح خطوات الحل'],['guide','توجيه الطالب للحل'],['answer','تقديم الحل مع الشرح']]},
+
+      {name:'level',label:'مستوى الشرح',type:'text',placeholder:'مثال: مناسب للمرحلة الإعدادية'},
+
+      {name:'instructions',label:'تعليمات إضافية',type:'textarea'}
+
+    ]
+
+  },
+
+  'subscription-tracking': {
+
+    title:'متابعة الاشتراكات',
+
+    fields:[
+
+      {name:'currency',label:'العملة المستخدمة',type:'select',
+
+       options:[['EGP','الجنيه المصري'],['USD','الدولار']]},
+
+      {name:'reminder_days',label:'التنبيه قبل موعد التجديد بعدد أيام',type:'number'},
+
+      {name:'instructions',label:'تعليمات إضافية',type:'textarea'}
+
+    ]
+
+  },
+
+  'student-assistant': {
+
+    title:'مساعد الطلاب',
+
+    fields:[
+
+      {name:'channels',label:'قنوات التواصل',type:'select',
+
+       options:[['whatsapp','واتساب'],['platform','المنصة'],['both','واتساب والمنصة']]},
+
+      {name:'tone',label:'أسلوب الرد',type:'select',
+
+       options:[['friendly','ودود وبسيط'],['formal','رسمي'],['educational','تعليمي ومفصل']]},
+
+      {name:'allowed_topics',label:'الموضوعات التي يساعد فيها',type:'textarea'}
+
+    ]
+
+  },
+
+  'parent-reports': {
+
+    title:'تقارير أولياء الأمور',
+
+    fields:[
+
+      {name:'report_frequency',label:'تكرار التقارير',type:'select',
+
+       options:[['weekly','أسبوعي'],['monthly','شهري'],['on_demand','حسب الطلب']]},
+
+      {name:'report_style',label:'تفاصيل التقرير',type:'select',
+
+       options:[['detailed','تفصيلي'],['summary','مختصر']]}
+
+    ]
+
+  },
+
+  'student-voice-assistant': {
+
+    title:'المساعد الصوتي للطلاب',
+
+    fields:[
+
+      {name:'voice_language',label:'لغة المساعد',type:'select',
+
+       options:[['ar','العربية'],['en','الإنجليزية'],['both','العربية والإنجليزية']]},
+
+      {name:'voice_style',label:'أسلوب الصوت',type:'select',
+
+       options:[['friendly','ودود'],['formal','رسمي']]}
+
+    ]
+
+  }
+
+};
+
+const packageSetupPlans = {
+
+  starter:[
+
+    'smart-corrector',
+
+    'student-results-analysis'
+
+  ],
+
+  pro:[
+
+    'smart-corrector',
+
+    'student-results-analysis',
+
+    'image-exam-correction',
+
+    'exam-creator',
+
+    'homework-assistant',
+
+    'subscription-tracking'
+
+  ],
+
+  advanced:[
+
+    'smart-corrector',
+
+    'student-results-analysis',
+
+    'image-exam-correction',
+
+    'exam-creator',
+
+    'homework-assistant',
+
+    'subscription-tracking',
+
+    'student-assistant',
+
+    'parent-reports',
+
+    'student-voice-assistant'
+
+  ]
+
+};
+
+let currentPackageSetup = null;
+
+let packageSavedConfigs = {};
+
+function packageEscape(value){
+
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+
+    '"':'&quot;',"'":'&#39;'
+
+  }[char]));
+
+}
+
+function renderPackageFeatures(){
+
+  const features = packageSetupPlans[currentPackageSetup];
+
+  const container = document.getElementById('packageFeatures');
+
+  container.innerHTML = features.map(slug => {
+
+    const feature = packageSetupFeatures[slug];
+
+    const config = packageSavedConfigs[slug] || {};
+
+    const fields = feature.fields.map(field => {
+
+      const value = config[field.name] ?? '';
+
+      const id = 'setup-' + slug + '-' + field.name;
+
+      if(field.type === 'file'){
+
+        const savedName = config[field.name + '_name'];
+
+        return `
+
+          <label for="${id}">${field.label}</label>
+
+          <input id="${id}" type="file"
+
+            accept=".pdf,.doc,.docx"
+
+            data-feature="${slug}"
+
+            data-field="${field.name}">
+
+          <small style="color:#18edc0">
+
+            ${savedName ? 'الملف المحفوظ: ' + packageEscape(savedName) : 'لم يتم رفع ملف بعد'}
+
+          </small>
+
+        `;
+
+      }
+
+      if(field.type === 'textarea'){
+
+        return `
+
+          <label for="${id}">${field.label}</label>
+
+          <textarea id="${id}" data-feature="${slug}"
+
+            data-field="${field.name}"
+
+            placeholder="${packageEscape(field.placeholder || '')}">${packageEscape(value)}</textarea>
+
+        `;
+
+      }
+
+      if(field.type === 'select'){
+
+        return `
+
+          <label for="${id}">${field.label}</label>
+
+          <select id="${id}" data-feature="${slug}" data-field="${field.name}">
+
+            ${field.options.map(option =>
+
+              `<option value="${packageEscape(option[0])}"
+
+                ${value === option[0] ? 'selected' : ''}>
+
+                ${packageEscape(option[1])}
+
+              </option>`
+
+            ).join('')}
+
+          </select>
+
+        `;
+
+      }
+
+      return `
+
+        <label for="${id}">${field.label}</label>
+
+        <input id="${id}" type="${field.type}"
+
+          data-feature="${slug}" data-field="${field.name}"
+
+          value="${packageEscape(value)}"
+
+          placeholder="${packageEscape(field.placeholder || '')}"
+
+          ${field.required ? 'required' : ''}>
+
+      `;
+
+    }).join('');
+
+    return `
+
+      <section class="setup-section">
+
+        <h3>${feature.title}</h3>
+
+        ${fields}
+
+      </section>
+
+    `;
+
+  }).join('');
+
+}
+
+async function openPackageSetup(packageSlug){
+
+  if(!packageSetupPlans[packageSlug]){
+
+    notify('الباقة غير موجودة.');
+
+    return;
+
+  }
 
   const client = window.supabaseClient;
 
   if(!client){
 
-    alert('تعذر الاتصال بقاعدة البيانات.');
+    notify('حصل خطأ في الاتصال. حدّث الصفحة وحاول مرة أخرى.');
 
     return;
 
@@ -4198,207 +4638,203 @@ async function openCorrectorSetup(){
 
   if(error || !data.user){
 
-    alert('سجّل الدخول أولًا.');
+    notify('سجّل الدخول الأول.');
+
+    document.getElementById('accountModal').classList.add('open');
 
     return;
 
   }
 
-  const form = document.getElementById('correctorForm');
+  currentPackageSetup = packageSlug;
 
-  const status = document.getElementById('correctorStatus');
+  packageSavedConfigs = {};
 
-  form.reset();
+  const title = packageSlug.charAt(0).toUpperCase() + packageSlug.slice(1);
 
-  status.textContent = 'جارٍ تحميل إعداداتك...';
+  document.getElementById('packageSetupTitle').textContent =
 
-  document.getElementById('correctorSetup').style.display = 'flex';
+    'إعداد باقة ' + title;
 
-  const {data: saved,error: loadError} = await client
+  document.getElementById('packageSetupStatus').textContent =
+
+    'جارٍ تحميل إعداداتك...';
+
+  document.getElementById('packageSetup').style.display = 'block';
+
+  const slugs = packageSetupPlans[packageSlug];
+
+  const {data:saved,error:loadError} = await client
 
     .from('feature_configs')
 
-    .select('config')
+    .select('feature_slug,config')
 
     .eq('user_id',data.user.id)
 
-    .eq('feature_slug','smart-corrector')
-
-    .maybeSingle();
+    .in('feature_slug',slugs);
 
   if(loadError){
 
-    status.textContent = 'تعذر تحميل الإعدادات: ' + loadError.message;
+    document.getElementById('packageSetupStatus').textContent =
+
+      'تعذر تحميل الإعدادات: ' + loadError.message;
 
     return;
 
   }
 
-  const config = saved?.config || {};
+  (saved || []).forEach(row => {
 
-  form.elements.subject.value = config.subject || '';
+    packageSavedConfigs[row.feature_slug] = row.config || {};
 
-  form.elements.total_score.value = config.total_score || '';
+  });
 
-  form.elements.essay_rule.value = config.essay_rule || 'exact_close_wrong';
+  renderPackageFeatures();
 
-  form.elements.instructions.value = config.instructions || '';
-
-  document.getElementById('currentAnswerFile').textContent =
-
-    config.file_name ? 'النموذج المحفوظ: ' + config.file_name : 'لم يتم رفع نموذج بعد.';
-
-  status.textContent = '';
+  document.getElementById('packageSetupStatus').textContent = '';
 
 }
 
-document.getElementById('correctorForm').addEventListener('submit',async function(e){
+function closePackageSetup(){
 
-  e.preventDefault();
+  document.getElementById('packageSetup').style.display = 'none';
+
+}
+
+async function savePackageSetup(){
 
   const client = window.supabaseClient;
 
-  const status = document.getElementById('correctorStatus');
+  const status = document.getElementById('packageSetupStatus');
 
-  const button = document.getElementById('saveCorrector');
+  const button = document.querySelector('#packageSetup .setup-save');
+
+  if(!currentPackageSetup || !client) return;
 
   button.disabled = true;
 
-  button.textContent = 'جارٍ الحفظ...';
+  status.textContent = 'جارٍ حفظ إعدادات الباقة...';
 
   try{
 
-    const {data:userData,error:userError} = await client.auth.getUser();
+    const {data,error} = await client.auth.getUser();
 
-    if(userError || !userData.user){
+    if(error || !data.user) throw new Error('سجّل الدخول أولًا.');
 
-      throw new Error('يجب تسجيل الدخول أولًا.');
+    const user = data.user;
 
-    }
+    const slugs = packageSetupPlans[currentPackageSetup];
 
-    const user = userData.user;
+    for(const slug of slugs){
 
-    const form = e.target;
+      const config = {...(packageSavedConfigs[slug] || {})};
 
-    const file = form.elements.answer_file.files[0];
+      document.querySelectorAll(
 
-    const {data: oldData,error: oldError} = await client
+       `[data-feature="${slug}"][data-field]`
 
-      .from('feature_configs')
+      ).forEach(input => {
 
-      .select('config')
+        if(input.type !== 'file'){
 
-      .eq('user_id',user.id)
+          config[input.dataset.field] =
 
-      .eq('feature_slug','smart-corrector')
+            input.type === 'number' && input.value !== ''
 
-      .maybeSingle();
+              ? Number(input.value)
 
-    if(oldError) throw oldError;
+              : input.value.trim();
 
-    let config = oldData?.config || {};
+        }
 
-    let filePath = config.file_path || null;
+      });
 
-    let fileName = config.file_name || null;
+      const fileInputs = document.querySelectorAll(
 
-    if(file){
+      `input[type="file"][data-feature="${slug}"]`
 
-      const allowed = /\.(pdf|doc|docx)$/i.test(file.name);
+      );
 
-      if(!allowed){
+      for(const input of fileInputs){
 
-        throw new Error('ارفع ملف PDF أو Word فقط.');
+        const file = input.files[0];
+
+        if(!file) continue;
+
+        if(!/\.(pdf|doc|docx)$/i.test(file.name)){
+
+          throw new Error('ارفع ملفات PDF أو Word فقط.');
+
+        }
+
+        if(file.size > 15 * 1024 * 1024){
+
+          throw new Error('حجم كل ملف يجب ألا يتجاوز 15 ميجابايت.');
+
+        }
+
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+
+        const path = user.id + '/' + slug + '/' +
+
+          Date.now() + '-' + safeName;
+
+        const {error:uploadError} = await client.storage
+
+          .from('7elhaa-corrector')
+
+          .upload(path,file);
+
+        if(uploadError) throw uploadError;
+
+        config[input.dataset.field + '_path'] = path;
+
+        config[input.dataset.field + '_name'] = file.name;
 
       }
 
-      if(file.size > 15 * 1024 * 1024){
+      const {error:saveError} = await client
 
-        throw new Error('حجم الملف يجب ألا يتجاوز 15 ميجابايت.');
+        .from('feature_configs')
 
-      }
+        .upsert({
 
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+          user_id:user.id,
 
-      const newPath = user.id + '/corrector/' + Date.now() + '-' + safeName;
+          feature_slug:slug,
 
-      const {error: uploadError} = await client.storage
+          config:config,
 
-        .from('7elhaa-corrector')
+          updated_at:new Date().toISOString()
 
-        .upload(newPath,file);
+        },{onConflict:'user_id,feature_slug'});
 
-      if(uploadError) throw uploadError;
+      if(saveError) throw saveError;
 
-      filePath = newPath;
-
-      fileName = file.name;
+      packageSavedConfigs[slug] = config;
 
     }
 
-    if(!filePath){
+    status.textContent =
 
-      throw new Error('ارفع نموذج الإجابة أولًا.');
-
-    }
-
-    config = {
-
-      subject: form.elements.subject.value.trim(),
-
-      total_score: Number(form.elements.total_score.value),
-
-      essay_rule: form.elements.essay_rule.value,
-
-      instructions: form.elements.instructions.value.trim(),
-
-      file_path: filePath,
-
-      file_name: fileName
-
-    };
-
-    const {error: saveError} = await client
-
-      .from('feature_configs')
-
-      .upsert({
-
-        user_id:user.id,
-
-        feature_slug:'smart-corrector',
-
-        config:config,
-
-        updated_at:new Date().toISOString()
-
-      },{onConflict:'user_id,feature_slug'});
-
-    if(saveError) throw saveError;
-
-    status.textContent = 'تم حفظ إعدادات المصحح ونموذج الإجابة بنجاح ❤️';
-
-    document.getElementById('currentAnswerFile').textContent =
-
-      'النموذج المحفوظ: ' + fileName;
+      'تم حفظ إعدادات جميع مميزات الباقة بنجاح. ❤️';
 
   }catch(error){
 
-    status.textContent = 'حصل خطأ: ' + error.message;
+    status.textContent = 'حصل خطأ أثناء الحفظ: ' + error.message;
 
   }finally{
 
     button.disabled = false;
 
-    button.textContent = 'حفظ إعدادات المصحح';
-
   }
 
-});
+}
+
+// ===== END PACKAGE SETUP SYSTEM =====
 
 </script>
-
-<!-- END SMART CORRECTOR SETUP -->
 </body>
 
 </html>
