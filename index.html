@@ -5018,7 +5018,7 @@ function renderPackageFeatures(){
 
         const changeHandler = field.name === 'report_frequency'
 
-          ? onchange="handleConditionalFields('${slug}')"
+          ? `onchange="handleConditionalFields('${slug}')"`
 
           : '';
 
@@ -5072,7 +5072,7 @@ function renderPackageFeatures(){
 
       }
 
-      return <div id="${wrapId}">${fieldBody}</div>;
+      return `<div id="${wrapId}">${fieldBody}</div>`;
 
     }).join('');
 
@@ -5198,7 +5198,7 @@ async function savePackageSetup(){
 
       document.querySelectorAll(
 
-        [data-feature="${slug}"][data-field]
+        `[data-feature="${slug}"][data-field]`
 
       ).forEach(input => {
 
@@ -5220,7 +5220,7 @@ async function savePackageSetup(){
 
       const fileInputs = document.querySelectorAll(
 
-        input[type="file"][data-feature="${slug}"]
+        `input[type="file"][data-feature="${slug}"]`
 
       );
 
