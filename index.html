@@ -2923,9 +2923,19 @@ function teacherTab(tab,button){
 
   button.classList.add('active');
 
+}
+
 async function requestSubscription(itemType, itemSlug) {
 
   const client = window.supabaseClient;
+
+  if (!client) {
+
+    notify('حصل خطأ في الاتصال. حدّث الصفحة وحاول مرة أخرى.');
+
+    return;
+
+  }
 
   const { data: { user }, error: authError } =
 
@@ -3002,16 +3012,6 @@ async function requestSubscription(itemType, itemSlug) {
     notify('حصل خطأ أثناء إرسال الطلب. حاول مرة أخرى.');
 
   }
-
-}
-
-  const language=document.documentElement.lang;
-
-  notify(language==='ar'
-
-    ? 'سيتم تفعيل الاشتراك عند ربط نظام الدفع.'
-
-    : 'Subscription will be activated after payment integration.');
 
 }
 
