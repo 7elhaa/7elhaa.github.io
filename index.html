@@ -2523,6 +2523,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 
         <div class="floating-cube cube2"></div>
 
+        <div class="floating-cube cube3"></div>
+
         <div class="hero-copy">
 
           <div class="eyebrow" data-ar="حلول ذكية للمدرسين" data-en="SMART SOLUTIONS FOR TEACHERS">حلول ذكية للمدرسين</div>
@@ -4372,7 +4374,6 @@ const packageSetupFeatures = {
 
   'student-chat-assistant': {
 
-
     title:'مساعد الطلاب',
 
     fields:[
@@ -4445,10 +4446,9 @@ const packageSetupPlans = {
 
     'student-results-analysis',
 
-    'exam-paper-correction'
+    'exam-paper-correction',
 
-    'exam-builder'
-
+    'exam-builder',
 
     'homework-assistant',
 
@@ -4462,15 +4462,15 @@ const packageSetupPlans = {
 
     'student-results-analysis',
 
-    'image-exam-correction',
+    'exam-paper-correction',
 
-    'exam-creator',
+    'exam-builder',
 
     'homework-assistant',
 
     'subscription-tracking',
 
-    'student-chat-assistant'
+    'student-chat-assistant',
 
     'parent-reports',
 
@@ -4496,7 +4496,55 @@ function packageEscape(value){
 
 }
 
-function openPackageSetup(packageSlug){
+async function loadSavedPackageConfigs(slugs){
+
+  const client = window.supabaseClient;
+
+  if(!client || !Array.isArray(slugs) || slugs.length === 0) return;
+
+  try{
+
+    const {data:{user},error:authError} = await client.auth.getUser();
+
+    if(authError || !user) return;
+
+    const {data,error} = await client
+
+      .from('feature_configs')
+
+      .select('feature_slug, config')
+
+      .eq('user_id', user.id)
+
+      .in('feature_slug', slugs);
+
+    if(error || !Array.isArray(data)) return;
+
+    data.forEach(row => {
+
+      if(row.feature_slug && row.config && typeof row.config === 'object'){
+
+        packageSavedConfigs[row.feature_slug] = {
+
+          ...(packageSavedConfigs[row.feature_slug] || {}),
+
+          ...row.config
+
+        };
+
+      }
+
+    });
+
+  }catch(e){
+
+    console.error('Error loading saved configs:', e);
+
+  }
+
+}
+
+async function openPackageSetup(packageSlug){
 
   if(!packageSetupPlans[packageSlug]){
 
@@ -4507,6 +4555,10 @@ function openPackageSetup(packageSlug){
   }
 
   currentPackageSetup = packageSlug;
+
+  const statusEl = document.getElementById('packageSetupStatus');
+
+  if(statusEl) statusEl.textContent = '';
 
   const titles = {
 
@@ -4526,6 +4578,10 @@ function openPackageSetup(packageSlug){
 
   renderPackageFeatures();
 
+  await loadSavedPackageConfigs(packageSetupPlans[packageSlug]);
+
+  renderPackageFeatures();
+
 }
 
 function closePackageSetup(){
@@ -4538,11 +4594,15 @@ function renderPackageFeatures(){
 
   const features = packageSetupPlans[currentPackageSetup];
 
+  if(!features) return;
+
   const container = document.getElementById('packageFeatures');
 
   container.innerHTML = features.map(slug => {
 
     const feature = packageSetupFeatures[slug];
+
+    if(!feature) return '';
 
     const config = packageSavedConfigs[slug] || {};
 
@@ -4821,8 +4881,6 @@ async function savePackageSetup(){
     button.disabled = false;
 
   }
-
-}
 
 }
 
