@@ -2609,7 +2609,7 @@ button{font:inherit;cursor:pointer;color:inherit}
             </ul>
 
 <button class="plan-button" onclick="openPackageSetup('pro')" data-ar="اشترك في Pro" data-en="Choose Pro">اشترك في Pro</button>
-
+</article>
 
           <article class="plan">
 
@@ -4614,94 +4614,6 @@ function renderPackageFeatures(){
 
 }
 
-async function openPackageSetup(packageSlug){
-
-  if(!packageSetupPlans[packageSlug]){
-
-    notify('الباقة غير موجودة.');
-
-    return;
-
-  }
-
-  const client = window.supabaseClient;
-
-  if(!client){
-
-    notify('حصل خطأ في الاتصال. حدّث الصفحة وحاول مرة أخرى.');
-
-    return;
-
-  }
-
-  const {data,error} = await client.auth.getUser();
-
-  if(error || !data.user){
-
-    notify('سجّل الدخول الأول.');
-
-    document.getElementById('accountModal').classList.add('open');
-
-    return;
-
-  }
-
-  currentPackageSetup = packageSlug;
-
-  packageSavedConfigs = {};
-
-  const title = packageSlug.charAt(0).toUpperCase() + packageSlug.slice(1);
-
-  document.getElementById('packageSetupTitle').textContent =
-
-    'إعداد باقة ' + title;
-
-  document.getElementById('packageSetupStatus').textContent =
-
-    'جارٍ تحميل إعداداتك...';
-
-  document.getElementById('packageSetup').style.display = 'block';
-
-  const slugs = packageSetupPlans[packageSlug];
-
-  const {data:saved,error:loadError} = await client
-
-    .from('feature_configs')
-
-    .select('feature_slug,config')
-
-    .eq('user_id',data.user.id)
-
-    .in('feature_slug',slugs);
-
-  if(loadError){
-
-    document.getElementById('packageSetupStatus').textContent =
-
-      'تعذر تحميل الإعدادات: ' + loadError.message;
-
-    return;
-
-  }
-
-  (saved || []).forEach(row => {
-
-    packageSavedConfigs[row.feature_slug] = row.config || {};
-
-  });
-
-  renderPackageFeatures();
-
-  document.getElementById('packageSetupStatus').textContent = '';
-
-}
-
-function closePackageSetup(){
-
-  document.getElementById('packageSetup').style.display = 'none';
-
-}
-
 async function savePackageSetup(){
 
   const client = window.supabaseClient;
@@ -4716,6 +4628,36 @@ async function savePackageSetup(){
 
   status.textContent = 'جارٍ حفظ إعدادات الباقة...';
 
+  const featureIds = {
+
+    'smart-corrector': 1,
+
+    'student-results-analysis': 2,
+
+    'student-analysis': 2,
+
+    'image-exam-correction': 3,
+
+    'exam-paper-correction': 3,
+
+    'exam-builder': 4,
+
+    'homework-assistant': 5,
+
+    'subscription-tracking': 6,
+
+    'student-assistant': 7,
+
+    'student-chat-assistant': 7,
+
+    'parent-reports': 8,
+
+    'student-voice-assistant': 9,
+
+    'smart-brand-manager': 10
+
+  };
+
   try{
 
     const {data,error} = await client.auth.getUser();
@@ -4728,11 +4670,19 @@ async function savePackageSetup(){
 
     for(const slug of slugs){
 
+      const featureId = featureIds[slug];
+
+      if(!featureId){
+
+        throw new Error('لم يتم العثور على رقم الخدمة: ' + slug);
+
+      }
+
       const config = {...(packageSavedConfigs[slug] || {})};
 
       document.querySelectorAll(
 
-       `[data-feature="${slug}"][data-field]`
+        [data-feature="${slug}"][data-field]
 
       ).forEach(input => {
 
@@ -4752,7 +4702,7 @@ async function savePackageSetup(){
 
       const fileInputs = document.querySelectorAll(
 
-      `input[type="file"][data-feature="${slug}"]`
+        input[type="file"][data-feature="${slug}"]
 
       );
 
@@ -4800,13 +4750,15 @@ async function savePackageSetup(){
 
         .upsert({
 
-          user_id:user.id,
+          user_id: user.id,
 
-          feature_slug:slug,
+          feature_id: featureId,
 
-          config:config,
+          feature_slug: slug,
 
-          updated_at:new Date().toISOString()
+          config: config,
+
+          updated_at: new Date().toISOString()
 
         },{onConflict:'user_id,feature_slug'});
 
@@ -4829,6 +4781,8 @@ async function savePackageSetup(){
     button.disabled = false;
 
   }
+
+}
 
 }
 
