@@ -5629,10 +5629,16 @@ function addNewYearPage(){
   newPage.yearTitle = 'سنة دراسية ' + nextIndex;
   list.push(newPage);
   activePageIdByPlan[currentPackageSetup] = newPage.id;
-  isSelectionConfirmedForPage = false;
+  isSelectionConfirmedForPage = true;
   renderYearPagesBar();
   renderFeatureSelectorAndBody();
+  const yearInput = document.getElementById('currentYearTitleInput');
+  if(yearInput){
+    yearInput.focus();
+    yearInput.select();
+  }
 }
+
 
 function switchYearPage(pageId){
   if(!currentPackageSetup) return;
@@ -6076,7 +6082,7 @@ async function savePackageSetup(){
 
   button.disabled = true;
 
-  status.textContent = 'جارٍ حفظ إعدادات الباقة...';
+  status.textContent = 'جارٍ حفظ إعدادات جميع السنوات الدراسية...';
 
   const featureIds = {
 
@@ -6116,142 +6122,104 @@ async function savePackageSetup(){
 
     const user = data.user;
 
-    const yearPage = getCurrentYearPage();
-    const yearTitleClean = (document.getElementById('currentYearTitleInput')?.value || yearPage.yearTitle || 'سنة دراسية').trim() || 'سنة دراسية';
-    yearPage.yearTitle = yearTitleClean;
+    const currentPage = getCurrentYearPage();
+    const currentTitleInput = document.getElementById('currentYearTitleInput');
+    if(currentPage){
+      const cleanCurrentTitle = (currentTitleInput?.value || currentPage.yearTitle || 'سنة دراسية').trim() || 'سنة دراسية';
+      currentPage.yearTitle = cleanCurrentTitle;
 
-    const slugs = getActiveFeaturesForCurrentPage();
-    if(!slugs || slugs.length === 0){
-      throw new Error('اختر ميزة واحدة على الأقل لحفظ الإعدادات.');
+      const currentSlugs = getActiveFeaturesForCurrentPage();
+      if(!currentSlugs || currentSlugs.length === 0){
+        throw new Error('اختر ميزة واحدة على الأقل في السنة الحالية لحفظ الإعدادات.');
+      }
+
+      if(!currentPage.configs) currentPage.configs = {};
+
+      for(const slug of currentSlugs){
+        const existingFeatureConfig = currentPage.configs[slug] || {};
+        const config = {
+          ...existingFeatureConfig,
+          year_page_id: currentPage.id,
+          year_title: cleanCurrentTitle,
+          package_slug: currentPackageSetup,
+          standalone_ready: true,
+          editable_anytime: true
+        };
+
+        document.querySelectorAll([data-feature="${slug}"][data-field]).forEach(input => {
+          if(input.type !== 'file'){
+            const cleanVal = normalizeDigits(input.value).trim();
+            config[input.dataset.field] =
+              input.type === 'number' && cleanVal !== ''
+                ? Number(cleanVal)
+                : cleanVal;
+          }
+        });
+
+        const fileInputs = document.querySelectorAll(input[type="file"][data-feature="${slug}"]);
+        for(const input of fileInputs){
+          const file = input.files[0];
+          if(!file) continue;
+
+          const isImageOrBookField =
+            input.dataset.field === 'answer_file' ||
+            input.dataset.field === 'curriculum_file' ||
+            input.dataset.field === 'model_answer_file';
+
+          const isExamPdfField = input.dataset.field === 'exam_pdf';
+
+          const allowedExt = isImageOrBookField
+            ? /\.(pdf|doc|docx|jpg|jpeg|png|webp)$/i
+            : isExamPdfField
+              ? /\.pdf$/i
+              : /\.(pdf|doc|docx)$/i;
+
+          if(!allowedExt.test(file.name)){
+            throw new Error(
+              isImageOrBookField
+                ? 'ارفع ملف PDF أو Word أو صورة واضحة.'
+                : isExamPdfField
+                  ? 'ارفع ملف PDF فقط لإنشاء الامتحان منه.'
+                  : 'ارفع ملفات PDF أو Word فقط.'
+            );
+          }
+
+          if(file.size > 15 * 1024 * 1024){
+            throw new Error('حجم كل ملف يجب ألا يتجاوز 15 ميجابايت.');
+          }
+
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+          const path = user.id + '/' + slug + '/' + currentPage.id + '/' +
+            Date.now() + '-' + safeName;
+
+          const {error:uploadError} = await client.storage
+            .from('7elhaa-corrector')
+            .upload(path,file);
+
+          if(uploadError) throw uploadError;
+
+          config[input.dataset.field + '_path'] = path;
+          config[input.dataset.field + '_name'] = file.name;
+        }
+
+        currentPage.configs[slug] = config;
+      }
     }
 
-    for(const slug of slugs){
+    const planPages = pagesByPlan[currentPackageSetup] || [];
+    const planSlugs = packageSetupPlans[currentPackageSetup] || [];
 
+    for(const slug of planSlugs){
       const featureId = featureIds[slug];
+      if(!featureId) continue;
 
-      if(!featureId){
-
-        throw new Error('لم يتم العثور على رقم الخدمة: ' + slug);
-
-      }
-
-      const existingFeatureConfig = (yearPage.configs && yearPage.configs[slug]) || {};
-
-      const config = {
-
-        ...existingFeatureConfig,
-
-        year_page_id: yearPage.id,
-
-        year_title: yearTitleClean,
-
-        package_slug: currentPackageSetup,
-
-        standalone_ready: true,
-
-        editable_anytime: true
-
-      };
-
-      document.querySelectorAll(
-
-        `[data-feature="${slug}"][data-field]`
-
-      ).forEach(input => {
-
-        if(input.type !== 'file'){
-
-          const cleanVal = normalizeDigits(input.value).trim();
-
-          config[input.dataset.field] =
-
-            input.type === 'number' && cleanVal !== ''
-
-              ? Number(cleanVal)
-
-              : cleanVal;
-
-        }
-
-      });
-
-      const fileInputs = document.querySelectorAll(
-
-        `input[type="file"][data-feature="${slug}"]`
-
+      const pagesUsingSlug = planPages.filter(p =>
+        (Array.isArray(p.selectedSlugs) && p.selectedSlugs.includes(slug)) ||
+        (p.configs && Object.prototype.hasOwnProperty.call(p.configs, slug))
       );
 
-      for(const input of fileInputs){
+      if(pagesUsingSlug.length === 0) continue;
 
-        const file = input.files[0];
-
-        if(!file) continue;
-
-        const isImageOrBookField =
-
-          input.dataset.field === 'answer_file' ||
-
-          input.dataset.field === 'curriculum_file' ||
-
-          input.dataset.field === 'model_answer_file';
-
-        const isExamPdfField = input.dataset.field === 'exam_pdf';
-
-        const allowedExt = isImageOrBookField
-
-          ? /\.(pdf|doc|docx|jpg|jpeg|png|webp)$/i
-
-          : isExamPdfField
-
-            ? /\.pdf$/i
-
-            : /\.(pdf|doc|docx)$/i;
-
-        if(!allowedExt.test(file.name)){
-
-          throw new Error(
-
-            isImageOrBookField
-
-              ? 'ارفع ملف PDF أو Word أو صورة واضحة.'
-
-              : isExamPdfField
-
-                ? 'ارفع ملف PDF فقط لإنشاء الامتحان منه.'
-
-                : 'ارفع ملفات PDF أو Word فقط.'
-
-          );
-
-        }
-
-        if(file.size > 15 * 1024 * 1024){
-
-          throw new Error('حجم كل ملف يجب ألا يتجاوز 15 ميجابايت.');
-
-        }
-
-        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-
-        const path = user.id + '/' + slug + '/' + yearPage.id + '/' +
-
-          Date.now() + '-' + safeName;
-
-        const {error:uploadError} = await client.storage
-
-          .from('7elhaa-corrector')
-
-          .upload(path,file);
-
-        if(uploadError) throw uploadError;
-
-        config[input.dataset.field + '_path'] = path;
-
-        config[input.dataset.field + '_name'] = file.name;
-
-      }
-
-      // جلب أحدث كائن config من القاعدة لدمج year_pages دون فقدان سنوات أخرى
       const {data: existingRow} = await client
         .from('feature_configs')
         .select('config')
@@ -6267,53 +6235,51 @@ async function savePackageSetup(){
         ? { ...baseDbConfig.year_pages }
         : {};
 
-      yearPagesMap[yearPage.id] = {
-        ...config,
-        year_page_id: yearPage.id,
-        year_title: yearTitleClean,
-        package_slug: currentPackageSetup
-      };
+      let latestEntry = null;
+
+      for(const p of pagesUsingSlug){
+        const pTitle = (p.yearTitle || 'سنة دراسية').trim() || 'سنة دراسية';
+        const pFeatureConfig = (p.configs && p.configs[slug]) || {};
+        const entryObj = {
+          ...pFeatureConfig,
+          year_page_id: p.id,
+          year_title: pTitle,
+          package_slug: currentPackageSetup,
+          standalone_ready: true,
+          editable_anytime: true
+        };
+        yearPagesMap[p.id] = entryObj;
+        latestEntry = entryObj;
+      }
 
       const mergedRowConfig = {
         ...baseDbConfig,
-        ...config,
+        ...(latestEntry || {}),
         year_pages: yearPagesMap
       };
 
       const {error:saveError} = await client
-
         .from('feature_configs')
-
         .upsert({
-
           user_id: user.id,
-
           feature_id: featureId,
-
           feature_slug: slug,
-
           config: mergedRowConfig,
-
           updated_at: new Date().toISOString()
-
         },{onConflict:'user_id,feature_slug'});
 
       if(saveError) throw saveError;
-
-      if(!yearPage.configs) yearPage.configs = {};
-      yearPage.configs[slug] = config;
-
     }
 
-   renderYearPagesBar();
+    renderYearPagesBar();
     renderFeatureSelectorAndBody();
     if(typeof loadAndRenderSavedDetails === 'function'){
       await loadAndRenderSavedDetails();
     }
 
     status.textContent =
+      'تم حفظ إعدادات جميع السنوات الدراسية (' + planPages.length + ') بنجاح. ❤️';
 
-      'تم حفظ إعدادات «' + yearTitleClean + '» بنجاح. ❤️';
   }catch(error){
 
     status.textContent = 'حصل خطأ أثناء الحفظ: ' + error.message;
