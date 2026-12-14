@@ -5612,7 +5612,7 @@ function renderYearPagesBar(){
   bar.innerHTML = list.map((p, idx) => {
     const isActive = activePage && p.id === activePage.id;
     const label = p.yearTitle && p.yearTitle.trim() ? p.yearTitle.trim() : ('سنة دراسية ' + (idx + 1));
-    return <button type="button" class="year-tab ${isActive ? 'active' : ''}" onclick="switchYearPage('${p.id}')">${packageEscape(label)}</button>;
+    return `<button type="button" class="year-tab ${isActive ? 'active' : ''}" onclick="switchYearPage('${p.id}')">${packageEscape(label)}</button>`;
   }).join('') + <button type="button" class="add-year-btn" onclick="addNewYearPage()">+ إضافة صفحة سنة دراسية</button>;
 }
 
