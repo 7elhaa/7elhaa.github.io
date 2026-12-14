@@ -6328,7 +6328,7 @@ async function loadAndRenderSavedDetails(){
   try{
     const {data:{user},error:authError} = await client.auth.getUser();
     if(authError || !user){
-      listContainer.innerHTML = <div class="saved-empty-box">سجّل دخولك لعرض صفحات السنوات الدراسية المحفوظة وتعديلها.</div>;
+      listContainer.innerHTML = `<div class="saved-empty-box">سجّل دخولك لعرض صفحات السنوات الدراسية المحفوظة وتعديلها.</div>`;
       return;
     }
 
