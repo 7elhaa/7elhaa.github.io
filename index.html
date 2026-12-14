@@ -6383,7 +6383,7 @@ async function loadAndRenderSavedDetails(){
 
     const pagesArr = Object.values(collectedPages);
     if(pagesArr.length === 0){
-      listContainer.innerHTML = <div class="saved-empty-box">لا توجد صفحات سنوات دراسية محفوظة بعد. اضغط على «اشترك في Starter / Pro / Advanced» لإضافة سنة دراسية وحفظ بياناتها.</div>;
+      listContainer.innerHTML = `<div class="saved-empty-box">لا توجد صفحات سنوات دراسية محفوظة بعد. اضغط على «اشترك في Starter / Pro / Advanced» لإضافة سنة دراسية وحفظ بياناتها.</div>`;
       return;
     }
 
