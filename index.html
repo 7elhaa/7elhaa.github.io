@@ -1137,6 +1137,230 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 .subsection.active{display:block}
 
+/* SAVED DETAILS SECTION UNDER TEACHERS */
+
+.saved-details-section{
+
+  margin-top:28px;
+
+  padding:22px;
+
+  border:1px solid #18587d;
+
+  border-radius:20px;
+
+  background:linear-gradient(145deg,#0d2744,#07182d);
+
+  box-shadow:0 12px 32px #0004;
+
+}
+
+.saved-details-header{
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:12px;
+
+  margin-bottom:16px;
+
+}
+
+.saved-details-header h2{
+
+  margin:0;
+
+  font-size:19px;
+
+  color:var(--cyan);
+
+}
+
+.saved-details-header p{
+
+  margin:4px 0 0;
+
+  font-size:12px;
+
+  color:var(--muted);
+
+}
+
+.saved-refresh-btn{
+
+  border:1px solid #16d9ff66;
+
+  background:#0a2c4a;
+
+  color:var(--green);
+
+  border-radius:11px;
+
+  padding:8px 14px;
+
+  font-size:12px;
+
+  font-weight:700;
+
+  transition:.2s;
+
+}
+
+.saved-refresh-btn:hover{
+
+  background:#103a5e;
+
+}
+
+.saved-pages-grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+
+  gap:14px;
+
+}
+
+.saved-year-card{
+
+  border:1px solid #1d4f75;
+
+  border-radius:16px;
+
+  padding:16px;
+
+  background:#061326;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:space-between;
+
+  gap:12px;
+
+  transition:.25s;
+
+}
+
+.saved-year-card:hover{
+
+  border-color:var(--cyan);
+
+  transform:translateY(-3px);
+
+}
+
+.saved-year-badge{
+
+  display:inline-block;
+
+  width:max-content;
+
+  font-size:10px;
+
+  padding:3px 9px;
+
+  border-radius:20px;
+
+  background:#078cff22;
+
+  border:1px solid #16d9ff66;
+
+  color:var(--green);
+
+  margin-bottom:8px;
+
+}
+
+.saved-year-card h3{
+
+  margin:0 0 6px;
+
+  font-size:16px;
+
+  color:#fff;
+
+}
+
+.saved-year-meta{
+
+  font-size:11.5px;
+
+  color:#a9bfd6;
+
+  line-height:1.7;
+
+}
+
+.saved-year-actions{
+
+  display:flex;
+
+  gap:8px;
+
+}
+
+.saved-edit-btn{
+
+  flex:1;
+
+  border:0;
+
+  border-radius:10px;
+
+  padding:9px 12px;
+
+  background:linear-gradient(90deg,#16d9ff,#18edc0);
+
+  color:#031426;
+
+  font-size:12px;
+
+  font-weight:800;
+
+}
+
+.saved-delete-btn{
+
+  border:1px solid #ff6b6b55;
+
+  border-radius:10px;
+
+  padding:9px 11px;
+
+  background:#2b111c;
+
+  color:#ff9b9b;
+
+  font-size:11.5px;
+
+}
+
+.saved-empty-box{
+
+  text-align:center;
+
+  padding:24px 16px;
+
+  border:1px dashed #244b6d;
+
+  border-radius:14px;
+
+  color:#9bb5ce;
+
+  font-size:13px;
+
+  line-height:1.8;
+
+}
+
 /* PRICING */
 
 .pricing-grid{
@@ -2689,6 +2913,20 @@ button{font:inherit;cursor:pointer;color:inherit}
 
       </div>
 
+      <!-- SAVED DETAILS SECTION UNDER TEACHERS -->
+      <section class="saved-details-section" id="savedDetailsSection">
+        <div class="saved-details-header">
+          <div>
+            <h2>تفاصيل البيانات المحفوظة</h2>
+            <p>صفحات السنوات الدراسية المحفوظة وبياناتها؛ افتح أي صفحة لمراجعة التفاصيل أو التعديل في أي وقت.</p>
+          </div>
+          <button type="button" class="saved-refresh-btn" onclick="loadAndRenderSavedDetails()">↻ تحديث البيانات</button>
+        </div>
+        <div id="savedYearPagesList" class="saved-pages-grid">
+          <div class="saved-empty-box">لم يتم حفظ صفحات سنوات دراسية بعد. افتح أي باقة وابدأ بإضافة سنة دراسية وحفظ إعداداتها.</div>
+        </div>
+      </section>
+
     </section>
 
     <!-- BRANDS -->
@@ -2942,6 +3180,12 @@ function goPage(page){
     b.classList.toggle('active',b.dataset.page===page);
 
   });
+
+  if(page === 'teachers' && typeof loadAndRenderSavedDetails === 'function'){
+
+    loadAndRenderSavedDetails();
+
+  }
 
   window.scrollTo({top:0,behavior:'smooth'});
 
@@ -3199,7 +3443,7 @@ document.getElementById('searchInput').addEventListener('input',function(){
 
   if(!activePage)return;
 
-  activePage.querySelectorAll('.tool-card,.brand-tool,.plan,.choice-card,.referral-reward,.referral-link-card').forEach(card=>{
+  activePage.querySelectorAll('.tool-card,.brand-tool,.plan,.choice-card,.referral-reward,.referral-link-card,.saved-year-card').forEach(card=>{
 
     card.style.display=normalizeDigits(card.innerText).toLowerCase().includes(query)?'':'none';
 
@@ -3526,6 +3770,12 @@ console.log('7ELHAA Supabase Connected');
       userChip.querySelector('b').textContent = name;
 
       userChip.title = 'اضغط لتسجيل الخروج';
+
+      if(typeof loadAndRenderSavedDetails === 'function'){
+
+        loadAndRenderSavedDetails();
+
+      }
 
     }else{
 
@@ -4114,7 +4364,7 @@ console.log('7ELHAA Supabase Connected');
 
 #packageSetup .setup-container{
 
-  max-width:750px;
+  max-width:820px;
 
   margin:25px auto;
 
@@ -4142,11 +4392,351 @@ console.log('7ELHAA Supabase Connected');
 
   line-height:1.8;
 
+  margin-bottom:14px;
+
+}
+
+/* TWO-SECTION MODE SWITCHER */
+
+#packageSetup .mode-switcher{
+
+  display:grid;
+
+  grid-template-columns:repeat(2,minmax(0,1fr));
+
+  gap:12px;
+
+  margin:16px 0 20px;
+
+}
+
+#packageSetup .mode-card{
+
+  text-align:right;
+
+  padding:14px 16px;
+
+  border-radius:14px;
+
+  border:1px solid #244568;
+
+  background:#061326;
+
+  color:#c5d9e9;
+
+  transition:.2s;
+
+}
+
+#packageSetup .mode-card.active{
+
+  border-color:#16d9ff;
+
+  background:linear-gradient(135deg,#0d3254,#082038);
+
+  box-shadow:0 0 20px #16d9ff22;
+
+  color:#fff;
+
+}
+
+#packageSetup .mode-card strong{
+
+  display:block;
+
+  font-size:14px;
+
+  color:#18edc0;
+
+  margin-bottom:4px;
+
+}
+
+#packageSetup .mode-card span{
+
+  display:block;
+
+  font-size:11.5px;
+
+  color:#a9bfd6;
+
+  line-height:1.6;
+
+}
+
+/* ACADEMIC YEAR PAGES BAR */
+
+#packageSetup .year-pages-bar{
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  align-items:center;
+
+  gap:8px;
+
+  padding:12px;
+
+  border-radius:14px;
+
+  background:#061326;
+
+  border:1px solid #183858;
+
+  margin-bottom:16px;
+
+}
+
+#packageSetup .year-tab{
+
+  border:1px solid #244568;
+
+  background:#0a1d34;
+
+  color:#c5d9e9;
+
+  border-radius:10px;
+
+  padding:7px 13px;
+
+  font-size:12px;
+
+  font-weight:700;
+
+}
+
+#packageSetup .year-tab.active{
+
+  background:linear-gradient(90deg,#16d9ff,#18edc0);
+
+  color:#031426;
+
+  border-color:#16d9ff;
+
+}
+
+#packageSetup .add-year-btn{
+
+  border:1px dashed #18edc0;
+
+  background:#08243b;
+
+  color:#18edc0;
+
+  border-radius:10px;
+
+  padding:7px 13px;
+
+  font-size:12px;
+
+  font-weight:800;
+
+  margin-right:auto;
+
+}
+
+#packageSetup .year-name-box{
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  align-items:center;
+
+  gap:10px;
+
+  margin-bottom:16px;
+
+  padding:12px 14px;
+
+  border-radius:12px;
+
+  background:#07172e;
+
+  border:1px solid #1b4568;
+
+}
+
+#packageSetup .year-name-box label{
+
+  margin:0;
+
+  color:#16d9ff;
+
+  font-weight:700;
+
+  font-size:13px;
+
+}
+
+#packageSetup .year-name-box input{
+
+  flex:1;
+
+  min-width:210px;
+
+}
+
+/* FEATURE SELECTION STEP (CIRCLES + NEXT) */
+
+#packageSetup .selector-box{
+
+  padding:16px;
+
+  background:#061326;
+
+  border:1px solid #183858;
+
+  border-radius:14px;
+
+  margin-bottom:16px;
+
+}
+
+#packageSetup .selector-header{
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:10px;
+
+  margin-bottom:12px;
+
+}
+
+#packageSetup .selector-header h3{
+
+  margin:0;
+
+  color:#18edc0;
+
+  font-size:15px;
+
+}
+
+#packageSetup .feature-circle-list{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+
+  gap:10px;
+
+}
+
+#packageSetup .feature-circle-item{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  padding:11px 13px;
+
+  border-radius:12px;
+
+  border:1px solid #244568;
+
+  background:#0a1c34;
+
+  cursor:pointer;
+
+  transition:.2s;
+
+  user-select:none;
+
+}
+
+#packageSetup .feature-circle-item.selected{
+
+  border-color:#18edc0;
+
+  background:#0b2c46;
+
+}
+
+#packageSetup .circle-indicator{
+
+  width:20px;
+
+  height:20px;
+
+  border-radius:50%;
+
+  border:2px solid #5d82a6;
+
+  display:grid;
+
+  place-items:center;
+
+  flex:0 0 20px;
+
+  font-size:11px;
+
+  font-weight:900;
+
+  color:#031426;
+
+  transition:.2s;
+
+}
+
+#packageSetup .feature-circle-item.selected .circle-indicator{
+
+  background:#18edc0;
+
+  border-color:#18edc0;
+
+}
+
+#packageSetup .next-step-btn{
+
+  margin-top:14px;
+
+  border:0;
+
+  border-radius:10px;
+
+  padding:11px 22px;
+
+  background:linear-gradient(90deg,#16d9ff,#18edc0);
+
+  color:#031426;
+
+  font-weight:900;
+
+  font-size:13px;
+
+}
+
+#packageSetup .change-selection-btn{
+
+  border:1px solid #16d9ff66;
+
+  background:#0b2642;
+
+  color:#16d9ff;
+
+  border-radius:9px;
+
+  padding:6px 12px;
+
+  font-size:12px;
+
+  font-weight:700;
+
 }
 
 #packageSetup .setup-section{
 
-  margin-top:22px;
+  margin-top:18px;
 
   padding:16px;
 
@@ -4173,6 +4763,30 @@ console.log('7ELHAA Supabase Connected');
   margin:13px 0 6px;
 
   font-size:14px;
+
+}
+
+#packageSetup .optional-thin-note{
+
+  display:block;
+
+  font-size:11px;
+
+  font-weight:300;
+
+  color:#8da8c4;
+
+  margin-top:3px;
+
+  margin-bottom:5px;
+
+}
+
+#packageSetup .model-answer-text-input{
+
+  margin-top:8px;
+
+  min-height:75px;
 
 }
 
@@ -4338,6 +4952,12 @@ console.log('7ELHAA Supabase Connected');
 
 }
 
+@media(max-width:720px){
+
+  #packageSetup .mode-switcher{grid-template-columns:1fr}
+
+}
+
 </style>
 
 <div id="packageSetup">
@@ -4348,9 +4968,43 @@ console.log('7ELHAA Supabase Connected');
 
     <p class="setup-intro">
 
-      جهّز مميزات باقتك مرة واحدة. يمكنك تعديل الإعدادات والملفات لاحقًا من حسابك.
+      اختر طريقة العمل وأضف صفحات للسنوات الدراسية كما تشاء، ثم احفظ إعداداتك لتظهر في قسم «تفاصيل البيانات المحفوظة».
 
     </p>
+
+    <!-- القسم الأول: اختيار طريقة الاستخدام -->
+    <div class="mode-switcher" role="tablist">
+      <button type="button" id="modeSelectedBtn" class="mode-card active" onclick="setSetupMode('selected')">
+        <strong>1. استخدام المميزات المختارة</strong>
+        <span>حدد المميزات بالدوائر واضغط «التالي» لتعبئة بياناتها، ويمكنك إضافة أي ميزة أخرى في أي وقت.</span>
+      </button>
+      <button type="button" id="modeAllBtn" class="mode-card" onclick="setSetupMode('all')">
+        <strong>2. استخدام كل المميزات معًا</strong>
+        <span>إعداد وتفعيل جميع مميزات الباقة دفعة واحدة في نفس الصفحة.</span>
+      </button>
+    </div>
+
+    <!-- صفحات السنوات الدراسية غير المحدودة -->
+    <div class="year-pages-bar" id="yearPagesBar"></div>
+
+    <div class="year-name-box">
+      <label for="currentYearTitleInput">اسم السنة الدراسية الحالية:</label>
+      <input type="text" id="currentYearTitleInput" placeholder="مثال: الصف الأول الإعدادي" oninput="updateCurrentYearTitle(this.value)">
+    </div>
+
+    <!-- خطوة اختيار المميزات بالدوائر -->
+    <div id="featureSelectorBox" class="selector-box" style="display:none;">
+      <div class="selector-header">
+        <h3>اختر المميزات التي تريد استخدامها في هذه السنة الدراسية</h3>
+      </div>
+      <div id="featureCircleList" class="feature-circle-list"></div>
+      <button type="button" class="next-step-btn" onclick="confirmFeatureSelectionStep()">التالي ←</button>
+    </div>
+
+    <div id="selectedFeaturesSummaryBar" style="display:none;margin-bottom:12px;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span style="font-size:12.5px;color:#18edc0;" id="selectedFeaturesCountLabel"></span>
+      <button type="button" class="change-selection-btn" onclick="reopenFeatureSelectionStep()">+ تعديل / إضافة مميزات أخرى</button>
+    </div>
 
     <div id="packageFeatures"></div>
 
@@ -4358,7 +5012,7 @@ console.log('7ELHAA Supabase Connected');
 
       <strong>مرونة كاملة في استخدام المميزات:</strong>
 
-      يمكنك استخدام أي ميزة داخل باقتك بشكل مستقل تمامًا حسب احتياجك الفعلي، كما يمكنك تعديل إعدادات وملفات أي ميزة في أي وقت بعد الاشتراك دون قيود.
+      يمكنك استخدام أي ميزة داخل باقتك بشكل مستقل تمامًا حسب احتياجك الفعلي، كما يمكنك إضافة صفحات سنوات دراسية غير محدودة وتعديل إعدادات وملفات أي ميزة في أي وقت بعد الاشتراك دون قيود.
 
     </div>
 
@@ -4401,7 +5055,17 @@ const packageSetupFeatures = {
 
       {name:'total_score',label:'الدرجة النهائية للامتحان',type:'number'},
 
-      {name:'curriculum',label:'محتوى المنهج والمعلومات المهمة',type:'textarea'},
+      {
+
+        name:'curriculum',
+
+        label:'محتوى المنهج والمعلومات المهمة',
+
+        type:'textarea',
+
+        exampleText:'تحديد الدروس المقررة (الوحدة الأولى والثانية) وأهم المفاهيم والقوانين الأساسية المطلوب التركيز عليها في التصحيح.'
+
+      },
 
       {
 
@@ -4409,7 +5073,7 @@ const packageSetupFeatures = {
 
         label:'نموذج الإجابة النموذجي',
 
-        type:'textarea',
+        type:'model_answer_combo',
 
         exampleText:'س1: (أ) لأن... (2 درجة) — س2: القانون هو ... مع ذكر الشرط الأساسي (3 درجات).'
 
@@ -4434,6 +5098,8 @@ const packageSetupFeatures = {
         label:'تعليمات إضافية',
 
         type:'textarea',
+
+        optionalNote: true,
 
         exampleText:'تغاضَ عن الأخطاء الإملائية البسيطة إذا كان المعنى واضحًا، واخصم نصف درجة إذا نسي الطالب وحدة القياس.'
 
@@ -4467,6 +5133,8 @@ const packageSetupFeatures = {
 
         type:'textarea',
 
+        optionalNote: true,
+
         exampleText:'حدّد أكثر 3 أسئلة أخطأ فيها الطلاب واكتب سبب التكرار في كل سؤال.'
 
       }
@@ -4493,9 +5161,11 @@ const packageSetupFeatures = {
 
         name:'instructions',
 
-        label:'تعليمات التصحيح',
+        label:'تعليمات إضافية',
 
         type:'textarea',
+
+        optionalNote: true,
 
         exampleText:'إذا كان خط الطالب غير مقروء في سؤال مقالي، ضع علامة مراجعة بدلًا من خصم الدرجة تلقائيًا.'
 
@@ -4531,6 +5201,8 @@ const packageSetupFeatures = {
 
         type:'textarea',
 
+        optionalNote: true,
+
         exampleText:'اجعل الامتحان 15 سؤالًا (10 اختيار من متعدد و5 مقالي) وركّز على الدرس الأول والثاني.'
 
       }
@@ -4559,6 +5231,8 @@ const packageSetupFeatures = {
 
         type:'textarea',
 
+        optionalNote: true,
+
         exampleText:'اسأل الطالب خطوة بخطوة قبل إظهار الناتج النهائي لتشجيعه على التفكير.'
 
       }
@@ -4586,6 +5260,8 @@ const packageSetupFeatures = {
         label:'تعليمات إضافية',
 
         type:'textarea',
+
+        optionalNote: true,
 
         exampleText:'أرسل تذكيرًا وديًا قبل انتهاء الاشتراك بـ 3 أيام مع توضيح طريقة التجديد.'
 
@@ -4638,6 +5314,7 @@ const packageSetupFeatures = {
        options:[['weekly','أسبوعي'],['monthly','شهري'],['on_demand','حسب الطلب']]},
 
       {
+
         name:'on_demand_note',
 
         label:'تفاصيل طلب التقرير عند الاختيار (حسب الطلب)',
@@ -4731,8 +5408,61 @@ const packageSetupPlans = {
 };
 
 let currentPackageSetup = null;
+let currentSetupMode = 'selected'; // 'selected' | 'all'
+let isSelectionConfirmedForPage = false;
 
-let packageSavedConfigs = {};
+// pagesByPlan: { [planSlug]: Array<{ id: string, yearTitle: string, selectedSlugs: string[], configs: { [featureSlug]: object } }> }
+let pagesByPlan = {
+  starter: [],
+  pro: [],
+  advanced: []
+};
+let activePageIdByPlan = {
+  starter: null,
+  pro: null,
+  advanced: null
+};
+
+function makeYearPageId(){
+  return 'yr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+}
+
+function createDefaultYearPage(planSlug, index = 1){
+  const planSlugs = packageSetupPlans[planSlug] || [];
+  return {
+    id: makeYearPageId(),
+    yearTitle: 'سنة دراسية ' + index,
+    selectedSlugs: planSlugs.slice(0, 1),
+    configs: {}
+  };
+}
+
+function getCurrentYearPage(){
+  if(!currentPackageSetup) return null;
+  if(!Array.isArray(pagesByPlan[currentPackageSetup]) || pagesByPlan[currentPackageSetup].length === 0){
+    const first = createDefaultYearPage(currentPackageSetup, 1);
+    pagesByPlan[currentPackageSetup] = [first];
+    activePageIdByPlan[currentPackageSetup] = first.id;
+  }
+  const activeId = activePageIdByPlan[currentPackageSetup];
+  let page = pagesByPlan[currentPackageSetup].find(p => p.id === activeId);
+  if(!page){
+    page = pagesByPlan[currentPackageSetup][0];
+    activePageIdByPlan[currentPackageSetup] = page.id;
+  }
+  return page;
+}
+
+function getActiveFeaturesForCurrentPage(){
+  const planSlugs = packageSetupPlans[currentPackageSetup] || [];
+  const page = getCurrentYearPage();
+  if(!page) return planSlugs;
+  if(currentSetupMode === 'all'){
+    return planSlugs;
+  }
+  const chosen = (page.selectedSlugs || []).filter(s => planSlugs.includes(s));
+  return chosen;
+}
 
 function packageEscape(value){
 
@@ -4788,11 +5518,13 @@ function handleConditionalFields(slug){
 
 }
 
-async function loadSavedPackageConfigs(slugs){
+async function loadSavedPackageConfigs(planSlug){
 
   const client = window.supabaseClient;
 
-  if(!client || !Array.isArray(slugs) || slugs.length === 0) return;
+  const planSlugs = packageSetupPlans[planSlug] || [];
+
+  if(!client || planSlugs.length === 0) return;
 
   try{
 
@@ -4808,25 +5540,56 @@ async function loadSavedPackageConfigs(slugs){
 
       .eq('user_id', user.id)
 
-      .in('feature_slug', slugs);
+      .in('feature_slug', planSlugs);
 
     if(error || !Array.isArray(data)) return;
 
+    const loadedPagesMap = {};
+    const legacyConfigs = {};
+
     data.forEach(row => {
-
-      if(row.feature_slug && row.config && typeof row.config === 'object'){
-
-        packageSavedConfigs[row.feature_slug] = {
-
-          ...(packageSavedConfigs[row.feature_slug] || {}),
-
-          ...row.config
-
-        };
-
+      if(!row.feature_slug || !row.config || typeof row.config !== 'object') return;
+      const cfg = row.config;
+      if(cfg.year_pages && typeof cfg.year_pages === 'object'){
+        Object.keys(cfg.year_pages).forEach(ypId => {
+          const entry = cfg.year_pages[ypId];
+          if(!entry || typeof entry !== 'object') return;
+          if(entry.package_slug && entry.package_slug !== planSlug) return;
+          if(!loadedPagesMap[ypId]){
+            loadedPagesMap[ypId] = {
+              id: ypId,
+              yearTitle: entry.year_title || 'سنة دراسية',
+              selectedSlugs: [],
+              configs: {}
+            };
+          }
+          if(!loadedPagesMap[ypId].selectedSlugs.includes(row.feature_slug)){
+            loadedPagesMap[ypId].selectedSlugs.push(row.feature_slug);
+          }
+          loadedPagesMap[ypId].configs[row.feature_slug] = {
+            ...(loadedPagesMap[ypId].configs[row.feature_slug] || {}),
+            ...entry
+          };
+        });
+      }else{
+        legacyConfigs[row.feature_slug] = cfg;
       }
-
     });
+
+    const pagesArr = Object.values(loadedPagesMap);
+    if(pagesArr.length > 0){
+      pagesByPlan[planSlug] = pagesArr;
+      if(!activePageIdByPlan[planSlug] || !loadedPagesMap[activePageIdByPlan[planSlug]]){
+        activePageIdByPlan[planSlug] = pagesArr[0].id;
+      }
+    }else if(Object.keys(legacyConfigs).length > 0){
+      const firstPage = getCurrentYearPage();
+      if(firstPage){
+        firstPage.yearTitle = legacyConfigs['smart-corrector']?.year_title || legacyConfigs['exam-builder']?.grade || firstPage.yearTitle;
+        firstPage.selectedSlugs = Object.keys(legacyConfigs);
+        firstPage.configs = { ...firstPage.configs, ...legacyConfigs };
+      }
+    }
 
   }catch(e){
 
@@ -4836,7 +5599,137 @@ async function loadSavedPackageConfigs(slugs){
 
 }
 
-async function openPackageSetup(packageSlug){
+function renderYearPagesBar(){
+  const bar = document.getElementById('yearPagesBar');
+  const yearInput = document.getElementById('currentYearTitleInput');
+  if(!bar || !currentPackageSetup) return;
+  const list = pagesByPlan[currentPackageSetup] || [];
+  const activePage = getCurrentYearPage();
+  if(yearInput && activePage){
+    yearInput.value = activePage.yearTitle || '';
+  }
+
+  bar.innerHTML = list.map((p, idx) => {
+    const isActive = activePage && p.id === activePage.id;
+    const label = p.yearTitle && p.yearTitle.trim() ? p.yearTitle.trim() : ('سنة دراسية ' + (idx + 1));
+    return <button type="button" class="year-tab ${isActive ? 'active' : ''}" onclick="switchYearPage('${p.id}')">${packageEscape(label)}</button>;
+  }).join('') + <button type="button" class="add-year-btn" onclick="addNewYearPage()">+ إضافة صفحة سنة دراسية</button>;
+}
+
+function addNewYearPage(){
+  if(!currentPackageSetup) return;
+  const list = pagesByPlan[currentPackageSetup] || [];
+  const nextIndex = list.length + 1;
+  const newPage = createDefaultYearPage(currentPackageSetup, nextIndex);
+  newPage.yearTitle = 'سنة دراسية ' + nextIndex;
+  list.push(newPage);
+  activePageIdByPlan[currentPackageSetup] = newPage.id;
+  isSelectionConfirmedForPage = false;
+  renderYearPagesBar();
+  renderFeatureSelectorAndBody();
+}
+
+function switchYearPage(pageId){
+  if(!currentPackageSetup) return;
+  activePageIdByPlan[currentPackageSetup] = pageId;
+  isSelectionConfirmedForPage = true;
+  renderYearPagesBar();
+  renderFeatureSelectorAndBody();
+}
+
+function updateCurrentYearTitle(val){
+  const page = getCurrentYearPage();
+  if(!page) return;
+  page.yearTitle = val;
+  const list = pagesByPlan[currentPackageSetup] || [];
+  const idx = list.findIndex(p => p.id === page.id);
+  const tabBtns = document.querySelectorAll('#yearPagesBar .year-tab');
+  if(idx >= 0 && tabBtns[idx]){
+    tabBtns[idx].textContent = val.trim() || ('سنة دراسية ' + (idx + 1));
+  }
+}
+
+function setSetupMode(mode){
+  currentSetupMode = mode;
+  document.getElementById('modeSelectedBtn').classList.toggle('active', mode === 'selected');
+  document.getElementById('modeAllBtn').classList.toggle('active', mode === 'all');
+  if(mode === 'all'){
+    isSelectionConfirmedForPage = true;
+  }
+  renderFeatureSelectorAndBody();
+}
+
+function toggleFeatureCircleSelection(slug){
+  const page = getCurrentYearPage();
+  if(!page) return;
+  if(!Array.isArray(page.selectedSlugs)) page.selectedSlugs = [];
+  const pos = page.selectedSlugs.indexOf(slug);
+  if(pos >= 0){
+    page.selectedSlugs.splice(pos, 1);
+  }else{
+    page.selectedSlugs.push(slug);
+  }
+  renderFeatureSelectorAndBody();
+}
+
+function confirmFeatureSelectionStep(){
+  const page = getCurrentYearPage();
+  if(!page || !page.selectedSlugs || page.selectedSlugs.length === 0){
+    alert('اختر ميزة واحدة على الأقل قبل الضغط على التالي.');
+    return;
+  }
+  isSelectionConfirmedForPage = true;
+  renderFeatureSelectorAndBody();
+}
+
+function reopenFeatureSelectionStep(){
+  isSelectionConfirmedForPage = false;
+  renderFeatureSelectorAndBody();
+}
+
+function renderFeatureSelectorAndBody(){
+  const selectorBox = document.getElementById('featureSelectorBox');
+  const circleList = document.getElementById('featureCircleList');
+  const summaryBar = document.getElementById('selectedFeaturesSummaryBar');
+  const countLabel = document.getElementById('selectedFeaturesCountLabel');
+  const featuresContainer = document.getElementById('packageFeatures');
+  const planSlugs = packageSetupPlans[currentPackageSetup] || [];
+  const page = getCurrentYearPage();
+
+  if(currentSetupMode === 'all'){
+    selectorBox.style.display = 'none';
+    summaryBar.style.display = 'none';
+    renderPackageFeatures();
+    return;
+  }
+
+  if(!isSelectionConfirmedForPage){
+    selectorBox.style.display = 'block';
+    summaryBar.style.display = 'none';
+    featuresContainer.innerHTML = '';
+    const chosen = (page && page.selectedSlugs) || [];
+    circleList.innerHTML = planSlugs.map(slug => {
+      const feat = packageSetupFeatures[slug];
+      if(!feat) return '';
+      const isSelected = chosen.includes(slug);
+      return `
+        <div class="feature-circle-item ${isSelected ? 'selected' : ''}" onclick="toggleFeatureCircleSelection('${slug}')">
+          <span class="circle-indicator">${isSelected ? '✓' : ''}</span>
+          <span style="font-size:12.5px;font-weight:700;">${packageEscape(feat.title)}</span>
+        </div>
+      `;
+    }).join('');
+  }else{
+    selectorBox.style.display = 'none';
+    summaryBar.style.display = 'flex';
+    const activeSlugs = getActiveFeaturesForCurrentPage();
+    countLabel.textContent = 'المميزات المختارة لهذه السنة (' + activeSlugs.length + '): ' +
+      activeSlugs.map(s => packageSetupFeatures[s]?.title || s).join('، ');
+    renderPackageFeatures();
+  }
+}
+
+async function openPackageSetup(packageSlug, targetYearPageId = null){
 
   if(!packageSetupPlans[packageSlug]){
 
@@ -4868,25 +5761,43 @@ async function openPackageSetup(packageSlug){
 
   document.getElementById('packageSetup').style.display = 'block';
 
-  renderPackageFeatures();
+  getCurrentYearPage();
+  if(targetYearPageId){
+    activePageIdByPlan[packageSlug] = targetYearPageId;
+  }
 
-  await loadSavedPackageConfigs(packageSetupPlans[packageSlug]);
+  isSelectionConfirmedForPage = Boolean(targetYearPageId);
+  renderYearPagesBar();
+  renderFeatureSelectorAndBody();
 
-  renderPackageFeatures();
+  await loadSavedPackageConfigs(packageSlug);
+
+  if(targetYearPageId){
+    activePageIdByPlan[packageSlug] = targetYearPageId;
+  }
+  isSelectionConfirmedForPage = true;
+  renderYearPagesBar();
+  renderFeatureSelectorAndBody();
 
 }
 
 function closePackageSetup(){
 
   document.getElementById('packageSetup').style.display = 'none';
+  if(typeof loadAndRenderSavedDetails === 'function'){
+    loadAndRenderSavedDetails();
+  }
 
 }
 
 function renderPackageFeatures(){
 
-  const features = packageSetupPlans[currentPackageSetup];
+  const features = getActiveFeaturesForCurrentPage();
 
   if(!features) return;
+
+  const page = getCurrentYearPage();
+  const pageConfigs = (page && page.configs) || {};
 
   const container = document.getElementById('packageFeatures');
 
@@ -4896,7 +5807,7 @@ function renderPackageFeatures(){
 
     if(!feature) return '';
 
-    const config = packageSavedConfigs[slug] || {};
+    const config = pageConfigs[slug] || {};
 
     const fields = feature.fields.map(field => {
 
@@ -4907,10 +5818,31 @@ function renderPackageFeatures(){
       const wrapId = 'wrap-' + slug + '-' + field.name;
 
       const exampleHtml = renderExampleBar(field.exampleText);
+      const optionalHtml = field.optionalNote
+        ? <span class="optional-thin-note">اختياري — يمكنك ترك هذه الخانة فارغة إذا لم تكن بحاجة لتعليمات إضافية.</span>
+        : '';
 
       let fieldBody = '';
 
-      if(field.type === 'book_or_file'){
+      if(field.type === 'model_answer_combo'){
+        const savedName = config[field.name + '_file_name'];
+        fieldBody = `
+          <label for="${id}">${field.label}</label>
+          ${exampleHtml}
+          <textarea id="${id}" class="model-answer-text-input"
+            data-feature="${slug}"
+            data-field="${field.name}"
+            placeholder="اكتب السؤال والإجابة النموذجية هنا أو ارفع ملف/صورة بالأسفل...">${packageEscape(value)}</textarea>
+          <label for="${id}-file" style="margin-top:10px;font-size:12.5px;color:#18edc0;">رفع ملف أو صورة واضحة للأسئلة والإجابة</label>
+          <input id="${id}-file" type="file"
+            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"
+            data-feature="${slug}"
+            data-field="${field.name}_file">
+          <small style="display:block;margin-top:6px;color:#18edc0">
+            ${savedName ? 'الملف المحفوظ: ' + packageEscape(savedName) : 'يمكنك الكتابة يدويًا أو رفع ملف/صورة'}
+          </small>
+        `;
+      }else if(field.type === 'book_or_file'){
 
         const savedName = config[field.name + '_name'];
 
@@ -5004,6 +5936,8 @@ function renderPackageFeatures(){
 
           <label for="${id}">${field.label}</label>
 
+          ${optionalHtml}
+
           ${exampleHtml}
 
           <textarea id="${id}" data-feature="${slug}"
@@ -5018,7 +5952,7 @@ function renderPackageFeatures(){
 
         const changeHandler = field.name === 'report_frequency'
 
-          ? `onchange="handleConditionalFields('${slug}')"`
+          ? onchange="handleConditionalFields('${slug}')"
 
           : '';
 
@@ -5072,7 +6006,7 @@ function renderPackageFeatures(){
 
       }
 
-      return `<div id="${wrapId}">${fieldBody}</div>`;
+      return <div id="${wrapId}">${fieldBody}</div>;
 
     }).join('');
 
@@ -5174,7 +6108,14 @@ async function savePackageSetup(){
 
     const user = data.user;
 
-    const slugs = packageSetupPlans[currentPackageSetup];
+    const yearPage = getCurrentYearPage();
+    const yearTitleClean = (document.getElementById('currentYearTitleInput')?.value || yearPage.yearTitle || 'سنة دراسية').trim() || 'سنة دراسية';
+    yearPage.yearTitle = yearTitleClean;
+
+    const slugs = getActiveFeaturesForCurrentPage();
+    if(!slugs || slugs.length === 0){
+      throw new Error('اختر ميزة واحدة على الأقل لحفظ الإعدادات.');
+    }
 
     for(const slug of slugs){
 
@@ -5186,9 +6127,17 @@ async function savePackageSetup(){
 
       }
 
+      const existingFeatureConfig = (yearPage.configs && yearPage.configs[slug]) || {};
+
       const config = {
 
-        ...(packageSavedConfigs[slug] || {}),
+        ...existingFeatureConfig,
+
+        year_page_id: yearPage.id,
+
+        year_title: yearTitleClean,
+
+        package_slug: currentPackageSetup,
 
         standalone_ready: true,
 
@@ -5198,7 +6147,7 @@ async function savePackageSetup(){
 
       document.querySelectorAll(
 
-        `[data-feature="${slug}"][data-field]`
+        [data-feature="${slug}"][data-field]
 
       ).forEach(input => {
 
@@ -5220,7 +6169,7 @@ async function savePackageSetup(){
 
       const fileInputs = document.querySelectorAll(
 
-        `input[type="file"][data-feature="${slug}"]`
+        input[type="file"][data-feature="${slug}"]
 
       );
 
@@ -5230,15 +6179,17 @@ async function savePackageSetup(){
 
         if(!file) continue;
 
-        const isBookField =
+        const isImageOrBookField =
 
           input.dataset.field === 'answer_file' ||
 
-          input.dataset.field === 'curriculum_file';
+          input.dataset.field === 'curriculum_file' ||
+
+          input.dataset.field === 'model_answer_file';
 
         const isExamPdfField = input.dataset.field === 'exam_pdf';
 
-        const allowedExt = isBookField
+        const allowedExt = isImageOrBookField
 
           ? /\.(pdf|doc|docx|jpg|jpeg|png|webp)$/i
 
@@ -5252,9 +6203,9 @@ async function savePackageSetup(){
 
           throw new Error(
 
-            isBookField
+            isImageOrBookField
 
-              ? 'ارفع ملف PDF أو Word أو صورة واضحة للكتاب.'
+              ? 'ارفع ملف PDF أو Word أو صورة واضحة.'
 
               : isExamPdfField
 
@@ -5274,7 +6225,7 @@ async function savePackageSetup(){
 
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
 
-        const path = user.id + '/' + slug + '/' +
+        const path = user.id + '/' + slug + '/' + yearPage.id + '/' +
 
           Date.now() + '-' + safeName;
 
@@ -5292,30 +6243,227 @@ async function savePackageSetup(){
 
       }
 
-     const {error:saveError} = await client
+      // جلب أحدث كائن config من القاعدة لدمج year_pages دون فقدان سنوات أخرى
+      const {data: existingRow} = await client
         .from('feature_configs')
+        .select('config')
+        .eq('user_id', user.id)
+        .eq('feature_slug', slug)
+        .maybeSingle();
+
+      const baseDbConfig = (existingRow && existingRow.config && typeof existingRow.config === 'object')
+        ? { ...existingRow.config }
+        : {};
+
+      const yearPagesMap = (baseDbConfig.year_pages && typeof baseDbConfig.year_pages === 'object')
+        ? { ...baseDbConfig.year_pages }
+        : {};
+
+      yearPagesMap[yearPage.id] = {
+        ...config,
+        year_page_id: yearPage.id,
+        year_title: yearTitleClean,
+        package_slug: currentPackageSetup
+      };
+
+      const mergedRowConfig = {
+        ...baseDbConfig,
+        ...config,
+        year_pages: yearPagesMap
+      };
+
+      const {error:saveError} = await client
+
+        .from('feature_configs')
+
         .upsert({
+
           user_id: user.id,
+
           feature_id: featureId,
+
           feature_slug: slug,
-          config: config,
+
+          config: mergedRowConfig,
+
           updated_at: new Date().toISOString()
+
         },{onConflict:'user_id,feature_slug'});
 
       if(saveError) throw saveError;
 
-      packageSavedConfigs[slug] = config;
+      if(!yearPage.configs) yearPage.configs = {};
+      yearPage.configs[slug] = config;
+
     }
 
-    renderPackageFeatures();
+    renderYearPagesBar();
+    renderFeatureSelectorAndBody();
+    if(typeof loadAndRenderSavedDetails === 'function'){
+      loadAndRenderSavedDetails();
+    }
+
     status.textContent =
-      'تم حفظ إعدادات جميع مميزات الباقة بنجاح. ❤️';
+
+      'تم حفظ إعدادات «' + yearTitleClean + '» بنجاح. ❤️';
+
   }catch(error){
+
     status.textContent = 'حصل خطأ أثناء الحفظ: ' + error.message;
+
   }finally{
+
     button.disabled = false;
+
+  }
+
+}
+
+async function loadAndRenderSavedDetails(){
+  const listContainer = document.getElementById('savedYearPagesList');
+  if(!listContainer) return;
+  const client = window.supabaseClient;
+  if(!client) return;
+
+  try{
+    const {data:{user},error:authError} = await client.auth.getUser();
+    if(authError || !user){
+      listContainer.innerHTML = <div class="saved-empty-box">سجّل دخولك لعرض صفحات السنوات الدراسية المحفوظة وتعديلها.</div>;
+      return;
+    }
+
+    const {data,error} = await client
+      .from('feature_configs')
+      .select('feature_slug, config, updated_at')
+      .eq('user_id', user.id);
+
+    if(error) throw error;
+
+    const collectedPages = {};
+
+    (data || []).forEach(row => {
+      if(!row.feature_slug || !row.config || typeof row.config !== 'object') return;
+      const cfg = row.config;
+      if(cfg.year_pages && typeof cfg.year_pages === 'object'){
+        Object.keys(cfg.year_pages).forEach(ypId => {
+          const entry = cfg.year_pages[ypId];
+          if(!entry || typeof entry !== 'object') return;
+          const pSlug = entry.package_slug || cfg.package_slug || 'starter';
+          if(!collectedPages[ypId]){
+            collectedPages[ypId] = {
+              id: ypId,
+              packageSlug: pSlug,
+              yearTitle: entry.year_title || 'سنة دراسية',
+              features: [],
+              updatedAt: row.updated_at || ''
+            };
+          }
+          collectedPages[ypId].features.push({
+            slug: row.feature_slug,
+            title: packageSetupFeatures[row.feature_slug]?.title || row.feature_slug,
+            data: entry
+          });
+        });
+      }else{
+        const fallbackId = 'legacy-' + row.feature_slug;
+        const pSlug = cfg.package_slug || 'starter';
+        collectedPages[fallbackId] = {
+          id: fallbackId,
+          packageSlug: pSlug,
+          yearTitle: cfg.year_title || cfg.grade || ('إعداد ' + (packageSetupFeatures[row.feature_slug]?.title || row.feature_slug)),
+          features: [{
+            slug: row.feature_slug,
+            title: packageSetupFeatures[row.feature_slug]?.title || row.feature_slug,
+            data: cfg
+          }],
+          updatedAt: row.updated_at || ''
+        };
+      }
+    });
+
+    const pagesArr = Object.values(collectedPages);
+    if(pagesArr.length === 0){
+      listContainer.innerHTML = <div class="saved-empty-box">لا توجد صفحات سنوات دراسية محفوظة بعد. اضغط على «اشترك في Starter / Pro / Advanced» لإضافة سنة دراسية وحفظ بياناتها.</div>;
+      return;
+    }
+
+    listContainer.innerHTML = pagesArr.map(item => {
+      const featureNames = item.features.map(f => f.title).join('، ');
+      const subjects = item.features
+        .map(f => f.data?.subject)
+        .filter(Boolean);
+      const uniqueSubjects = [...new Set(subjects)].join('، ');
+      return `
+        <article class="saved-year-card">
+          <div>
+            <span class="saved-year-badge">باقة ${packageEscape(item.packageSlug.toUpperCase())}</span>
+            <h3>${packageEscape(item.yearTitle)}</h3>
+            <div class="saved-year-meta">
+              ${uniqueSubjects ? <div><strong>المادة:</strong> ${packageEscape(uniqueSubjects)}</div> : ''}
+              <div><strong>المميزات المحفوظة:</strong> ${packageEscape(featureNames)}</div>
+            </div>
+          </div>
+          <div class="saved-year-actions">
+            <button type="button" class="saved-edit-btn" onclick="openPackageSetup('${packageEscape(item.packageSlug)}', '${packageEscape(item.id)}')">فتح وتعديل البيانات</button>
+            <button type="button" class="saved-delete-btn" onclick="deleteSavedYearPage('${packageEscape(item.id)}')">حذف</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }catch(err){
+    console.error('Error loading saved year pages:', err);
   }
 }
+
+async function deleteSavedYearPage(yearPageId){
+  const client = window.supabaseClient;
+  if(!client || !yearPageId) return;
+  if(!confirm('هل تريد حذف صفحة هذه السنة الدراسية من البيانات المحفوظة؟')) return;
+
+  try{
+    const {data:{user}} = await client.auth.getUser();
+    if(!user) return;
+
+    const {data: rows} = await client
+      .from('feature_configs')
+      .select('feature_slug, config')
+      .eq('user_id', user.id);
+
+    for(const row of (rows || [])){
+      if(row.config && row.config.year_pages && row.config.year_pages[yearPageId]){
+        const updatedPages = { ...row.config.year_pages };
+        delete updatedPages[yearPageId];
+        await client
+          .from('feature_configs')
+          .update({
+            config: { ...row.config, year_pages: updatedPages },
+            updated_at: new Date().toISOString()
+          })
+          .eq('user_id', user.id)
+          .eq('feature_slug', row.feature_slug);
+      }
+    }
+
+    Object.keys(pagesByPlan).forEach(planKey => {
+      pagesByPlan[planKey] = pagesByPlan[planKey].filter(p => p.id !== yearPageId);
+      if(activePageIdByPlan[planKey] === yearPageId){
+        activePageIdByPlan[planKey] = pagesByPlan[planKey][0]?.id || null;
+      }
+    });
+
+    await loadAndRenderSavedDetails();
+    notify('تم حذف صفحة السنة الدراسية.');
+  }catch(e){
+    console.error('Delete year page error:', e);
+    notify('تعذر حذف الصفحة.');
+  }
+}
+
+setTimeout(() => {
+  if(typeof loadAndRenderSavedDetails === 'function'){
+    loadAndRenderSavedDetails();
+  }
+}, 600);
 
 // ===== END PACKAGE SETUP SYSTEM =====
 
