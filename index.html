@@ -5578,9 +5578,14 @@ async function loadSavedPackageConfigs(planSlug){
 
     const pagesArr = Object.values(loadedPagesMap);
     if(pagesArr.length > 0){
-      pagesByPlan[planSlug] = pagesArr;
-      if(!activePageIdByPlan[planSlug] || !loadedPagesMap[activePageIdByPlan[planSlug]]){
-        activePageIdByPlan[planSlug] = pagesArr[0].id;
+      const existingLocalPages = pagesByPlan[planSlug] || [];
+      const dbIds = new Set(pagesArr.map(p => p.id));
+      const unsavedLocalPages = existingLocalPages.filter(p => !dbIds.has(p.id) && Object.keys(p.configs || {}).length > 0);
+      const mergedPages = [...pagesArr, ...unsavedLocalPages];
+      pagesByPlan[planSlug] = mergedPages;
+      if(!activePageIdByPlan[planSlug] || !mergedPages.some(p => p.id === activePageIdByPlan[planSlug])){
+        activePageIdByPlan[planSlug] = mergedPages[0].id;
+      }
       }
     }else if(Object.keys(legacyConfigs).length > 0){
       const firstPage = getCurrentYearPage();
@@ -5781,11 +5786,14 @@ async function openPackageSetup(packageSlug, targetYearPageId = null){
 
 }
 
-function closePackageSetup(){
+async function closePackageSetup(){
 
   document.getElementById('packageSetup').style.display = 'none';
+  if(typeof goPage === 'function'){
+    goPage('teachers');
+  }
   if(typeof loadAndRenderSavedDetails === 'function'){
-    loadAndRenderSavedDetails();
+    await loadAndRenderSavedDetails();
   }
 
 }
@@ -6297,16 +6305,15 @@ async function savePackageSetup(){
 
     }
 
-    renderYearPagesBar();
+   renderYearPagesBar();
     renderFeatureSelectorAndBody();
     if(typeof loadAndRenderSavedDetails === 'function'){
-      loadAndRenderSavedDetails();
+      await loadAndRenderSavedDetails();
     }
 
     status.textContent =
 
       'تم حفظ إعدادات «' + yearTitleClean + '» بنجاح. ❤️';
-
   }catch(error){
 
     status.textContent = 'حصل خطأ أثناء الحفظ: ' + error.message;
