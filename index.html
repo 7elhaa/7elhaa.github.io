@@ -6156,7 +6156,7 @@ async function savePackageSetup(){
           }
         });
 
-        const fileInputs = document.querySelectorAll(input[type="file"][data-feature="${slug}"]);
+        const fileInputs = document.querySelectorAll(`input[type="file"][data-feature="${slug}"]`);
         for(const input of fileInputs){
           const file = input.files[0];
           if(!file) continue;
