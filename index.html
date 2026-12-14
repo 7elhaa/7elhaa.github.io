@@ -6399,7 +6399,7 @@ async function loadAndRenderSavedDetails(){
             <span class="saved-year-badge">باقة ${packageEscape(item.packageSlug.toUpperCase())}</span>
             <h3>${packageEscape(item.yearTitle)}</h3>
             <div class="saved-year-meta">
-              ${uniqueSubjects ? <div><strong>المادة:</strong> ${packageEscape(uniqueSubjects)}</div> : ''}
+              ${uniqueSubjects ? `<div><strong>المادة:</strong> ${packageEscape(uniqueSubjects)}</div>` : ''}
               <div><strong>المميزات المحفوظة:</strong> ${packageEscape(featureNames)}</div>
             </div>
           </div>
