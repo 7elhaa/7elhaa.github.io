@@ -6517,6 +6517,193 @@ setTimeout(() => {
 // ===== END PACKAGE SETUP SYSTEM =====
 
 </script>
+ <style>
+  #helhaa-support-fab {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 99990;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(45, 212, 191, 0.45);
+    background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  #helhaa-support-fab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(13, 148, 136, 0.45);
+  }
+
+  #helhaa-support-card {
+    display: none;
+    position: fixed;
+    bottom: 78px;
+    left: 22px;
+    z-index: 99991;
+    width: 295px;
+    max-width: calc(100vw - 32px);
+    padding: 18px;
+    border-radius: 18px;
+    background: #0b172a;
+    border: 1px solid rgba(45, 212, 191, 0.35);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    color: #f8fafc;
+    font-family: inherit;
+    text-align: right;
+  }
+
+  #helhaa-support-card.open {
+    display: block;
+  }
+
+  .helhaa-support-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .helhaa-support-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #2dd4bf;
+  }
+
+  .helhaa-support-close {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+
+  .helhaa-support-close:hover {
+    color: #ffffff;
+  }
+
+  .helhaa-support-desc {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    margin: 0 0 12px;
+    line-height: 1.6;
+  }
+
+  .helhaa-support-phone-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    direction: ltr;
+  }
+
+  .helhaa-support-phone-link:hover {
+    border-color: #2dd4bf;
+  }
+
+  .helhaa-support-wa-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+
+  .helhaa-support-wa-btn:hover {
+    filter: brightness(1.07);
+  }
+</style>
+
+<div id="helhaa-support-card" role="dialog" aria-label="تواصل الدعم">
+  <div class="helhaa-support-head">
+    <span class="helhaa-support-title">💬 دعم منصة حلها</span>
+    <button type="button" class="helhaa-support-close" onclick="toggleHelhaaSupportCard(false)" aria-label="إغلاق">×</button>
+  </div>
+  <p class="helhaa-support-desc">
+    محتاج مساعدة في إعداد الباقات أو السنوات الدراسية؟ اضغط على الرقم أو زر واتساب للتواصل مباشرة.
+  </p>
+  <a class="helhaa-support-phone-link"
+     href="https://wa.me/201280805489?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AF%D8%B9%D9%85%20%D8%AD%D9%84%D9%87%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9."
+     target="_blank"
+     rel="noopener noreferrer">
+    <span>+20 128 080 5489</span>
+    <span style="font-size:11.5px;color:#2dd4bf;">واتساب ←</span>
+  </a>
+  <a class="helhaa-support-wa-btn"
+     href="https://wa.me/201280805489?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AF%D8%B9%D9%85%20%D8%AD%D9%84%D9%87%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9."
+     target="_blank"
+     rel="noopener noreferrer">
+    <span>تواصل عبر واتساب</span>
+  </a>
+</div>
+
+<button type="button" id="helhaa-support-fab" onclick="toggleHelhaaSupportCard()">
+  <span>💬</span>
+  <span>تواصل الدعم</span>
+</button>
+
+<script>
+  function toggleHelhaaSupportCard(forceState) {
+    const card = document.getElementById('helhaa-support-card');
+    if (!card) return;
+    const shouldOpen = typeof forceState === 'boolean'
+      ? forceState
+      : !card.classList.contains('open');
+    card.classList.toggle('open', shouldOpen);
+  }
+
+  (function cleanBottomPhoneNotice() {
+    function hideStrayBottomPhone() {
+      const targets = document.querySelectorAll('footer, footer *, a[href*="wa.me"], a[href*="tel:"], p, div, span');
+      targets.forEach((el) => {
+        if (el.closest('#helhaa-support-card') || el.closest('#helhaa-support-fab')) return;
+        const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        const hasPhone = text.includes('01280805489') || text.includes('1280805489');
+        if (!hasPhone) return;
+
+        const rect = el.getBoundingClientRect();
+        const isNearBottom = rect.top > window.innerHeight * 0.65 || el.tagName === 'FOOTER' || el.closest('footer');
+        if (isNearBottom && text.length < 180) {
+          el.style.display = 'none';
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', hideStrayBottomPhone);
+    } else {
+      hideStrayBottomPhone();
+    }
+    setTimeout(hideStrayBottomPhone, 800);
+  })();
+</script>
 </body>
 
 </html>
