@@ -5105,9 +5105,9 @@ const packageSetupFeatures = {
 
       },
 
-      {name:'answer_file',label:'نموذج الإجابة (ملف PDF/Word أو تصوير الكتاب)',type:'book_or_file'},
+      {name:'answer_file',label:'نموذج الإجابة (ملف PDF/Word )',type:'book_or_file'},
 
-      {name:'curriculum_file',label:'ملف المنهج (ملف PDF/Word أو تصوير الكتاب)',type:'book_or_file'}
+      {name:'curriculum_file',label:'ملف المنهج (ملف PDF/Word )',type:'book_or_file'}
 
     ]
 
@@ -5840,6 +5840,7 @@ function renderPackageFeatures(){
 
       if(field.type === 'model_answer_combo'){
         const savedName = config[field.name + '_file_name'];
+        const cameraInputId = id + '-camera-capture';
         fieldBody = `
           <label for="${id}">${field.label}</label>
           ${exampleHtml}
@@ -5847,13 +5848,32 @@ function renderPackageFeatures(){
             data-feature="${slug}"
             data-field="${field.name}"
             placeholder="اكتب السؤال والإجابة النموذجية هنا أو ارفع ملف/صورة بالأسفل...">${packageEscape(value)}</textarea>
-          <label for="${id}-file" style="margin-top:10px;font-size:12.5px;color:#18edc0;">رفع ملف أو صورة واضحة للأسئلة والإجابة</label>
-          <input id="${id}-file" type="file"
-            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"
-            data-feature="${slug}"
-            data-field="${field.name}_file">
-          <small style="display:block;margin-top:6px;color:#18edc0">
-            ${savedName ? 'الملف المحفوظ: ' + packageEscape(savedName) : 'يمكنك الكتابة يدويًا أو رفع ملف/صورة'}
+          <label for="${id}-file" style="margin-top:10px;margin-bottom:2px;font-size:12.5px;color:#18edc0;">رفع ملف أو صورة واضحة للأسئلة والإجابة</label>
+          <div style="margin-bottom:8px;font-size:11.5px;font-weight:500;line-height:1.5;color:#cbd5e1;opacity:0.88;font-family:inherit;">
+            يمكنك الكتابة يدويًا ثم رفع الصورة أو الملف
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input id="${id}-file" type="file"
+              style="flex:1;min-width:190px;"
+              accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"
+              data-feature="${slug}"
+              data-field="${field.name}_file">
+            <button type="button"
+              onclick="document.getElementById('${cameraInputId}').click()"
+              style="padding:8px 12px;border-radius:10px;border:1px solid rgba(24,237,192,0.45);background:rgba(24,237,192,0.12);color:#18edc0;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">
+              📷 تصوير بالكاميرا
+            </button>
+            <input id="${cameraInputId}" type="file"
+              accept="image/*"
+              capture="environment"
+              style="display:none;"
+              onchange="syncCapturedComboFile('${id}-file', this, '${id}-status')">
+          </div>
+          <small id="${id}-status" style="display:block;margin-top:6px;color:#18edc0">
+            ${savedName ? 'الملف المحفوظ: ' + packageEscape(savedName) : 'يمكنك رفع ملف أو صورة أو التصوير مباشرة'}
+          </small>
+        `;
+      }
           </small>
         `;
       }else if(field.type === 'book_or_file'){
@@ -6067,7 +6087,24 @@ function toggleBookSource(baseId){
     cameraEl.value = '';
 
   }
+function syncCapturedComboFile(targetFileInputId, cameraInput, statusElId){
+  const targetInput = document.getElementById(targetFileInputId);
+  const statusEl = document.getElementById(statusElId);
+  const file = cameraInput && cameraInput.files && cameraInput.files[0];
+  if(!file) return;
 
+  if(targetInput && typeof DataTransfer !== 'undefined'){
+    try{
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      targetInput.files = dt.files;
+    }catch(_e){}
+  }
+
+  if(statusEl){
+    statusEl.textContent = 'تم التقاط الصورة: ' + file.name;
+  }
+}
 }
 function showSavedToastNotice(message){
   const existing = document.getElementById('savedSettingsToastNotice');
