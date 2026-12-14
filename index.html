@@ -6146,7 +6146,7 @@ async function savePackageSetup(){
           editable_anytime: true
         };
 
-        document.querySelectorAll([data-feature="${slug}"][data-field]).forEach(input => {
+        document.querySelectorAll(`[data-feature="${slug}"][data-field]`).forEach(input => {
           if(input.type !== 'file'){
             const cleanVal = normalizeDigits(input.value).trim();
             config[input.dataset.field] =
