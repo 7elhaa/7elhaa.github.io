@@ -6069,7 +6069,39 @@ function toggleBookSource(baseId){
   }
 
 }
+function showSavedToastNotice(message){
+  const existing = document.getElementById('savedSettingsToastNotice');
+  if(existing) existing.remove();
 
+  const notice = document.createElement('div');
+  notice.id = 'savedSettingsToastNotice';
+  notice.textContent = message;
+  notice.style.cssText = [
+    'position:fixed',
+    'bottom:24px',
+    'left:50%',
+    'transform:translateX(-50%)',
+    'z-index:99999',
+    'background:linear-gradient(135deg,#0f766e,#0284c7)',
+    'color:#ffffff',
+    'padding:14px 22px',
+    'border-radius:14px',
+    'font-size:14px',
+    'font-weight:700',
+    'box-shadow:0 12px 30px rgba(0,0,0,0.35)',
+    'border:1px solid rgba(255,255,255,0.22)',
+    'text-align:center',
+    'max-width:90vw'
+  ].join(';');
+
+  document.body.appendChild(notice);
+
+  setTimeout(() => {
+    if(notice && notice.parentNode){
+      notice.remove();
+    }
+  }, 4500);
+}
 async function savePackageSetup(){
 
   const client = window.supabaseClient;
@@ -6277,8 +6309,17 @@ async function savePackageSetup(){
       await loadAndRenderSavedDetails();
     }
 
-    status.textContent =
-      'تم حفظ إعدادات جميع السنوات الدراسية (' + planPages.length + ') بنجاح. ❤️';
+    const successMsg = 'تم حفظ إعدادات جميع السنوات الدراسية (' + planPages.length + ') بنجاح. ❤️';
+    status.textContent = successMsg;
+
+    const setupModal = document.getElementById('packageSetup');
+    if(setupModal){
+      setupModal.style.display = 'none';
+    }
+    if(typeof goPage === 'function'){
+      goPage('teachers');
+    }
+    showSavedToastNotice(successMsg);
 
   }catch(error){
 
