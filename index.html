@@ -5292,44 +5292,29 @@ async function savePackageSetup(){
 
       }
 
-      const {error:saveError} = await client
-
+     const {error:saveError} = await client
         .from('feature_configs')
-
         .upsert({
-
           user_id: user.id,
-
           feature_id: featureId,
-
           feature_slug: slug,
-
           config: config,
-
           updated_at: new Date().toISOString()
-
         },{onConflict:'user_id,feature_slug'});
 
       if(saveError) throw saveError;
 
       packageSavedConfigs[slug] = config;
-
     }
 
+    renderPackageFeatures();
     status.textContent =
-
       'تم حفظ إعدادات جميع مميزات الباقة بنجاح. ❤️';
-
   }catch(error){
-
     status.textContent = 'حصل خطأ أثناء الحفظ: ' + error.message;
-
   }finally{
-
     button.disabled = false;
-
   }
-
 }
 
 // ===== END PACKAGE SETUP SYSTEM =====
