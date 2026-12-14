@@ -5586,7 +5586,7 @@ async function loadSavedPackageConfigs(planSlug){
       if(!activePageIdByPlan[planSlug] || !mergedPages.some(p => p.id === activePageIdByPlan[planSlug])){
         activePageIdByPlan[planSlug] = mergedPages[0].id;
       }
-      }
+      
     }else if(Object.keys(legacyConfigs).length > 0){
       const firstPage = getCurrentYearPage();
       if(firstPage){
