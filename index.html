@@ -7010,7 +7010,7 @@ setTimeout(() => {
         if (fileInput.files && fileInput.files[0]) {
           const file = fileInput.files[0];
           const ext = file.name.split('.').pop() || 'jpg';
-          const filePath = student-submissions/${teacherId}/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext};
+          const filePath = `student-submissions/${teacherId}/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
           const { error: upErr } = await sb.storage.from('7elhaa-corrector').upload(filePath, file);
           if (!upErr) uploadedPath = filePath;
         }
