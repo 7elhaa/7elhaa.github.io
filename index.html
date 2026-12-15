@@ -6704,6 +6704,350 @@ setTimeout(() => {
     setTimeout(hideStrayBottomPhone, 800);
   })();
 </script>
+ <!-- ====== بوابة الطلاب ورابط المدرس التلقائي ====== -->
+<style>
+  .teacher-portal-share-card {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(59, 130, 246, 0.12));
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    direction: rtl;
+    text-align: right;
+  }
+  .teacher-portal-share-card h4 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    color: #10b981;
+  }
+  .teacher-portal-share-card p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  .teacher-portal-link-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .teacher-portal-link-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(15, 23, 42, 0.75);
+    color: #fff;
+    font-size: 13px;
+    direction: ltr;
+  }
+  .teacher-portal-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    transition: 0.2s;
+  }
+  .teacher-portal-btn.copy { background: #10b981; color: #06281e; }
+  .teacher-portal-btn.open { background: #3b82f6; color: #fff; }
+  .teacher-portal-btn.wa   { background: #25d366; color: #052e16; }
+
+  /* واجهة بوابة الطلاب عند فتح ?teacher= */
+  #studentPortalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #0b1120;
+    color: #f8fafc;
+    overflow-y: auto;
+    padding: 24px 16px 60px;
+    direction: rtl;
+    font-family: inherit;
+    display: none;
+  }
+  .sp-container {
+    max-width: 640px;
+    margin: 0 auto;
+    background: #111827;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .sp-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .sp-field {
+    margin-bottom: 16px;
+  }
+  .sp-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+  .sp-field input, .sp-field select, .sp-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: #1e293b;
+    color: #fff;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  .sp-submit {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sp-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+  .sp-result-box {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    display: none;
+    line-height: 1.7;
+  }
+</style>
+
+<div id="studentPortalOverlay">
+  <div class="sp-container">
+    <span class="sp-badge">بوابة تسليم وتصحيح الواجبات التلقائية</span>
+    <h2 style="margin:0 0 6px;font-size:22px;">أهلاً بك يا بطل 👋</h2>
+    <p style="margin:0 0 20px;color:#94a3b8;font-size:14px;">
+      اختر سنتك الدراسية واكتب إجابتك أو ارفع صورة ورقة الحل ليتم تصحيحها تلقائياً.
+    </p>
+
+    <div id="spLoader" style="text-align:center;padding:30px;color:#38bdf8;">جاري تحميل السنوات الدراسية...</div>
+
+    <form id="spForm" style="display:none;">
+      <div class="sp-field">
+        <label>اسم الطالب ثلاثي *</label>
+        <input type="text" id="spStudentName" required placeholder="مثال: أحمد محمد علي" />
+      </div>
+
+      <div class="sp-field">
+        <label>رقم هاتف الطالب / ولي الأمر</label>
+        <input type="tel" id="spStudentPhone" placeholder="01xxxxxxxxx" />
+      </div>
+
+      <div class="sp-field">
+        <label>اختر السنة الدراسية *</label>
+        <select id="spYearSelect" required></select>
+      </div>
+
+      <div class="sp-field">
+        <label>إجابتك المكتوبة (أو ملاحظاتك)</label>
+        <textarea id="spAnswerText" rows="4" placeholder="اكتب إجابة الواجب هنا..."></textarea>
+      </div>
+
+      <div class="sp-field">
+        <label>أو ارفع / صوّر ورقة الحل (صورة أو PDF)</label>
+        <input type="file" id="spAnswerFile" accept="image/*,.pdf" capture="environment" />
+      </div>
+
+      <button type="submit" class="sp-submit" id="spSubmitBtn">إرسال للتصحيح التلقائي 🚀</button>
+    </form>
+
+    <div id="spResultBox" class="sp-result-box"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  function getSbClient() {
+    if (window.supabaseClient) return window.supabaseClient;
+    if (window.sb) return window.sb;
+    if (window._supabase) return window._supabase;
+    return null;
+  }
+
+  // 1) حقن كارت رابط بوابة الطلاب في لوحة المدرس تلقائياً
+  async function injectTeacherPortalShareCard() {
+    const sb = getSbClient();
+    if (!sb || !sb.auth) return;
+    try {
+      const { data } = await sb.auth.getUser();
+      const user = data && data.user;
+      if (!user) return;
+
+      const baseUrl = window.location.origin + window.location.pathname;
+      const portalUrl = ${baseUrl}?teacher=${user.id};
+
+      const targets = document.querySelectorAll('#savedSummaryBox, .saved-details-card, #featureConfigForm, form');
+      const host = targets[0];
+      if (!host || document.getElementById('teacherPortalShareCard')) return;
+
+      const card = document.createElement('div');
+      card.id = 'teacherPortalShareCard';
+      card.className = 'teacher-portal-share-card';
+      card.innerHTML = `
+        <h4>🔗 رابط بوابة طلابك الجاهزة (بدون أي أكواد)</h4>
+        <p>ابعت الرابط ده لطلابك أو حطه في صفحتك — أول ما الطالب يفتحه هيلاقي سنواتك الدراسية ويسلم واجبه ويتصحح تلقائياً:</p>
+        <div class="teacher-portal-link-row">
+          <input type="text" class="teacher-portal-link-input" id="teacherPortalUrlInput" readonly value="${portalUrl}" />
+          <button type="button" class="teacher-portal-btn copy" id="copyTeacherPortalBtn">نسخ الرابط</button>
+          <button type="button" class="teacher-portal-btn open" id="openTeacherPortalBtn">معاينة البوابة</button>
+          <button type="button" class="teacher-portal-btn wa" id="waTeacherPortalBtn">مشاركة واتساب</button>
+        </div>
+      `;
+      host.parentNode.insertBefore(card, host.nextSibling);
+
+      document.getElementById('copyTeacherPortalBtn').onclick = () => {
+        navigator.clipboard.writeText(portalUrl);
+        alert('تم نسخ رابط بوابة طلابك بنجاح!');
+      };
+      document.getElementById('openTeacherPortalBtn').onclick = () => {
+        window.open(portalUrl, '_blank');
+      };
+      document.getElementById('waTeacherPortalBtn').onclick = () => {
+        const msg = encodeURIComponent(أهلاً بكم طلابي الأعزاء، ده رابط بوابة تسليم وتصحيح الواجبات الخاصة بنا:\n${portalUrl});
+        window.open(https://wa.me/?text=${msg}, '_blank');
+      };
+    } catch (e) {
+      console.warn('Portal card wait:', e);
+    }
+  }
+
+  // 2) تشغيل واجهة بوابة الطلاب إذا كان الرابط يحتوي على ?teacher=
+  async function initStudentPortalMode() {
+    const params = new URLSearchParams(window.location.search);
+    const teacherId = params.get('teacher');
+    if (!teacherId) {
+      setTimeout(injectTeacherPortalShareCard, 1200);
+      setTimeout(injectTeacherPortalShareCard, 3000);
+      return;
+    }
+
+    const overlay = document.getElementById('studentPortalOverlay');
+    const loader = document.getElementById('spLoader');
+    const form = document.getElementById('spForm');
+    const yearSelect = document.getElementById('spYearSelect');
+    const resultBox = document.getElementById('spResultBox');
+    overlay.style.display = 'block';
+
+    // انتظار تهيئة عميل Supabase في الصفحة
+    let sb = null;
+    for (let i = 0; i < 20; i++) {
+      sb = getSbClient();
+      if (sb) break;
+      await new Promise(r => setTimeout(r, 250));
+    }
+
+    if (!sb) {
+      loader.textContent = 'حدث خطأ في الاتصال بقاعدة البيانات، أعد تحميل الصفحة.';
+      return;
+    }
+
+    const { data: portalRows, error } = await sb.rpc('get_teacher_public_portal', {
+      p_teacher_id: teacherId
+    });
+
+    if (error || !portalRows || !portalRows.length) {
+      loader.textContent = 'لم يتم تفعيل أي سنوات دراسية لهذه البوابة بعد.';
+      return;
+    }
+
+    const options = [];
+    portalRows.forEach(row => {
+      const pages = row.year_pages || {};
+      Object.keys(pages).forEach(pageId => {
+        const page = pages[pageId] || {};
+        options.push({
+          feature_slug: row.feature_slug,
+          year_page_id: pageId,
+          year_title: page.title || page.year_name || pageId
+        });
+      });
+    });
+
+    if (!options.length) {
+      loader.textContent = 'المدرس لم يضف سنوات دراسية بعد.';
+      return;
+    }
+
+    yearSelect.innerHTML = options.map((opt, idx) =>
+      <option value="${idx}">${opt.year_title}</option>
+    ).join('');
+
+    loader.style.display = 'none';
+    form.style.display = 'block';
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('spSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري إرسال إجابتك...';
+
+      try {
+        const selected = options[Number(yearSelect.value)];
+        const studentName = document.getElementById('spStudentName').value.trim();
+        const studentPhone = document.getElementById('spStudentPhone').value.trim();
+        const studentAnswer = document.getElementById('spAnswerText').value.trim();
+        const fileInput = document.getElementById('spAnswerFile');
+        let uploadedPath = null;
+
+        if (fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+          const ext = file.name.split('.').pop() || 'jpg';
+          const filePath = student-submissions/${teacherId}/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext};
+          const { error: upErr } = await sb.storage.from('7elhaa-corrector').upload(filePath, file);
+          if (!upErr) uploadedPath = filePath;
+        }
+
+        const { error: insErr } = await sb.from('student_submissions').insert({
+          teacher_id: teacherId,
+          year_page_id: selected.year_page_id,
+          year_title: selected.year_title,
+          student_name: studentName,
+          student_phone: studentPhone,
+          feature_slug: selected.feature_slug,
+          student_answer: studentAnswer,
+          student_file_path: uploadedPath,
+          status: 'submitted'
+        });
+
+        if (insErr) throw insErr;
+
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = `
+          <strong>✅ تم استلام إجابتك بنجاح يا ${studentName}!</strong><br/>
+          السنة الدراسية: <b>${selected.year_title}</b><br/>
+          تم تسجيل حلك وإرساله للتصحيح التلقائي بنجاح.
+        `;
+        form.reset();
+      } catch (err) {
+        alert('حصل خطأ أثناء الإرسال: ' + (err.message || err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'إرسال للتصحيح التلقائي 🚀';
+      }
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', initStudentPortalMode);
+})();
+</script>
 </body>
 
 </html>
