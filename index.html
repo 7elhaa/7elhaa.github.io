@@ -6921,8 +6921,8 @@ setTimeout(() => {
         window.open(portalUrl, '_blank');
       };
       document.getElementById('waTeacherPortalBtn').onclick = () => {
-        const msg = encodeURIComponent(أهلاً بكم طلابي الأعزاء، ده رابط بوابة تسليم وتصحيح الواجبات الخاصة بنا:\n${portalUrl});
-        window.open(https://wa.me/?text=${msg}, '_blank');
+        const msg = encodeURIComponent(`أهلاً بكم طلابي الأعزاء، ده رابط بوابة تسليم وتصحيح الواجبات الخاصة بنا:\n${portalUrl}`);
+        window.open(`https://wa.me/?text=${msg}`, '_blank');
       };
     } catch (e) {
       console.warn('Portal card wait:', e);
