@@ -6987,7 +6987,7 @@ setTimeout(() => {
     }
 
     yearSelect.innerHTML = options.map((opt, idx) =>
-      <option value="${idx}">${opt.year_title}</option>
+      `<option value="${idx}">${opt.year_title}</option>`
     ).join('');
 
     loader.style.display = 'none';
