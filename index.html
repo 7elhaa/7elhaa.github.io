@@ -1287,7 +1287,7 @@
             </div>
           </div>
 
-          <div id="postPreviewCheckoutSection">
+          <div id="postPreviewCheckoutSection" style="display:none;">
             <div class="checkout-locked-notice" id="checkoutStepHint">
               بعد ظهور المعاينة وإعجابك بالموقع: أضف لينك/كود الإحالة، ثم حوّل على إنستا باي ودوس على زر التأكيد بالأسفل لاستلام الرابط الدائم الجديد.
             </div>
@@ -1636,7 +1636,7 @@
     /* ==================== 2. USD RATE, INSTAPAY & WEBHOOK 50% GUARD ==================== */
     const USD_RATE = 54.24;
     const INSTAPAY_PHONE = '01280805489';
-    const DEFAULT_WEBHOOK_URL = '';
+    const DEFAULT_WEBHOOK_URL = 'https://matched-fresh-midnight-cart.trycloudflare.com/webhook/7elha-orders';
 
     let webhookUrl = '';
     let myRefCode = '';
@@ -1676,7 +1676,7 @@
       }
 
       const savedWh = localStorage.getItem('elhaa_webhook_url');
-      webhookUrl = savedWh !== null ? savedWh : DEFAULT_WEBHOOK_URL;
+      webhookUrl = (savedWh && savedWh.trim()) ? savedWh.trim() : DEFAULT_WEBHOOK_URL;
 
       const urlParams = new URLSearchParams(window.location.search);
       const incomingRef = urlParams.get('ref');
@@ -1792,7 +1792,7 @@
 
 
         if (!webhookUrl) {
-          msg.textContent = 'خصم 50% مقفول تلقائياً ';
+          msg.textContent = 'خصم 50% مقفول تلقائياً.';
         } else if (thirdHalfOffEligible) {
           msg.textContent = `مؤكد من الويبهوك (${verifiedPartnerCount} مشتركين) — خصم 50% متاح للطلب الثالث الآن.`;
         } else {
@@ -2110,6 +2110,7 @@
 
       setMode('all');
       document.getElementById('previewConfirmedBanner').style.display = 'none';
+      document.getElementById('postPreviewCheckoutSection').style.display = 'none';
       document.getElementById('timerCard').style.display = 'none';
       document.getElementById('liveLinkBox').style.display = 'none';
       document.getElementById('builderModal').style.display = 'block';
@@ -2238,6 +2239,7 @@
       }
       renderPreview();
       document.getElementById('previewConfirmedBanner').style.display = 'block';
+      document.getElementById('postPreviewCheckoutSection').style.display = 'block';
       document.getElementById('prevBody').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
