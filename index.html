@@ -177,7 +177,7 @@
     }
     .gate-enter-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 38px rgba(251, 191, 36, 0.6); }
 
-    /* ==================== ANIMATED HEADER (NO BOX AROUND BRAND, AR | EN TOGGLE) ==================== */
+    /* ==================== ANIMATED HEADER ==================== */
     @keyframes navShimmer {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -216,7 +216,6 @@
       pointer-events: none;
     }
 
-    /* Frameless / Boxless Brand Title */
     .brand-wordmark {
       display: inline-flex;
       align-items: center;
@@ -279,7 +278,6 @@
     nav a:hover { color: var(--gold-bright); }
     nav a:hover::after { width: 100%; }
 
-    /* Side-by-side AR | EN pill */
     .lang-pair {
       display: inline-flex;
       align-items: center;
@@ -365,7 +363,7 @@
     }
     .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 18px 42px rgba(251, 191, 36, 0.45); }
 
-    /* ==================== PARTNERS REFERRAL BANNER + COUNTER ==================== */
+    /* ==================== PARTNERS REFERRAL BANNER + WEBHOOK VERIFIER ==================== */
     .section {
       max-width: 1280px;
       margin: 0 auto 74px;
@@ -378,20 +376,20 @@
       border: 1px solid rgba(251, 191, 36, 0.48);
       box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1.25fr 1.05fr;
       gap: 22px;
       align-items: center;
     }
-    @media (max-width: 880px) { .promo-banner { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .promo-banner { grid-template-columns: 1fr; } }
 
     .promo-banner h3 { color: var(--gold-bright); font-size: 20px; margin-bottom: 6px; }
     .promo-banner p { color: #f5f5f4; font-size: 14.5px; }
 
     .ref-panel {
-      background: rgba(8, 7, 5, 0.85);
+      background: rgba(8, 7, 5, 0.88);
       border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: 16px;
-      padding: 15px;
+      padding: 16px;
     }
     .ref-link-row {
       display: flex;
@@ -430,7 +428,7 @@
       flex-wrap: wrap;
       font-size: 13px;
     }
-    .slots-wrap { display: flex; gap: 7px; align-items: center; }
+    .slots-wrap { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
     .slot-pill {
       padding: 4px 11px;
       border-radius: 999px;
@@ -450,18 +448,36 @@
       border-color: var(--gold-bright);
       color: #140d02;
     }
-    .sim-btn {
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.45);
+    .verify-btn {
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.5);
       color: var(--gold-bright);
       border-radius: 9px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       font-family: 'Cairo', sans-serif;
     }
-    .sim-btn:hover { background: rgba(251, 191, 36, 0.25); }
+    .verify-btn:hover { background: rgba(251, 191, 36, 0.28); }
+    .wh-config-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(251, 191, 36, 0.22);
+    }
+    .wh-input {
+      flex: 1;
+      background: #130f09;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      color: #e7e5e4;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      direction: ltr;
+    }
 
     /* ==================== CARDS ==================== */
     .sec-head { text-align: center; margin-bottom: 38px; }
@@ -577,7 +593,7 @@
     .act-adv { background: linear-gradient(135deg, var(--gold), var(--bronze)); color: #fff; }
     .pkg-action:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
-    /* ==================== MODAL & LIVE PREVIEW ==================== */
+    /* ==================== MODAL, INSTAPAY & LIVE PREVIEW ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -589,7 +605,7 @@
       padding: 20px 12px;
     }
     .modal-box {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       background: #0d0b08;
       border: 1px solid rgba(251, 191, 36, 0.45);
@@ -616,10 +632,10 @@
     }
     .builder-cols {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 24px;
     }
-    @media (max-width: 900px) { .builder-cols { grid-template-columns: 1fr; } }
+    @media (max-width: 920px) { .builder-cols { grid-template-columns: 1fr; } }
 
     .f-group { margin-bottom: 13px; }
     .f-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #e7e5e4; }
@@ -659,6 +675,69 @@
     .chk-row { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
     .chk-row input { width: auto; accent-color: var(--gold); }
 
+    .instapay-box {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.11), rgba(20, 16, 10, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .instapay-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .instapay-num-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(5, 5, 7, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-size: 14px;
+    }
+    .mini-copy-btn {
+      background: var(--gold);
+      color: #140d02;
+      border: none;
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+    .price-calc-line {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .discount-badge-msg {
+      font-size: 12.5px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .disc-locked {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: var(--gold-bright);
+    }
+    .disc-active {
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid var(--emerald);
+      color: #a7f3d0;
+    }
+
     .warn-box {
       margin-top: 8px;
       padding: 11px 14px;
@@ -685,8 +764,9 @@
       color: var(--gold-bright);
       display: flex;
       justify-content: space-between;
+      gap: 8px;
     }
-    .preview-body { padding: 20px; min-height: 350px; }
+    .preview-body { padding: 20px; min-height: 330px; }
 
     .timer-card {
       margin-top: 14px;
@@ -703,6 +783,23 @@
       font-weight: 900;
       color: var(--gold-bright);
       margin: 6px 0;
+    }
+    .live-link-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      display: none;
+      text-align: center;
+    }
+    .live-link-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #a7f3d0;
+      word-break: break-all;
+      margin: 6px 0 10px;
+      direction: ltr;
     }
 
     /* ==================== SUPPORT & CONTACT & FOOTER ==================== */
@@ -798,7 +895,7 @@
     </div>
   </div>
 
-  <!-- Navbar (Boxless Brand Wordmark, Animated Bar, Side-by-Side AR | EN) -->
+  <!-- Navbar -->
   <header>
     <a href="#" class="brand-wordmark">
       <span class="ar-t">حلها</span>
@@ -826,19 +923,21 @@
     <h1 data-i18n="heroH1">مواقع ومنصات فخامة ذهبية 3D.. وعاينها قبل الدفع</h1>
     <p data-i18n="heroP">
       اختار التصميم المناسب، حدد المميزات اللي عايزها، واكتب بيانات مشروعك عشان تشوف معاينة حية فوراً.
-      بعد الاعتماد والدفع، بيتم التجهيز وتسليم الرابط الدائم خلال 10 دقائق.
+      بعد الاعتماد والدفع عبر إنستا باي، بيتم التجهيز وتسليم الرابط الدائم خلال 10 دقائق.
     </p>
     <div class="hero-btns">
       <a href="#websites" class="btn-gold" data-i18n="heroCta1">ابدأ صمم موقعك أو منصتك الآن ✦</a>
     </div>
   </section>
 
-  <!-- Partners Offer with Personal Referral Link + 2-Person Counter -->
+  <!-- Partners Offer with Personal Referral Link + Webhook Verified Counter -->
   <div class="section" id="offer" style="margin-bottom:44px;">
     <div class="promo-banner">
       <div>
         <h3 data-i18n="offerH3">✦ عرض الشركاء والأصحاب الحصري!</h3>
-        <p data-i18n="offerP">لو اتنين اشتركوا ودفعوا في أي تصميم باستخدام لينك الإحالة بتاعك، التالت ياخد أي تصميم بنص التمن (خصم 50%) فوراً!</p>
+        <p data-i18n="offerP">
+          لو اتنين اشتركوا ودفعوا فعلياً في أي تصميم باستخدام لينك الإحالة، التالت ياخد أي تصميم بخصم 50% تلقائياً بعد تأكيد الويبهوك لوجود مشتركين مؤكدين!
+        </p>
       </div>
 
       <div class="ref-panel">
@@ -852,13 +951,18 @@
 
         <div class="counter-bar">
           <div class="slots-wrap">
-            <span class="slot-pill" id="slot1">شخص 1: غير مكتمل</span>
-            <span class="slot-pill" id="slot2">شخص 2: غير مكتمل</span>
+            <span class="slot-pill" id="slot1">مشترك مؤكد 1: غير مكتمل</span>
+            <span class="slot-pill" id="slot2">مشترك مؤكد 2: غير مكتمل</span>
             <span class="slot-pill" id="slot3">الثالث: 50% خصم</span>
           </div>
-          <button type="button" class="sim-btn" onclick="simulatePartnerJoin()" id="simPartnerBtn">+ تسجيل اشتراك صديق</button>
+          <button type="button" class="verify-btn" onclick="syncReferralWithWebhook(true)" id="verifyWhBtn">تحقق من الويبهوك</button>
         </div>
         <div id="partnerStatusMsg" style="font-size:12px;color:var(--muted);margin-top:8px;"></div>
+
+        <div class="wh-config-row">
+          <input type="url" class="wh-input" id="inpWebhookUrl" placeholder="Webhook URL (n8n / Apps Script endpoint)" onchange="saveWebhookUrl()" />
+          <button type="button" class="verify-btn" onclick="saveWebhookUrl()" id="saveWhBtn">حفظ الويبهوك</button>
+        </div>
       </div>
     </div>
   </div>
@@ -983,22 +1087,36 @@
             </div>
           </div>
 
-          <div class="f-group">
-            <label>نوع الاشتراك</label>
-            <select id="inpOffer" onchange="renderPreview()">
-              <option value="فردي">اشتراك فردي عادي</option>
-              <option value="عرض الشركاء 50%">عرض الشركاء (2 اشتركوا والتالت بـ 50%)</option>
-            </select>
-          </div>
-
           <!-- Last field inside every design: Referral Link from Partner -->
           <div class="f-group">
-            <label style="color:var(--gold-bright);">✦ لينك / كود إحالة الشريك (لو جاي من طرف حد اداهولك)</label>
-            <input type="text" id="inpPartnerRef" placeholder="مثال: https://7elhaa.site/?ref=7LH-XXXXX أو كود الإحالة" oninput="handlePartnerRefInput()" />
+            <label style="color:var(--gold-bright);">✦ لينك / كود إحالة الشريك (يُتحقق منه عبر الويبهوك لخصم 50%)</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="inpPartnerRef" placeholder="مثال: https://7elhaa.site/?ref=7LH-XXXXX أو كود الإحالة" oninput="renderPreview()" />
+              <button type="button" class="verify-btn" onclick="syncReferralWithWebhook(true)" style="white-space:nowrap;">تحقق</button>
+            </div>
+          </div>
+
+          <!-- InstaPay Payment Block on 01280805489 -->
+          <div class="instapay-box">
+            <div class="instapay-header">
+              <span style="font-weight:900;color:var(--gold-bright);font-size:14px;">💳 الدفع عبر إنستا باي (InstaPay)</span>
+              <div class="instapay-num-chip">
+                <span>01280805489</span>
+                <button type="button" class="mini-copy-btn" onclick="copyInstaPayNumber()" id="copyInstaBtn">نسخ</button>
+              </div>
+            </div>
+            <div class="price-calc-line" id="modalFinalPriceBox">المبلغ المطلوب تحويله: --</div>
+            <div class="discount-badge-msg disc-locked" id="partnerDiscountStatus">
+              خصم الشركاء 50% مقفول — يتفعل تلقائياً فقط بعد تأكيد الويبهوك لاشتراك شخصين مؤكدين عبر كود الإحالة.
+            </div>
+            <div class="f-group" style="margin-bottom:0;">
+              <label>رقم مرجع التحويل / اسم الحساب على إنستا باي *</label>
+              <input type="text" id="inpInstaRef" placeholder="مثال: رقم العملية أو الاسم المحول منه على InstaPay" />
+            </div>
           </div>
 
           <button class="btn-gold" style="width:100%;" onclick="startBuildTimer()">
-            عجبني التصميم — اعتمد وابدأ التجهيز (10 دقائق) ✦
+            تأكيد تحويل إنستا باي وبدء التجهيز (10 دقائق) ✦
           </button>
         </div>
 
@@ -1014,12 +1132,22 @@
           <div class="timer-card" id="timerCard">
             <div style="font-weight:800;color:#fff;">⏳ جاري تجهيز موقعك وربط الرابط الدائم...</div>
             <div class="timer-digits" id="timerClock">10:00</div>
+            <div id="webhookDispatchMsg" style="font-size:12px;color:#fde68a;margin-bottom:8px;"></div>
             <p style="font-size:13px;color:#e7e5e4;margin-bottom:10px;">
-              تم تجهيز ملخص طلبك! اضغط بالأسفل لإرسال البيانات وتأكيد الدفع واستلام الرابط الدائم:
+              تم تجهيز ملخص طلبك! اضغط بالأسفل لإرسال البيانات وتأكيد تحويل إنستا باي على واتساب:
             </p>
             <a id="waOrderLink" href="#" target="_blank" class="c-btn wa" style="width:100%;justify-content:center;">
-              تأكيد الدفع واستلام الرابط على واتساب 💬
+              إرسال تأكيد إنستا باي ومتابعة التسليم على واتساب 💬
             </a>
+
+            <div class="live-link-box" id="liveLinkBox">
+              <div style="font-weight:900;color:#34d399;font-size:14px;">✦ تم جاهزية الرابط الدائم للمشروع</div>
+              <div class="live-link-url" id="permanentProjectUrl"></div>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button type="button" class="copy-ref-btn" onclick="copyPermanentLink()">نسخ الرابط الدائم</button>
+                <a id="openPermanentBtn" href="#" target="_blank" class="btn-gold" style="padding:8px 16px;font-size:12.5px;">فتح الرابط ↗</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1048,9 +1176,9 @@
     (function streamLaptopIntro() {
       const box = document.getElementById('gateStreamBox');
       const scriptLines = [
-        { prefix: 'PS C:\7ELHAA> ', text: 'npm run build:gold-3d --fx-rate=54.24', color: '#fde68a' },
+        { prefix: 'PS C:\7ELHAA> ', text: 'npm run build:gold-3d --fx-rate=54.24 --pay=instapay', color: '#fde68a' },
         { prefix: '[laptop-shell] ', text: 'Compiling 3D orbital mesh & design tiers... [DONE]', color: '#fbbf24' },
-        { prefix: '[partner-sync] ', text: 'Referral link & 2-partner discount engine ready.', color: '#34d399' },
+        { prefix: '[webhook-guard] ', text: '50% partner discount locked until 2 verified referrals.', color: '#34d399' },
         { prefix: '[ready] ', text: 'Launching 7ELHAA workspace...', color: '#fffbeb' }
       ];
       let idx = 0, ch = 0;
@@ -1092,12 +1220,16 @@
       const canvas = document.getElementById(canvasId);
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let w = canvas.width = window.innerWidth;
-      let h = canvas.height = window.innerHeight;
+      let w = window.innerWidth;
+      let h = window.innerHeight;
+      canvas.width = w;
+      canvas.height = h;
 
       window.addEventListener('resize', () => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w;
+        canvas.height = h;
       });
 
       const pts = [];
@@ -1168,17 +1300,40 @@
     renderOrbital3D('gateCanvas3D', { count: 80, radius: 185, speed: 0.011, linkDist: 76, opacity: 0.34, onlyWhileGate: true });
     renderOrbital3D('bgGold3D', { count: 68, radius: 240, speed: 0.0028, linkDist: 96, opacity: 0.14, onlyWhileGate: false });
 
-    /* ==================== 2. USD RATE (54.24 EGP) & REFERRAL COUNTER ==================== */
+    /* ==================== 2. USD RATE, INSTAPAY & WEBHOOK 50% GUARD ==================== */
     const USD_RATE = 54.24;
-    let partnerCount = 0;
+    const INSTAPAY_PHONE = '01280805489';
+    const DEFAULT_WEBHOOK_URL = ''; // Set your n8n / Apps Script webhook URL here or inside the UI input
+
+    let webhookUrl = '';
     let myRefCode = '';
+    let verifiedPartnerCount = 0;
+    let thirdHalfOffEligible = false;
 
     function formatUsdFromEgp(egpNum) {
       const val = (egpNum / USD_RATE).toFixed(2);
       return '$' + Number(val);
     }
 
-    function initReferralSystem() {
+    function formatEgp(egpNum) {
+      return Number(egpNum).toLocaleString('en-US') + ' ج.م';
+    }
+
+    function extractRefCode(rawVal) {
+      if (!rawVal) return '';
+      const trimmed = rawVal.trim();
+      try {
+        if (trimmed.startsWith('http')) {
+          const u = new URL(trimmed);
+          const qRef = u.searchParams.get('ref');
+          if (qRef) return qRef.trim().toUpperCase();
+        }
+      } catch (_) {}
+      const match = trimmed.match(/7LH-[A-Z0-9]+/i);
+      return (match ? match[0] : trimmed).toUpperCase();
+    }
+
+    function initWebhookAndReferral() {
       const savedCode = localStorage.getItem('elhaa_ref_code');
       if (savedCode) {
         myRefCode = savedCode;
@@ -1187,16 +1342,26 @@
         localStorage.setItem('elhaa_ref_code', myRefCode);
       }
 
+      const savedWh = localStorage.getItem('elhaa_webhook_url');
+      webhookUrl = savedWh !== null ? savedWh : DEFAULT_WEBHOOK_URL;
+      document.getElementById('inpWebhookUrl').value = webhookUrl;
+
       const urlParams = new URLSearchParams(window.location.search);
       const incomingRef = urlParams.get('ref');
       if (incomingRef) {
         document.getElementById('inpPartnerRef').value = incomingRef;
       }
 
-      const savedCount = parseInt(localStorage.getItem('elhaa_partner_count') || '0', 10);
-      partnerCount = isNaN(savedCount) ? 0 : Math.min(2, Math.max(0, savedCount));
-
       updateReferralUI();
+      if (webhookUrl) {
+        syncReferralWithWebhook(false);
+      }
+    }
+
+    function saveWebhookUrl() {
+      webhookUrl = document.getElementById('inpWebhookUrl').value.trim();
+      localStorage.setItem('elhaa_webhook_url', webhookUrl);
+      syncReferralWithWebhook(true);
     }
 
     function getFullReferralUrl() {
@@ -1216,26 +1381,66 @@
       setTimeout(() => { btn.textContent = prev; }, 1600);
     }
 
-    function simulatePartnerJoin() {
-      if (partnerCount < 2) {
-        partnerCount += 1;
-        localStorage.setItem('elhaa_partner_count', String(partnerCount));
-        updateReferralUI();
-      } else {
-        partnerCount = 0;
-        localStorage.setItem('elhaa_partner_count', '0');
-        updateReferralUI();
-      }
+    function copyInstaPayNumber() {
+      navigator.clipboard?.writeText(INSTAPAY_PHONE).catch(() => {});
+      const btn = document.getElementById('copyInstaBtn');
+      const prev = btn.textContent;
+      btn.textContent = lang === 'ar' ? 'تم ✓' : 'Copied ✓';
+      setTimeout(() => { btn.textContent = prev; }, 1500);
     }
 
-    function handlePartnerRefInput() {
-      const val = document.getElementById('inpPartnerRef').value.trim();
-      if (val && partnerCount === 0) {
-        partnerCount = 1;
-        localStorage.setItem('elhaa_partner_count', '1');
+    // Never unlocks 50% locally; only unlocks when webhook confirms >= 2 verified paying referrals & third slot available
+    async function syncReferralWithWebhook(showFeedback) {
+      const codeToCheck = extractRefCode(document.getElementById('inpPartnerRef').value) || myRefCode;
+      const msg = document.getElementById('partnerStatusMsg');
+
+      if (!webhookUrl) {
+        verifiedPartnerCount = 0;
+        thirdHalfOffEligible = false;
         updateReferralUI();
+        if (showFeedback && msg) {
+          msg.textContent = lang === 'ar'
+            ? 'تنبيه: أضف رابط الويبهوك أولاً للتحقق الفعلي من اشتراك شخصين مؤكدين قبل تفعيل خصم 50%.'
+            : 'Notice: Configure Webhook URL first to verify 2 confirmed referrals before unlocking 50% off.';
+        }
+        return;
       }
-      renderPreview();
+
+      if (showFeedback && msg) {
+        msg.textContent = lang === 'ar' ? 'جاري التحقق من الويبهوك...' : 'Verifying with webhook...';
+      }
+
+      try {
+        const res = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'check_referral',
+            refCode: codeToCheck,
+            ownerRefCode: myRefCode
+          })
+        });
+        const data = await res.json();
+        const confirmed = Number(data.verifiedCount ?? data.confirmedCount ?? 0);
+        const alreadyRedeemed = Boolean(data.thirdRedeemed ?? data.discountRedeemed ?? false);
+
+        verifiedPartnerCount = isNaN(confirmed) ? 0 : Math.max(0, confirmed);
+        thirdHalfOffEligible = (verifiedPartnerCount >= 2 && !alreadyRedeemed);
+
+        updateReferralUI();
+        if (document.getElementById('builderModal').style.display === 'block') {
+          renderPreview();
+        }
+      } catch (err) {
+        verifiedPartnerCount = 0;
+        thirdHalfOffEligible = false;
+        updateReferralUI();
+        if (msg) {
+          msg.textContent = lang === 'ar'
+            ? 'تعذر الاتصال بالويبهوك حالياً — خصم 50% يظل مقفولاً لحين التأكيد الفعلي.'
+            : 'Webhook check failed — 50% discount stays locked until verified.';
+        }
+      }
     }
 
     function updateReferralUI() {
@@ -1244,37 +1449,61 @@
       const s2 = document.getElementById('slot2');
       const s3 = document.getElementById('slot3');
       const msg = document.getElementById('partnerStatusMsg');
-      const simBtn = document.getElementById('simPartnerBtn');
 
       if (lang === 'ar') {
-        s1.className = 'slot-pill' + (partnerCount >= 1 ? ' filled' : '');
-        s1.textContent = partnerCount >= 1 ? 'شخص 1: مشترك ✓' : 'شخص 1: بانتظار الاشتراك';
+        s1.className = 'slot-pill' + (verifiedPartnerCount >= 1 ? ' filled' : '');
+        s1.textContent = verifiedPartnerCount >= 1 ? 'مشترك مؤكد 1 ✓' : 'مشترك مؤكد 1: غير مكتمل';
 
-        s2.className = 'slot-pill' + (partnerCount >= 2 ? ' filled' : '');
-        s2.textContent = partnerCount >= 2 ? 'شخص 2: مشترك ✓' : 'شخص 2: بانتظار الاشتراك';
+        s2.className = 'slot-pill' + (verifiedPartnerCount >= 2 ? ' filled' : '');
+        s2.textContent = verifiedPartnerCount >= 2 ? 'مشترك مؤكد 2 ✓' : 'مشترك مؤكد 2: غير مكتمل';
 
-        s3.className = 'slot-pill' + (partnerCount >= 2 ? ' third-unlocked' : '');
-        s3.textContent = partnerCount >= 2 ? 'الثالث: خصم 50% مفعّل ✦' : 'الثالث: 50% خصم';
+        s3.className = 'slot-pill' + (thirdHalfOffEligible ? ' third-unlocked' : '');
+        s3.textContent = thirdHalfOffEligible ? 'الثالث: 50% مفعّل ✦' : 'الثالث: 50% (مقفول حتى اكتمال 2)';
 
-        simBtn.textContent = partnerCount >= 2 ? 'إعادة ضبط العداد' : '+ تسجيل اشتراك صديق';
-        msg.textContent = partnerCount >= 2
-          ? 'مبروك! اكتمل اشتراك شخصين بلينك الإحالة — الشخص الثالث يستفيد بخصم 50% الآن.'
-          : `العداد الحالي: ${partnerCount} من 2 مشتركين عبر اللينك.`;
+        document.getElementById('verifyWhBtn').textContent = 'تحقق من الويبهوك';
+        document.getElementById('saveWhBtn').textContent = 'حفظ الويبهوك';
+
+        if (!webhookUrl) {
+          msg.textContent = 'خصم 50% مقفول تلقائياً — اربط الويبهوك للتحقق الفعلي من اشتراك شخصين مؤكدين.';
+        } else if (thirdHalfOffEligible) {
+          msg.textContent = `مؤكد من الويبهوك (${verifiedPartnerCount} مشتركين) — خصم 50% متاح للطلب الثالث الآن.`;
+        } else {
+          msg.textContent = `المؤكد عبر الويبهوك: ${verifiedPartnerCount}/2 مشتركين. لا يُفتح خصم 50% إلا بعد تأكيد 2 فعلياً.`;
+        }
       } else {
-        s1.className = 'slot-pill' + (partnerCount >= 1 ? ' filled' : '');
-        s1.textContent = partnerCount >= 1 ? 'Partner 1: Joined ✓' : 'Partner 1: Pending';
+        s1.className = 'slot-pill' + (verifiedPartnerCount >= 1 ? ' filled' : '');
+        s1.textContent = verifiedPartnerCount >= 1 ? 'Verified #1 ✓' : 'Verified #1: Pending';
 
-        s2.className = 'slot-pill' + (partnerCount >= 2 ? ' filled' : '');
-        s2.textContent = partnerCount >= 2 ? 'Partner 2: Joined ✓' : 'Partner 2: Pending';
+        s2.className = 'slot-pill' + (verifiedPartnerCount >= 2 ? ' filled' : '');
+        s2.textContent = verifiedPartnerCount >= 2 ? 'Verified #2 ✓' : 'Verified #2: Pending';
 
-        s3.className = 'slot-pill' + (partnerCount >= 2 ? ' third-unlocked' : '');
-        s3.textContent = partnerCount >= 2 ? '3rd: 50% OFF UNLOCKED ✦' : '3rd: 50% OFF';
+        s3.className = 'slot-pill' + (thirdHalfOffEligible ? ' third-unlocked' : '');
+        s3.textContent = thirdHalfOffEligible ? '3rd: 50% UNLOCKED ✦' : '3rd: 50% (Locked < 2)';
 
-        simBtn.textContent = partnerCount >= 2 ? 'Reset Counter' : '+ Log Partner Join';
-        msg.textContent = partnerCount >= 2
-          ? 'Unlocked! 2 partners joined via referral — the 3rd gets 50% OFF.'
-          : `Current counter: ${partnerCount} of 2 partners joined via referral link.`;
+        document.getElementById('verifyWhBtn').textContent = 'Verify Webhook';
+        document.getElementById('saveWhBtn').textContent = 'Save Webhook';
+
+        if (!webhookUrl) {
+          msg.textContent = '50% discount stays locked — connect a Webhook to verify 2 confirmed referrals.';
+        } else if (thirdHalfOffEligible) {
+          msg.textContent = `Webhook verified (${verifiedPartnerCount} referrals) — 50% discount active for the 3rd order.`;
+        } else {
+          msg.textContent = `Webhook verified: ${verifiedPartnerCount}/2 referrals. 50% unlocks only after 2 confirmed referrals.`;
+        }
       }
+    }
+
+    function getComputedPricing(pkg) {
+      const baseEgp = pkg.egpNum;
+      const discountApplied = Boolean(thirdHalfOffEligible);
+      const finalEgp = discountApplied ? Math.round(baseEgp * 0.5) : baseEgp;
+      return {
+        baseEgp,
+        finalEgp,
+        discountApplied,
+        finalUsdStr: formatUsdFromEgp(finalEgp),
+        baseUsdStr: formatUsdFromEgp(baseEgp)
+      };
     }
 
     /* ==================== 3. DESIGNS, BILINGUAL & LIVE PREVIEW ==================== */
@@ -1443,10 +1672,10 @@
         navContact: 'تواصل مباشرة',
         heroTag: '✦ حلها | 7ELHAA — هندسة المواقع والمنصات الذهبية 3D',
         heroH1: 'مواقع ومنصات فخامة ذهبية 3D.. وعاينها قبل الدفع',
-        heroP: 'اختار التصميم المناسب، حدد المميزات اللي عايزها، واكتب بيانات مشروعك عشان تشوف معاينة حية فوراً. بعد الاعتماد والدفع، بيتم التجهيز وتسليم الرابط الدائم خلال 10 دقائق.',
+        heroP: 'اختار التصميم المناسب، حدد المميزات اللي عايزها، واكتب بيانات مشروعك عشان تشوف معاينة حية فوراً. بعد الاعتماد والدفع عبر إنستا باي، بيتم التجهيز وتسليم الرابط الدائم خلال 10 دقائق.',
         heroCta1: 'ابدأ صمم موقعك أو منصتك الآن ✦',
         offerH3: '✦ عرض الشركاء والأصحاب الحصري!',
-        offerP: 'لو اتنين اشتركوا ودفعوا في أي تصميم باستخدام لينك الإحالة بتاعك، التالت ياخد أي تصميم بنص التمن (خصم 50%) فوراً!',
+        offerP: 'لو اتنين اشتركوا ودفعوا فعلياً في أي تصميم باستخدام لينك الإحالة، التالت ياخد أي تصميم بخصم 50% تلقائياً بعد تأكيد الويبهوك لوجود مشتركين مؤكدين!',
         refLabel: 'لينك الإحالة الخاص بك لمشاركته مع أصحابك:',
         copyBtn: 'نسخ اللينك',
         webH2: 'تصاميم المواقع (Websites)',
@@ -1469,10 +1698,10 @@
         navContact: 'Direct Contact',
         heroTag: '✦ 7ELHAA | حلها — Royal Gold 3D Web & Platform Factory',
         heroH1: 'Royal Gold 3D Websites & Platforms.. Preview Live Before Paying',
-        heroP: 'Pick your design, choose all or individual features, enter your details and preview live. Once approved & paid, your permanent link is ready in 10 minutes.',
+        heroP: 'Pick your design, choose all or individual features, enter your details and preview live. After InstaPay payment & approval, your permanent link is delivered in 10 minutes.',
         heroCta1: 'Start Designing Your Site or Platform Now ✦',
         offerH3: '✦ Exclusive Partners & Friends Offer!',
-        offerP: 'When 2 friends subscribe & pay for any design using your referral link, the 3rd gets ANY design at 50% OFF!',
+        offerP: 'When 2 friends subscribe & pay for any design via your referral link, the 3rd gets 50% OFF automatically once verified by the webhook!',
         refLabel: 'Your personal referral link to share with friends:',
         copyBtn: 'Copy Link',
         webH2: 'Website Designs',
@@ -1497,7 +1726,10 @@
 
       Object.keys(PKGS).forEach(k => {
         const p = PKGS[k];
-        const usdStr = formatUsdFromEgp(p.egpNum);
+        const pricing = getComputedPricing(p);
+        const priceDisplay = pricing.discountApplied
+          ? `<span style="text-decoration:line-through;color:var(--muted);font-size:16px;">${p.egp}</span> <span>${formatEgp(pricing.finalEgp)}</span>`
+          : `<span>${p.egp}</span>`;
         const rib = p.badge[lang]
           ? `<span class="pkg-badge ${p.cls === 'vip' ? 'b-vip' : p.cls === 'adv' ? 'b-adv' : 'b-pop'}">${p.badge[lang]}</span>`
           : '';
@@ -1509,8 +1741,8 @@
               <div class="pkg-name">${p.name[lang]}</div>
               <p style="color:var(--muted);font-size:13px;">${p.sub[lang]}</p>
               <div class="pkg-price">
-                <span>${p.egp}</span>
-                <span class="usd-tag">${usdStr}</span>
+                ${priceDisplay}
+                <span class="usd-tag">${pricing.finalUsdStr}</span>
               </div>
               <ul class="pkg-features">${items}</ul>
             </div>
@@ -1541,9 +1773,9 @@
     function openBuilder(pkgKey) {
       activePkg = pkgKey;
       const p = PKGS[pkgKey];
-      const usdStr = formatUsdFromEgp(p.egpNum);
+      const pricing = getComputedPricing(p);
       document.getElementById('mTitle').textContent = (lang === 'ar' ? 'معاينة وتجهيز التصميم: ' : 'Preview & Build Design: ') + p.name[lang];
-      document.getElementById('mPrice').textContent = `${p.egp} (${usdStr})`;
+      document.getElementById('mPrice').textContent = `${formatEgp(pricing.finalEgp)} (${pricing.finalUsdStr})`;
       document.getElementById('advSpecWrap').style.display = (pkgKey === 'advanced_web' || pkgKey === 'advanced_platform') ? 'block' : 'none';
 
       document.getElementById('chkBoxList').innerHTML = p.feat[lang].map(f => `
@@ -1552,6 +1784,7 @@
 
       setMode('all');
       document.getElementById('timerCard').style.display = 'none';
+      document.getElementById('liveLinkBox').style.display = 'none';
       document.getElementById('builderModal').style.display = 'block';
       validateExtraNotes();
       renderPreview();
@@ -1614,23 +1847,44 @@
 
     function renderPreview() {
       const p = PKGS[activePkg];
-      const usdStr = formatUsdFromEgp(p.egpNum);
+      const pricing = getComputedPricing(p);
       const brand = document.getElementById('inpBrand').value.trim() || (lang === 'ar' ? 'اسم مشروعك' : 'Your Brand');
       const field = document.getElementById('inpField').value.trim() || (lang === 'ar' ? 'مجال النشاط' : 'Industry');
       const desc = document.getElementById('inpDesc').value.trim() || (lang === 'ar' ? 'وصف مختصر يبرز قيمة مشروعك للعملاء.' : 'Short description highlighting your value.');
       const serv = document.getElementById('inpServices').value.trim() || (lang === 'ar' ? 'قسم 1 • قسم 2 • قسم 3' : 'Section 1 • Section 2 • Section 3');
       const col = document.getElementById('inpColor').value;
       const ph = document.getElementById('inpPhone').value.trim() || '01xxxxxxxxx';
-      const partnerRef = document.getElementById('inpPartnerRef').value.trim();
+      const partnerRef = extractRefCode(document.getElementById('inpPartnerRef').value);
       const feats = activeFeatures();
 
       const slug = brand.replace(/\s+/g, '').toLowerCase().slice(0, 14) || 'yourbrand';
       document.getElementById('prevSlug').textContent = `https://${slug}.7elhaa.site`;
 
+      document.getElementById('mPrice').textContent = pricing.discountApplied
+        ? `${formatEgp(pricing.finalEgp)} (${pricing.finalUsdStr}) — خصم 50% مؤكد عبر الويبهوك`
+        : `${formatEgp(pricing.finalEgp)} (${pricing.finalUsdStr})`;
+
+      document.getElementById('modalFinalPriceBox').textContent = lang === 'ar'
+        ? `المبلغ المطلوب تحويله على إنستا باي (${INSTAPAY_PHONE}): ${formatEgp(pricing.finalEgp)} (${pricing.finalUsdStr})`
+        : `InstaPay transfer amount (${INSTAPAY_PHONE}): ${formatEgp(pricing.finalEgp)} (${pricing.finalUsdStr})`;
+
+      const discBox = document.getElementById('partnerDiscountStatus');
+      if (pricing.discountApplied) {
+        discBox.className = 'discount-badge-msg disc-active';
+        discBox.textContent = lang === 'ar'
+          ? `✦ تم تفعيل خصم 50% تلقائياً بعد تأكيد الويبهوك لاشتراك شخصين مؤكدين (${verifiedPartnerCount} مؤكد).`
+          : `✦ 50% discount unlocked automatically after webhook verification (${verifiedPartnerCount} confirmed).`;
+      } else {
+        discBox.className = 'discount-badge-msg disc-locked';
+        discBox.textContent = lang === 'ar'
+          ? `خصم 50% مقفول — السعر الكامل ساري حتى يؤكد الويبهوك اشتراك شخصين فعلياً (${verifiedPartnerCount}/2 مؤكد).`
+          : `50% discount locked — full price applies until webhook confirms 2 paid referrals (${verifiedPartnerCount}/2).`;
+      }
+
       document.getElementById('prevBody').innerHTML = `
         <div style="border-bottom:1px solid rgba(251,191,36,0.16);padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <strong style="color:${col};font-size:18px;">${brand}</strong>
-          <span style="font-size:11px;padding:3px 10px;border-radius:999px;background:${col}22;color:${col};border:1px solid ${col};">${p.name[lang]} • ${usdStr}</span>
+          <span style="font-size:11px;padding:3px 10px;border-radius:999px;background:${col}22;color:${col};border:1px solid ${col};">${p.name[lang]} • ${pricing.finalUsdStr}</span>
         </div>
         <div style="text-align:center;padding:12px 6px;">
           <div style="font-size:12px;color:#b8afa0;">${field}</div>
@@ -1640,45 +1894,116 @@
           <div style="text-align:${lang === 'ar' ? 'right' : 'left'};background:rgba(0,0,0,0.4);padding:10px;border-radius:10px;font-size:11px;color:#e7e5e4;margin-bottom:12px;">
             ${feats.map(x => `• ${x}`).join('<br/>')}
           </div>
-          ${partnerRef ? `<div style="font-size:11px;color:#34d399;margin-bottom:10px;">✦ إحالة شريك: ${partnerRef}</div>` : ''}
+          ${partnerRef ? `<div style="font-size:11px;color:#34d399;margin-bottom:10px;">✦ إحالة شريك: ${partnerRef} (${pricing.discountApplied ? '50% OFF' : 'Pending 2 Verified'})</div>` : ''}
           <span style="display:inline-block;background:${col};color:#140d02;padding:8px 18px;border-radius:10px;font-weight:800;font-size:12px;">${ph}</span>
         </div>
       `;
     }
 
-    function startBuildTimer() {
+    function revealPermanentLink(slug) {
+      const permUrl = `https://${slug}.7elhaa.site`;
+      document.getElementById('permanentProjectUrl').textContent = permUrl;
+      document.getElementById('openPermanentBtn').href = permUrl;
+      document.getElementById('liveLinkBox').style.display = 'block';
+    }
+
+    function copyPermanentLink() {
+      const urlText = document.getElementById('permanentProjectUrl').textContent;
+      navigator.clipboard?.writeText(urlText).catch(() => {});
+    }
+
+    async function startBuildTimer() {
       const brand = document.getElementById('inpBrand').value.trim();
       const field = document.getElementById('inpField').value.trim();
       const phone = document.getElementById('inpPhone').value.trim();
-      if (!brand || !field || !phone) {
-        alert(lang === 'ar' ? 'من فضلك اكتب اسم البراند والمجال ورقم الواتساب!' : 'Please enter Brand, Field, and WhatsApp number!');
+      const instaRef = document.getElementById('inpInstaRef').value.trim();
+
+      if (!brand || !field || !phone || !instaRef) {
+        alert(lang === 'ar'
+          ? 'من فضلك اكتب اسم البراند والمجال ورقم الواتساب ومرجع/اسم تحويل إنستا باي!'
+          : 'Please fill Brand, Field, WhatsApp, and InstaPay transfer reference/sender!');
         return;
       }
 
+      if (webhookUrl) {
+        await syncReferralWithWebhook(false);
+      }
+
       const p = PKGS[activePkg];
-      const usdStr = formatUsdFromEgp(p.egpNum);
-      const offer = document.getElementById('inpOffer').value;
+      const pricing = getComputedPricing(p);
       const desc = document.getElementById('inpDesc').value.trim();
       const serv = document.getElementById('inpServices').value.trim();
       const adv = document.getElementById('inpAdvSpec').value.trim();
       const extra = document.getElementById('inpExtra').value.trim();
-      const partnerRef = document.getElementById('inpPartnerRef').value.trim();
+      const partnerRef = extractRefCode(document.getElementById('inpPartnerRef').value);
       const feats = activeFeatures().join(' | ');
+      const slug = brand.replace(/\s+/g, '').toLowerCase().slice(0, 14) || 'yourbrand';
+      const permUrl = `https://${slug}.7elhaa.site`;
+
+      const payload = {
+        action: 'create_order',
+        brand,
+        field,
+        description: desc,
+        services: serv,
+        advancedSpecs: adv,
+        extraNotes: extra,
+        phone,
+        paymentMethod: 'InstaPay',
+        instaPayTarget: INSTAPAY_PHONE,
+        instaPayReference: instaRef,
+        design: p.name.en,
+        baseEgp: pricing.baseEgp,
+        finalEgp: pricing.finalEgp,
+        finalUsd: pricing.finalUsdStr,
+        usdRate: USD_RATE,
+        discountApplied: pricing.discountApplied,
+        verifiedPartnerCount,
+        partnerRefCode: partnerRef || null,
+        ownerRefCode: myRefCode,
+        features: feats,
+        permanentUrl: permUrl,
+        timestamp: new Date().toISOString()
+      };
+
+      const whMsgEl = document.getElementById('webhookDispatchMsg');
+      if (webhookUrl) {
+        whMsgEl.textContent = lang === 'ar' ? 'جاري إرسال بيانات الطلب والتحويل إلى الويبهوك...' : 'Sending order & InstaPay proof to webhook...';
+        try {
+          const resp = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const respData = await resp.json().catch(() => ({}));
+          if (respData.discountApplied !== undefined) {
+            thirdHalfOffEligible = Boolean(respData.discountApplied);
+            renderPreview();
+          }
+          whMsgEl.textContent = lang === 'ar' ? '✓ تم تسجيل الطلب في الويبهوك بنجاح.' : '✓ Order recorded via webhook.';
+        } catch (_) {
+          whMsgEl.textContent = lang === 'ar' ? 'تنبيه: تعذر الوصول للويبهوك، أكمل الإرسال عبر واتساب.' : 'Note: Webhook unreachable, complete via WhatsApp.';
+        }
+      } else {
+        whMsgEl.textContent = lang === 'ar' ? 'لم يتم ضبط رابط ويبهوك خارجي — سيتم التأكيد عبر واتساب.' : 'No external webhook set — confirm via WhatsApp.';
+      }
 
       const txt = encodeURIComponent(
         `طلب تجهيز جديد (حلها | 7ELHAA):
 ` +
-        `• التصميم: ${p.name.en} (${p.egp} / ${usdStr} @ 54.24)
+        `• التصميم: ${p.name.en}
 ` +
-        `• المميزات: ${feats}
+        `• السعر النهائي: ${formatEgp(pricing.finalEgp)} (${pricing.finalUsdStr} @ 54.24)
 ` +
-        `• الاشتراك: ${offer}
+        `• خصم الشركاء 50% المؤكد بالويبهوك: ${pricing.discountApplied ? 'نعم' : 'لا'}
 ` +
-        `• عداد إحالة الشركاء: ${partnerCount}/2
+        `• الدفع عبر إنستا باي (${INSTAPAY_PHONE}): ${instaRef}
 ` +
-        `• لينك/كود إحالة الشريك المضاف: ${partnerRef || 'لا يوجد'}
+        `• كود إحالة الشريك: ${partnerRef || 'لا يوجد'}
 ` +
         `• كود إحالة صاحب الطلب: ${myRefCode}
+` +
+        `• المميزات: ${feats}
 ` +
         `• البراند: ${brand}
 ` +
@@ -1692,12 +2017,16 @@
 ` : '') +
         (extra ? `• تعليمات إضافية: ${extra}
 ` : '') +
-        `• واتساب: ${phone}`
+        `• واتساب العميل: ${phone}
+` +
+        `• الرابط الدائم المتوقع: ${permUrl}`
       );
       document.getElementById('waOrderLink').href = `https://wa.me/201280805489?text=${txt}`;
 
       document.getElementById('timerCard').style.display = 'block';
+      document.getElementById('liveLinkBox').style.display = 'none';
       if (clockIv) clearInterval(clockIv);
+
       let rem = 600;
       clockIv = setInterval(() => {
         rem--;
@@ -1707,11 +2036,12 @@
         if (rem <= 0) {
           clearInterval(clockIv);
           document.getElementById('timerClock').textContent = 'READY ✦';
+          revealPermanentLink(slug);
         }
       }, 1000);
     }
 
-    initReferralSystem();
+    initWebhookAndReferral();
     renderCards();
   </script>
 </body>
