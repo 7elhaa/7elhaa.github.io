@@ -1048,7 +1048,7 @@
     (function streamLaptopIntro() {
       const box = document.getElementById('gateStreamBox');
       const scriptLines = [
-        { prefix: 'PS C:\\7ELHAA> ', text: 'npm run build:gold-3d --fx-rate=54.24', color: '#fde68a' },
+        { prefix: 'PS C:\7ELHAA> ', text: 'npm run build:gold-3d --fx-rate=54.24', color: '#fde68a' },
         { prefix: '[laptop-shell] ', text: 'Compiling 3D orbital mesh & design tiers... [DONE]', color: '#fbbf24' },
         { prefix: '[partner-sync] ', text: 'Referral link & 2-partner discount engine ready.', color: '#34d399' },
         { prefix: '[ready] ', text: 'Launching 7ELHAA workspace...', color: '#fffbeb' }
@@ -1066,7 +1066,7 @@
           const row = document.createElement('div');
           row.id = 'sline_' + idx;
           row.style.color = cur.color;
-          row.innerHTML = <span style="opacity:0.75">${cur.prefix}</span><span class="txt"></span><span class="blink-bar"></span>;
+          row.innerHTML = `<span style="opacity:0.75">${cur.prefix}</span><span class="txt"></span><span class="blink-bar"></span>`;
           if (idx > 0) {
             const prev = document.querySelector('#sline_' + (idx - 1) + ' .blink-bar');
             if (prev) prev.remove();
@@ -1143,7 +1143,7 @@
             const dist = Math.hypot(projected[i].px - projected[j].px, projected[i].py - projected[j].py);
             if (dist < cfg.linkDist) {
               const alpha = (1 - dist / cfg.linkDist) * cfg.opacity;
-              ctx.strokeStyle = rgba(251, 191, 36, ${alpha});
+              ctx.strokeStyle = `rgba(251, 191, 36, ${alpha})`;
               ctx.beginPath();
               ctx.moveTo(projected[i].px, projected[i].py);
               ctx.lineTo(projected[j].px, projected[j].py);
@@ -1154,7 +1154,112 @@
 
         for (let i = 0; i < projected.length; i++) {
           const pr = projected[i];
-          ctx.fillStyle = rgba(253, 230, 138, ${cfg.opacity * 2.2}); ctx.beginPath(); ctx.arc(pr.px, pr.py, Math.max(1.2, 2.4 * pr.s), 0, Math.PI * 2); ctx.fill(); }  requestAnimationFrame(tick); } tick(); }  renderOrbital3D('gateCanvas3D', { count: 80, radius: 185, speed: 0.011, linkDist: 76, opacity: 0.34, onlyWhileGate: true }); renderOrbital3D('bgGold3D', { count: 68, radius: 240, speed: 0.0028, linkDist: 96, opacity: 0.14, onlyWhileGate: false });  /* ==================== 2. USD RATE (54.24 EGP) & REFERRAL COUNTER ==================== */ const USD_RATE = 54.24; let partnerCount = 0; let myRefCode = '';  function formatUsdFromEgp(egpNum) { const val = (egpNum / USD_RATE).toFixed(2); return '$' + Number(val); }  function initReferralSystem() { const savedCode = localStorage.getItem('elhaa_ref_code'); if (savedCode) { myRefCode = savedCode; } else { myRefCode = '7LH-' + Math.random().toString(36).substring(2, 7).toUpperCase(); localStorage.setItem('elhaa_ref_code', myRefCode); }  const urlParams = new URLSearchParams(window.location.search); const incomingRef = urlParams.get('ref'); if (incomingRef) { document.getElementById('inpPartnerRef').value = incomingRef; }  const savedCount = parseInt(localStorage.getItem('elhaa_partner_count') \vert{}\vert{} '0', 10); partnerCount = isNaN(savedCount) ? 0 : Math.min(2, Math.max(0, savedCount));  updateReferralUI(); }  function getFullReferralUrl() { const base = window.location.origin && window.location.origin !== 'null' ? window.location.origin + window.location.pathname : 'https://7elhaa.site/'; return ${base}?ref=${myRefCode}; }  function copyReferralLink() { const inp = document.getElementById('myReferralLink'); inp.select(); navigator.clipboard?.writeText(inp.value).catch(() => {}); const btn = document.getElementById('copyRefBtn'); const prev = btn.textContent; btn.textContent = lang === 'ar' ? 'تم النسخ ✓' : 'Copied ✓'; setTimeout(() => { btn.textContent = prev; }, 1600); }  function simulatePartnerJoin() { if (partnerCount < 2) { partnerCount += 1; localStorage.setItem('elhaa_partner_count', String(partnerCount)); updateReferralUI(); } else { partnerCount = 0; localStorage.setItem('elhaa_partner_count', '0'); updateReferralUI(); } }  function handlePartnerRefInput() { const val = document.getElementById('inpPartnerRef').value.trim(); if (val && partnerCount === 0) { partnerCount = 1; localStorage.setItem('elhaa_partner_count', '1'); updateReferralUI(); } renderPreview(); }  function updateReferralUI() { document.getElementById('myReferralLink').value = getFullReferralUrl(); const s1 = document.getElementById('slot1'); const s2 = document.getElementById('slot2'); const s3 = document.getElementById('slot3'); const msg = document.getElementById('partnerStatusMsg'); const simBtn = document.getElementById('simPartnerBtn');  if (lang === 'ar') { s1.className = 'slot-pill' + (partnerCount >= 1 ? ' filled' : ''); s1.textContent = partnerCount >= 1 ? 'شخص 1: مشترك ✓' : 'شخص 1: بانتظار الاشتراك';  s2.className = 'slot-pill' + (partnerCount >= 2 ? ' filled' : ''); s2.textContent = partnerCount >= 2 ? 'شخص 2: مشترك ✓' : 'شخص 2: بانتظار الاشتراك';  s3.className = 'slot-pill' + (partnerCount >= 2 ? ' third-unlocked' : ''); s3.textContent = partnerCount >= 2 ? 'الثالث: خصم 50\% مفعّل ✦' : 'الثالث: 50\% خصم';  simBtn.textContent = partnerCount >= 2 ? 'إعادة ضبط العداد' : '+ تسجيل اشتراك صديق'; msg.textContent = partnerCount >= 2 ? 'مبروك! اكتمل اشتراك شخصين بلينك الإحالة — الشخص الثالث يستفيد بخصم 50\% الآن.' : العداد الحالي: ${partnerCount} من 2 مشتركين عبر اللينك.;
+          ctx.fillStyle = `rgba(253, 230, 138, ${cfg.opacity * 2.2})`;
+          ctx.beginPath();
+          ctx.arc(pr.px, pr.py, Math.max(1.2, 2.4 * pr.s), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    renderOrbital3D('gateCanvas3D', { count: 80, radius: 185, speed: 0.011, linkDist: 76, opacity: 0.34, onlyWhileGate: true });
+    renderOrbital3D('bgGold3D', { count: 68, radius: 240, speed: 0.0028, linkDist: 96, opacity: 0.14, onlyWhileGate: false });
+
+    /* ==================== 2. USD RATE (54.24 EGP) & REFERRAL COUNTER ==================== */
+    const USD_RATE = 54.24;
+    let partnerCount = 0;
+    let myRefCode = '';
+
+    function formatUsdFromEgp(egpNum) {
+      const val = (egpNum / USD_RATE).toFixed(2);
+      return '$' + Number(val);
+    }
+
+    function initReferralSystem() {
+      const savedCode = localStorage.getItem('elhaa_ref_code');
+      if (savedCode) {
+        myRefCode = savedCode;
+      } else {
+        myRefCode = '7LH-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+        localStorage.setItem('elhaa_ref_code', myRefCode);
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const incomingRef = urlParams.get('ref');
+      if (incomingRef) {
+        document.getElementById('inpPartnerRef').value = incomingRef;
+      }
+
+      const savedCount = parseInt(localStorage.getItem('elhaa_partner_count') || '0', 10);
+      partnerCount = isNaN(savedCount) ? 0 : Math.min(2, Math.max(0, savedCount));
+
+      updateReferralUI();
+    }
+
+    function getFullReferralUrl() {
+      const base = window.location.origin && window.location.origin !== 'null'
+        ? window.location.origin + window.location.pathname
+        : 'https://7elhaa.site/';
+      return `${base}?ref=${myRefCode}`;
+    }
+
+    function copyReferralLink() {
+      const inp = document.getElementById('myReferralLink');
+      inp.select();
+      navigator.clipboard?.writeText(inp.value).catch(() => {});
+      const btn = document.getElementById('copyRefBtn');
+      const prev = btn.textContent;
+      btn.textContent = lang === 'ar' ? 'تم النسخ ✓' : 'Copied ✓';
+      setTimeout(() => { btn.textContent = prev; }, 1600);
+    }
+
+    function simulatePartnerJoin() {
+      if (partnerCount < 2) {
+        partnerCount += 1;
+        localStorage.setItem('elhaa_partner_count', String(partnerCount));
+        updateReferralUI();
+      } else {
+        partnerCount = 0;
+        localStorage.setItem('elhaa_partner_count', '0');
+        updateReferralUI();
+      }
+    }
+
+    function handlePartnerRefInput() {
+      const val = document.getElementById('inpPartnerRef').value.trim();
+      if (val && partnerCount === 0) {
+        partnerCount = 1;
+        localStorage.setItem('elhaa_partner_count', '1');
+        updateReferralUI();
+      }
+      renderPreview();
+    }
+
+    function updateReferralUI() {
+      document.getElementById('myReferralLink').value = getFullReferralUrl();
+      const s1 = document.getElementById('slot1');
+      const s2 = document.getElementById('slot2');
+      const s3 = document.getElementById('slot3');
+      const msg = document.getElementById('partnerStatusMsg');
+      const simBtn = document.getElementById('simPartnerBtn');
+
+      if (lang === 'ar') {
+        s1.className = 'slot-pill' + (partnerCount >= 1 ? ' filled' : '');
+        s1.textContent = partnerCount >= 1 ? 'شخص 1: مشترك ✓' : 'شخص 1: بانتظار الاشتراك';
+
+        s2.className = 'slot-pill' + (partnerCount >= 2 ? ' filled' : '');
+        s2.textContent = partnerCount >= 2 ? 'شخص 2: مشترك ✓' : 'شخص 2: بانتظار الاشتراك';
+
+        s3.className = 'slot-pill' + (partnerCount >= 2 ? ' third-unlocked' : '');
+        s3.textContent = partnerCount >= 2 ? 'الثالث: خصم 50% مفعّل ✦' : 'الثالث: 50% خصم';
+
+        simBtn.textContent = partnerCount >= 2 ? 'إعادة ضبط العداد' : '+ تسجيل اشتراك صديق';
+        msg.textContent = partnerCount >= 2
+          ? 'مبروك! اكتمل اشتراك شخصين بلينك الإحالة — الشخص الثالث يستفيد بخصم 50% الآن.'
+          : `العداد الحالي: ${partnerCount} من 2 مشتركين عبر اللينك.`;
       } else {
         s1.className = 'slot-pill' + (partnerCount >= 1 ? ' filled' : '');
         s1.textContent = partnerCount >= 1 ? 'Partner 1: Joined ✓' : 'Partner 1: Pending';
@@ -1168,7 +1273,7 @@
         simBtn.textContent = partnerCount >= 2 ? 'Reset Counter' : '+ Log Partner Join';
         msg.textContent = partnerCount >= 2
           ? 'Unlocked! 2 partners joined via referral — the 3rd gets 50% OFF.'
-          : Current counter: ${partnerCount} of 2 partners joined via referral link.;
+          : `Current counter: ${partnerCount} of 2 partners joined via referral link.`;
       }
     }
 
@@ -1394,7 +1499,9 @@
         const p = PKGS[k];
         const usdStr = formatUsdFromEgp(p.egpNum);
         const rib = p.badge[lang]
-          ? <span class="pkg-badge ${p.cls === 'vip' ? 'b-vip' : p.cls === 'adv' ? 'b-adv' : 'b-pop'}">${p.badge[lang]}</span> : ''; const items = p.feat[lang].map(f => <li>${f}</li>).join('');
+          ? `<span class="pkg-badge ${p.cls === 'vip' ? 'b-vip' : p.cls === 'adv' ? 'b-adv' : 'b-pop'}">${p.badge[lang]}</span>`
+          : '';
+        const items = p.feat[lang].map(f => `<li>${f}</li>`).join('');
         const html = `
           <div class="pkg-card ${p.cls}">
             ${rib}
@@ -1436,7 +1543,7 @@
       const p = PKGS[pkgKey];
       const usdStr = formatUsdFromEgp(p.egpNum);
       document.getElementById('mTitle').textContent = (lang === 'ar' ? 'معاينة وتجهيز التصميم: ' : 'Preview & Build Design: ') + p.name[lang];
-      document.getElementById('mPrice').textContent = ${p.egp} (${usdStr});
+      document.getElementById('mPrice').textContent = `${p.egp} (${usdStr})`;
       document.getElementById('advSpecWrap').style.display = (pkgKey === 'advanced_web' || pkgKey === 'advanced_platform') ? 'block' : 'none';
 
       document.getElementById('chkBoxList').innerHTML = p.feat[lang].map(f => `
@@ -1473,26 +1580,57 @@
       const notes = [];
       if (p.cat === 'web') {
         if (p.tier === 1) {
-          if (has3D) notes.push(lang === 'ar' ? • الـ 3D والإنترو السينمائي غير متاحين في Starter Web، ومتاحين في Premium Web (8,000 ج.م / ${formatUsdFromEgp(8000)}) أو Advanced Web. : • 3D & cinematic intro are not in Starter Web; available in Premium Web (8,000 EGP / ${formatUsdFromEgp(8000)}) or Advanced Web.);
-          else if (hasIntro) notes.push(lang === 'ar' ? • الإنترو والأنيميشن غير متاحين في Starter Web، ومتاحين بداية من Pro Web (5,000 ج.م / ${formatUsdFromEgp(5000)}). : • Intro & animations are not in Starter Web; available starting from Pro Web (5,000 EGP / ${formatUsdFromEgp(5000)}).);
-          if (hasAdv) notes.push(lang === 'ar' ? • المميزات المتقدمة المخصصة متاحة في Advanced Web (9,000 ج.م / ${formatUsdFromEgp(9000)}). : • Custom advanced specs are available in Advanced Web (9,000 EGP / ${formatUsdFromEgp(9000)}).);
+          if (has3D) notes.push(lang === 'ar' ? `• الـ 3D والإنترو السينمائي غير متاحين في Starter Web، ومتاحين في Premium Web (8,000 ج.م / ${formatUsdFromEgp(8000)}) أو Advanced Web.` : `• 3D & cinematic intro are not in Starter Web; available in Premium Web (8,000 EGP / ${formatUsdFromEgp(8000)}) or Advanced Web.`);
+          else if (hasIntro) notes.push(lang === 'ar' ? `• الإنترو والأنيميشن غير متاحين في Starter Web، ومتاحين بداية من Pro Web (5,000 ج.م / ${formatUsdFromEgp(5000)}).` : `• Intro & animations are not in Starter Web; available starting from Pro Web (5,000 EGP / ${formatUsdFromEgp(5000)}).`);
+          if (hasAdv) notes.push(lang === 'ar' ? `• المميزات المتقدمة المخصصة متاحة في Advanced Web (9,000 ج.م / ${formatUsdFromEgp(9000)}).` : `• Custom advanced specs are available in Advanced Web (9,000 EGP / ${formatUsdFromEgp(9000)}).`);
         } else if (p.tier === 2) {
-          if (has3D) notes.push(lang === 'ar' ? • عناصر وخلفية الـ 3D غير متاحة في Pro Web، ومتاحة في Premium Web (8,000 ج.م / ${formatUsdFromEgp(8000)}) أو Advanced Web. : • Interactive 3D is not in Pro Web; available in Premium Web (8,000 EGP / ${formatUsdFromEgp(8000)}) or Advanced Web.);
-          if (hasAdv) notes.push(lang === 'ar' ? • المميزات المتقدمة الإضافية متاحة في Advanced Web (9,000 ج.م / ${formatUsdFromEgp(9000)}). : • Extra advanced specs are available in Advanced Web (9,000 EGP / ${formatUsdFromEgp(9000)}).);
+          if (has3D) notes.push(lang === 'ar' ? `• عناصر وخلفية الـ 3D غير متاحة في Pro Web، ومتاحة في Premium Web (8,000 ج.م / ${formatUsdFromEgp(8000)}) أو Advanced Web.` : `• Interactive 3D is not in Pro Web; available in Premium Web (8,000 EGP / ${formatUsdFromEgp(8000)}) or Advanced Web.`);
+          if (hasAdv) notes.push(lang === 'ar' ? `• المميزات المتقدمة الإضافية متاحة في Advanced Web (9,000 ج.م / ${formatUsdFromEgp(9000)}).` : `• Extra advanced specs are available in Advanced Web (9,000 EGP / ${formatUsdFromEgp(9000)}).`);
         } else if (p.tier === 3 && hasAdv) {
-          notes.push(lang === 'ar' ? • طلب مميزات متقدمة إضافية خارج التصميم متاح في Advanced Web (9,000 ج.م / ${formatUsdFromEgp(9000)}). : • Extra custom advanced specs are available in Advanced Web (9,000 EGP / ${formatUsdFromEgp(9000)}).);
+          notes.push(lang === 'ar' ? `• طلب مميزات متقدمة إضافية خارج التصميم متاح في Advanced Web (9,000 ج.م / ${formatUsdFromEgp(9000)}).` : `• Extra custom advanced specs are available in Advanced Web (9,000 EGP / ${formatUsdFromEgp(9000)}).`);
         }
       } else {
         if (p.tier === 1) {
-          if (has3D) notes.push(lang === 'ar' ? • واجهة الـ 3D والإنترو السينمائي غير متاحين في Starter Platform، ومتاحين في Advanced Platform (7,000 ج.م / ${formatUsdFromEgp(7000)}). : • 3D UI & cinematic intro are not in Starter Platform; available in Advanced Platform (7,000 EGP / ${formatUsdFromEgp(7000)}).);
-          else if (hasIntro) notes.push(lang === 'ar' ? • الإنترو والأنيميشن غير متاحين في Starter Platform، ومتاحين في Premium Platform (5,000 ج.م / ${formatUsdFromEgp(5000)}). : • Intro & animations are not in Starter Platform; available in Premium Platform (5,000 EGP / ${formatUsdFromEgp(5000)}).);
+          if (has3D) notes.push(lang === 'ar' ? `• واجهة الـ 3D والإنترو السينمائي غير متاحين في Starter Platform، ومتاحين في Advanced Platform (7,000 ج.م / ${formatUsdFromEgp(7000)}).` : `• 3D UI & cinematic intro are not in Starter Platform; available in Advanced Platform (7,000 EGP / ${formatUsdFromEgp(7000)}).`);
+          else if (hasIntro) notes.push(lang === 'ar' ? `• الإنترو والأنيميشن غير متاحين في Starter Platform، ومتاحين في Premium Platform (5,000 ج.م / ${formatUsdFromEgp(5000)}).` : `• Intro & animations are not in Starter Platform; available in Premium Platform (5,000 EGP / ${formatUsdFromEgp(5000)}).`);
         } else if (p.tier === 2 && (has3D || hasAdv)) {
-          notes.push(lang === 'ar' ? • واجهة الـ 3D والتخصيص المتقدم متاحين في Advanced Platform (7,000 ج.م / ${formatUsdFromEgp(7000)}). : • 3D UI & custom advanced features are available in Advanced Platform (7,000 EGP / ${formatUsdFromEgp(7000)}).); } }  if (notes.length) { box.style.display = 'block'; box.innerHTML = (lang === 'ar' ? '⚠️ تنبيه بخصوص التعليمات الإضافية:<br/>' : '⚠️ Extra instructions note:<br/>') + notes.join('<br/>'); } else { box.style.display = 'none'; } }  function activeFeatures() { if (mode === 'all') return [lang === 'ar' ? 'جميع مميزات التصميم بالكامل' : 'All design features']; const sel = Array.from(document.querySelectorAll('#chkBoxList input:checked')).map(i => i.value); return sel.length ? sel : [lang === 'ar' ? 'لم يتم اختيار ميزة بعد' : 'No feature selected']; }  function renderPreview() { const p = PKGS[activePkg]; const usdStr = formatUsdFromEgp(p.egpNum); const brand = document.getElementById('inpBrand').value.trim() \vert{}\vert{} (lang === 'ar' ? 'اسم مشروعك' : 'Your Brand'); const field = document.getElementById('inpField').value.trim() \vert{}\vert{} (lang === 'ar' ? 'مجال النشاط' : 'Industry'); const desc = document.getElementById('inpDesc').value.trim() \vert{}\vert{} (lang === 'ar' ? 'وصف مختصر يبرز قيمة مشروعك للعملاء.' : 'Short description highlighting your value.'); const serv = document.getElementById('inpServices').value.trim() \vert{}\vert{} (lang === 'ar' ? 'قسم 1 • قسم 2 • قسم 3' : 'Section 1 • Section 2 • Section 3'); const col = document.getElementById('inpColor').value; const ph = document.getElementById('inpPhone').value.trim() \vert{}\vert{} '01xxxxxxxxx'; const partnerRef = document.getElementById('inpPartnerRef').value.trim(); const feats = activeFeatures();  const slug = brand.replace(/\s+/g, '').toLowerCase().slice(0, 14) \vert{}\vert{} 'yourbrand'; document.getElementById('prevSlug').textContent = https://${slug}.7elhaa.site;
+          notes.push(lang === 'ar' ? `• واجهة الـ 3D والتخصيص المتقدم متاحين في Advanced Platform (7,000 ج.م / ${formatUsdFromEgp(7000)}).` : `• 3D UI & custom advanced features are available in Advanced Platform (7,000 EGP / ${formatUsdFromEgp(7000)}).`);
+        }
+      }
+
+      if (notes.length) {
+        box.style.display = 'block';
+        box.innerHTML = (lang === 'ar' ? '⚠️ تنبيه بخصوص التعليمات الإضافية:<br/>' : '⚠️ Extra instructions note:<br/>') + notes.join('<br/>');
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    function activeFeatures() {
+      if (mode === 'all') return [lang === 'ar' ? 'جميع مميزات التصميم بالكامل' : 'All design features'];
+      const sel = Array.from(document.querySelectorAll('#chkBoxList input:checked')).map(i => i.value);
+      return sel.length ? sel : [lang === 'ar' ? 'لم يتم اختيار ميزة بعد' : 'No feature selected'];
+    }
+
+    function renderPreview() {
+      const p = PKGS[activePkg];
+      const usdStr = formatUsdFromEgp(p.egpNum);
+      const brand = document.getElementById('inpBrand').value.trim() || (lang === 'ar' ? 'اسم مشروعك' : 'Your Brand');
+      const field = document.getElementById('inpField').value.trim() || (lang === 'ar' ? 'مجال النشاط' : 'Industry');
+      const desc = document.getElementById('inpDesc').value.trim() || (lang === 'ar' ? 'وصف مختصر يبرز قيمة مشروعك للعملاء.' : 'Short description highlighting your value.');
+      const serv = document.getElementById('inpServices').value.trim() || (lang === 'ar' ? 'قسم 1 • قسم 2 • قسم 3' : 'Section 1 • Section 2 • Section 3');
+      const col = document.getElementById('inpColor').value;
+      const ph = document.getElementById('inpPhone').value.trim() || '01xxxxxxxxx';
+      const partnerRef = document.getElementById('inpPartnerRef').value.trim();
+      const feats = activeFeatures();
+
+      const slug = brand.replace(/\s+/g, '').toLowerCase().slice(0, 14) || 'yourbrand';
+      document.getElementById('prevSlug').textContent = `https://${slug}.7elhaa.site`;
 
       document.getElementById('prevBody').innerHTML = `
         <div style="border-bottom:1px solid rgba(251,191,36,0.16);padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <strong style="color:${col};font-size:18px;">${brand}</strong>
-          <span style="font-size:11px;padding:3px 10px;border-radius:999px;background:${col}22;color:${col};border:1px solid${col};">${p.name[lang]} •${usdStr}</span>
+          <span style="font-size:11px;padding:3px 10px;border-radius:999px;background:${col}22;color:${col};border:1px solid ${col};">${p.name[lang]} • ${usdStr}</span>
         </div>
         <div style="text-align:center;padding:12px 6px;">
           <div style="font-size:12px;color:#b8afa0;">${field}</div>
@@ -1500,9 +1638,9 @@
           <p style="font-size:13px;color:#e7e5e4;margin-bottom:14px;">${desc}</p>
           <div style="background:rgba(251,191,36,0.06);padding:10px;border-radius:10px;font-size:12px;color:${col};margin-bottom:12px;">${serv}</div>
           <div style="text-align:${lang === 'ar' ? 'right' : 'left'};background:rgba(0,0,0,0.4);padding:10px;border-radius:10px;font-size:11px;color:#e7e5e4;margin-bottom:12px;">
-            ${feats.map(x => • ${x}).join('<br/>')}
+            ${feats.map(x => `• ${x}`).join('<br/>')}
           </div>
-          ${partnerRef ? <div style="font-size:11px;color:#34d399;margin-bottom:10px;">✦ إحالة شريك: ${partnerRef}</div> : ''}
+          ${partnerRef ? `<div style="font-size:11px;color:#34d399;margin-bottom:10px;">✦ إحالة شريك: ${partnerRef}</div>` : ''}
           <span style="display:inline-block;background:${col};color:#140d02;padding:8px 18px;border-radius:10px;font-weight:800;font-size:12px;">${ph}</span>
         </div>
       `;
@@ -1528,14 +1666,35 @@
       const feats = activeFeatures().join(' | ');
 
       const txt = encodeURIComponent(
-        طلب تجهيز جديد (حلها | 7ELHAA):\n +
-        • التصميم: ${p.name.en} (${p.egp} / ${usdStr} @ 54.24)\n + • المميزات: ${feats}\n +
-        • الاشتراك: ${offer}\n + • عداد إحالة الشركاء: ${partnerCount}/2\n +
-        • لينك/كود إحالة الشريك المضاف: ${partnerRef \vert{}\vert{} 'لا يوجد'}\n + • كود إحالة صاحب الطلب: ${myRefCode}\n +
-        • البراند: ${brand}\n + • المجال: ${field}\n +
-        • الأقسام: ${serv}\n + • الوصف: ${desc}\n +
-        (adv ? • مميزات متقدمة: ${adv}\n : '') + (extra ? • تعليمات إضافية: ${extra}\n : '') +
-        • واتساب: ${phone} ); document.getElementById('waOrderLink').href = https://wa.me/201280805489?text=${txt};
+        `طلب تجهيز جديد (حلها | 7ELHAA):
+` +
+        `• التصميم: ${p.name.en} (${p.egp} / ${usdStr} @ 54.24)
+` +
+        `• المميزات: ${feats}
+` +
+        `• الاشتراك: ${offer}
+` +
+        `• عداد إحالة الشركاء: ${partnerCount}/2
+` +
+        `• لينك/كود إحالة الشريك المضاف: ${partnerRef || 'لا يوجد'}
+` +
+        `• كود إحالة صاحب الطلب: ${myRefCode}
+` +
+        `• البراند: ${brand}
+` +
+        `• المجال: ${field}
+` +
+        `• الأقسام: ${serv}
+` +
+        `• الوصف: ${desc}
+` +
+        (adv ? `• مميزات متقدمة: ${adv}
+` : '') +
+        (extra ? `• تعليمات إضافية: ${extra}
+` : '') +
+        `• واتساب: ${phone}`
+      );
+      document.getElementById('waOrderLink').href = `https://wa.me/201280805489?text=${txt}`;
 
       document.getElementById('timerCard').style.display = 'block';
       if (clockIv) clearInterval(clockIv);
@@ -1544,7 +1703,7 @@
         rem--;
         const m = String(Math.floor(rem / 60)).padStart(2, '0');
         const s = String(rem % 60).padStart(2, '0');
-        document.getElementById('timerClock').textContent = ${m}:${s};
+        document.getElementById('timerClock').textContent = `${m}:${s}`;
         if (rem <= 0) {
           clearInterval(clockIv);
           document.getElementById('timerClock').textContent = 'READY ✦';
