@@ -6894,9 +6894,9 @@ setTimeout(() => {
       const baseUrl = window.location.origin + window.location.pathname;
       const portalUrl = `${baseUrl}?teacher=${user.id}`;
 
-      const targets = document.querySelectorAll('#savedSummaryBox, .saved-details-card, #featureConfigForm, form');
-      const host = targets[0];
-      if (!host || document.getElementById('teacherPortalShareCard')) return;
+     if (document.getElementById('teacherPortalShareCard')) return;
+const host = document.querySelector('#savedSummaryBox, .saved-details-card, #featureConfigForm, .page.active, main, body');
+if (!host) return;
 
       const card = document.createElement('div');
       card.id = 'teacherPortalShareCard';
@@ -6911,7 +6911,7 @@ setTimeout(() => {
           <button type="button" class="teacher-portal-btn wa" id="waTeacherPortalBtn">مشاركة واتساب</button>
         </div>
       `;
-      host.parentNode.insertBefore(card, host.nextSibling);
+      host.prepend(card);
 
       document.getElementById('copyTeacherPortalBtn').onclick = () => {
         navigator.clipboard.writeText(portalUrl);
