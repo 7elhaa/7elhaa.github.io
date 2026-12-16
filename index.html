@@ -1792,11 +1792,11 @@
 
 
         if (!webhookUrl) {
-          msg.textContent = 'خصم 50% مقفول تلقائياً.';
+          msg.textContent = 'خصم 50% مقفول تلقائياً — اربط الويبهوك للتحقق الفعلي من اشتراك شخصين مؤكدين.';
         } else if (thirdHalfOffEligible) {
           msg.textContent = `مؤكد من الويبهوك (${verifiedPartnerCount} مشتركين) — خصم 50% متاح للطلب الثالث الآن.`;
         } else {
-          msg.textContent = `المؤكد عبر الويبهوك: ${verifiedPartnerCount}/2 مشتركين. لا يُفتح خصم 50% إلا بعد تأكيد 2 فعلياً.`;
+      msg.textContent = `: ${verifiedPartnerCount}/2 مشتركين. لا يُفتح خصم 50% إلا بعد تأكيد 2 فعلياً.`;
         }
       } else {
         s1.className = 'slot-pill' + (verifiedPartnerCount >= 1 ? ' filled' : '');
