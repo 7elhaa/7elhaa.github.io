@@ -977,6 +977,46 @@
       margin: 6px 0 10px;
       direction: ltr;
     }
+    .built-site-shell {
+      margin-top: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: #080705;
+      overflow: hidden;
+      display: none;
+    }
+    .built-site-bar {
+      background: #171209;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--gold-bright);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.22);
+    }
+    .built-site-frame {
+      width: 100%;
+      height: 410px;
+      border: none;
+      background: #060608;
+      display: block;
+    }
+    .secondary-action-btn {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--gold-bright);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+    .secondary-action-btn:hover { background: rgba(251, 191, 36, 0.25); }
 
     /* ==================== SUPPORT & CONTACT & FOOTER ==================== */
     .support-card {
@@ -1258,32 +1298,57 @@
             <div class="warn-box" id="warnBox"></div>
           </div>
 
+          <div class="f-group">
+            <label>إرفاق صور المنتجات أو ملفات (اختياري)</label>
+            <input type="file" id="inpMediaFiles" accept="image/*,.pdf,.zip,.doc,.docx" multiple onchange="handleClientFilesChange()" />
+            <div style="font-size:12px;color:var(--muted);margin-top:5px;">
+              مثال: صور التيشيرتات لو براند ملابس، أو صور البرفانات، أو صور أطباق ومنيو المطعم.
+            </div>
+            <div id="clientFilesPreviewList" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"></div>
+          </div>
+
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div class="f-group">
               <label>طابع الألوان</label>
-              <select id="inpColor" onchange="renderPreview()">
+              <select id="inpColor" onchange="handleColorSelectChange()">
                 <option value="#fbbf24">ذهبي ملكي (Royal Gold)</option>
                 <option value="#fde68a">ذهبي شامبانيا (Champagne Gold)</option>
                 <option value="#d97706">برونزي فاخر (Imperial Bronze)</option>
                 <option value="#34d399">زمردي متناسق (Emerald Accent)</option>
+                <option value="__custom__">غير ذلك</option>
               </select>
             </div>
             <div class="f-group">
               <label>رقم الواتساب *</label>
-              <input type="tel" id="inpPhone" placeholder="01xxxxxxxxx" oninput="renderPreview()" />
+              <input type="tel" id="inpPhone" placeholder="مثال: 01280805489" oninput="renderPreview()" />
             </div>
           </div>
 
-          <!-- Step 1: Confirm & Preview Site BEFORE Payment and BEFORE Referral Link/Code -->
-          <div class="preview-stage-card">
-            <div style="font-size:13px;font-weight:800;color:var(--gold-bright);margin-bottom:6px;">
-              الخطوة 1: معاينة الموقع أولاً قبل الدفع وقبل كود الإحالة
+          <div id="customColorBox" style="display:none;background:rgba(24,19,10,0.9);border:1px solid rgba(251,191,36,0.35);border-radius:14px;padding:12px 14px;margin-bottom:14px;">
+            <div style="display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:end;">
+              <div class="f-group" style="margin-bottom:0;">
+                <label>اختيار لون</label>
+                <input type="color" id="inpColorPicker" value="#e11d48" oninput="syncCustomColorFromPicker()" style="height:42px;padding:4px;cursor:pointer;" />
+              </div>
+              <div class="f-group" style="margin-bottom:0;">
+                <label>اكتب اللون المحدد الذي تريده</label>
+                <input type="text" id="inpCustomColorText" placeholder="مثال: أحمر عنابي أو #e11d48 أو أزرق ملكي" oninput="syncCustomColorFromText()" />
+              </div>
             </div>
-            <button type="button" class="btn-gold" style="width:100%;" onclick="confirmPreviewBeforePayment()">
-              تأكيد ومعاينة الموقع قبل الدفع ✦
-            </button>
+          </div>
+
+          <!-- Preview then Next to Payment -->
+          <div class="preview-stage-card">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn-gold" style="flex:1;min-width:150px;" onclick="confirmPreviewBeforePayment()">
+                المعاينة
+              </button>
+              <button type="button" class="btn-gold" id="nextToPaymentBtn" style="flex:1;min-width:150px;opacity:0.75;" onclick="goToPaymentStep()">
+                التالي
+              </button>
+            </div>
             <div class="preview-ready-pill" id="previewConfirmedBanner">
-              ✓ تم عرض وتأكيد معاينة الموقع! لو عجبك الشكل، كمل بالأسفل بكود الإحالة وتحويل إنستا باي.
+              ✓ ظهرت المعاينة بالأسفل! لو عجبك الموقع دوس على زر «التالي» للانتقال إلى الدفع واستلام رابط الموقع الدائم.
             </div>
           </div>
 
@@ -1335,23 +1400,33 @@
             <div class="preview-body" id="prevBody"></div>
           </div>
 
+          <div class="built-site-shell" id="builtSiteShell">
+            <div class="built-site-bar">
+              <span>PRE-PAYMENT GENERATED CLIENT SITE</span>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <button type="button" class="secondary-action-btn" onclick="openClientSiteInNewTab()">فتح في نافذة كاملة ↗</button>
+              </div>
+            </div>
+            <iframe class="built-site-frame" id="clientSiteFrame" title="Client Generated Site Preview"></iframe>
+          </div>
+
           <div class="timer-card" id="timerCard">
-            <div style="font-weight:800;color:#fff;">⏳ جاري تجهيز موقعك وربط الرابط الدائم...</div>
+            <div style="font-weight:800;color:#fff;">⏳ تم تسجيل تأكيد الدفع — جاري تفعيل الرابط الخاص بموقعك...</div>
             <div class="timer-digits" id="timerClock">10:00</div>
             <div id="webhookDispatchMsg" style="font-size:12px;color:#fde68a;margin-bottom:8px;"></div>
             <p style="font-size:13px;color:#e7e5e4;margin-bottom:10px;">
-              تم تجهيز ملخص طلبك! اضغط بالأسفل لإرسال البيانات وتأكيد تحويل إنستا باي على واتساب:
+              اضغط بالأسفل لإرسال بيانات الموقع وتأكيد تحويل إنستا باي على واتساب:
             </p>
             <a id="waOrderLink" href="#" target="_blank" class="c-btn wa" style="width:100%;justify-content:center;">
               إرسال تأكيد إنستا باي ومتابعة التسليم على واتساب 💬
             </a>
 
             <div class="live-link-box" id="liveLinkBox">
-              <div style="font-weight:900;color:#34d399;font-size:14px;">✦ تم جاهزية الرابط الدائم للمشروع</div>
+              <div style="font-weight:900;color:#34d399;font-size:14px;">✦ تم إصدار الرابط الخاص بموقعك بعد تأكيد الدفع</div>
               <div class="live-link-url" id="permanentProjectUrl"></div>
               <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-                <button type="button" class="copy-ref-btn" onclick="copyPermanentLink()">نسخ الرابط الدائم</button>
-                <a id="openPermanentBtn" href="#" target="_blank" class="btn-gold" style="padding:8px 16px;font-size:12.5px;">فتح الرابط ↗</a>
+                <button type="button" class="copy-ref-btn" onclick="copyPermanentLink()">نسخ الرابط الخاص</button>
+                <a id="openPermanentBtn" href="#" target="_blank" class="btn-gold" style="padding:8px 16px;font-size:12.5px;">فتح الرابط الخاص ↗</a>
               </div>
             </div>
           </div>
@@ -1644,8 +1719,7 @@
     let thirdHalfOffEligible = false;
 
     function formatUsdFromEgp(egpNum) {
-      const val = (egpNum / USD_RATE).toFixed(2);
-      return '$' + Number(val);
+      return '$' + Math.round(egpNum / USD_RATE);
     }
 
     function formatEgp(egpNum) {
@@ -1796,7 +1870,7 @@
         } else if (thirdHalfOffEligible) {
           msg.textContent = `مؤكد من الويبهوك (${verifiedPartnerCount} مشتركين) — خصم 50% متاح للطلب الثالث الآن.`;
         } else {
-      msg.textContent = `: ${verifiedPartnerCount}/2 مشتركين. لا يُفتح خصم 50% إلا بعد تأكيد 2 فعلياً.`;
+          msg.textContent = `${verifiedPartnerCount}/2 مشتركين. لا يُفتح خصم 50% إلا بعد تأكيد 2 فعلياً.`;
         }
       } else {
         s1.className = 'slot-pill' + (verifiedPartnerCount >= 1 ? ' filled' : '');
@@ -2108,6 +2182,18 @@
         <label class="chk-row"><input type="checkbox" checked value="${f}" onchange="renderPreview()" /><span>${f}</span></label>
       `).join('');
 
+      previewIsReady = false;
+      uploadedClientMedia = [];
+      const fileInp = document.getElementById('inpMediaFiles');
+      if (fileInp) fileInp.value = '';
+      const fileChips = document.getElementById('clientFilesPreviewList');
+      if (fileChips) fileChips.innerHTML = '';
+      const colorSel = document.getElementById('inpColor');
+      if (colorSel) colorSel.value = '#fbbf24';
+      const customBox = document.getElementById('customColorBox');
+      if (customBox) customBox.style.display = 'none';
+      const nextBtn = document.getElementById('nextToPaymentBtn');
+      if (nextBtn) nextBtn.style.opacity = '0.75';
       setMode('all');
       document.getElementById('previewConfirmedBanner').style.display = 'none';
       document.getElementById('postPreviewCheckoutSection').style.display = 'none';
@@ -2228,19 +2314,347 @@
       `;
     }
 
+    let generatedClientHtml = '';
+    let generatedClientSlug = 'yourbrand';
+    let uploadedClientMedia = [];
+    let previewIsReady = false;
+
+    const COLOR_NAME_MAP = {
+      'أحمر': '#ef4444', 'احمر': '#ef4444', 'عنابي': '#9f1239', 'أحمر عنابي': '#9f1239',
+      'أزرق': '#3b82f6', 'ازرق': '#3b82f6', 'أزرق ملكي': '#2563eb', 'كحلي': '#1e3a8a',
+      'أخضر': '#22c55e', 'اخضر': '#22c55e', 'زمردي': '#10b981', 'أخضر زمردي': '#10b981',
+      'بنفسجي': '#a855f7', 'موف': '#9333ea', 'وردي': '#ec4899', 'بمبي': '#f472b6',
+      'برتقالي': '#f97316', 'أصفر': '#eab308', 'اصفر': '#eab308', 'ذهبي': '#fbbf24',
+      'فضي': '#cbd5e1', 'رمادي': '#94a3b8', 'أبيض': '#f8fafc', 'ابيض': '#f8fafc'
+    };
+
+    function resolveSelectedColor() {
+      const sel = document.getElementById('inpColor');
+      if (!sel) return '#fbbf24';
+      if (sel.value !== '__custom__') return sel.value;
+
+      const txtVal = (document.getElementById('inpCustomColorText')?.value || '').trim();
+      const pickerVal = document.getElementById('inpColorPicker')?.value || '#e11d48';
+      const hexMatch = txtVal.match(/#[0-9a-fA-F]{6}/);
+      if (hexMatch) return hexMatch[0];
+      const lower = txtVal.toLowerCase();
+      for (const key of Object.keys(COLOR_NAME_MAP)) {
+        if (lower.includes(key)) return COLOR_NAME_MAP[key];
+      }
+      return pickerVal;
+    }
+
+    function handleColorSelectChange() {
+      const sel = document.getElementById('inpColor');
+      const box = document.getElementById('customColorBox');
+      const isCustom = sel.value === '__custom__';
+      if (box) box.style.display = isCustom ? 'block' : 'none';
+      if (isCustom) {
+        const txtInput = document.getElementById('inpCustomColorText');
+        const picker = document.getElementById('inpColorPicker');
+        if (txtInput && !txtInput.value.trim() && picker) {
+          txtInput.value = picker.value;
+        }
+      }
+      renderPreview();
+    }
+
+    function syncCustomColorFromPicker() {
+      const picker = document.getElementById('inpColorPicker');
+      const txtInput = document.getElementById('inpCustomColorText');
+      if (picker && txtInput) txtInput.value = picker.value;
+      renderPreview();
+    }
+
+    function syncCustomColorFromText() {
+      const txtInput = document.getElementById('inpCustomColorText');
+      const picker = document.getElementById('inpColorPicker');
+      if (txtInput && picker) {
+        const hexMatch = txtInput.value.trim().match(/#[0-9a-fA-F]{6}/);
+        if (hexMatch) picker.value = hexMatch[0];
+      }
+      renderPreview();
+    }
+
+    function handleClientFilesChange() {
+      const input = document.getElementById('inpMediaFiles');
+      const listEl = document.getElementById('clientFilesPreviewList');
+      uploadedClientMedia = [];
+      if (listEl) listEl.innerHTML = '';
+
+      const files = Array.from(input?.files || []);
+      if (!files.length) {
+        renderPreview();
+        return;
+      }
+
+      let processed = 0;
+      files.forEach(file => {
+        const isImage = file.type.startsWith('image/');
+        const reader = new FileReader();
+        reader.onload = () => {
+          uploadedClientMedia.push({
+            name: file.name,
+            type: file.type || 'file',
+            isImage,
+            dataUrl: isImage ? String(reader.result || '') : ''
+          });
+          processed++;
+          if (processed === files.length) {
+            renderUploadedFilesChips();
+            renderPreview();
+          }
+        };
+        if (isImage) reader.readAsDataURL(file);
+        else {
+          uploadedClientMedia.push({
+            name: file.name,
+            type: file.type || 'file',
+            isImage: false,
+            dataUrl: ''
+          });
+          processed++;
+          if (processed === files.length) {
+            renderUploadedFilesChips();
+            renderPreview();
+          }
+        }
+      });
+    }
+
+    function renderUploadedFilesChips() {
+      const listEl = document.getElementById('clientFilesPreviewList');
+      if (!listEl) return;
+      listEl.innerHTML = uploadedClientMedia.map(item => `
+        <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);color:#fde68a;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;">
+          ${item.isImage ? '🖼️' : '📎'} ${escapeHtmlText(item.name)}
+        </span>
+      `).join('');
+    }
+
+    function escapeHtmlText(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildClientWebsiteHtml(data) {
+      const servicesArr = (data.services || 'القسم الأول • القسم الثاني • القسم الثالث')
+        .split(/[-•،,|]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      const cardsHtml = (servicesArr.length ? servicesArr : ['الخدمة الأولى', 'الخدمة الثانية', 'الخدمة الثالثة'])
+        .map((srv, idx) => `
+          <div class="srv-card">
+            <div class="srv-num">0${idx + 1}</div>
+            <h3>${escapeHtmlText(srv)}</h3>
+            <p>${escapeHtmlText(data.field)} — مصمم خصيصاً لهوية ${escapeHtmlText(data.brand)}.</p>
+          </div>
+        `).join('');
+
+      const featItems = (data.features || [])
+        .map(f => `<div class="feat-pill">✦ ${escapeHtmlText(f)}</div>`)
+        .join('');
+
+      const mediaItems = Array.isArray(data.mediaFiles) ? data.mediaFiles : [];
+      const mediaSectionHtml = mediaItems.length ? `
+        <div class="feats-box">
+          <strong style="color:${/^#[0-9a-fA-F]{6}$/.test(data.color) ? data.color : '#fbbf24'};font-size:14px;">صور وملفات المشروع المضافة:</strong>
+          <div class="media-grid">
+            ${mediaItems.map(m => m.isImage && m.dataUrl
+              ? `<div class="media-card"><img src="${m.dataUrl}" alt="${escapeHtmlText(m.name)}" /><span>${escapeHtmlText(m.name)}</span></div>`
+              : `<div class="media-card doc-card">📎 ${escapeHtmlText(m.name)}</div>`
+            ).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const cleanPhone = (data.phone || '01280805489').replace(/[^0-9]/g, '');
+      const waDigits = cleanPhone.startsWith('2') ? cleanPhone : ('2' + cleanPhone);
+      const accent = /^#[0-9a-fA-F]{6}$/.test(data.color) ? data.color : '#fbbf24';
+      const is3DStyle = data.tier >= 3;
+      const hasMotion = data.tier >= 2;
+
+      return `<!DOCTYPE html>
+<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtmlText(data.brand)} | ${escapeHtmlText(data.field)}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #070604;
+      color: #fffbeb;
+      line-height: 1.75;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 50% 10%, ${accent}22, transparent 52%),
+        radial-gradient(circle at 85% 80%, ${accent}14, transparent 45%);
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 56px; }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 14px 20px; border-radius: 16px;
+      background: rgba(20, 16, 10, 0.9); border: 1px solid ${accent}55; margin-bottom: 28px;
+    }
+    .brand-name { font-size: 22px; font-weight: 900; color: ${accent}; }
+    .tag-pill {
+      font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+      background: ${accent}1f; color: ${accent}; border: 1px solid ${accent}66;
+    }
+    .hero-box {
+      text-align: center; padding: 36px 24px; border-radius: 24px;
+      background: linear-gradient(155deg, rgba(26, 20, 12, 0.94), rgba(10, 8, 5, 0.96));
+      border: 1px solid ${accent}4d; margin-bottom: 26px;
+      ${is3DStyle ? 'transform: perspective(900px) rotateX(2deg); box-shadow: 0 24px 60px rgba(0,0,0,0.65);' : ''}
+      ${hasMotion ? 'transition: transform 0.35s ease;' : ''}
+    }
+    ${is3DStyle ? '.hero-box:hover { transform: perspective(900px) rotateX(0deg) translateY(-4px); }' : ''}
+    .hero-box h1 { font-size: clamp(28px, 4.5vw, 44px); font-weight: 900; margin: 10px 0 14px; color: #fff; }
+    .hero-box p { color: #d6cfc2; max-width: 680px; margin: 0 auto 22px; font-size: 16px; }
+    .cta-btn {
+      display: inline-block; text-decoration: none; font-weight: 900; font-size: 15px;
+      padding: 12px 26px; border-radius: 12px; background: ${accent}; color: #140d02;
+    }
+    .grid-srv { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .srv-card {
+      background: rgba(20, 16, 10, 0.88); border: 1px solid ${accent}38;
+      border-radius: 18px; padding: 20px;
+      ${hasMotion ? 'transition: transform 0.25s ease, border-color 0.25s ease;' : ''}
+    }
+    ${hasMotion ? `.srv-card:hover { transform: translateY(-4px); border-color: ${accent}; }` : ''}
+    .srv-num { font-weight: 900; color: ${accent}; font-size: 13px; margin-bottom: 6px; }
+    .srv-card h3 { font-size: 18px; margin-bottom: 6px; color: #fff; }
+    .srv-card p { font-size: 13.5px; color: #b8afa0; }
+    .feats-box {
+      background: rgba(16, 13, 8, 0.9); border: 1px solid ${accent}33;
+      border-radius: 18px; padding: 18px 20px; margin-bottom: 20px;
+    }
+    .feats-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .feat-pill {
+      font-size: 12.5px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.04); border: 1px solid ${accent}40; color: #f5f5f4;
+    }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 12px; }
+    .media-card {
+      background: rgba(255,255,255,0.03); border: 1px solid ${accent}35;
+      border-radius: 14px; padding: 8px; text-align: center;
+    }
+    .media-card img { width: 100%; height: 145px; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 6px; }
+    .media-card span { font-size: 11.5px; color: #e7e5e4; word-break: break-word; }
+    .doc-card { padding: 18px 12px; font-size: 12.5px; color: #fde68a; }
+    .extra-note {
+      background: rgba(251, 191, 36, 0.08); border-right: 3px solid ${accent};
+      padding: 12px 16px; border-radius: 10px; font-size: 13.5px; color: #fde68a; margin-bottom: 20px;
+    }
+    .foot { text-align: center; color: #9c9486; font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand-name">${escapeHtmlText(data.brand)}</div>
+      <div class="tag-pill">${escapeHtmlText(data.designName)}</div>
+    </div>
+    <div class="hero-box">
+      <div class="tag-pill">${escapeHtmlText(data.field)}</div>
+      <h1>${escapeHtmlText(data.brand)}</h1>
+      <p>${escapeHtmlText(data.description)}</p>
+      <a class="cta-btn" href="https://wa.me/${waDigits}" target="_blank">تواصل معنا: ${escapeHtmlText(data.phone || '01280805489')}</a>
+    </div>
+    <div class="grid-srv">${cardsHtml}</div>
+    ${mediaSectionHtml}
+    <div class="feats-box">
+      <strong style="color:${accent};font-size:14px;">المميزات المفعّلة في هذا التصميم:</strong>
+      <div class="feats-list">${featItems}</div>
+    </div>
+    ${data.extraNotes ? `<div class="extra-note"><strong>ملاحظات وتفاصيل مضافة:</strong> ${escapeHtmlText(data.extraNotes)}</div>` : ''}
+    ${data.advancedSpecs ? `<div class="extra-note"><strong>مواصفات إضافية متقدمة:</strong> ${escapeHtmlText(data.advancedSpecs)}</div>` : ''}
+    <div class="foot">معاينة أولية قبل الدفع — ${escapeHtmlText(data.brand)}</div>
+  </div>
+</body>
+</html>`;
+    }
+
+    function renderGeneratedClientSite() {
+      const p = PKGS[activePkg];
+      const brand = document.getElementById('inpBrand').value.trim() || (lang === 'ar' ? 'اسم مشروعك' : 'Your Brand');
+      const field = document.getElementById('inpField').value.trim() || (lang === 'ar' ? 'مجال النشاط' : 'Industry');
+      const desc = document.getElementById('inpDesc').value.trim() || (lang === 'ar' ? 'وصف مختصر يبرز قيمة مشروعك للعملاء.' : 'Short description highlighting your value.');
+      const serv = document.getElementById('inpServices').value.trim() || (lang === 'ar' ? 'قسم 1 • قسم 2 • قسم 3' : 'Section 1 • Section 2 • Section 3');
+      const adv = document.getElementById('inpAdvSpec').value.trim();
+      const extra = document.getElementById('inpExtra').value.trim();
+      const col = resolveSelectedColor();
+      const ph = document.getElementById('inpPhone').value.trim() || '01280805489';
+
+      generatedClientSlug = brand.replace(/[^a-zA-Z0-9؀-ۿ]+/g, '').toLowerCase().slice(0, 14) || 'yourbrand';
+      generatedClientHtml = buildClientWebsiteHtml({
+        brand,
+        field,
+        description: desc,
+        services: serv,
+        advancedSpecs: adv,
+        extraNotes: extra,
+        color: col,
+        phone: ph,
+        tier: p.tier,
+        designName: p.name[lang],
+        features: activeFeatures(),
+        mediaFiles: uploadedClientMedia
+      });
+
+      const shell = document.getElementById('builtSiteShell');
+      const frame = document.getElementById('clientSiteFrame');
+      if (shell && frame) {
+        shell.style.display = 'block';
+        frame.srcdoc = generatedClientHtml;
+      }
+    }
+
+    function openClientSiteInNewTab() {
+      if (!generatedClientHtml) renderGeneratedClientSite();
+      const blob = new Blob([generatedClientHtml], { type: 'text/html;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      window.open(blobUrl, '_blank', 'noopener');
+    }
+
     function confirmPreviewBeforePayment() {
       const brand = document.getElementById('inpBrand').value.trim();
       const field = document.getElementById('inpField').value.trim();
       if (!brand || !field) {
         alert(lang === 'ar'
-          ? 'اكتب اسم البراند ومجال النشاط أولاً عشان نعرض لك معاينة الموقع قبل الدفع.'
-          : 'Please enter Brand name and Field first to preview the site before payment.');
+          ? 'اكتب اسم البراند ومجال النشاط أولاً عشان نعرض لك المعاينة.'
+          : 'Please enter Brand name and Field first to show the preview.');
         return;
       }
       renderPreview();
+      renderGeneratedClientSite();
+      previewIsReady = true;
+      document.getElementById('nextToPaymentBtn').style.opacity = '1';
       document.getElementById('previewConfirmedBanner').style.display = 'block';
-      document.getElementById('postPreviewCheckoutSection').style.display = 'block';
-      document.getElementById('prevBody').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('builtSiteShell').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function goToPaymentStep() {
+      const brand = document.getElementById('inpBrand').value.trim();
+      const field = document.getElementById('inpField').value.trim();
+      if (!brand || !field) {
+        alert(lang === 'ar'
+          ? 'اكتب اسم البراند ومجال النشاط ودوس على «المعاينة» أولاً.'
+          : 'Please enter Brand name and Field and click Preview first.');
+        return;
+      }
+      if (!previewIsReady) {
+        confirmPreviewBeforePayment();
+      }
+      const checkoutEl = document.getElementById('postPreviewCheckoutSection');
+      checkoutEl.style.display = 'block';
+      checkoutEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function buildNewPermanentUrl(slug) {
@@ -2370,8 +2784,14 @@
       );
       document.getElementById('waOrderLink').href = `https://wa.me/201280805489?text=${txt}`;
 
+      renderGeneratedClientSite();
+      const clientBlob = new Blob([generatedClientHtml], { type: 'text/html;charset=utf-8' });
+      const clientDirectUrl = URL.createObjectURL(clientBlob);
+
       document.getElementById('timerCard').style.display = 'block';
-      document.getElementById('liveLinkBox').style.display = 'none';
+      document.getElementById('permanentProjectUrl').textContent = `${permUrl}  |  (معاينة مباشرة: ${clientDirectUrl})`;
+      document.getElementById('openPermanentBtn').href = clientDirectUrl;
+      document.getElementById('liveLinkBox').style.display = 'block';
       if (clockIv) clearInterval(clockIv);
 
       let rem = 600;
