@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>حلها | 7ELHAA — ROYAL GOLD 3D WEB & PLATFORM ENGINE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: rgba(18, 15, 11, 0.84);
+      --surface-hover: rgba(28, 22, 14, 0.95);
+      --gold: #fbbf24;
+      --gold-bright: #fde68a;
+      --gold-deep: #b45309;
+      --bronze: #d97706;
+      --ivory: #fffbeb;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --muted: #b8afa0;
+      --line: rgba(251, 191, 36, 0.24);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ivory);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.75;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(251, 191, 36, 0.13), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(217, 119, 6, 0.11), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(251, 191, 36, 0.08), transparent 48%);
+    }
+
+    #bgGold3D {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ==================== SMOOTH GPU-ACCELERATED MACBOOK INTRO (2.5s) ==================== */
+    #goldGateIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.16) 0%, rgba(12, 9, 5, 0.97) 58%, #030304 100%);
+      overflow: hidden;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      will-change: transform, opacity;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      contain: layout style paint;
+    }
+    #goldGateIntro.closed {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0) scale(1.015);
+      pointer-events: none;
+    }
+    #goldGateIntro.settled {
+      will-change: auto;
+    }
+    .intro-ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(251, 191, 36, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(251, 191, 36, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .macbook-stage {
+      position: relative;
+      z-index: 3;
+      width: min(820px, 95vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate3d(0, 0, 0);
+      will-change: transform, opacity;
+      contain: layout style paint;
+    }
+    .macbook-stage.settled {
+      will-change: auto;
+    }
+
+    /* Lid / Retina Display */
+    .mac-lid {
+      width: 90%;
+      background: linear-gradient(145deg, #27272a 0%, #09090b 50%, #18181b 100%);
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      border-radius: 22px 22px 8px 8px;
+      padding: 10px 10px 14px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.88);
+      position: relative;
+    }
+
+    /* MacBook Camera Notch */
+    .mac-notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      width: 112px;
+      height: 16px;
+      background: #050507;
+      border-radius: 0 0 10px 10px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+    }
+    .mac-cam-lens {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+    .mac-cam-led {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    .mac-screen {
+      background: radial-gradient(circle at 50% 0%, #191309 0%, #070709 75%);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      position: relative;
+    }
+
+    /* macOS + VS Code Window Top Bar */
+    .vscode-titlebar {
+      background: #14110c;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      direction: ltr;
+    }
+    .traffic-lights {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .tl-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .tl-r { background: #ff5f56; }
+    .tl-y { background: #ffbd2e; }
+    .tl-g { background: #27c93f; }
+
+    .vscode-tab {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--gold-bright);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .mac-screen-body {
+      padding: 16px 20px 18px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .mac-screen-body { grid-template-columns: 1fr; padding: 14px; }
+    }
+
+    .vscode-editor {
+      background: #040406;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      text-align: left;
+      font-size: clamp(11.5px, 1.45vw, 13px);
+      line-height: 1.68;
+      min-height: 158px;
+    }
+    .code-line-row {
+      display: flex;
+      gap: 10px;
+      white-space: pre-wrap;
+    }
+    .ln-num {
+      color: rgba(251, 191, 36, 0.38);
+      user-select: none;
+      min-width: 16px;
+    }
+    .tok-kw { color: #f59e0b; font-weight: 700; }
+    .tok-fn { color: #fde68a; font-weight: 700; }
+    .tok-str { color: #34d399; }
+    .tok-prop { color: #fbbf24; }
+    .code-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 14px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-left: 2px;
+      opacity: 1;
+      transition: opacity 0.12s linear;
+    }
+    .code-cursor.dim {
+      opacity: 0.15;
+    }
+
+    .brand-live-preview-card {
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.13), rgba(18, 14, 8, 0.96));
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+    .typed-ar-word {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+      min-height: 46px;
+    }
+    .typed-en-word {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(22px, 3.6vw, 32px);
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--gold-bright);
+      direction: ltr;
+      min-height: 38px;
+      margin-bottom: 10px;
+    }
+
+    .gate-enter-btn {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold) 55%, var(--bronze));
+      color: #140d02;
+      border: none;
+      padding: 9px 24px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 13.5px;
+      cursor: pointer;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+      width: 100%;
+    }
+    .gate-enter-btn:hover {
+      transform: translate3d(0, -2px, 0);
+      opacity: 0.96;
+    }
+
+    /* Realistic Aluminum MacBook Base + Keyboard Deck */
+    .mac-hinge {
+      width: 84%;
+      height: 7px;
+      background: linear-gradient(90deg, #09090b, #3f3f46 25%, #18181b 50%, #3f3f46 75%, #09090b);
+      border-inline: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .mac-lower-deck {
+      width: 100%;
+      background: linear-gradient(180deg, #3a352c 0%, #1f1b15 55%, #120f0b 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.5);
+      border-radius: 10px 10px 24px 24px;
+      padding: 10px 24px 12px;
+      transform: perspective(900px) rotateX(22deg) translate3d(0, 0, 0);
+      transform-origin: top center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.88);
+    }
+    .mac-keyboard-well {
+      background: #0a0908;
+      border-radius: 8px;
+      padding: 6px 8px;
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      display: grid;
+      gap: 4px;
+    }
+    .kb-row {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 4px;
+    }
+    .kb-key {
+      height: 9px;
+      border-radius: 2.5px;
+      background: #181613;
+      border: 1px solid rgba(251, 191, 36, 0.16);
+      opacity: 0.82;
+      transition: background 0.08s linear, opacity 0.08s linear;
+    }
+    .kb-key.lit {
+      background: #fbbf24;
+      opacity: 1;
+    }
+    .mac-trackpad {
+      width: 30%;
+      height: 22px;
+      margin: 7px auto 0;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+    }
+
+    /* ==================== ANIMATED HEADER ==================== */
+    @keyframes navShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes slideDownBar {
+      from { opacity: 0; transform: translate3d(0, -10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 5, 8, 0.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.28);
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      animation: slideDownBar 0.6s ease both;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold), var(--bronze), var(--gold-bright), transparent);
+      background-size: 200% 100%;
+      animation: navShimmer 4.5s linear infinite;
+      pointer-events: none;
+    }
+
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      padding: 4px 2px;
+      background: none;
+      border: none;
+      box-shadow: none;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .brand-wordmark:hover {
+      transform: translate3d(0, -1px, 0);
+      filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.45));
+    }
+    .brand-wordmark .ar-t {
+      font-size: 24px;
+      font-weight: 900;
+      background: linear-gradient(120deg, #ffffff, var(--gold-bright), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.3px;
+    }
+    .brand-wordmark .v-bar {
+      width: 2px;
+      height: 21px;
+      background: linear-gradient(180deg, var(--gold-bright), var(--bronze));
+      border-radius: 2px;
+    }
+    .brand-wordmark .en-t {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold), var(--bronze));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+    }
+
+    nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    nav a {
+      position: relative;
+      color: #e7e5e4;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 4px 0;
+      transition: color 0.2s;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+      transition: width 0.25s ease;
+    }
+    nav a:hover { color: var(--gold-bright); }
+    nav a:hover::after { width: 100%; }
+
+    .lang-pair {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(24, 19, 10, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      direction: ltr;
+    }
+    .lang-opt {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-opt.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #140d02;
+      box-shadow: 0 2px 10px rgba(251, 191, 36, 0.35);
+    }
+
+    /* ==================== HERO ==================== */
+    @keyframes floatUp {
+      from { opacity: 0; transform: translate3d(0, 22px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .hero {
+      padding: 78px 5% 44px;
+      text-align: center;
+      max-width: 1060px;
+      margin: 0 auto;
+      animation: floatUp 0.85s ease both;
+    }
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.15);
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5.2vw, 58px);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #ffffff 15%, var(--gold-bright) 55%, var(--gold) 85%, var(--bronze) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px);
+      max-width: 760px;
+      margin: 0 auto 30px;
+    }
+    .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold) 55%, var(--bronze));
+      color: #140d02;
+      padding: 14px 32px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 15.5px;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      box-shadow: 0 12px 32px rgba(251, 191, 36, 0.28);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .btn-gold:hover { transform: translate3d(0, -3px, 0); box-shadow: 0 18px 42px rgba(251, 191, 36, 0.45); }
+
+    /* ==================== PARTNERS REFERRAL BANNER + WEBHOOK VERIFIER ==================== */
+    .section {
+      max-width: 1280px;
+      margin: 0 auto 74px;
+      padding: 0 4%;
+    }
+    .promo-banner {
+      padding: 26px 28px;
+      border-radius: 22px;
+      background: linear-gradient(120deg, rgba(251, 191, 36, 0.14), rgba(180, 83, 9, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+      display: grid;
+      grid-template-columns: 1.25fr 1.05fr;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (max-width: 900px) { .promo-banner { grid-template-columns: 1fr; } }
+
+    .promo-banner h3 { color: var(--gold-bright); font-size: 20px; margin-bottom: 6px; }
+    .promo-banner p { color: #f5f5f4; font-size: 14.5px; }
+
+    .ref-panel {
+      background: rgba(8, 7, 5, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .ref-link-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ref-link-input {
+      flex: 1;
+      background: #15110b;
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      color: var(--gold-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      direction: ltr;
+      text-align: left;
+    }
+    .copy-ref-btn {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #140d02;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 900;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      white-space: nowrap;
+    }
+    .counter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .slots-wrap { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+    .slot-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.08);
+      color: var(--muted);
+    }
+    .slot-pill.filled {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--emerald);
+      color: #a7f3d0;
+    }
+    .slot-pill.third-unlocked {
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+      border-color: var(--gold-bright);
+      color: #140d02;
+    }
+    .verify-btn {
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: var(--gold-bright);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+    .verify-btn:hover { background: rgba(251, 191, 36, 0.28); }
+    .wh-config-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(251, 191, 36, 0.22);
+    }
+    .wh-input {
+      flex: 1;
+      background: #130f09;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      color: #e7e5e4;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      direction: ltr;
+    }
+
+    /* ==================== CARDS ==================== */
+    .sec-head { text-align: center; margin-bottom: 38px; }
+    .sec-head h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: var(--ivory);
+    }
+    .sec-head p { color: var(--muted); font-size: 16px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+
+    .pkg-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease, background 0.32s ease;
+    }
+    .pkg-card:hover {
+      transform: translate3d(0, -8px, 0);
+      background: var(--surface-hover);
+      border-color: var(--gold);
+      box-shadow: 0 22px 52px rgba(251, 191, 36, 0.16);
+    }
+    .pkg-card.popular {
+      border-color: var(--gold);
+      box-shadow: 0 0 38px rgba(251, 191, 36, 0.16);
+    }
+    .pkg-card.vip {
+      border-color: var(--gold-bright);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.11), rgba(16, 13, 9, 0.92));
+    }
+    .pkg-card.adv {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, rgba(217, 119, 6, 0.14), rgba(14, 11, 8, 0.94));
+    }
+
+    .pkg-badge {
+      position: absolute;
+      top: -13px;
+      inset-inline-end: 20px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .b-pop { background: linear-gradient(90deg, var(--gold-bright), var(--gold)); color: #140d02; }
+    .b-vip { background: linear-gradient(90deg, #fef08a, var(--gold)); color: #140d02; }
+    .b-adv { background: linear-gradient(90deg, var(--gold), var(--bronze)); color: #fff; }
+
+    .pkg-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+    .pkg-price {
+      font-size: 26px;
+      font-weight: 900;
+      margin: 10px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: #fff;
+    }
+    .usd-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      padding: 2px 10px;
+      border-radius: 8px;
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--gold-bright);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+    }
+
+    .pkg-features { list-style: none; margin-bottom: 24px; }
+    .pkg-features li {
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.08);
+      font-size: 14px;
+      color: #f5f5f4;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .pkg-features li::before { content: "✦"; color: var(--gold); font-size: 12px; margin-top: 2px; }
+
+    .pkg-action {
+      width: 100%;
+      padding: 13px;
+      border-radius: 13px;
+      border: none;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      transition: 0.25s;
+    }
+    .act-starter { background: rgba(38, 30, 16, 0.9); color: var(--gold-bright); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .act-starter:hover { background: var(--gold); color: #140d02; }
+    .act-pro { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #140d02; }
+    .act-vip { background: linear-gradient(135deg, #fef08a, var(--gold), var(--bronze)); color: #140d02; }
+    .act-adv { background: linear-gradient(135deg, var(--gold), var(--bronze)); color: #fff; }
+    .pkg-action:hover { filter: brightness(1.08); transform: translate3d(0, -1px, 0); }
+
+    /* ==================== MODAL, INSTAPAY & LIVE PREVIEW ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(3, 3, 5, 0.9);
+      backdrop-filter: blur(12px);
+      display: none;
+      overflow-y: auto;
+      padding: 20px 12px;
+    }
+    .modal-box {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: #0d0b08;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.85);
+      border-radius: 24px;
+      padding: 24px;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .close-btn {
+      background: rgba(251, 113, 133, 0.15);
+      color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      padding: 6px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .builder-cols {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 24px;
+    }
+    @media (max-width: 920px) { .builder-cols { grid-template-columns: 1fr; } }
+
+    .f-group { margin-bottom: 13px; }
+    .f-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #e7e5e4; }
+    .f-group input, .f-group textarea, .f-group select {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      background: #17130d;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+    }
+
+    .feat-box {
+      background: rgba(24, 19, 10, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .mode-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .mode-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      background: #231c10;
+      color: #e7e5e4;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+    .mode-btn.active { background: var(--gold); color: #140d02; border-color: var(--gold); }
+    .chk-list { display: grid; gap: 6px; max-height: 150px; overflow-y: auto; }
+    .chk-row { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+    .chk-row input { width: auto; accent-color: var(--gold); }
+
+    .instapay-box {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.11), rgba(20, 16, 10, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .instapay-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .instapay-num-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(5, 5, 7, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-size: 14px;
+    }
+    .mini-copy-btn {
+      background: var(--gold);
+      color: #140d02;
+      border: none;
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+    .price-calc-line {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .discount-badge-msg {
+      font-size: 12.5px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .disc-locked {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: var(--gold-bright);
+    }
+    .disc-active {
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid var(--emerald);
+      color: #a7f3d0;
+    }
+
+    .preview-stage-card {
+      background: rgba(24, 19, 10, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .preview-ready-pill {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .checkout-locked-notice {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px dashed rgba(251, 191, 36, 0.38);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .warn-box {
+      margin-top: 8px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid var(--rose);
+      color: #fecdd3;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .preview-shell {
+      background: #070604;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .preview-top {
+      background: #17120a;
+      padding: 10px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--gold-bright);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .preview-body { padding: 20px; min-height: 330px; }
+
+    .timer-card {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid var(--gold);
+      display: none;
+      text-align: center;
+    }
+    .timer-digits {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin: 6px 0;
+    }
+    .live-link-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      display: none;
+      text-align: center;
+    }
+    .live-link-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #a7f3d0;
+      word-break: break-all;
+      margin: 6px 0 10px;
+      direction: ltr;
+    }
+
+    /* ==================== SUPPORT & CONTACT & FOOTER ==================== */
+    .support-card {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(18, 15, 11, 0.92));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      border-radius: 22px;
+      padding: 26px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .support-wa-pill {
+      background: #25d366;
+      color: #04210f;
+      padding: 13px 26px;
+      border-radius: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.25);
+      transition: transform 0.25s;
+    }
+    .support-wa-pill:hover { transform: translate3d(0, -3px, 0); }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 24px;
+      padding: 34px 22px;
+      text-align: center;
+    }
+    .contact-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
+    .c-btn {
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      transition: transform 0.25s;
+    }
+    .c-btn:hover { transform: translate3d(0, -3px, 0); }
+    .wa { background: #25d366; color: #04210f; }
+    .ig { background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--bronze)); color: #140d02; }
+
+    footer {
+      text-align: center;
+      padding: 26px 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bgGold3D"></canvas>
+
+  <!-- Ultra-Smooth 60/120fps rAF MacBook Intro (2.5s) -->
+  <div id="goldGateIntro">
+    <div class="intro-ambient-grid"></div>
+
+    <div class="macbook-stage" id="macbookStage">
+      <div class="mac-lid">
+        <div class="mac-notch">
+          <span class="mac-cam-lens"></span>
+          <span class="mac-cam-led"></span>
+        </div>
+
+        <div class="mac-screen">
+          <div class="vscode-titlebar">
+            <div class="traffic-lights">
+              <span class="tl-dot tl-r"></span>
+              <span class="tl-dot tl-y"></span>
+              <span class="tl-dot tl-g"></span>
+            </div>
+            <span class="vscode-tab">7elha-studio.tsx — VS Code</span>
+            <span>⚡ rAF SMOOTH</span>
+          </div>
+
+          <div class="mac-screen-body">
+            <div class="vscode-editor" id="laptopCodeStream"></div>
+
+            <div class="brand-live-preview-card">
+              <div style="font-size:11px;font-weight:800;color:var(--gold);margin-bottom:4px;">LIVE OUTPUT</div>
+              <div class="typed-ar-word" id="typedArWord"></div>
+              <div class="typed-en-word" id="typedEnWord"></div>
+              <button type="button" class="gate-enter-btn" id="gateEnterBtn">دخول المنصة الآن ✦</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mac-hinge"></div>
+      <div class="mac-lower-deck">
+        <div class="mac-keyboard-well" id="macKeyboardWell"></div>
+        <div class="mac-trackpad"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <a href="#" class="brand-wordmark">
+      <span class="ar-t">حلها</span>
+      <span class="v-bar"></span>
+      <span class="en-t">7elha</span>
+    </a>
+
+    <nav>
+      <a href="#websites" data-i18n="navWeb">تصاميم المواقع</a>
+      <a href="#platforms" data-i18n="navPlat">تصاميم المنصات</a>
+      <a href="#offer" data-i18n="navOffer">عرض الشركاء 50%</a>
+      <a href="#support" data-i18n="navSupport">الدعم</a>
+      <a href="#contact" data-i18n="navContact">تواصل مباشرة</a>
+
+      <div class="lang-pair" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-opt active" id="btnAr" onclick="setLang('ar')">AR</button>
+        <button type="button" class="lang-opt" id="btnEn" onclick="setLang('en')">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-tag" data-i18n="heroTag">✦ حلها | 7elha — هندسة المواقع والمنصات الذهبية 3D</div>
+    <h1 data-i18n="heroH1">مواقع ومنصات فخامة ذهبية 3D.. وعاينها قبل الدفع</h1>
+    <p data-i18n="heroP">
+      اختار التصميم المناسب، حدد المميزات اللي عايزها، واكتب بيانات مشروعك عشان تشوف معاينة حية فوراً.
+      بعد الاعتماد والدفع عبر إنستا باي، بيتم التجهيز وتسليم الرابط الدائم خلال 10 دقائق.
+    </p>
+    <div class="hero-btns">
+      <a href="#websites" class="btn-gold" data-i18n="heroCta1">ابدأ صمم موقعك أو منصتك الآن ✦</a>
+    </div>
+  </section>
+
+  <!-- Partners Offer with Personal Referral Link + Webhook Verified Counter -->
+  <div class="section" id="offer" style="margin-bottom:44px;">
+    <div class="promo-banner">
+      <div>
+        <h3 data-i18n="offerH3">✦ عرض الشركاء والأصحاب الحصري!</h3>
+        <p data-i18n="offerP">
+          لو اتنين اشتركوا ودفعوا فعلياً في أي تصميم باستخدام لينك الإحالة، التالت ياخد أي تصميم بخصم 50% تلقائياً بعد تأكيد الويبهوك لوجود مشتركين مؤكدين!
+        </p>
+      </div>
+
+      <div class="ref-panel">
+        <div style="font-size:12.5px;font-weight:800;color:var(--gold-bright);margin-bottom:6px;" data-i18n="refLabel">
+          لينك الإحالة الخاص بك لمشاركته مع أصحابك:
+        </div>
+        <div class="ref-link-row">
+          <input type="text" class="ref-link-input" id="myReferralLink" readonly />
+          <button type="button" class="copy-ref-btn" onclick="copyReferralLink()" id="copyRefBtn">نسخ اللينك</button>
+        </div>
+
+        <div class="counter-bar">
+          <div class="slots-wrap">
+            <span class="slot-pill" id="slot1">مشترك مؤكد 1: غير مكتمل</span>
+            <span class="slot-pill" id="slot2">مشترك مؤكد 2: غير مكتمل</span>
+            <span class="slot-pill" id="slot3">الثالث: 50% خصم</span>
+          </div>
+                  </div>
+        <div id="partnerStatusMsg" style="font-size:12px;color:var(--muted);margin-top:8px;"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Websites (4 Designs) -->
+  <section class="section" id="websites">
+    <div class="sec-head">
+      <h2 data-i18n="webH2">تصاميم المواقع (Websites)</h2>
+      <p data-i18n="webSub">4 تصاميم متوازنة — فعّل كل مميزات التصميم أو اختار مميزات محددة منها</p>
+    </div>
+    <div class="grid-4" id="webGrid"></div>
+  </section>
+
+  <!-- Platforms (3 Designs) -->
+  <section class="section" id="platforms">
+    <div class="sec-head">
+      <h2 data-i18n="platH2">تصاميم المنصات المتكاملة (Platforms)</h2>
+      <p data-i18n="platSub">منصات متكاملة بحسابات ولوحات تحكم وإنترو وأنيميشن و3D</p>
+    </div>
+    <div class="grid-3" id="platGrid"></div>
+  </section>
+
+  <!-- Dedicated Support Section + Direct Contact -->
+  <section class="section" id="support">
+    <div class="support-card">
+      <div>
+        <div style="font-size:12px;font-weight:800;color:var(--gold);margin-bottom:4px;" data-i18n="supTag">✦ الدعم الفني والمساعدة الفورية</div>
+        <h3 style="font-size:23px;color:var(--gold-bright);margin-bottom:4px;" data-i18n="supH3">محتاج مساعدة أو دعم في تصميمك؟</h3>
+        <p style="color:var(--muted);font-size:14.5px;" data-i18n="supP">اضغط على الرقم للتحويل المباشر إلى واتساب الدعم.</p>
+      </div>
+      <a class="support-wa-pill" href="https://wa.me/201280805489" target="_blank">
+        <span>💬</span>
+        <span>01280805489</span>
+      </a>
+    </div>
+
+    <div class="contact-box" id="contact">
+      <h2 style="font-size:28px;margin-bottom:8px;color:var(--gold-bright);" data-i18n="contactH2">تواصل مباشرة</h2>
+      <p style="color:var(--muted);max-width:600px;margin:0 auto;" data-i18n="contactSub">
+        لأي استفسار أو طلب خاص — تواصل مباشرة عبر واتساب أو إنستجرام.
+      </p>
+      <div class="contact-btns">
+        <a class="c-btn wa" href="https://wa.me/201280805489" target="_blank">💬 WhatsApp: 01280805489</a>
+        <a class="c-btn ig" href="https://www.instagram.com/_7odaa1a_?lqvp=ZzRrMTF4eG90YzRw&utm_source=qr" target="_blank">📸 Instagram: @_7odaa1a_</a>
+      </div>
+    </div>
+  </section>
+
+  <footer data-i18n="footer">
+    جميع الحقوق محفوظة © 2026 | حلها 7elha — هندسة المواقع والمنصات — 01280805489
+  </footer>
+
+  <!-- Live Preview & Builder Modal -->
+  <div class="modal-backdrop" id="builderModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <h3 id="mTitle" style="color:var(--gold-bright);font-size:21px;"></h3>
+          <p id="mPrice" style="color:var(--muted);font-size:14px;"></p>
+        </div>
+        <button class="close-btn" onclick="closeBuilder()">إغلاق ✕</button>
+      </div>
+
+      <div class="builder-cols">
+        <div>
+          <div class="feat-box">
+            <label style="font-size:13px;font-weight:800;color:var(--gold-bright);display:block;margin-bottom:8px;">
+              طريقة تفعيل مميزات التصميم:
+            </label>
+            <div class="mode-row">
+              <button type="button" class="mode-btn active" id="btnModeAll" onclick="setMode('all')">
+                استخدام جميع مميزات التصميم ✦
+              </button>
+              <button type="button" class="mode-btn" id="btnModeCustom" onclick="setMode('custom')">
+                اختيار مميزات منفردة 🎯
+              </button>
+            </div>
+            <div class="chk-list" id="chkBoxList" style="display:none;"></div>
+          </div>
+
+          <div class="f-group">
+            <label>اسم البراند أو النشاط *</label>
+            <input type="text" id="inpBrand" placeholder="مثال: استوديو القمة / أكاديمية النخبة" oninput="renderPreview()" />
+          </div>
+          <div class="f-group">
+            <label>مجال النشاط *</label>
+            <input type="text" id="inpField" placeholder="مثال: منصة تعليمية / شركة / مطعم / متجر" oninput="renderPreview()" />
+          </div>
+          <div class="f-group">
+            <label>وصف مختصر يظهر في واجهة الموقع *</label>
+            <textarea id="inpDesc" rows="2" placeholder="اكتب وصفاً واضحاً وجذاباً لنشاطك..." oninput="renderPreview()"></textarea>
+          </div>
+          <div class="f-group">
+            <label>أهم 3 أقسام أو خدمات</label>
+            <input type="text" id="inpServices" placeholder="مثال: قسم 1 - قسم 2 - قسم 3" oninput="renderPreview()" />
+          </div>
+
+          <div class="f-group" id="advSpecWrap" style="display:none;">
+            <label style="color:var(--gold-bright);">✦ اكتب المميزات المتقدمة الإضافية اللي عايزها في موقعك/منصتك:</label>
+            <textarea id="inpAdvSpec" rows="2" placeholder="اكتب أي مميزات أو حركات إضافية متقدمة بتطلبها..." oninput="renderPreview()"></textarea>
+          </div>
+
+          <div class="f-group">
+            <label>تعليمات إضافية (عايز شكل الموقع عامل إزاي؟)</label>
+            <textarea id="inpExtra" rows="2" placeholder="اكتب شكل أو تفاصيل إضافية بتفضلها..." oninput="validateExtraNotes()"></textarea>
+            <div class="warn-box" id="warnBox"></div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="f-group">
+              <label>طابع الألوان</label>
+              <select id="inpColor" onchange="renderPreview()">
+                <option value="#fbbf24">ذهبي ملكي (Royal Gold)</option>
+                <option value="#fde68a">ذهبي شامبانيا (Champagne Gold)</option>
+                <option value="#d97706">برونزي فاخر (Imperial Bronze)</option>
+                <option value="#34d399">زمردي متناسق (Emerald Accent)</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label>رقم الواتساب *</label>
+              <input type="tel" id="inpPhone" placeholder="01xxxxxxxxx" oninput="renderPreview()" />
+            </div>
+          </div>
+
+          <!-- Step 1: Confirm & Preview Site BEFORE Payment and BEFORE Referral Link/Code -->
+          <div class="preview-stage-card">
+            <div style="font-size:13px;font-weight:800;color:var(--gold-bright);margin-bottom:6px;">
+              الخطوة 1: معاينة الموقع أولاً قبل الدفع وقبل كود الإحالة
+            </div>
+            <button type="button" class="btn-gold" style="width:100%;" onclick="confirmPreviewBeforePayment()">
+              تأكيد ومعاينة الموقع قبل الدفع ✦
+            </button>
+            <div class="preview-ready-pill" id="previewConfirmedBanner">
+              ✓ تم عرض وتأكيد معاينة الموقع! لو عجبك الشكل، كمل بالأسفل بكود الإحالة وتحويل إنستا باي.
+            </div>
+          </div>
+
+          <div id="postPreviewCheckoutSection" style="display:none;">
+            <div class="checkout-locked-notice" id="checkoutStepHint">
+              بعد ظهور المعاينة وإعجابك بالموقع: أضف لينك/كود الإحالة، ثم حوّل على إنستا باي ودوس على زر التأكيد بالأسفل لاستلام الرابط الدائم الجديد.
+            </div>
+
+            <!-- Referral Link / Code from Partner (after preview) -->
+            <div class="f-group">
+              <label style="color:var(--gold-bright);">✦ لينك / كود إحالة الاشتراك (يُتحقق منه عبر الويبهوك لخصم 50%)</label>
+              <div style="display:flex;gap:8px;">
+                <input type="text" id="inpPartnerRef" placeholder="مثال: https://7elha.site/?ref=7LH-XXXXX أو كود الإحالة" oninput="renderPreview()" />
+                <button type="button" class="verify-btn" onclick="syncReferralWithWebhook(true)" style="white-space:nowrap;">تحقق</button>
+              </div>
+            </div>
+
+            <!-- InstaPay Payment Block on 01280805489 -->
+            <div class="instapay-box">
+              <div class="instapay-header">
+                <span style="font-weight:900;color:var(--gold-bright);font-size:14px;">💳 الدفع عبر إنستا باي (InstaPay)</span>
+                <div class="instapay-num-chip">
+                  <span>01280805489</span>
+                  <button type="button" class="mini-copy-btn" onclick="copyInstaPayNumber()" id="copyInstaBtn">نسخ</button>
+                </div>
+              </div>
+              <div class="price-calc-line" id="modalFinalPriceBox">المبلغ المطلوب تحويله: --</div>
+              <div class="discount-badge-msg disc-locked" id="partnerDiscountStatus">
+                خصم الشركاء 50% مقفول — يتفعل تلقائياً فقط بعد تأكيد الويبهوك لاشتراك شخصين مؤكدين عبر كود الإحالة.
+              </div>
+              <div class="f-group" style="margin-bottom:0;">
+                <label>رقم مرجع التحويل / اسم الحساب على إنستا باي *</label>
+                <input type="text" id="inpInstaRef" placeholder="مثال: رقم العملية أو الاسم المحول منه على InstaPay" />
+              </div>
+            </div>
+
+            <button type="button" class="btn-gold" id="bottomConfirmPayBtn" style="width:100%;" onclick="startBuildTimer()">
+              تأكيد الدفع وإصدار الرابط الدائم الجديد ✦
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="preview-shell">
+            <div class="preview-top">
+              <span>LIVE PREVIEW</span>
+              <span id="prevSlug">https://yourbrand.7elha.site</span>
+            </div>
+            <div class="preview-body" id="prevBody"></div>
+          </div>
+
+          <div class="timer-card" id="timerCard">
+            <div style="font-weight:800;color:#fff;">⏳ جاري تجهيز موقعك وربط الرابط الدائم...</div>
+            <div class="timer-digits" id="timerClock">10:00</div>
+            <div id="webhookDispatchMsg" style="font-size:12px;color:#fde68a;margin-bottom:8px;"></div>
+            <p style="font-size:13px;color:#e7e5e4;margin-bottom:10px;">
+              تم تجهيز ملخص طلبك! اضغط بالأسفل لإرسال البيانات وتأكيد تحويل إنستا باي على واتساب:
+            </p>
+            <a id="waOrderLink" href="#" target="_blank" class="c-btn wa" style="width:100%;justify-content:center;">
+              إرسال تأكيد إنستا باي ومتابعة التسليم على واتساب 💬
+            </a>
+
+            <div class="live-link-box" id="liveLinkBox">
+              <div style="font-weight:900;color:#34d399;font-size:14px;">✦ تم جاهزية الرابط الدائم للمشروع</div>
+              <div class="live-link-url" id="permanentProjectUrl"></div>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button type="button" class="copy-ref-btn" onclick="copyPermanentLink()">نسخ الرابط الدائم</button>
+                <a id="openPermanentBtn" href="#" target="_blank" class="btn-gold" style="padding:8px 16px;font-size:12.5px;">فتح الرابط ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==================== 1. ULTRA-SMOOTH rAF MACBOOK INTRO (2.5s) ==================== */
+    let gateDismissed = false;
+    let bgCanvasPaused = true;
+
+    function unlockPlatformNow() {
+      if (gateDismissed) return;
+      gateDismissed = true;
+      bgCanvasPaused = false;
+
+      const gate = document.getElementById('goldGateIntro');
+      const stage = document.getElementById('macbookStage');
+      if (stage) {
+        stage.style.transform = 'translate3d(0, 0, 0)';
+        stage.style.opacity = '1';
+        stage.classList.add('settled');
+      }
+      if (gate) {
+        gate.classList.add('closed');
+        setTimeout(() => {
+          gate.classList.add('settled');
+          gate.style.display = 'none';
+        }, 360);
+      }
+    }
+
+    document.getElementById('gateEnterBtn').addEventListener('click', unlockPlatformNow);
+
+    // Build backlit MacBook keyboard keys once
+    const allKbKeys = [];
+    (function buildMacKeyboard() {
+      const well = document.getElementById('macKeyboardWell');
+      if (!well) return;
+      const frag = document.createDocumentFragment();
+      for (let r = 0; r < 4; r++) {
+        const row = document.createElement('div');
+        row.className = 'kb-row';
+        for (let c = 0; c < 14; c++) {
+          const k = document.createElement('span');
+          k.className = 'kb-key';
+          row.appendChild(k);
+          allKbKeys.push(k);
+        }
+        frag.appendChild(row);
+      }
+      well.appendChild(frag);
+    })();
+
+    let lastLitKey = null;
+    function flashKeyAt(index) {
+      if (!allKbKeys.length) return;
+      if (lastLitKey) lastLitKey.classList.remove('lit');
+      const k = allKbKeys[index % allKbKeys.length];
+      k.classList.add('lit');
+      lastLitKey = k;
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    (function runUltraSmoothIntro() {
+      const INTRO_MS = 2500;
+      const stage = document.getElementById('macbookStage');
+      const arEl = document.getElementById('typedArWord');
+      const enEl = document.getElementById('typedEnWord');
+      const codeBox = document.getElementById('laptopCodeStream');
+
+      const arWord = 'حلها';
+      const enWord = '7elha';
+      const codeLines = [
+        { num: '1', text: 'import { Royal3D } from "@7elha/engine";', html: '<span class="tok-kw">import</span> { <span class="tok-fn">Royal3D</span> } <span class="tok-kw">from</span> <span class="tok-str">"@7elha/engine"</span>;' },
+        { num: '2', text: 'const app = createSite({ brand: "حلها | 7elha" });', html: '<span class="tok-kw">const</span> app = <span class="tok-fn">createSite</span>({ <span class="tok-prop">brand</span>: <span class="tok-str">"حلها | 7elha"</span> });' },
+        { num: '3', text: 'app.previewBeforePay({ instaPay: "01280805489" });', html: 'app.<span class="tok-fn">previewBeforePay</span>({ <span class="tok-prop">instaPay</span>: <span class="tok-str">"01280805489"</span> });' },
+        { num: '4', text: 'await app.launch(); // ✦ READY IN 2.5s', html: '<span class="tok-kw">await</span> app.<span class="tok-fn">launch</span>(); <span class="tok-str">// ✦ READY IN 2.5s</span>' }
+      ];
+
+      // Pre-create all code rows once to avoid layout thrashing during typing
+      const rowRefs = codeLines.map((item) => {
+        const row = document.createElement('div');
+        row.className = 'code-line-row';
+        const ln = document.createElement('span');
+        ln.className = 'ln-num';
+        ln.textContent = item.num;
+        const body = document.createElement('span');
+        body.className = 'c-body';
+        row.appendChild(ln);
+        row.appendChild(body);
+        codeBox.appendChild(row);
+        return { item, body };
+      });
+
+      const cursorSpan = document.createElement('span');
+      cursorSpan.className = 'code-cursor';
+
+      const totalCodeChars = codeLines.reduce((acc, l) => acc + l.text.length, 0);
+      const startTime = performance.now();
+      let prevArLen = -1;
+      let prevEnLen = -1;
+      let prevCodeChars = -1;
+      let prevCompletedLines = -1;
+
+      function frame(now) {
+        if (gateDismissed) return;
+        const elapsed = now - startTime;
+        const rawT = Math.min(1, elapsed / INTRO_MS);
+        const eased = easeOutCubic(rawT);
+
+        // Smooth GPU stage entrance over first 360ms
+        const enterT = Math.min(1, elapsed / 360);
+        const enterEase = easeOutCubic(enterT);
+        if (stage) {
+          const yOffset = (1 - enterEase) * 18;
+          const scaleVal = 0.965 + enterEase * 0.035;
+          stage.style.transform = `translate3d(0, ${yOffset.toFixed(2)}px, 0) scale(${scaleVal.toFixed(4)})`;
+          stage.style.opacity = enterEase.toFixed(3);
+        }
+
+        // Arabic brand typing over 0%..42% of timeline (~1.05s)
+        const arProgress = Math.min(1, rawT / 0.42);
+        const arLen = Math.round(arProgress * arWord.length);
+        if (arLen !== prevArLen) {
+          arEl.textContent = arWord.slice(0, arLen);
+          prevArLen = arLen;
+          flashKeyAt(arLen * 3);
+        }
+
+        // English brand typing over 42%..82% of timeline (~1.0s)
+        const enProgress = rawT <= 0.42 ? 0 : Math.min(1, (rawT - 0.42) / 0.40);
+        const enLen = Math.round(enProgress * enWord.length);
+        if (enLen !== prevEnLen && rawT > 0.42) {
+          enEl.textContent = enWord.slice(0, enLen);
+          prevEnLen = enLen;
+          flashKeyAt(20 + enLen * 5);
+        }
+
+        // Fast smooth code typing across 0%..92% of timeline
+        const codeT = Math.min(1, rawT / 0.92);
+        const targetChars = Math.floor(easeOutCubic(codeT) * totalCodeChars);
+        if (targetChars !== prevCodeChars) {
+          prevCodeChars = targetChars;
+          let rem = targetChars;
+          let activeRowBody = null;
+
+          for (let i = 0; i < rowRefs.length; i++) {
+            const { item, body } = rowRefs[i];
+            if (rem >= item.text.length) {
+              if (i >= prevCompletedLines) {
+                body.innerHTML = item.html;
+              }
+              rem -= item.text.length;
+            } else {
+              body.textContent = item.text.slice(0, Math.max(0, rem));
+              activeRowBody = body;
+              rem = 0;
+              for (let j = i + 1; j < rowRefs.length; j++) {
+                if (rowRefs[j].body.textContent !== '') rowRefs[j].body.textContent = '';
+              }
+              break;
+            }
+          }
+          prevCompletedLines = Math.floor((targetChars / totalCodeChars) * rowRefs.length);
+
+          if (activeRowBody && cursorSpan.parentNode !== activeRowBody) {
+            activeRowBody.appendChild(cursorSpan);
+          }
+          flashKeyAt(targetChars);
+        }
+
+        // Smooth cursor blink via rAF without CSS keyframe repaint jitter
+        cursorSpan.classList.toggle('dim', Math.floor(elapsed / 260) % 2 === 1);
+
+        if (rawT < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          arEl.textContent = arWord;
+          enEl.textContent = enWord;
+          rowRefs.forEach(({ item, body }) => { body.innerHTML = item.html; });
+          if (cursorSpan.parentNode) cursorSpan.parentNode.removeChild(cursorSpan);
+          if (lastLitKey) lastLitKey.classList.remove('lit');
+          unlockPlatformNow();
+        }
+      }
+
+      requestAnimationFrame(frame);
+    })();
+
+    function renderOrbital3D(canvasId, cfg) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = window.innerWidth;
+      let h = window.innerHeight;
+      canvas.width = w;
+      canvas.height = h;
+
+      window.addEventListener('resize', () => {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w;
+        canvas.height = h;
+      });
+
+      const pts = [];
+      const total = cfg.count || 68;
+      const rad = cfg.radius || 240;
+      const ga = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < total; i++) {
+        const y = 1 - (i / (total - 1)) * 2;
+        const r = Math.sqrt(1 - y * y);
+        const th = ga * i;
+        pts.push({ x: Math.cos(th) * r * rad, y: y * rad, z: Math.sin(th) * r * rad });
+      }
+
+      let ry = 0, rx = 0.25, mx = 0, my = 0;
+      document.addEventListener('mousemove', e => {
+        mx = (e.clientX / w - 0.5) * 0.03;
+        my = (e.clientY / h - 0.5) * 0.03;
+      });
+
+      function tick() {
+        if (bgCanvasPaused) {
+          requestAnimationFrame(tick);
+          return;
+        }
+        ctx.clearRect(0, 0, w, h);
+
+        ry += cfg.speed + mx;
+        rx += my * 0.45;
+        const cy = Math.cos(ry), sy = Math.sin(ry);
+        const cx = Math.cos(rx), sx = Math.sin(rx);
+        const projected = [];
+
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          const x1 = p.x * cy - p.z * sy;
+          const z1 = p.z * cy + p.x * sy;
+          const y2 = p.y * cx - z1 * sx;
+          const z2 = z1 * cx + p.y * sx;
+          const scale = 460 / (460 + z2);
+          projected.push({ px: w / 2 + x1 * scale, py: h / 2 + y2 * scale, s: scale });
+        }
+
+        ctx.lineWidth = 0.8;
+        for (let i = 0; i < projected.length; i++) {
+          for (let j = i + 1; j < projected.length; j++) {
+            const dist = Math.hypot(projected[i].px - projected[j].px, projected[i].py - projected[j].py);
+            if (dist < cfg.linkDist) {
+              const alpha = (1 - dist / cfg.linkDist) * cfg.opacity;
+              ctx.strokeStyle = `rgba(251, 191, 36, ${alpha})`;
+              ctx.beginPath();
+              ctx.moveTo(projected[i].px, projected[i].py);
+              ctx.lineTo(projected[j].px, projected[j].py);
+              ctx.stroke();
+            }
+          }
+        }
+
+        for (let i = 0; i < projected.length; i++) {
+          const pr = projected[i];
+          ctx.fillStyle = `rgba(253, 230, 138, ${cfg.opacity * 2.2})`;
+          ctx.beginPath();
+          ctx.arc(pr.px, pr.py, Math.max(1.2, 2.4 * pr.s), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    renderOrbital3D('bgGold3D', { count: 68, radius: 240, speed: 0.0028, linkDist: 96, opacity: 0.14 });
+
+    /* ==================== 2. USD RATE, INSTAPAY & WEBHOOK 50% GUARD ==================== */
+    const USD_RATE = 54.24;
+    const INSTAPAY_PHONE = '01280805489';
+    const DEFAULT_WEBHOOK_URL = 'https://matched-fresh-midnight-cart.trycloudflare.com/webhook/7elha-orders';
+
+    let webhookUrl = '';
+    let myRefCode = '';
+    let verifiedPartnerCount = 0;
+    let thirdHalfOffEligible = false;
+
+    function formatUsdFromEgp(egpNum) {
+      const val = (egpNum / USD_RATE).toFixed(2);
+      return '$' + Number(val);
+    }
+
+    function formatEgp(egpNum) {
+      return Number(egpNum).toLocaleString('en-US') + ' ج.م';
+    }
+
+    function extractRefCode(rawVal) {
+      if (!rawVal) return '';
+      const trimmed = rawVal.trim();
+      try {
+        if (trimmed.startsWith('http')) {
+          const u = new URL(trimmed);
+          const qRef = u.searchParams.get('ref');
+          if (qRef) return qRef.trim().toUpperCase();
+        }
+      } catch (_) {}
+      const match = trimmed.match(/7LH-[A-Z0-9]+/i);
+      return (match ? match[0] : trimmed).toUpperCase();
+    }
+
+    function initWebhookAndReferral() {
+      const savedCode = localStorage.getItem('elhaa_ref_code');
+      if (savedCode) {
+        myRefCode = savedCode;
+      } else {
+        myRefCode = '7LH-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+        localStorage.setItem('elhaa_ref_code', myRefCode);
+      }
+
+      const savedWh = localStorage.getItem('elhaa_webhook_url');
+      webhookUrl = (savedWh && savedWh.trim()) ? savedWh.trim() : DEFAULT_WEBHOOK_URL;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const incomingRef = urlParams.get('ref');
+      if (incomingRef) {
+        document.getElementById('inpPartnerRef').value = incomingRef;
+      }
+
+      updateReferralUI();
+      if (webhookUrl) {
+        syncReferralWithWebhook(false);
+      }
+    }
+
+    function saveWebhookUrl() {
+      localStorage.setItem('elhaa_webhook_url', webhookUrl);
+      syncReferralWithWebhook(true);
+    }
+
+    function getFullReferralUrl() {
+      const base = window.location.origin && window.location.origin !== 'null'
+        ? window.location.origin + window.location.pathname
+        : 'https://7elha.site/';
+      return `${base}?ref=${myRefCode}`;
+    }
+
+    function copyReferralLink() {
+      const inp = document.getElementById('myReferralLink');
+      inp.select();
+      navigator.clipboard?.writeText(inp.value).catch(() => {});
+      const btn = document.getElementById('copyRefBtn');
+      const prev = btn.textContent;
+      btn.textContent = lang === 'ar' ? 'تم النسخ ✓' : 'Copied ✓';
+      setTimeout(() => { btn.textContent = prev; }, 1600);
+    }
+
+    function copyInstaPayNumber() {
+      navigator.clipboard?.writeText(INSTAPAY_PHONE).catch(() => {});
+      const btn = document.getElementById('copyInstaBtn');
+      const prev = btn.textContent;
+      btn.textContent = lang === 'ar' ? 'تم ✓' : 'Copied ✓';
+      setTimeout(() => { btn.textContent = prev; }, 1500);
+    }
+
+    async function syncReferralWithWebhook(showFeedback) {
+      const codeToCheck = extractRefCode(document.getElementById('inpPartnerRef').value) || myRefCode;
+      const msg = document.getElementById('partnerStatusMsg');
+
+      if (!webhookUrl) {
+        verifiedPartnerCount = 0;
+        thirdHalfOffEligible = false;
+        updateReferralUI();
+        if (showFeedback && msg) {
+          msg.textContent = lang === 'ar'
+            ? 'تنبيه: أضف رابط الويبهوك أولاً للتحقق الفعلي من اشتراك شخصين مؤكدين قبل تفعيل خصم 50%.'
+            : 'Notice: Configure Webhook URL first to verify 2 confirmed referrals before unlocking 50% off.';
+        }
+        return;
+      }
+
+      if (showFeedback && msg) {
+        msg.textContent = lang === 'ar' ? 'جاري التحقق من الويبهوك...' : 'Verifying with webhook...';
+      }
+
+      try {
+        const res = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'check_referral',
+            refCode: codeToCheck,
+            ownerRefCode: myRefCode
+          })
+        });
+        const data = await res.json();
+        const confirmed = Number(data.verifiedCount ?? data.confirmedCount ?? 0);
+        const alreadyRedeemed = Boolean(data.thirdRedeemed ?? data.discountRedeemed ?? false);
+
+        verifiedPartnerCount = isNaN(confirmed) ? 0 : Math.max(0, confirmed);
+        thirdHalfOffEligible = (verifiedPartnerCount >= 2 && !alreadyRedeemed);
+
+        updateReferralUI();
+        if (document.getElementById('builderModal').style.display === 'block') {
+          renderPreview();
+        }
+      } catch (err) {
+        verifiedPartnerCount = 0;
+        thirdHalfOffEligible = false;
+        updateReferralUI();
+        if (msg) {
+          msg.textContent = lang === 'ar'
+            ? 'تعذر الاتصال بالويبهوك حالياً — خصم 50% يظل مقفولاً لحين التأكيد الفعلي.'
+            : 'Webhook check failed — 50% discount stays locked until verified.';
+        }
+      }
+    }
+
+    function updateReferralUI() {
+      document.getElementById('myReferralLink').value = getFullReferralUrl();
+      const s1 = document.getElementById('slot1');
+      const s2 = document.getElementById('slot2');
+      const s3 = document.getElementById('slot3');
+      const msg = document.getElementById('partnerStatusMsg');
+
+      if (lang === 'ar') {
+        s1.className = 'slot-pill' + (verifiedPartnerCount >= 1 ? ' filled' : '');
+        s1.textContent = verifiedPartnerCount >= 1 ? 'مشترك مؤكد 1 ✓' : 'مشترك مؤكد 1: غير مكتمل';
+
+        s2.className = 'slot-pill' + (verifiedPartnerCount >= 2 ? ' filled' : '');
+        s2.textContent = verifiedPartnerCount >= 2 ? 'مشترك مؤكد 2 ✓' : 'مشترك مؤكد 2: غير مكتمل';
+
+        s3.className = 'slot-pill' + (thirdHalfOffEligible ? ' third-unlocked' : '');
+        s3.textContent = thirdHalfOffEligible ? 'الثالث: 50% مفعّل ✦' : 'الثالث: 50% (مقفول حتى اكتمال 2)';
+
+
+        if (!webhookUrl) {
+          msg.textContent = 'خصم 50% مقفول تلقائياً — اربط الويبهوك للتحقق الفعلي من اشتراك شخصين مؤكدين.';
+        } else if (thirdHalfOffEligible) {
+          msg.textContent = `مؤكد من الويبهوك (${verifiedPartnerCount} مشتركين) — خصم 50% متاح للطلب الثالث الآن.`;
+        } else {
+          msg.textContent = `المؤكد عبر الويبهوك: ${verifiedPartnerCount}/2 مشتركين. لا يُفتح خصم 50% إلا بعد تأكيد 2 فعلياً.`;
+        }
+      } else {
+        s1.className = 'slot-pill' + (verifiedPartnerCount >= 1 ? ' filled' : '');
+        s1.textContent = verifiedPartnerCount >= 1 ? 'Verified #1 ✓' : 'Verified #1: Pending';
+
+        s2.className = 'slot-pill' + (verifiedPartnerCount >= 2 ? ' filled' : '');
+        s2.textContent = verifiedPartnerCount >= 2 ? 'Verified #2 ✓' : 'Verified #2: Pending';
+
+        s3.className = 'slot-pill' + (thirdHalfOffEligible ? ' third-unlocked' : '');
+        s3.textContent = thirdHalfOffEligible ? '3rd: 50% UNLOCKED ✦' : '3rd: 50% (Locked < 2)';
+
+
+        if (!webhookUrl) {
+          msg.textContent = '50% discount stays locked — connect a Webhook to verify 2 confirmed referrals.';
+        } else if (thirdHalfOffEligible) {
+          msg.textContent = `Webhook verified (${verifiedPartnerCount} referrals) — 50% discount active for the 3rd order.`;
+        } else {
+          msg.textContent = `Webhook verified: ${verifiedPartnerCount}/2 referrals. 50% unlocks only after 2 confirmed referrals.`;
+        }
+      }
+    }
+
+    function getComputedPricing(pkg) {
+      const baseEgp = pkg.egpNum;
+      const discountApplied = Boolean(thirdHalfOffEligible);
+      const finalEgp = discountApplied ? Math.round(baseEgp * 0.5) : baseEgp;
+      return {
+        baseEgp,
+        finalEgp,
+        discountApplied,
+        finalUsdStr: formatUsdFromEgp(finalEgp),
+        baseUsdStr: formatUsdFromEgp(baseEgp)
+      };
+    }
+
+    /* ==================== 3. DESIGNS, BILINGUAL & LIVE PREVIEW ==================== */
+    let lang = 'ar';
+    let activePkg = 'pro_web';
+    let mode = 'all';
+    let clockIv = null;
+
+    const PKGS = {
+      starter_web: {
+        cat: 'web', tier: 1, egpNum: 2500, egp: '2,500 ج.م',
+        cls: '', btn: 'act-starter', badge: { ar: '', en: '' },
+        name: { ar: 'Starter Web', en: 'Starter Web' },
+        sub: { ar: 'تصميم نظيف وعملي بدون إنترو أو 3D', en: 'Clean responsive design without intro or 3D' },
+        feat: {
+          ar: [
+            'تصميم موقع متجاوب مع الموبايل والكمبيوتر',
+            'تقسيم الأقسام الأساسية (الرئيسية + نبذة + الخدمات + تواصل)',
+            'أزرار تواصل مباشر واتساب وروابط السوشيال ميديا',
+            'تنسيق ألوان وخطوط احترافية بدون حركات أو إنترو',
+            'معاينة قبل الدفع + تسليم الرابط الدائم خلال 10 دقائق'
+          ],
+          en: [
+            'Responsive design for mobile & desktop',
+            'Core sections (Home + About + Services + Contact)',
+            'Direct WhatsApp & social media links',
+            'Clean styling without intro or motion',
+            'Live preview before payment + 10-min permanent link'
+          ]
+        }
+      },
+      pro_web: {
+        cat: 'web', tier: 2, egpNum: 5000, egp: '5,000 ج.م',
+        cls: 'popular', btn: 'act-pro', badge: { ar: '✦ الأكثر طلباً', en: '✦ Most Popular' },
+        name: { ar: 'Pro Web', en: 'Pro Web' },
+        sub: { ar: 'إنترو أنيميشن وحركات تفاعلية تخطف العين', en: 'Animated intro & smooth scroll animations' },
+        feat: {
+          ar: [
+            'جميع مميزات تصميم Starter Web',
+            'إنترو أنيميشن احترافي عند فتح الموقع',
+            'حركات انتقال وأنيميشن تفاعلي عند التمرير',
+            'معرض أعمال منظم + آراء العملاء + نموذج طلب/حجز',
+            'تأثيرات هوفر (Hover) احترافية على الكروت والأزرار'
+          ],
+          en: [
+            'All Starter Web design features included',
+            'Animated intro on site launch',
+            'Smooth scroll animations & transitions',
+            'Portfolio gallery + testimonials + booking/order form',
+            'Interactive hover effects on cards & buttons'
+          ]
+        }
+      },
+      premium_web: {
+        cat: 'web', tier: 3, egpNum: 8000, egp: '8,000 ج.م',
+        cls: 'vip', btn: 'act-vip', badge: { ar: '✦ قمة 3D', en: '✦ 3D Flagship' },
+        name: { ar: 'Premium Web', en: 'Premium Web' },
+        sub: { ar: 'إنترو سينمائي + خلفية وعناصر 3D تفاعلية', en: 'Cinematic intro + interactive 3D elements' },
+        feat: {
+          ar: [
+            'جميع مميزات تصميم Pro Web بالكامل',
+            'إنترو سينمائي مخصص لهوية المشروع',
+            'خلفية وعناصر 3D تفاعلية مع الماوس والتمرير',
+            'مؤثرات عمق وحركة ثلاثية الأبعاد في الأقسام',
+            'تخصيص شامل لتفاصيل التصميم حسب طلبك'
+          ],
+          en: [
+            'All Pro Web design features included',
+            'Custom cinematic intro for your brand',
+            'Interactive 3D background & elements on cursor/scroll',
+            '3D depth & motion effects across sections',
+            'Full visual customization to your exact specs'
+          ]
+        }
+      },
+      advanced_web: {
+        cat: 'web', tier: 4, egpNum: 9000, egp: '9,000 ج.م',
+        cls: 'adv', btn: 'act-adv', badge: { ar: '✦ متقدم + طلبات خاصة', en: '✦ Advanced Custom' },
+        name: { ar: 'Advanced Web', en: 'Advanced Web' },
+        sub: { ar: 'أعلى تصميم مواقع + خانة لطلب مميزات إضافية متقدمة', en: 'Top web design + custom extra features input' },
+        feat: {
+          ar: [
+            'جميع مميزات Premium Web (إنترو سينمائي + 3D كامل)',
+            'خانة مخصصة تكتب فيها أي مميزات وحركات إضافية تطلبها',
+            'بناء صفحات متعددة وتدفق تفاعلي مخصص لفكرتك',
+            'مؤثرات بصرية مخصصة حسب السيناريو المطلوب',
+            'أولوية قصوى في التنفيذ والتسليم خلال 10 دقائق'
+          ],
+          en: [
+            'All Premium Web features (Cinematic Intro + Full 3D)',
+            'Dedicated field for extra advanced features you request',
+            'Multi-page structure & custom user flow',
+            'Bespoke visual effects for your vision',
+            'Top priority build & 10-minute delivery'
+          ]
+        }
+      },
+      starter_platform: {
+        cat: 'platform', tier: 1, egpNum: 2500, egp: '2,500 ج.م',
+        cls: '', btn: 'act-starter', badge: { ar: '', en: '' },
+        name: { ar: 'Starter Platform', en: 'Starter Platform' },
+        sub: { ar: 'تصميم منصة أساسي منظم لإدارة المحتوى والحسابات', en: 'Structured core platform design for users & content' },
+        feat: {
+          ar: [
+            'نظام حسابات وتسجيل دخول للمستخدمين أو الطلاب',
+            'لوحة تحكم أساسية لإضافة الأقسام والمحتوى والملفات',
+            'تنظيم الصفحات والقوائم بشكل سريع ومتجاوب',
+            'تصميم عملي نظيف بدون إنترو أو 3D'
+          ],
+          en: [
+            'User/student login & account system',
+            'Core admin panel for sections, content & files',
+            'Fast responsive navigation & pages',
+            'Clean practical UI without intro or 3D'
+          ]
+        }
+      },
+      premium_platform: {
+        cat: 'platform', tier: 2, egpNum: 5000, egp: '5,000 ج.م',
+        cls: 'popular', btn: 'act-pro', badge: { ar: '✦ الأكثر طلباً', en: '✦ Most Popular' },
+        name: { ar: 'Premium Platform', en: 'Premium Platform' },
+        sub: { ar: 'تصميم منصة احترافي بإنترو وأنيميشن وأقسام متكاملة', en: 'Pro platform design with intro, animations & modules' },
+        feat: {
+          ar: [
+            'جميع مميزات تصميم Starter Platform',
+            'إنترو أنيميشن احترافي وحركات تفاعلية داخل المنصة',
+            'أقسام اختبارات وواجبات وتقارير متابعة منظمة',
+            'لوحة إدارة متطورة بتجربة مستخدم سريعة'
+          ],
+          en: [
+            'All Starter Platform features included',
+            'Animated intro & interactive platform motion',
+            'Exams, assignments & progress tracking sections',
+            'Enhanced admin dashboard with smooth UX'
+          ]
+        }
+      },
+      advanced_platform: {
+        cat: 'platform', tier: 3, egpNum: 7000, egp: '7,000 ج.م',
+        cls: 'adv', btn: 'act-adv', badge: { ar: '✦ 3D + تخصيص كامل', en: '✦ 3D Full Custom' },
+        name: { ar: 'Advanced Platform', en: 'Advanced Platform' },
+        sub: { ar: 'أقوى تصميم منصة بـ 3D وإنترو سينمائي وتخصيص متقدم', en: 'Ultimate 3D platform design with cinematic intro & custom specs' },
+        feat: {
+          ar: [
+            'جميع مميزات تصميم Premium Platform بالكامل',
+            'إنترو سينمائي + واجهة وعناصر 3D تفاعلية للمنصة',
+            'إمكانية طلب مميزات وأقسام مخصصة حسب طبيعة منصتك',
+            'أعلى مستوى حركة وتصميم بصري متفرد'
+          ],
+          en: [
+            'All Premium Platform features included',
+            'Cinematic intro + interactive 3D platform UI',
+            'Custom modules tailored to your platform workflow',
+            'Highest motion & visual craftsmanship'
+          ]
+        }
+      }
+    };
+
+    const TXT = {
+      ar: {
+        navWeb: 'تصاميم المواقع',
+        navPlat: 'تصاميم المنصات',
+        navOffer: 'عرض الشركاء 50%',
+        navSupport: 'الدعم',
+        navContact: 'تواصل مباشرة',
+        heroTag: '✦ حلها | 7elha — هندسة المواقع والمنصات الذهبية 3D',
+        heroH1: 'مواقع ومنصات فخامة ذهبية 3D.. وعاينها قبل الدفع',
+        heroP: 'اختار التصميم المناسب، حدد المميزات اللي عايزها، واكتب بيانات مشروعك عشان تشوف معاينة حية فوراً. بعد الاعتماد والدفع عبر إنستا باي، بيتم التجهيز وتسليم الرابط الدائم خلال 10 دقائق.',
+        heroCta1: 'ابدأ صمم موقعك أو منصتك الآن ✦',
+        offerH3: '✦ عرض الشركاء والأصحاب الحصري!',
+        offerP: 'لو اتنين اشتركوا ودفعوا فعلياً في أي تصميم باستخدام لينك الإحالة، التالت ياخد أي تصميم بخصم 50% تلقائياً بعد تأكيد الويبهوك لوجود مشتركين مؤكدين!',
+        refLabel: 'لينك الإحالة الخاص بك لمشاركته مع أصحابك:',
+        copyBtn: 'نسخ اللينك',
+        webH2: 'تصاميم المواقع (Websites)',
+        webSub: '4 تصاميم متوازنة — فعّل كل مميزات التصميم أو اختار مميزات محددة منها',
+        platH2: 'تصاميم المنصات المتكاملة (Platforms)',
+        platSub: 'منصات متكاملة بحسابات ولوحات تحكم وإنترو وأنيميشن و3D',
+        supTag: '✦ الدعم الفني والمساعدة الفورية',
+        supH3: 'محتاج مساعدة أو دعم في تصميمك؟',
+        supP: 'اضغط على الرقم للتحويل المباشر إلى واتساب الدعم.',
+        contactH2: 'تواصل مباشرة',
+        contactSub: 'لأي استفسار أو طلب خاص — تواصل مباشرة عبر واتساب أو إنستجرام.',
+        footer: 'جميع الحقوق محفوظة © 2026 | حلها 7elha — هندسة المواقع والمنصات — 01280805489',
+        cardBtn: 'اختر وعاين التصميم مجاناً ✦'
+      },
+      en: {
+        navWeb: 'Web Designs',
+        navPlat: 'Platform Designs',
+        navOffer: 'Partners 50%',
+        navSupport: 'Support',
+        navContact: 'Direct Contact',
+        heroTag: '✦ 7elha | حلها — Royal Gold 3D Web & Platform Factory',
+        heroH1: 'Royal Gold 3D Websites & Platforms.. Preview Live Before Paying',
+        heroP: 'Pick your design, choose all or individual features, enter your details and preview live. After InstaPay payment & approval, your permanent link is delivered in 10 minutes.',
+        heroCta1: 'Start Designing Your Site or Platform Now ✦',
+        offerH3: '✦ Exclusive Partners & Friends Offer!',
+        offerP: 'When 2 friends subscribe & pay for any design via your referral link, the 3rd gets 50% OFF automatically once verified by the webhook!',
+        refLabel: 'Your personal referral link to share with friends:',
+        copyBtn: 'Copy Link',
+        webH2: 'Website Designs',
+        webSub: '4 balanced designs — enable all features or pick specific ones',
+        platH2: 'Platform Designs',
+        platSub: 'Full platforms with auth, dashboards, intro, animations & 3D',
+        supTag: '✦ Technical Support & Instant Help',
+        supH3: 'Need help or support with your design?',
+        supP: 'Tap the number to open Support WhatsApp directly.',
+        contactH2: 'Direct Contact',
+        contactSub: 'For questions or custom requests — message directly on WhatsApp or Instagram.',
+        footer: 'All Rights Reserved © 2026 | 7elha — Web & Platform Engineering — 01280805489',
+        cardBtn: 'Select & Preview Free ✦'
+      }
+    };
+
+    function renderCards() {
+      const wGrid = document.getElementById('webGrid');
+      const pGrid = document.getElementById('platGrid');
+      wGrid.innerHTML = '';
+      pGrid.innerHTML = '';
+
+      Object.keys(PKGS).forEach(k => {
+        const p = PKGS[k];
+        const pricing = getComputedPricing(p);
+        const priceDisplay = pricing.discountApplied
+          ? `<span style="text-decoration:line-through;color:var(--muted);font-size:16px;">${p.egp}</span> <span>${formatEgp(pricing.finalEgp)}</span>`
+          : `<span>${p.egp}</span>`;
+        const rib = p.badge[lang]
+          ? `<span class="pkg-badge ${p.cls === 'vip' ? 'b-vip' : p.cls === 'adv' ? 'b-adv' : 'b-pop'}">${p.badge[lang]}</span>`
+          : '';
+        const items = p.feat[lang].map(f => `<li>${f}</li>`).join('');
+        const html = `
+          <div class="pkg-card ${p.cls}">
+            ${rib}
+            <div>
+              <div class="pkg-name">${p.name[lang]}</div>
+              <p style="color:var(--muted);font-size:13px;">${p.sub[lang]}</p>
+              <div class="pkg-price">
+                ${priceDisplay}
+                <span class="usd-tag">${pricing.finalUsdStr}</span>
+              </div>
+              <ul class="pkg-features">${items}</ul>
+            </div>
+            <button class="pkg-action ${p.btn}" onclick="openBuilder('${k}')">${TXT[lang].cardBtn}</button>
+          </div>
+        `;
+        if (p.cat === 'web') wGrid.innerHTML += html;
+        else pGrid.innerHTML += html;
+      });
+    }
+
+    function setLang(nextLang) {
+      lang = nextLang;
+      document.getElementById('btnAr').classList.toggle('active', lang === 'ar');
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+      document.getElementById('htmlRoot').lang = lang;
+      document.getElementById('htmlRoot').dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('copyRefBtn').textContent = TXT[lang].copyBtn;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (TXT[lang][key]) el.textContent = TXT[lang][key];
+      });
+      renderCards();
+      updateReferralUI();
+      if (document.getElementById('builderModal').style.display === 'block') openBuilder(activePkg);
+    }
+
+    function openBuilder(pkgKey) {
+      activePkg = pkgKey;
+      const p = PKGS[pkgKey];
+      const pricing = getComputedPricing(p);
+      document.getElementById('mTitle').textContent = (lang === 'ar' ? 'معاينة وتجهيز التصميم: ' : 'Preview & Build Design: ') + p.name[lang];
+      document.getElementById('mPrice').textContent = `${formatEgp(pricing.finalEgp)} (${pricing.finalUsdStr})`;
+      document.getElementById('advSpecWrap').style.display = (pkgKey === 'advanced_web' || pkgKey === 'advanced_platform') ? 'block' : 'none';
+
+      document.getElementById('chkBoxList').innerHTML = p.feat[lang].map(f => `
+        <label class="chk-row"><input type="checkbox" checked value="${f}" onchange="renderPreview()" /><span>${f}</span></label>
+      `).join('');
+
+      setMode('all');
+      document.getElementById('previewConfirmedBanner').style.display = 'none';
+      document.getElementById('postPreviewCheckoutSection').style.display = 'none';
+      document.getElementById('timerCard').style.display = 'none';
+      document.getElementById('liveLinkBox').style.display = 'none';
+      document.getElementById('builderModal').style.display = 'block';
+      validateExtraNotes();
+      renderPreview();
+    }
+
+    function closeBuilder() { document.getElementById('builderModal').style.display = 'none'; }
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById('btnModeAll').classList.toggle('active', m === 'all');
+      document.getElementById('btnModeCustom').classList.toggle('active', m === 'custom');
+      document.getElementById('chkBoxList').style.display = m === 'custom' ? 'grid' : 'none';
+      renderPreview();
+    }
+
+    function validateExtraNotes() {
+      const raw = (document.getElementById('inpExtra').value || '').toLowerCase();
+      const box = document.getElementById('warnBox');
+      if (!raw.trim()) { box.style.display = 'none'; return; }
+
+      const p = PKGS[activePkg];
+      const has3D = /(3d|ثري دي|ثلاثي الأبعاد|مجسم|سينمائي|cinematic)/.test(raw);
+      const hasIntro = /(انترو|إنترو|intro|مقدمة|انيميشن|أنيميشن|animation|حركات)/.test(raw);
+      const hasAdv = /(مميزات خاصة|برمجة خاصة|مخصص بالكامل|متقدم|advanced|سيستم خاص)/.test(raw);
+
+      const notes = [];
+      if (p.cat === 'web') {
+        if (p.tier === 1) {
+          if (has3D) notes.push(lang === 'ar' ? `• الـ 3D والإنترو السينمائي غير متاحين في Starter Web، ومتاحين في Premium Web (8,000 ج.م / ${formatUsdFromEgp(8000)}) أو Advanced Web.` : `• 3D & cinematic intro are not in Starter Web; available in Premium Web (8,000 EGP / ${formatUsdFromEgp(8000)}) or Advanced Web.`);
+          else if (hasIntro) notes.push(lang === 'ar' ? `• الإنترو والأنيميشن غير متاحين في Starter Web، ومتاحين بداية من Pro Web (5,000 ج.م / ${formatUsdFromEgp(5000)}).` : `• Intro & animations are not in Starter Web; available starting from Pro Web (5,000 EGP / ${formatUsdFromEgp(5000)}).`);
+          if (hasAdv) notes.push(lang === 'ar' ? `• المميزات المتقدمة المخصصة متاحة في Advanced Web (9,000 ج.م / ${formatUsdFromEgp(9000)}).` : `• Custom advanced specs are available in Advanced Web (9,000 EGP / ${formatUsdFromEgp(9000)}).`);
+        } else if (p.tier === 2) {
+          if (has3D) notes.push(lang === 'ar' ? `• عناصر وخلفية الـ 3D غير متاحة في Pro Web، ومتاحة في Premium Web (8,000 ج.م / ${formatUsdFromEgp(8000)}) أو Advanced Web.` : `• Interactive 3D is not in Pro Web; available in Premium Web (8,000 EGP / ${formatUsdFromEgp(8000)}) or Advanced Web.`);
+          if (hasAdv) notes.push(lang === 'ar' ? `• المميزات المتقدمة الإضافية متاحة في Advanced Web (9,000 ج.م / ${formatUsdFromEgp(9000)}).` : `• Extra advanced specs are available in Advanced Web (9,000 EGP / ${formatUsdFromEgp(9000)}).`);
+        } else if (p.tier === 3 && hasAdv) {
+          notes.push(lang === 'ar' ? `• طلب مميزات متقدمة إضافية خارج التصميم متاح في Advanced Web (9,000 ج.م / ${formatUsdFromEgp(9000)}).` : `• Extra custom advanced specs are available in Advanced Web (9,000 EGP / ${formatUsdFromEgp(9000)}).`);
+        }
+      } else {
+        if (p.tier === 1) {
+          if (has3D) notes.push(lang === 'ar' ? `• واجهة الـ 3D والإنترو السينمائي غير متاحين في Starter Platform، ومتاحين في Advanced Platform (7,000 ج.م / ${formatUsdFromEgp(7000)}).` : `• 3D UI & cinematic intro are not in Starter Platform; available in Advanced Platform (7,000 EGP / ${formatUsdFromEgp(7000)}).`);
+          else if (hasIntro) notes.push(lang === 'ar' ? `• الإنترو والأنيميشن غير متاحين في Starter Platform، ومتاحين في Premium Platform (5,000 ج.م / ${formatUsdFromEgp(5000)}).` : `• Intro & animations are not in Starter Platform; available in Premium Platform (5,000 EGP / ${formatUsdFromEgp(5000)}).`);
+        } else if (p.tier === 2 && (has3D || hasAdv)) {
+          notes.push(lang === 'ar' ? `• واجهة الـ 3D والتخصيص المتقدم متاحين في Advanced Platform (7,000 ج.م / ${formatUsdFromEgp(7000)}).` : `• 3D UI & custom advanced features are available in Advanced Platform (7,000 EGP / ${formatUsdFromEgp(7000)}).`);
+        }
+      }
+
+      if (notes.length) {
+        box.style.display = 'block';
+        box.innerHTML = (lang === 'ar' ? '⚠️ تنبيه بخصوص التعليمات الإضافية:<br/>' : '⚠️ Extra instructions note:<br/>') + notes.join('<br/>');
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    function activeFeatures() {
+      if (mode === 'all') return [lang === 'ar' ? 'جميع مميزات التصميم بالكامل' : 'All design features'];
+      const sel = Array.from(document.querySelectorAll('#chkBoxList input:checked')).map(i => i.value);
+      return sel.length ? sel : [lang === 'ar' ? 'لم يتم اختيار ميزة بعد' : 'No feature selected'];
+    }
+
+    function renderPreview() {
+      const p = PKGS[activePkg];
+      const pricing = getComputedPricing(p);
+      const brand = document.getElementById('inpBrand').value.trim() || (lang === 'ar' ? 'اسم مشروعك' : 'Your Brand');
+      const field = document.getElementById('inpField').value.trim() || (lang === 'ar' ? 'مجال النشاط' : 'Industry');
+      const desc = document.getElementById('inpDesc').value.trim() || (lang === 'ar' ? 'وصف مختصر يبرز قيمة مشروعك للعملاء.' : 'Short description highlighting your value.');
+      const serv = document.getElementById('inpServices').value.trim() || (lang === 'ar' ? 'قسم 1 • قسم 2 • قسم 3' : 'Section 1 • Section 2 • Section 3');
+      const col = document.getElementById('inpColor').value;
+      const ph = document.getElementById('inpPhone').value.trim() || '01xxxxxxxxx';
+      const partnerRef = extractRefCode(document.getElementById('inpPartnerRef').value);
+      const feats = activeFeatures();
+
+      const slug = brand.replace(/\s+/g, '').toLowerCase().slice(0, 14) || 'yourbrand';
+      document.getElementById('prevSlug').textContent = `https://${slug}.7elha.site`;
+
+      document.getElementById('mPrice').textContent = pricing.discountApplied
+        ? `${formatEgp(pricing.finalEgp)} (${pricing.finalUsdStr}) — خصم 50% مؤكد عبر الويبهوك`
+        : `${formatEgp(pricing.finalEgp)} (${pricing.finalUsdStr})`;
+
+      document.getElementById('modalFinalPriceBox').textContent = lang === 'ar'
+        ? `المبلغ المطلوب تحويله على إنستا باي (${INSTAPAY_PHONE}): ${formatEgp(pricing.finalEgp)} (${pricing.finalUsdStr})`
+        : `InstaPay transfer amount (${INSTAPAY_PHONE}): ${formatEgp(pricing.finalEgp)} (${pricing.finalUsdStr})`;
+
+      const discBox = document.getElementById('partnerDiscountStatus');
+      if (pricing.discountApplied) {
+        discBox.className = 'discount-badge-msg disc-active';
+        discBox.textContent = lang === 'ar'
+          ? `✦ تم تفعيل خصم 50% تلقائياً بعد تأكيد الويبهوك لاشتراك شخصين مؤكدين (${verifiedPartnerCount} مؤكد).`
+          : `✦ 50% discount unlocked automatically after webhook verification (${verifiedPartnerCount} confirmed).`;
+      } else {
+        discBox.className = 'discount-badge-msg disc-locked';
+        discBox.textContent = lang === 'ar'
+          ? `خصم 50% مقفول — السعر الكامل ساري حتى يؤكد الويبهوك اشتراك شخصين فعلياً (${verifiedPartnerCount}/2 مؤكد).`
+          : `50% discount locked — full price applies until webhook confirms 2 paid referrals (${verifiedPartnerCount}/2).`;
+      }
+
+      document.getElementById('prevBody').innerHTML = `
+        <div style="border-bottom:1px solid rgba(251,191,36,0.16);padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="color:${col};font-size:18px;">${brand}</strong>
+          <span style="font-size:11px;padding:3px 10px;border-radius:999px;background:${col}22;color:${col};border:1px solid ${col};">${p.name[lang]} • ${pricing.finalUsdStr}</span>
+        </div>
+        <div style="text-align:center;padding:12px 6px;">
+          <div style="font-size:12px;color:#b8afa0;">${field}</div>
+          <h3 style="font-size:22px;margin:6px 0;color:#fff;">${brand}</h3>
+          <p style="font-size:13px;color:#e7e5e4;margin-bottom:14px;">${desc}</p>
+          <div style="background:rgba(251,191,36,0.06);padding:10px;border-radius:10px;font-size:12px;color:${col};margin-bottom:12px;">${serv}</div>
+          <div style="text-align:${lang === 'ar' ? 'right' : 'left'};background:rgba(0,0,0,0.4);padding:10px;border-radius:10px;font-size:11px;color:#e7e5e4;margin-bottom:12px;">
+            ${feats.map(x => `• ${x}`).join('<br/>')}
+          </div>
+          ${partnerRef ? `<div style="font-size:11px;color:#34d399;margin-bottom:10px;">✦ إحالة شريك: ${partnerRef} (${pricing.discountApplied ? '50% OFF' : 'Pending 2 Verified'})</div>` : ''}
+          <span style="display:inline-block;background:${col};color:#140d02;padding:8px 18px;border-radius:10px;font-weight:800;font-size:12px;">${ph}</span>
+        </div>
+      `;
+    }
+
+    function confirmPreviewBeforePayment() {
+      const brand = document.getElementById('inpBrand').value.trim();
+      const field = document.getElementById('inpField').value.trim();
+      if (!brand || !field) {
+        alert(lang === 'ar'
+          ? 'اكتب اسم البراند ومجال النشاط أولاً عشان نعرض لك معاينة الموقع قبل الدفع.'
+          : 'Please enter Brand name and Field first to preview the site before payment.');
+        return;
+      }
+      renderPreview();
+      document.getElementById('previewConfirmedBanner').style.display = 'block';
+      document.getElementById('postPreviewCheckoutSection').style.display = 'block';
+      document.getElementById('prevBody').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function buildNewPermanentUrl(slug) {
+      const token = Math.random().toString(36).substring(2, 6);
+      return `https://${slug}-${token}.7elha.site`;
+    }
+
+    function revealPermanentLink(permUrl) {
+      document.getElementById('permanentProjectUrl').textContent = permUrl;
+      document.getElementById('openPermanentBtn').href = permUrl;
+      document.getElementById('liveLinkBox').style.display = 'block';
+    }
+
+    function copyPermanentLink() {
+      const urlText = document.getElementById('permanentProjectUrl').textContent;
+      navigator.clipboard?.writeText(urlText).catch(() => {});
+    }
+
+    async function startBuildTimer() {
+      const brand = document.getElementById('inpBrand').value.trim();
+      const field = document.getElementById('inpField').value.trim();
+      const phone = document.getElementById('inpPhone').value.trim();
+      const instaRef = document.getElementById('inpInstaRef').value.trim();
+
+      if (!brand || !field || !phone || !instaRef) {
+        alert(lang === 'ar'
+          ? 'من فضلك اكتب اسم البراند والمجال ورقم الواتساب ومرجع/اسم تحويل إنستا باي!'
+          : 'Please fill Brand, Field, WhatsApp, and InstaPay transfer reference/sender!');
+        return;
+      }
+
+      if (webhookUrl) {
+        await syncReferralWithWebhook(false);
+      }
+
+      const p = PKGS[activePkg];
+      const pricing = getComputedPricing(p);
+      const desc = document.getElementById('inpDesc').value.trim();
+      const serv = document.getElementById('inpServices').value.trim();
+      const adv = document.getElementById('inpAdvSpec').value.trim();
+      const extra = document.getElementById('inpExtra').value.trim();
+      const partnerRef = extractRefCode(document.getElementById('inpPartnerRef').value);
+      const feats = activeFeatures().join(' | ');
+      const slug = brand.replace(/\s+/g, '').toLowerCase().slice(0, 14) || 'yourbrand';
+      const permUrl = buildNewPermanentUrl(slug);
+
+      const payload = {
+        action: 'create_order',
+        brand,
+        field,
+        description: desc,
+        services: serv,
+        advancedSpecs: adv,
+        extraNotes: extra,
+        phone,
+        paymentMethod: 'InstaPay',
+        instaPayTarget: INSTAPAY_PHONE,
+        instaPayReference: instaRef,
+        design: p.name.en,
+        baseEgp: pricing.baseEgp,
+        finalEgp: pricing.finalEgp,
+        finalUsd: pricing.finalUsdStr,
+        usdRate: USD_RATE,
+        discountApplied: pricing.discountApplied,
+        verifiedPartnerCount,
+        partnerRefCode: partnerRef || null,
+        ownerRefCode: myRefCode,
+        features: feats,
+        permanentUrl: permUrl,
+        timestamp: new Date().toISOString()
+      };
+
+      const whMsgEl = document.getElementById('webhookDispatchMsg');
+      if (webhookUrl) {
+        whMsgEl.textContent = lang === 'ar' ? 'جاري إرسال بيانات الطلب والتحويل إلى الويبهوك...' : 'Sending order & InstaPay proof to webhook...';
+        try {
+          const resp = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const respData = await resp.json().catch(() => ({}));
+          if (respData.discountApplied !== undefined) {
+            thirdHalfOffEligible = Boolean(respData.discountApplied);
+            renderPreview();
+          }
+          whMsgEl.textContent = lang === 'ar' ? '✓ تم تسجيل الطلب في الويبهوك بنجاح.' : '✓ Order recorded via webhook.';
+        } catch (_) {
+          whMsgEl.textContent = lang === 'ar' ? 'تنبيه: تعذر الوصول للويبهوك، أكمل الإرسال عبر واتساب.' : 'Note: Webhook unreachable, complete via WhatsApp.';
+        }
+      } else {
+        whMsgEl.textContent = lang === 'ar' ? 'لم يتم ضبط رابط ويبهوك خارجي — سيتم التأكيد عبر واتساب.' : 'No external webhook set — confirm via WhatsApp.';
+      }
+
+      const txt = encodeURIComponent(
+        `طلب تجهيز جديد (حلها | 7elha):
+` +
+        `• التصميم: ${p.name.en}
+` +
+        `• السعر النهائي: ${formatEgp(pricing.finalEgp)} (${pricing.finalUsdStr} @ 54.24)
+` +
+        `• خصم الشركاء 50% المؤكد بالويبهوك: ${pricing.discountApplied ? 'نعم' : 'لا'}
+` +
+        `• الدفع عبر إنستا باي (${INSTAPAY_PHONE}): ${instaRef}
+` +
+        `• كود إحالة الشريك: ${partnerRef || 'لا يوجد'}
+` +
+        `• كود إحالة صاحب الطلب: ${myRefCode}
+` +
+        `• المميزات: ${feats}
+` +
+        `• البراند: ${brand}
+` +
+        `• المجال: ${field}
+` +
+        `• الأقسام: ${serv}
+` +
+        `• الوصف: ${desc}
+` +
+        (adv ? `• مميزات متقدمة: ${adv}
+` : '') +
+        (extra ? `• تعليمات إضافية: ${extra}
+` : '') +
+        `• واتساب العميل: ${phone}
+` +
+        `• الرابط الدائم المتوقع: ${permUrl}`
+      );
+      document.getElementById('waOrderLink').href = `https://wa.me/201280805489?text=${txt}`;
+
+      document.getElementById('timerCard').style.display = 'block';
+      document.getElementById('liveLinkBox').style.display = 'none';
+      if (clockIv) clearInterval(clockIv);
+
+      let rem = 600;
+      clockIv = setInterval(() => {
+        rem--;
+        const m = String(Math.floor(rem / 60)).padStart(2, '0');
+        const s = String(rem % 60).padStart(2, '0');
+        document.getElementById('timerClock').textContent = `${m}:${s}`;
+        if (rem <= 0) {
+          clearInterval(clockIv);
+          document.getElementById('timerClock').textContent = 'READY ✦';
+          revealPermanentLink(permUrl);
+        }
+      }, 1000);
+    }
+
+    initWebhookAndReferral();
+    renderCards();
+  </script>
+</body>
+</html>
