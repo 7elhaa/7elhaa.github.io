@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>7ODAA TECH | مصنع المواقع والمنصات الـ 3D</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <title>7ODAA // ARCHITECTURAL 3D WEB & PLATFORM ENGINE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <style>
     :root {
-      --bg: #030712;
-      --card: rgba(10, 18, 38, 0.8);
-      --neon-green: #00ff88;
-      --neon-cyan: #00d4ff;
-      --neon-purple: #a855f7;
-      --gold: #fbbf24;
-      --danger: #ff4d6d;
+      --bg: #050811;
+      --surface: rgba(11, 18, 34, 0.72);
+      --surface-hover: rgba(16, 27, 50, 0.88);
+      --cyan: #00f0ff;
+      --emerald: #10b981;
+      --violet: #8b5cf6;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
       --text: #f8fafc;
       --muted: #94a3b8;
+      --line: rgba(148, 163, 184, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,8 +29,13 @@
       font-family: 'Cairo', sans-serif;
       overflow-x: hidden;
       line-height: 1.7;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.09), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.06), transparent 45%);
     }
 
+    /* 3D Background Canvas */
     #bg3d {
       position: fixed;
       inset: 0;
@@ -36,80 +43,137 @@
       pointer-events: none;
     }
 
-    /* Hacker Boot Intro */
-    #hackerIntro {
+    /* Next-Gen Engineer / Hacker 3D HUD Intro (Never freezes, auto-completes smoothly) */
+    #engineIntro {
       position: fixed;
       inset: 0;
       z-index: 99999;
-      background: radial-gradient(circle at center, #071326 0%, #02040a 100%);
+      background: #040711;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 20px;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
-    }
-    #hackerIntro.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .terminal-box {
-      width: 100%;
-      max-width: 700px;
-      background: rgba(4, 10, 22, 0.96);
-      border: 1px solid var(--neon-green);
-      border-radius: 18px;
-      box-shadow: 0 0 60px rgba(0, 255, 136, 0.25);
+      padding: 24px;
       overflow: hidden;
-      direction: ltr;
+      transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.65s ease;
+    }
+    #engineIntro.done {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hud-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+    }
+    .hud-ring-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+    }
+    .hud-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: var(--cyan);
+      border-right-color: var(--violet);
+      animation: spinSlow 2.4s linear infinite;
+    }
+    .hud-ring-inner {
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(16, 185, 129, 0.55);
+      animation: spinReverse 3.2s linear infinite;
+    }
+    .hud-core {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.14), rgba(139, 92, 246, 0.14));
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.25), inset 0 0 20px rgba(139, 92, 246, 0.2);
+      display: grid;
+      place-items: center;
       font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 22px;
+      color: #fff;
+      letter-spacing: 1px;
     }
-    .terminal-header {
-      background: rgba(0, 255, 136, 0.12);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid rgba(0, 255, 136, 0.25);
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes spinReverse { to { transform: rotate(-360deg); } }
+
+    .intro-status {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 540px;
     }
-    .dot { width: 12px; height: 12px; border-radius: 50%; }
-    .dot.r { background: #ef4444; }
-    .dot.y { background: #f59e0b; }
-    .dot.g { background: #10b981; }
-    .terminal-body {
-      padding: 22px;
-      color: var(--neon-green);
-      font-size: 14px;
-      min-height: 210px;
+    .intro-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--cyan);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+      direction: ltr;
     }
-    .cursor {
-      display: inline-block;
-      width: 9px;
-      height: 17px;
-      background: var(--neon-green);
-      animation: blink 0.75s infinite;
-      vertical-align: middle;
+    .intro-title {
+      font-size: clamp(22px, 3.5vw, 32px);
+      font-weight: 900;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #fff, var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    @keyframes blink { 50% { opacity: 0; } }
-    .skip-intro {
-      margin-top: 18px;
-      background: rgba(0, 255, 136, 0.12);
-      border: 1px solid var(--neon-green);
-      color: var(--neon-green);
-      padding: 9px 24px;
+    .progress-track {
+      width: 290px;
+      max-width: 85vw;
+      height: 5px;
+      background: rgba(255,255,255,0.08);
       border-radius: 999px;
-      cursor: pointer;
+      overflow: hidden;
+      margin: 0 auto 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--violet));
+      transition: width 0.2s ease;
+    }
+    .enter-now-btn {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: #e2e8f0;
+      padding: 8px 20px;
+      border-radius: 999px;
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
       transition: 0.25s;
     }
-    .skip-intro:hover { background: var(--neon-green); color: #02130b; }
+    .enter-now-btn:hover { background: var(--cyan); color: #040711; }
 
-    /* Navbar */
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(3, 7, 18, 0.82);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(5, 8, 17, 0.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
       padding: 14px 5%;
       display: flex;
       justify-content: space-between;
@@ -117,185 +181,180 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    .logo {
+    .brand-mark {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 800;
-      font-size: 22px;
-      color: var(--neon-green);
-      text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+      font-size: 20px;
+      color: #fff;
       direction: ltr;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .logo span { color: var(--neon-cyan); }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+    .brand-mark span { color: var(--cyan); }
+
     nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
     nav a {
-      color: #e2e8f0;
+      color: #cbd5e1;
       text-decoration: none;
       font-weight: 700;
       font-size: 14px;
-      transition: 0.2s;
+      transition: color 0.2s;
     }
-    nav a:hover { color: var(--neon-green); }
-    .lang-btn {
-      background: rgba(0, 212, 255, 0.15);
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
+    nav a:hover { color: var(--cyan); }
+    .lang-switch {
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      color: #e9d5ff;
       padding: 6px 14px;
       border-radius: 10px;
       font-weight: 800;
+      font-size: 13px;
       cursor: pointer;
       font-family: 'Cairo', sans-serif;
       transition: 0.25s;
     }
-    .lang-btn:hover { background: var(--neon-cyan); color: #030712; }
-
-    /* Scroll Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .lang-switch:hover { background: var(--violet); color: #fff; }
 
     /* Hero */
     .hero {
-      padding: 85px 5% 50px;
+      padding: 82px 5% 48px;
       text-align: center;
-      max-width: 1060px;
+      max-width: 1040px;
       margin: 0 auto;
     }
-    .cyber-pill {
-      display: inline-block;
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 6px 18px;
       border-radius: 999px;
-      background: rgba(0, 255, 136, 0.1);
-      border: 1px solid rgba(0, 255, 136, 0.4);
-      color: var(--neon-green);
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      color: var(--cyan);
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13px;
       margin-bottom: 18px;
-      animation: pulseGlow 2.4s infinite;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 14px rgba(0,255,136,0.2); }
-      50% { box-shadow: 0 0 32px rgba(0,255,136,0.5); }
     }
     .hero h1 {
-      font-size: clamp(30px, 5vw, 56px);
+      font-size: clamp(32px, 5.2vw, 58px);
       font-weight: 900;
-      line-height: 1.25;
+      line-height: 1.2;
       margin-bottom: 18px;
-      background: linear-gradient(135deg, #ffffff 20%, var(--neon-cyan) 60%, var(--neon-green) 100%);
+      background: linear-gradient(135deg, #ffffff 15%, var(--cyan) 58%, var(--violet) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero p {
       color: var(--muted);
       font-size: clamp(16px, 2vw, 19px);
-      max-width: 780px;
+      max-width: 760px;
       margin: 0 auto 30px;
     }
-    .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--neon-green), #059669);
-      color: #02130b;
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    .btn-grad {
+      background: linear-gradient(135deg, var(--cyan), #0284c7 55%, var(--violet));
+      color: #040711;
       padding: 14px 28px;
       border-radius: 14px;
       font-weight: 900;
-      font-size: 16px;
-      text-decoration: none;
+      font-size: 15px;
       border: none;
+      text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(0, 255, 136, 0.32);
-      transition: transform 0.25s, box-shadow 0.25s;
       font-family: 'Cairo', sans-serif;
+      box-shadow: 0 12px 32px rgba(0, 240, 255, 0.24);
+      transition: transform 0.25s, box-shadow 0.25s;
     }
-    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0, 255, 136, 0.52); }
-    .btn-outline {
-      background: rgba(15, 23, 42, 0.75);
-      color: #fff;
-      border: 1px solid rgba(0, 212, 255, 0.45);
+    .btn-grad:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0, 240, 255, 0.38); }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.65);
+      color: #f1f5f9;
+      border: 1px solid rgba(148, 163, 184, 0.28);
       padding: 14px 26px;
       border-radius: 14px;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       text-decoration: none;
       transition: 0.25s;
     }
-    .btn-outline:hover { background: rgba(0, 212, 255, 0.16); }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
 
-    /* Promo Banner */
+    /* Sections */
     .section {
-      max-width: 1260px;
-      margin: 0 auto 75px;
+      max-width: 1280px;
+      margin: 0 auto 76px;
       padding: 0 4%;
     }
-    .promo-banner {
+    .promo-card {
       padding: 24px 28px;
       border-radius: 22px;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(0, 212, 255, 0.16));
-      border: 1px solid rgba(168, 85, 247, 0.5);
+      background: linear-gradient(120deg, rgba(0, 240, 255, 0.09), rgba(139, 92, 246, 0.14));
+      border: 1px solid rgba(139, 92, 246, 0.42);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 20px;
       flex-wrap: wrap;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.45);
     }
-    .promo-banner h3 { font-size: 21px; color: var(--gold); margin-bottom: 4px; }
-    .promo-banner p { color: #e2e8f0; font-size: 15px; }
+    .promo-card h3 { color: var(--amber); font-size: 20px; margin-bottom: 4px; }
+    .promo-card p { color: #e2e8f0; font-size: 15px; }
 
-    .section-title { text-align: center; margin-bottom: 42px; }
-    .section-title h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 900; margin-bottom: 8px; }
-    .section-title p { color: var(--muted); font-size: 16px; }
+    .sec-head { text-align: center; margin-bottom: 40px; }
+    .sec-head h2 { font-size: clamp(26px, 4vw, 38px); font-weight: 900; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 16px; }
 
-    /* Grids */
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 22px;
-      align-items: stretch;
     }
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
-      align-items: stretch;
     }
 
-    /* Package Cards */
-    .card {
-      background: var(--card);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.1);
+    /* Package Cards with smooth 3D tilt feel */
+    .pkg-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
       border-radius: 24px;
       padding: 28px 22px;
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
     }
-    .card:hover {
-      transform: translateY(-8px);
-      border-color: var(--neon-cyan);
-      box-shadow: 0 20px 50px rgba(0, 212, 255, 0.2);
+    .pkg-card:hover {
+      transform: translateY(-7px);
+      background: var(--surface-hover);
+      border-color: rgba(0, 240, 255, 0.5);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
     }
-    .card.popular {
-      border: 2px solid var(--neon-green);
-      box-shadow: 0 0 38px rgba(0, 255, 136, 0.18);
+    .pkg-card.popular {
+      border-color: rgba(16, 185, 129, 0.65);
+      box-shadow: 0 0 36px rgba(16, 185, 129, 0.14);
     }
-    .card.vip {
-      border: 2px solid var(--gold);
-      background: linear-gradient(180deg, rgba(251, 191, 36, 0.08), rgba(10, 18, 38, 0.9));
+    .pkg-card.vip {
+      border-color: rgba(245, 158, 11, 0.65);
     }
-    .card.adv {
-      border: 2px solid var(--neon-purple);
-      background: linear-gradient(180deg, rgba(168, 85, 247, 0.12), rgba(10, 18, 38, 0.92));
+    .pkg-card.adv {
+      border-color: rgba(139, 92, 246, 0.7);
     }
-    .badge-tag {
+
+    .pkg-ribbon {
       position: absolute;
       top: -13px;
       inset-inline-end: 20px;
@@ -304,56 +363,55 @@
       font-size: 12px;
       font-weight: 900;
     }
-    .badge-popular { background: var(--neon-green); color: #02130b; }
-    .badge-vip { background: var(--gold); color: #1c1302; }
-    .badge-adv { background: var(--neon-purple); color: #fff; }
+    .r-pop { background: var(--emerald); color: #04140e; }
+    .r-vip { background: var(--amber); color: #1b1202; }
+    .r-adv { background: var(--violet); color: #fff; }
 
-    .pkg-name {
+    .pkg-title {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
-      color: var(--neon-cyan);
+      color: var(--cyan);
       margin-bottom: 4px;
     }
-    .card.vip .pkg-name { color: var(--gold); }
-    .card.adv .pkg-name { color: #d8b4fe; }
+    .pkg-card.vip .pkg-title { color: var(--amber); }
+    .pkg-card.adv .pkg-title { color: #c4b5fd; }
 
-    .pkg-price {
-      font-size: 28px;
+    .pkg-cost {
+      font-size: 27px;
       font-weight: 900;
       margin: 10px 0 16px;
-      color: #fff;
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .usd-tag {
+    .usd-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 15px;
+      font-size: 14px;
       padding: 2px 10px;
       border-radius: 8px;
-      background: rgba(0, 212, 255, 0.14);
-      color: var(--neon-cyan);
-      border: 1px solid rgba(0, 212, 255, 0.35);
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.3);
     }
 
-    .features-list { list-style: none; margin-bottom: 24px; }
-    .features-list li {
+    .pkg-list { list-style: none; margin-bottom: 24px; }
+    .pkg-list li {
       padding: 7px 0;
       border-bottom: 1px solid rgba(255,255,255,0.06);
       font-size: 14px;
       color: #e2e8f0;
       display: flex;
-      align-items: flex-start;
       gap: 8px;
+      align-items: flex-start;
     }
-    .features-list li::before { content: "⚡"; color: var(--neon-green); font-size: 13px; }
+    .pkg-list li::before { content: "◈"; color: var(--cyan); font-size: 12px; margin-top: 2px; }
 
-    .card-btn {
+    .pkg-btn {
       width: 100%;
       padding: 13px;
-      border-radius: 14px;
+      border-radius: 13px;
       border: none;
       font-weight: 900;
       font-size: 15px;
@@ -361,189 +419,150 @@
       font-family: 'Cairo', sans-serif;
       transition: 0.25s;
     }
-    .btn-starter { background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
-    .btn-starter:hover { background: var(--neon-cyan); color: #02130b; }
-    .btn-pro { background: var(--neon-green); color: #02130b; }
-    .btn-premium { background: linear-gradient(135deg, var(--gold), #f59e0b); color: #1c1302; }
-    .btn-adv { background: linear-gradient(135deg, #a855f7, #6366f1); color: #fff; }
+    .b-starter { background: rgba(30, 41, 59, 0.9); color: #fff; border: 1px solid rgba(148, 163, 184, 0.28); }
+    .b-starter:hover { background: var(--cyan); color: #040711; }
+    .b-pro { background: var(--emerald); color: #04140e; }
+    .b-vip { background: var(--amber); color: #1b1202; }
+    .b-adv { background: linear-gradient(135deg, var(--violet), #6366f1); color: #fff; }
+    .pkg-btn:hover { filter: brightness(1.08); }
 
-    /* Modal Builder & Live Preview */
-    .modal-backdrop {
+    /* Modal & Live Preview */
+    .modal-bg {
       position: fixed;
       inset: 0;
       z-index: 10000;
-      background: rgba(2, 6, 23, 0.9);
+      background: rgba(2, 5, 13, 0.88);
       backdrop-filter: blur(12px);
       display: none;
       overflow-y: auto;
       padding: 20px 12px;
     }
-    .modal-box {
+    .modal-panel {
       max-width: 1120px;
       margin: 0 auto;
-      background: #0b1224;
-      border: 1px solid rgba(0, 255, 136, 0.4);
+      background: #091020;
+      border: 1px solid rgba(0, 240, 255, 0.35);
       border-radius: 24px;
       padding: 24px;
-      box-shadow: 0 25px 80px rgba(0,0,0,0.8);
     }
     .modal-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid var(--line);
       padding-bottom: 12px;
+      margin-bottom: 18px;
     }
-    .close-modal {
-      background: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.45);
+    .close-btn {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.4);
       padding: 6px 14px;
       border-radius: 10px;
       cursor: pointer;
       font-weight: 800;
     }
-    .builder-grid {
+    .builder-cols {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
       gap: 24px;
     }
-    @media (max-width: 900px) { .builder-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .builder-cols { grid-template-columns: 1fr; } }
 
-    .form-group { margin-bottom: 13px; }
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: #cbd5e1;
-    }
-    .form-group input, .form-group textarea, .form-group select {
+    .f-group { margin-bottom: 13px; }
+    .f-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #cbd5e1; }
+    .f-group input, .f-group textarea, .f-group select {
       width: 100%;
       padding: 10px 13px;
       border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: #131c33;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #0f192e;
       color: #fff;
       font-family: 'Cairo', sans-serif;
       font-size: 14px;
     }
 
-    /* Feature Picker Box inside Package */
-    .feature-picker-box {
+    .feat-box {
       background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(0, 212, 255, 0.3);
+      border: 1px solid rgba(0, 240, 255, 0.28);
       border-radius: 14px;
       padding: 12px 14px;
       margin-bottom: 14px;
     }
-    .mode-switch {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .mode-pill {
+    .mode-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .mode-btn {
       flex: 1;
       padding: 8px;
       border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.15);
-      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #16223b;
       color: #cbd5e1;
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
-      text-align: center;
       font-family: 'Cairo', sans-serif;
     }
-    .mode-pill.active {
-      background: var(--neon-green);
-      color: #02130b;
-      border-color: var(--neon-green);
-    }
-    .checkbox-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 6px;
-      max-height: 150px;
-      overflow-y: auto;
-      padding-top: 6px;
-    }
-    .chk-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: #e2e8f0;
-      cursor: pointer;
-    }
-    .chk-item input { width: auto; accent-color: var(--neon-green); }
+    .mode-btn.active { background: var(--cyan); color: #040711; border-color: var(--cyan); }
+    .chk-list { display: grid; gap: 6px; max-height: 150px; overflow-y: auto; }
+    .chk-row { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+    .chk-row input { width: auto; accent-color: var(--cyan); }
 
-    /* Smart Feature Warning Box */
-    .feature-warning {
+    .warn-box {
       margin-top: 8px;
       padding: 11px 14px;
       border-radius: 12px;
-      background: rgba(255, 77, 109, 0.14);
-      border: 1px solid var(--danger);
-      color: #ffb3c1;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid var(--rose);
+      color: #fecdd3;
       font-size: 13px;
       font-weight: 700;
       display: none;
-      line-height: 1.6;
     }
 
-    /* Preview Screen */
-    .preview-window {
-      background: #060b16;
-      border: 1px solid rgba(0, 212, 255, 0.4);
+    .preview-shell {
+      background: #050914;
+      border: 1px solid rgba(0, 240, 255, 0.35);
       border-radius: 18px;
       overflow: hidden;
     }
-    .preview-bar {
-      background: #111b33;
+    .preview-top {
+      background: #0e182d;
       padding: 10px 14px;
-      font-size: 12px;
-      color: var(--neon-cyan);
       font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--cyan);
       display: flex;
       justify-content: space-between;
     }
-    .preview-content { padding: 20px; min-height: 360px; }
+    .preview-body { padding: 20px; min-height: 350px; }
 
-    .timer-box {
+    .timer-card {
       margin-top: 14px;
       padding: 16px;
       border-radius: 14px;
-      background: rgba(0, 255, 136, 0.1);
-      border: 1px solid var(--neon-green);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--emerald);
       display: none;
       text-align: center;
     }
-    .countdown {
+    .timer-digits {
       font-family: 'JetBrains Mono', monospace;
       font-size: 28px;
       font-weight: 900;
-      color: var(--neon-green);
+      color: var(--emerald);
       margin: 6px 0;
     }
 
-    /* Contact */
-    .contact-card {
-      background: var(--card);
-      border: 1px solid rgba(0, 255, 136, 0.35);
+    /* Contact & Footer */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid rgba(0, 240, 255, 0.28);
       border-radius: 24px;
       padding: 34px 22px;
       text-align: center;
     }
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-top: 20px;
-    }
-    .social-btn {
+    .contact-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
+    .c-btn {
       padding: 13px 24px;
       border-radius: 14px;
       font-weight: 800;
@@ -552,16 +571,16 @@
       align-items: center;
       gap: 10px;
       font-size: 15px;
-      transition: 0.25s;
+      transition: transform 0.25s;
     }
-    .wa-btn { background: #25d366; color: #04210f; }
-    .ig-btn { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); color: #fff; }
-    .social-btn:hover { transform: translateY(-3px); }
+    .c-btn:hover { transform: translateY(-3px); }
+    .wa { background: #25d366; color: #04210f; }
+    .ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); color: #fff; }
 
     footer {
       text-align: center;
       padding: 26px 16px;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: 14px;
     }
@@ -571,204 +590,201 @@
 
   <canvas id="bg3d"></canvas>
 
-  <!-- Hacker Engineer Boot Intro -->
-  <div id="hackerIntro">
-    <div class="terminal-box">
-      <div class="terminal-header">
-        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-        <span style="color:#94a3b8;font-size:12px;margin-left:8px;">root@7odaa-engine:~# ./boot_3d_factory.sh</span>
-      </div>
-      <div class="terminal-body" id="terminalText"></div>
+  <!-- 3D Architectural Engineer Intro -->
+  <div id="engineIntro">
+    <div class="hud-grid-bg"></div>
+    <div class="hud-ring-wrap">
+      <div class="hud-ring"></div>
+      <div class="hud-ring-inner"></div>
+      <div class="hud-core">3D//SYS</div>
     </div>
-    <button class="skip-intro" onclick="closeIntro()" data-i18n="skipIntro">دخول المنصة فوراً ⚡</button>
+    <div class="intro-status">
+      <div class="intro-code" id="introStepCode">INITIALIZING WEBGL &amp; ARCHITECTURE ENGINE...</div>
+      <div class="intro-title" id="introMainHeading">هندسة المواقع والمنصات ثلاثية الأبعاد</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="introBar"></div>
+      </div>
+      <button class="enter-now-btn" onclick="finishIntro()" id="introSkipBtn">دخول مباشر ⚡</button>
+    </div>
   </div>
 
   <!-- Navbar -->
   <header>
-    <div class="logo">&lt;7ODAA<span>.DEV</span>/&gt;</div>
+    <div class="brand-mark">
+      <span class="brand-dot"></span>
+      <span>7ODAA<span>.ARCHITECT</span></span>
+    </div>
     <nav>
       <a href="#websites" data-i18n="navWeb">باقات المواقع</a>
       <a href="#platforms" data-i18n="navPlat">باقات المنصات</a>
-      <a href="#group-offer" data-i18n="navOffer">عرض الشركاء 50%</a>
+      <a href="#offer" data-i18n="navOffer">عرض الشركاء 50%</a>
       <a href="#contact" data-i18n="navContact">تواصل مباشر</a>
-      <button class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()">English 🌐</button>
+      <button class="lang-switch" onclick="toggleLang()" id="langBtn">English 🌐</button>
     </nav>
   </header>
 
   <!-- Hero -->
-  <section class="hero reveal">
-    <div class="cyber-pill" data-i18n="heroPill">🚀 مصنع المواقع والمنصات الـ 3D الأول في مصر — عاين موقعك قبل الدفع!</div>
-    <h1 data-i18n="heroTitle">ابني موقعك أو منصتك بمواصفات عالمية.. وشوفها لايف قبل ما تدفع جنيه</h1>
-    <p data-i18n="heroDesc">
-      اختار الباقة المناسبة، حدد المميزات اللي عايزها، واكتب بياناتك عشان تشوف معاينة حية لموقعك فوراً.
-      لو عجبك ودفعت، موقعك بيتجهز وتستلم رابطك الدائم في خلال 10 دقائق فقط.
+  <section class="hero">
+    <div class="hero-badge" data-i18n="heroBadge">⚡ مصنع المواقع والمنصات الـ 3D — معاينة حية قبل الدفع</div>
+    <h1 data-i18n="heroH1">مواقع ومنصات بهندسة بصرية تخطف العين.. وعاينها قبل الدفع</h1>
+    <p data-i18n="heroP">
+      اختار باقتك، حدد المميزات اللي محتاجها، واكتب بيانات مشروعك عشان تشوف معاينة حية فوراً.
+      بعد الاعتماد والدفع، بيتم التجهيز وتسليم الرابط الدائم خلال 10 دقائق.
     </p>
-    <div class="hero-btns">
-      <a href="#websites" class="btn-primary" data-i18n="heroBtn1">صمّم موقعك الآن ⚡</a>
-      <a href="#platforms" class="btn-outline" data-i18n="heroBtn2">باقات المنصات المتكاملة</a>
+    <div class="hero-actions">
+      <a href="#websites" class="btn-grad" data-i18n="heroCta1">ابدأ صمّم موقعك الآن ⚡</a>
+      <a href="#platforms" class="btn-ghost" data-i18n="heroCta2">باقات المنصات المتكاملة</a>
     </div>
   </section>
 
-  <!-- Group Offer -->
-  <div class="section reveal" id="group-offer" style="margin-bottom:45px;">
-    <div class="promo-banner">
+  <!-- Partners Offer -->
+  <div class="section" id="offer" style="margin-bottom:44px;">
+    <div class="promo-card">
       <div>
-        <h3 data-i18n="offerTitle">🔥 عرض الشركاء والصحاب الحصري!</h3>
-        <p data-i18n="offerDesc">لو اتنين اشتركوا ودفعوا في أي باقة، التالت ياخد أي باقة بنص التمن (خصم 50%) فوراً!</p>
+        <h3 data-i18n="offerH3">🔥 عرض الشركاء والأصحاب الحصري!</h3>
+        <p data-i18n="offerP">لو اتنين اشتركوا ودفعوا في أي باقة، التالت ياخد أي باقة بنص التمن (خصم 50%) فوراً!</p>
       </div>
-      <button class="btn-primary" onclick="openBuilder('advanced_web')" data-i18n="offerBtn">احجزوا العرض دلوقتي 🎁</button>
+      <button class="btn-grad" onclick="openBuilder('advanced_web')" data-i18n="offerBtn">احجزوا العرض الآن 🎁</button>
     </div>
   </div>
 
-  <!-- Websites Section (4 Packages) -->
-  <section class="section reveal" id="websites">
-    <div class="section-title">
-      <h2 data-i18n="webSecTitle">باقات تصميم المواقع (Websites)</h2>
-      <p data-i18n="webSecSub">اختار من 4 باقات احترافية — تقدر تفعّل كل مميزات الباقة أو تختار مميزات محددة منها</p>
+  <!-- Websites (4 Packages) -->
+  <section class="section" id="websites">
+    <div class="sec-head">
+      <h2 data-i18n="webH2">باقات تصميم المواقع (Websites)</h2>
+      <p data-i18n="webSub">4 باقات متوازنة — فعّل كل مميزات الباقة أو اختار مميزات محددة منها</p>
     </div>
-    <div class="grid-4" id="websitesGrid"></div>
+    <div class="grid-4" id="webGrid"></div>
   </section>
 
-  <!-- Platforms Section (3 Packages) -->
-  <section class="section reveal" id="platforms">
-    <div class="section-title">
-      <h2 data-i18n="platSecTitle">باقات المنصات المتكاملة (Platforms)</h2>
-      <p data-i18n="platSecSub">منصات تعليمية، تجارية، وخدمية متكاملة بأنظمة دخول وإدارة وحركات 3D</p>
+  <!-- Platforms (3 Packages) -->
+  <section class="section" id="platforms">
+    <div class="sec-head">
+      <h2 data-i18n="platH2">باقات المنصات المتكاملة (Platforms)</h2>
+      <p data-i18n="platSub">منصات متكاملة بحسابات ولوحات تحكم وإنترو وأنيميشن و3D</p>
     </div>
-    <div class="grid-3" id="platformsGrid"></div>
+    <div class="grid-3" id="platGrid"></div>
   </section>
 
-  <!-- Contact Section -->
-  <section class="section reveal" id="contact">
-    <div class="contact-card">
-      <h2 style="font-size:28px;margin-bottom:8px;" data-i18n="contactTitle">تواصل مع البشمهندس مباشرة</h2>
-      <p style="color:var(--muted);max-width:600px;margin:0 auto;" data-i18n="contactDesc">
-        جاهز لتنفيذ أي فكرة موقع أو منصة بمواصفات عالمية — تواصل عبر واتساب أو إنستجرام مباشرة.
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="contact-box">
+      <h2 style="font-size:28px;margin-bottom:8px;" data-i18n="contactH2">تواصل مع البشمهندس مباشرة</h2>
+      <p style="color:var(--muted);max-width:600px;margin:0 auto;" data-i18n="contactSub">
+        لأي استفسار أو طلب خاص — تواصل مباشرة عبر واتساب أو إنستجرام.
       </p>
-      <div class="contact-links">
-        <a class="social-btn wa-btn" href="https://wa.me/201280805489" target="_blank">
-          💬 WhatsApp: 01280805489
-        </a>
-        <a class="social-btn ig-btn" href="https://www.instagram.com/_7odaa1a_?lqvp=ZzRrMTF4eG90YzRw&utm_source=qr" target="_blank">
-          📸 Instagram: @_7odaa1a_
-        </a>
+      <div class="contact-btns">
+        <a class="c-btn wa" href="https://wa.me/201280805489" target="_blank">💬 WhatsApp: 01280805489</a>
+        <a class="c-btn ig" href="https://www.instagram.com/_7odaa1a_?lqvp=ZzRrMTF4eG90YzRw&utm_source=qr" target="_blank">📸 Instagram: @_7odaa1a_</a>
       </div>
     </div>
   </section>
 
-  <footer data-i18n="footerText">
+  <footer data-i18n="footer">
     جميع الحقوق محفوظة © 2026 | هندسة المواقع والمنصات — 01280805489
   </footer>
 
   <!-- Live Preview & Builder Modal -->
-  <div class="modal-backdrop" id="builderModal">
-    <div class="modal-box">
+  <div class="modal-bg" id="builderModal">
+    <div class="modal-panel">
       <div class="modal-top">
         <div>
-          <h3 id="modalPkgTitle" style="color:var(--neon-green);font-size:21px;"></h3>
-          <p id="modalPkgPrice" style="color:var(--muted);font-size:14px;"></p>
+          <h3 id="mTitle" style="color:var(--cyan);font-size:21px;"></h3>
+          <p id="mPrice" style="color:var(--muted);font-size:14px;"></p>
         </div>
-        <button class="close-modal" onclick="closeBuilder()" id="closeModalBtn">إغلاق ✕</button>
+        <button class="close-btn" onclick="closeBuilder()" id="mClose">إغلاق ✕</button>
       </div>
 
-      <div class="builder-grid">
-        <!-- Form Column -->
+      <div class="builder-cols">
         <div>
-          <!-- Feature Selection Mode -->
-          <div class="feature-picker-box">
-            <label style="font-size:13px;font-weight:800;color:var(--neon-cyan);display:block;margin-bottom:8px;" id="pickerHeading">
-              اختر طريقة تفعيل مميزات الباقة:
+          <div class="feat-box">
+            <label style="font-size:13px;font-weight:800;color:var(--cyan);display:block;margin-bottom:8px;" id="mModeLabel">
+              طريقة تفعيل مميزات الباقة:
             </label>
-            <div class="mode-switch">
-              <button type="button" class="mode-pill active" id="modeAllBtn" onclick="setFeatureMode('all')">
+            <div class="mode-row">
+              <button type="button" class="mode-btn active" id="btnModeAll" onclick="setMode('all')">
                 استخدام جميع مميزات الباقة ✅
               </button>
-              <button type="button" class="mode-pill" id="modeCustomBtn" onclick="setFeatureMode('custom')">
+              <button type="button" class="mode-btn" id="btnModeCustom" onclick="setMode('custom')">
                 اختيار مميزات منفردة 🎯
               </button>
             </div>
-            <div class="checkbox-grid" id="customCheckboxes" style="display:none;"></div>
+            <div class="chk-list" id="chkBoxList" style="display:none;"></div>
           </div>
 
-          <div class="form-group">
-            <label id="lblBrand">اسم البراند أو النشاط التجاري *</label>
-            <input type="text" id="bBrand" placeholder="مثال: أكاديمية النخبة / شركة المستقبل" oninput="updateLivePreview()" />
+          <div class="f-group">
+            <label id="lblBrand">اسم البراند أو النشاط *</label>
+            <input type="text" id="inpBrand" placeholder="مثال: استوديو المستقبل / أكاديمية النخبة" oninput="renderPreview()" />
           </div>
-
-          <div class="form-group">
+          <div class="f-group">
             <label id="lblField">مجال النشاط *</label>
-            <input type="text" id="bField" placeholder="مثال: منصة تعليمية / مطعم / متجر / شركة" oninput="updateLivePreview()" />
+            <input type="text" id="inpField" placeholder="مثال: منصة تعليمية / شركة / مطعم / متجر" oninput="renderPreview()" />
           </div>
-
-          <div class="form-group">
+          <div class="f-group">
             <label id="lblDesc">وصف مختصر يظهر في واجهة الموقع *</label>
-            <textarea id="bDesc" rows="2" placeholder="اكتب نبذة جذابة عن مشروعك..." oninput="updateLivePreview()"></textarea>
+            <textarea id="inpDesc" rows="2" placeholder="اكتب وصفاً واضحاً وجذاباً لنشاطك..." oninput="renderPreview()"></textarea>
+          </div>
+          <div class="f-group">
+            <label id="lblServices">أهم 3 أقسام أو خدمات</label>
+            <input type="text" id="inpServices" placeholder="مثال: قسم 1 - قسم 2 - قسم 3" oninput="renderPreview()" />
           </div>
 
-          <div class="form-group">
-            <label id="lblServices">أهم 3 أقسام أو خدمات بتقدمها</label>
-            <input type="text" id="bServices" placeholder="مثال: خدمة 1 - خدمة 2 - خدمة 3" oninput="updateLivePreview()" />
+          <div class="f-group" id="advSpecWrap" style="display:none;">
+            <label style="color:#c4b5fd;" id="lblAdvSpec">✨ اكتب المميزات المتقدمة الإضافية اللي عايزها في موقعك/منصتك:</label>
+            <textarea id="inpAdvSpec" rows="2" placeholder="اكتب أي مميزات أو حركات إضافية متقدمة بتطلبها..." oninput="renderPreview()"></textarea>
           </div>
 
-          <!-- Extra Field ONLY for Advanced Web / Advanced Platform -->
-          <div class="form-group" id="advancedCustomSpecGroup" style="display:none;">
-            <label style="color:#d8b4fe;" id="lblAdvSpec">✨ اكتب المميزات المتقدمة الإضافية اللي عايزها في موقعك/منصتك:</label>
-            <textarea id="bAdvSpec" rows="2" placeholder="اكتب كل المميزات والحركات الخاصة اللي في خيالك..." oninput="updateLivePreview()"></textarea>
-          </div>
-
-          <!-- Extra Instructions with Smart Package Capability Checker -->
-          <div class="form-group">
-            <label id="lblExtraNotes">تعليمات إضافية (عايز شكل الموقع عامل إزاي؟)</label>
-            <textarea id="bExtraNotes" rows="2" placeholder="اكتب أي تفاصيل أو شكل معين بتحبه في التصميم..." oninput="checkExtraInstructions()"></textarea>
-            <div class="feature-warning" id="featureWarningBox"></div>
+          <div class="f-group">
+            <label id="lblExtra">تعليمات إضافية (عايز شكل الموقع عامل إزاي؟)</label>
+            <textarea id="inpExtra" rows="2" placeholder="اكتب شكل أو تفاصيل إضافية بتفضلها..." oninput="validateExtraNotes()"></textarea>
+            <div class="warn-box" id="warnBox"></div>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="form-group">
-              <label id="lblTheme">طابع الألوان</label>
-              <select id="bTheme" onchange="updateLivePreview()">
-                <option value="#00ff88">أخضر نيون (Cyber Green)</option>
-                <option value="#00d4ff">أزرق تكنولوجي (Electric Blue)</option>
-                <option value="#fbbf24">ذهبي فخم (Royal Gold)</option>
-                <option value="#a855f7">بنفسجي نيون (Neon Purple)</option>
+            <div class="f-group">
+              <label id="lblColor">طابع الألوان</label>
+              <select id="inpColor" onchange="renderPreview()">
+                <option value="#00f0ff">أزرق سيبراني (Cyber Cyan)</option>
+                <option value="#10b981">أخضر زمردي (Emerald)</option>
+                <option value="#8b5cf6">بنفسجي هندسي (Violet)</option>
+                <option value="#f59e0b">ذهبي عنبري (Amber Gold)</option>
               </select>
             </div>
-            <div class="form-group">
-              <label id="lblPhone">رقم الواتساب للتواصل *</label>
-              <input type="tel" id="bPhone" placeholder="01xxxxxxxxx" oninput="updateLivePreview()" />
+            <div class="f-group">
+              <label id="lblPhone">رقم الواتساب *</label>
+              <input type="tel" id="inpPhone" placeholder="01xxxxxxxxx" oninput="renderPreview()" />
             </div>
           </div>
 
-          <div class="form-group">
-            <label id="lblPromo">نوع الاشتراك</label>
-            <select id="bPromo">
+          <div class="f-group">
+            <label id="lblOfferType">نوع الاشتراك</label>
+            <select id="inpOffer">
               <option value="فردي">اشتراك فردي عادي</option>
               <option value="عرض الشركاء 50%">عرض الشركاء (2 اشتركوا والتالت بـ 50%)</option>
             </select>
           </div>
 
-          <button class="btn-primary" style="width:100%;margin-top:4px;" id="confirmBtn" onclick="confirmAndStartTimer()">
+          <button class="btn-grad" style="width:100%;" id="btnApprove" onclick="startBuildTimer()">
             عجبني التصميم — اعتمد وابدأ التجهيز (10 دقائق) 🚀
           </button>
         </div>
 
-        <!-- Live Preview Column -->
         <div>
-          <div class="preview-window">
-            <div class="preview-bar">
-              <span>LIVE PREVIEW // معاينة حية</span>
-              <span id="previewUrlTag">https://yourbrand.7odaa.site</span>
+          <div class="preview-shell">
+            <div class="preview-top">
+              <span>LIVE PREVIEW</span>
+              <span id="prevSlug">https://yourbrand.7odaa.site</span>
             </div>
-            <div class="preview-content" id="livePreviewBox"></div>
+            <div class="preview-body" id="prevBody"></div>
           </div>
 
-          <div class="timer-box" id="timerBox">
-            <div style="font-weight:800;color:#fff;" id="timerHeading">⏳ جاري تجهيز موقعك وربط الرابط الدائم...</div>
-            <div class="countdown" id="countdownDisplay">10:00</div>
-            <p style="font-size:13px;color:#cbd5e1;margin-bottom:10px;" id="timerSub">
-              تم حفظ بياناتك! اضغط لإرسال تفاصيل طلبك وتأكيد الدفع واستلام الرابط الدائم:
+          <div class="timer-card" id="timerCard">
+            <div style="font-weight:800;color:#fff;" id="timerLbl">⏳ جاري تجهيز موقعك وربط الرابط الدائم...</div>
+            <div class="timer-digits" id="timerClock">10:00</div>
+            <p style="font-size:13px;color:#cbd5e1;margin-bottom:10px;" id="timerHint">
+              تم تجهيز ملخص طلبك! اضغط بالأسفل لإرسال البيانات وتأكيد الدفع واستلام الرابط الدائم:
             </p>
-            <a id="confirmWaLink" href="#" target="_blank" class="social-btn wa-btn" style="width:100%;justify-content:center;" id="waConfirmBtn">
+            <a id="waOrderLink" href="#" target="_blank" class="c-btn wa" style="width:100%;justify-content:center;">
               تأكيد الدفع واستلام الرابط على واتساب 💬
             </a>
           </div>
@@ -778,24 +794,53 @@
   </div>
 
   <script>
-    let currentLang = 'ar';
-    let currentPkgKey = 'pro_web';
-    let featureMode = 'all';
-    let timerInterval = null;
+    // Instant non-blocking intro controller
+    (function initIntro() {
+      const bar = document.getElementById('introBar');
+      const codeEl = document.getElementById('introStepCode');
+      const steps = [
+        'LOADING 3D GEOMETRY & SHADERS...',
+        'CALIBRATING MOTION & GRID ENGINE...',
+        'SYSTEM READY // ENTERING WORKSPACE'
+      ];
+      let pct = 15;
+      if (bar) bar.style.width = pct + '%';
 
-    // Packages Data (Strictly Website & Platform Visual/Structural Features)
-    const PACKAGES = {
+      const iv = setInterval(() => {
+        pct += 28;
+        if (bar) bar.style.width = Math.min(pct, 100) + '%';
+        if (codeEl) {
+          if (pct < 45) codeEl.textContent = steps[0];
+          else if (pct < 80) codeEl.textContent = steps[1];
+          else codeEl.textContent = steps[2];
+        }
+        if (pct >= 100) {
+          clearInterval(iv);
+          setTimeout(finishIntro, 260);
+        }
+      }, 280);
+
+      // Hard safety timeout so it NEVER stays on screen more than 2.4s
+      setTimeout(finishIntro, 2400);
+    })();
+
+    function finishIntro() {
+      const el = document.getElementById('engineIntro');
+      if (el) el.classList.add('done');
+    }
+
+    let lang = 'ar';
+    let activePkg = 'pro_web';
+    let mode = 'all';
+    let clockIv = null;
+
+    const PKGS = {
       starter_web: {
-        category: 'web',
-        tier: 1,
-        egp: '2,500 ج.م',
-        usd: '$50',
-        badge: { ar: '', en: '' },
-        cardClass: '',
-        btnClass: 'btn-starter',
+        cat: 'web', tier: 1, egp: '2,500 ج.م', usd: '$50',
+        cls: '', btn: 'b-starter', badge: { ar: '', en: '' },
         name: { ar: 'Starter Web', en: 'Starter Web' },
-        sub: { ar: 'موقع نظيف وعملي بدون إنترو أو 3D', en: 'Clean responsive website without intro or 3D' },
-        features: {
+        sub: { ar: 'موقع نظيف وعملي بدون إنترو أو 3D', en: 'Clean responsive site without intro or 3D' },
+        feat: {
           ar: [
             'تصميم موقع متجاوب مع الموبايل والكمبيوتر',
             'تقسيم الأقسام الأساسية (الرئيسية + نبذة + الخدمات + تواصل)',
@@ -804,106 +849,86 @@
             'معاينة قبل الدفع + تسليم الرابط الدائم خلال 10 دقائق'
           ],
           en: [
-            'Responsive layout for mobile and desktop',
+            'Responsive design for mobile & desktop',
             'Core sections (Home + About + Services + Contact)',
-            'Direct WhatsApp button & social media links',
-            'Clean color & typography styling without intro/animations',
-            'Live preview before payment + 10-min permanent link delivery'
+            'Direct WhatsApp & social media links',
+            'Clean styling without intro or motion',
+            'Live preview before payment + 10-min permanent link'
           ]
         }
       },
       pro_web: {
-        category: 'web',
-        tier: 2,
-        egp: '5,000 ج.م',
-        usd: '$100',
-        badge: { ar: '⭐ الأكثر شراءً', en: '⭐ Most Popular' },
-        cardClass: 'popular',
-        btnClass: 'btn-pro',
+        cat: 'web', tier: 2, egp: '5,000 ج.م', usd: '$100',
+        cls: 'popular', btn: 'b-pro', badge: { ar: '⭐ الأكثر شراءً', en: '⭐ Most Popular' },
         name: { ar: 'Pro Web', en: 'Pro Web' },
-        sub: { ar: 'إنترو أنيميشن وحركات تفاعلية تخطف العين', en: 'Animated intro & eye-catching scroll animations' },
-        features: {
+        sub: { ar: 'إنترو أنيميشن وحركات تفاعلية تخطف العين', en: 'Animated intro & smooth scroll animations' },
+        feat: {
           ar: [
             'جميع مميزات باقة Starter Web',
-            'إنترو أنيميشن احترافي (Animated Intro) عند فتح الموقع',
-            'حركات انتقال وأنيميشن تفاعلي عند التمرير (Scroll Animations)',
-            'قسم معرض أعمال منظم + قسم آراء العملاء + نموذج حجز/طلب',
-            'تأثيرات هوفر (Hover Effects) احترافية على الكروت والأزرار'
+            'إنترو أنيميشن احترافي عند فتح الموقع',
+            'حركات انتقال وأنيميشن تفاعلي عند التمرير',
+            'معرض أعمال منظم + آراء العملاء + نموذج طلب/حجز',
+            'تأثيرات هوفر (Hover) احترافية على الكروت والأزرار'
           ],
           en: [
             'All Starter Web features included',
-            'Professional Animated Intro on website launch',
-            'Interactive Scroll Animations & smooth transitions',
-            'Portfolio gallery + Testimonials + Quick booking/order form',
-            'Dynamic Hover Effects on cards and buttons'
+            'Animated intro on site launch',
+            'Smooth scroll animations & transitions',
+            'Portfolio gallery + testimonials + booking/order form',
+            'Interactive hover effects on cards & buttons'
           ]
         }
       },
       premium_web: {
-        category: 'web',
-        tier: 3,
-        egp: '8,000 ج.م',
-        usd: '$160',
-        badge: { ar: '👑 باقة القمة 3D', en: '👑 3D Flagship' },
-        cardClass: 'vip',
-        btnClass: 'btn-premium',
+        cat: 'web', tier: 3, egp: '8,000 ج.م', usd: '$160',
+        cls: 'vip', btn: 'b-vip', badge: { ar: '👑 باقة القمة 3D', en: '👑 3D Flagship' },
         name: { ar: 'Premium Web', en: 'Premium Web' },
-        sub: { ar: 'إنترو سينمائي + خلفية وعناصر 3D تفاعلية', en: 'Cinematic intro + interactive 3D background & elements' },
-        features: {
+        sub: { ar: 'إنترو سينمائي + خلفية وعناصر 3D تفاعلية', en: 'Cinematic intro + interactive 3D elements' },
+        feat: {
           ar: [
             'جميع مميزات باقة Pro Web بالكامل',
-            'إنترو سينمائي فاجر مخصص لهوية موقعك',
-            'خلفية وعناصر 3D تفاعلية تتحرك مع الماوس والتمرير',
-            'مؤثرات عمق وحركة متقدمة (3D Depth & Motion) في كل الصفحات',
-            'تخصيص شامل لتصميم وتفاصيل كل قسم حسب طلبك'
+            'إنترو سينمائي مخصص لهوية المشروع',
+            'خلفية وعناصر 3D تفاعلية مع الماوس والتمرير',
+            'مؤثرات عمق وحركة ثلاثية الأبعاد في الأقسام',
+            'تخصيص شامل لتفاصيل التصميم حسب طلبك'
           ],
           en: [
             'All Pro Web features included',
-            'Cinematic custom intro tailored to your brand',
-            'Interactive 3D background & elements reacting to cursor/scroll',
-            'Advanced 3D Depth & Motion transitions across all sections',
-            'Full custom visual styling for every section'
+            'Custom cinematic intro for your brand',
+            'Interactive 3D background & elements on cursor/scroll',
+            '3D depth & motion effects across sections',
+            'Full visual customization to your exact specs'
           ]
         }
       },
       advanced_web: {
-        category: 'web',
-        tier: 4,
-        egp: '9,000 ج.م',
-        usd: '$180',
-        badge: { ar: '🚀 متقدمة + طلبات خاصة', en: '🚀 Advanced Custom' },
-        cardClass: 'adv',
-        btnClass: 'btn-adv',
+        cat: 'web', tier: 4, egp: '9,000 ج.م', usd: '$180',
+        cls: 'adv', btn: 'b-adv', badge: { ar: '🚀 متقدمة + طلبات خاصة', en: '🚀 Advanced Custom' },
         name: { ar: 'Advanced Web', en: 'Advanced Web' },
-        sub: { ar: 'أعلى باقة مواقع + خانة تكتب فيها أي مميزات إضافية عايزها', en: 'Top web tier + custom input for extra advanced features' },
-        features: {
+        sub: { ar: 'أعلى باقة مواقع + خانة لطلب مميزات إضافية متقدمة', en: 'Top web tier + custom extra features input' },
+        feat: {
           ar: [
             'جميع مميزات Premium Web (إنترو سينمائي + 3D كامل)',
-            'خانة مخصصة تكتب فيها أي مميزات وحركات إضافية تعرفها وتطلبها',
-            'بناء صفحات متعددة وتدفق تفاعلي مخصص لفكرتك بالكامل',
-            'مؤثرات بصرية مخصصة حسب السيناريو اللي بتحدده',
+            'خانة مخصصة تكتب فيها أي مميزات وحركات إضافية تطلبها',
+            'بناء صفحات متعددة وتدفق تفاعلي مخصص لفكرتك',
+            'مؤثرات بصرية مخصصة حسب السيناريو المطلوب',
             'أولوية قصوى في التنفيذ والتسليم خلال 10 دقائق'
           ],
           en: [
             'All Premium Web features (Cinematic Intro + Full 3D)',
-            'Dedicated box to specify any extra custom features you want',
-            'Multi-page architecture & custom interactive user flow',
-            'Bespoke visual effects tailored to your exact vision',
+            'Dedicated field for extra advanced features you request',
+            'Multi-page structure & custom user flow',
+            'Bespoke visual effects for your vision',
             'Top priority build & 10-minute delivery'
           ]
         }
       },
       starter_platform: {
-        category: 'platform',
-        tier: 1,
-        egp: '2,500 ج.م',
-        usd: '$50',
-        badge: { ar: '', en: '' },
-        cardClass: '',
-        btnClass: 'btn-starter',
+        cat: 'platform', tier: 1, egp: '2,500 ج.م', usd: '$50',
+        cls: '', btn: 'b-starter', badge: { ar: '', en: '' },
         name: { ar: 'Starter Platform', en: 'Starter Platform' },
-        sub: { ar: 'منصة أساسية منظمة لإدارة المحتوى والأعضاء', en: 'Structured core platform for content & users' },
-        features: {
+        sub: { ar: 'منصة أساسية منظمة لإدارة المحتوى والحسابات', en: 'Structured core platform for users & content' },
+        feat: {
           ar: [
             'نظام حسابات وتسجيل دخول للمستخدمين أو الطلاب',
             'لوحة تحكم أساسية لإضافة الأقسام والمحتوى والملفات',
@@ -911,49 +936,39 @@
             'تصميم عملي نظيف بدون إنترو أو 3D'
           ],
           en: [
-            'User/student registration & login system',
-            'Core admin dashboard to add sections, content & files',
-            'Fast, responsive navigation and structured pages',
-            'Clean practical design without intro or 3D'
+            'User/student login & account system',
+            'Core admin panel for sections, content & files',
+            'Fast responsive navigation & pages',
+            'Clean practical UI without intro or 3D'
           ]
         }
       },
       premium_platform: {
-        category: 'platform',
-        tier: 2,
-        egp: '5,000 ج.م',
-        usd: '$100',
-        badge: { ar: '⭐ الأكثر طلباً للمنصات', en: '⭐ Most Popular Platform' },
-        cardClass: 'popular',
-        btnClass: 'btn-pro',
+        cat: 'platform', tier: 2, egp: '5,000 ج.م', usd: '$100',
+        cls: 'popular', btn: 'b-pro', badge: { ar: '⭐ الأكثر طلباً', en: '⭐ Most Popular' },
         name: { ar: 'Premium Platform', en: 'Premium Platform' },
-        sub: { ar: 'منصة احترافية بإنترو وأنيميشن وأقسام متكاملة', en: 'Pro platform with intro, animations & full modules' },
-        features: {
+        sub: { ar: 'منصة احترافية بإنترو وأنيميشن وأقسام متكاملة', en: 'Pro platform with intro, animations & modules' },
+        feat: {
           ar: [
             'جميع مميزات Starter Platform',
             'إنترو أنيميشن احترافي وحركات تفاعلية داخل المنصة',
             'أقسام اختبارات وواجبات وتقارير متابعة منظمة',
-            'لوحة إدارة متطورة بتجربة مستخدم سريعة وجذابة'
+            'لوحة إدارة متطورة بتجربة مستخدم سريعة'
           ],
           en: [
             'All Starter Platform features included',
-            'Professional animated intro & interactive UI motion',
-            'Organized exams, assignments & progress tracking sections',
+            'Animated intro & interactive platform motion',
+            'Exams, assignments & progress tracking sections',
             'Enhanced admin dashboard with smooth UX'
           ]
         }
       },
       advanced_platform: {
-        category: 'platform',
-        tier: 3,
-        egp: '7,000 ج.م',
-        usd: '$140',
-        badge: { ar: '👑 منصة متكاملة 3D + تخصيص', en: '👑 3D Full Custom Platform' },
-        cardClass: 'adv',
-        btnClass: 'btn-adv',
+        cat: 'platform', tier: 3, egp: '7,000 ج.م', usd: '$140',
+        cls: 'adv', btn: 'b-adv', badge: { ar: '👑 3D + تخصيص كامل', en: '👑 3D Full Custom' },
         name: { ar: 'Advanced Platform', en: 'Advanced Platform' },
-        sub: { ar: 'أقوى منصة بـ 3D وإنترو سينمائي وتخصيص كامل', en: 'Ultimate platform with 3D, cinematic intro & custom specs' },
-        features: {
+        sub: { ar: 'أقوى منصة بـ 3D وإنترو سينمائي وتخصيص متقدم', en: 'Ultimate 3D platform with cinematic intro & custom specs' },
+        feat: {
           ar: [
             'جميع مميزات Premium Platform بالكامل',
             'إنترو سينمائي + واجهة وعناصر 3D تفاعلية للمنصة',
@@ -962,410 +977,304 @@
           ],
           en: [
             'All Premium Platform features included',
-            'Cinematic intro + interactive 3D platform interface',
-            'Custom modules & features tailored to your exact workflow',
-            'Highest level of visual motion & unique UI'
+            'Cinematic intro + interactive 3D platform UI',
+            'Custom modules tailored to your platform workflow',
+            'Highest motion & visual craftsmanship'
           ]
         }
       }
     };
 
-    const I18N = {
+    const TXT = {
       ar: {
-        skipIntro: 'دخول المنصة فوراً ⚡',
-        navWeb: 'باقات المواقع',
-        navPlat: 'باقات المنصات',
-        navOffer: 'عرض الشركاء 50%',
-        navContact: 'تواصل مباشر',
-        heroPill: '🚀 مصنع المواقع والمنصات الـ 3D الأول في مصر — عاين موقعك قبل الدفع!',
-        heroTitle: 'ابني موقعك أو منصتك بمواصفات عالمية.. وشوفها لايف قبل ما تدفع جنيه',
-        heroDesc: 'اختار الباقة المناسبة، حدد المميزات اللي عايزها، واكتب بياناتك عشان تشوف معاينة حية لموقعك فوراً. لو عجبك ودفعت، موقعك بيتجهز وتستلم رابطك الدائم في خلال 10 دقائق فقط.',
-        heroBtn1: 'صمّم موقعك الآن ⚡',
-        heroBtn2: 'باقات المنصات المتكاملة',
-        offerTitle: '🔥 عرض الشركاء والصحاب الحصري!',
-        offerDesc: 'لو اتنين اشتركوا ودفعوا في أي باقة، التالت ياخد أي باقة بنص التمن (خصم 50%) فوراً!',
-        offerBtn: 'احجزوا العرض دلوقتي 🎁',
-        webSecTitle: 'باقات تصميم المواقع (Websites)',
-        webSecSub: 'اختار من 4 باقات احترافية — تقدر تفعّل كل مميزات الباقة أو تختار مميزات محددة منها',
-        platSecTitle: 'باقات المنصات المتكاملة (Platforms)',
-        platSecSub: 'منصات تعليمية، تجارية، وخدمية متكاملة بأنظمة دخول وإدارة وحركات 3D',
-        contactTitle: 'تواصل مع البشمهندس مباشرة',
-        contactDesc: 'جاهز لتنفيذ أي فكرة موقع أو منصة بمواصفات عالمية — تواصل عبر واتساب أو إنستجرام مباشرة.',
-        footerText: 'جميع الحقوق محفوظة © 2026 | هندسة المواقع والمنصات — 01280805489',
+        navWeb: 'باقات المواقع', navPlat: 'باقات المنصات', navOffer: 'عرض الشركاء 50%', navContact: 'تواصل مباشر',
+        heroBadge: '⚡ مصنع المواقع والمنصات الـ 3D — معاينة حية قبل الدفع',
+        heroH1: 'مواقع ومنصات بهندسة بصرية تخطف العين.. وعاينها قبل الدفع',
+        heroP: 'اختار باقتك، حدد المميزات اللي محتاجها، واكتب بيانات مشروعك عشان تشوف معاينة حية فوراً. بعد الاعتماد والدفع، بيتم التجهيز وتسليم الرابط الدائم خلال 10 دقائق.',
+        heroCta1: 'ابدأ صمّم موقعك الآن ⚡', heroCta2: 'باقات المنصات المتكاملة',
+        offerH3: '🔥 عرض الشركاء والأصحاب الحصري!',
+        offerP: 'لو اتنين اشتركوا ودفعوا في أي باقة، التالت ياخد أي باقة بنص التمن (خصم 50%) فوراً!',
+        offerBtn: 'احجزوا العرض الآن 🎁',
+        webH2: 'باقات تصميم المواقع (Websites)', webSub: '4 باقات متوازنة — فعّل كل مميزات الباقة أو اختار مميزات محددة منها',
+        platH2: 'باقات المنصات المتكاملة (Platforms)', platSub: 'منصات متكاملة بحسابات ولوحات تحكم وإنترو وأنيميشن و3D',
+        contactH2: 'تواصل مع البشمهندس مباشرة', contactSub: 'لأي استفسار أو طلب خاص — تواصل مباشرة عبر واتساب أو إنستجرام.',
+        footer: 'جميع الحقوق محفوظة © 2026 | هندسة المواقع والمنصات — 01280805489',
         cardBtn: 'اختر وعاين الباقة مجاناً ⚡'
       },
       en: {
-        skipIntro: 'Enter Platform Now ⚡',
-        navWeb: 'Website Packages',
-        navPlat: 'Platform Packages',
-        navOffer: 'Partners 50% Offer',
-        navContact: 'Direct Contact',
-        heroPill: '🚀 Egypt’s #1 3D Website & Platform Factory — Live Preview Before You Pay!',
-        heroTitle: 'Build a World-Class Website or Platform.. Preview It Live Before Paying',
-        heroDesc: 'Choose your package, pick all or individual features, enter your details and see a live preview immediately. Once you approve & pay, your permanent link is ready in 10 minutes.',
-        heroBtn1: 'Build Your Website ⚡',
-        heroBtn2: 'Explore Platforms',
-        offerTitle: '🔥 Exclusive Partners & Friends Offer!',
-        offerDesc: 'If 2 friends subscribe and pay for any package, the 3rd gets ANY package at 50% OFF immediately!',
-        offerBtn: 'Claim 50% Offer Now 🎁',
-        webSecTitle: 'Website Packages',
-        webSecSub: 'Choose from 4 tiers — activate all package features or pick specific ones',
-        platSecTitle: 'Integrated Platform Packages',
-        platSecSub: 'Educational, commercial & service platforms with auth, dashboards & 3D motion',
-        contactTitle: 'Contact the Engineer Directly',
-        contactDesc: 'Ready to build any custom website or platform — reach out on WhatsApp or Instagram.',
-        footerText: 'All Rights Reserved © 2026 | Web & Platform Engineering — 01280805489',
+        navWeb: 'Websites', navPlat: 'Platforms', navOffer: 'Partners 50%', navContact: 'Contact',
+        heroBadge: '⚡ 3D Web & Platform Factory — Live Preview Before Payment',
+        heroH1: 'Eye-Catching 3D Websites & Platforms.. Preview Live Before Paying',
+        heroP: 'Pick your package, choose all or individual features, enter your details and preview live. Once approved & paid, your permanent link is ready in 10 minutes.',
+        heroCta1: 'Build Your Site Now ⚡', heroCta2: 'Explore Platforms',
+        offerH3: '🔥 Exclusive Partners & Friends Offer!',
+        offerP: 'When 2 friends subscribe & pay for any package, the 3rd gets ANY package at 50% OFF!',
+        offerBtn: 'Claim Offer Now 🎁',
+        webH2: 'Website Packages', webSub: '4 balanced tiers — enable all features or pick specific ones',
+        platH2: 'Platform Packages', platSub: 'Full platforms with auth, dashboards, intro, animations & 3D',
+        contactH2: 'Contact the Engineer Directly', contactSub: 'For questions or custom requests — message on WhatsApp or Instagram.',
+        footer: 'All Rights Reserved © 2026 | Web & Platform Engineering — 01280805489',
         cardBtn: 'Select & Preview Free ⚡'
       }
     };
 
-    function renderPackages() {
-      const webGrid = document.getElementById('websitesGrid');
-      const platGrid = document.getElementById('platformsGrid');
-      webGrid.innerHTML = '';
-      platGrid.innerHTML = '';
+    function renderCards() {
+      const wGrid = document.getElementById('webGrid');
+      const pGrid = document.getElementById('platGrid');
+      wGrid.innerHTML = '';
+      pGrid.innerHTML = '';
 
-      Object.keys(PACKAGES).forEach(key => {
-        const pkg = PACKAGES[key];
-        const badgeHtml = pkg.badge[currentLang]
-          ? <span class="badge-tag ${pkg.cardClass === 'vip' ? 'badge-vip' : pkg.cardClass === 'adv' ? 'badge-adv' : 'badge-popular'}">${pkg.badge[currentLang]}</span>
+      Object.keys(PKGS).forEach(k => {
+        const p = PKGS[k];
+        const rib = p.badge[lang]
+          ? <span class="pkg-ribbon ${p.cls === 'vip' ? 'r-vip' : p.cls === 'adv' ? 'r-adv' : 'r-pop'}">${p.badge[lang]}</span>
           : '';
-        const listHtml = pkg.features[currentLang].map(f => <li>${f}</li>).join('');
-
-        const cardHtml = `
-          <div class="card ${pkg.cardClass}">
-            ${badgeHtml}
+        const items = p.feat[lang].map(f => <li>${f}</li>).join('');
+        const html = `
+          <div class="pkg-card ${p.cls}">
+            ${rib}
             <div>
-              <div class="pkg-name">${pkg.name[currentLang]}</div>
-              <p style="color:var(--muted);font-size:13px;">${pkg.sub[currentLang]}</p>
-              <div class="pkg-price">
-                <span>${pkg.egp}</span>
-                <span class="usd-tag">${pkg.usd}</span>
+              <div class="pkg-title">${p.name[lang]}</div>
+              <p style="color:var(--muted);font-size:13px;">${p.sub[lang]}</p>
+              <div class="pkg-cost">
+                <span>${p.egp}</span>
+                <span class="usd-pill">${p.usd}</span>
               </div>
-              <ul class="features-list">${listHtml}</ul>
+              <ul class="pkg-list">${items}</ul>
             </div>
-            <button class="card-btn ${pkg.btnClass}" onclick="openBuilder('${key}')">${I18N[currentLang].cardBtn}</button>
+            <button class="pkg-btn ${p.btn}" onclick="openBuilder('${k}')">${TXT[lang].cardBtn}</button>
           </div>
         `;
-
-        if (pkg.category === 'web') webGrid.innerHTML += cardHtml;
-        else platGrid.innerHTML += cardHtml;
+        if (p.cat === 'web') wGrid.innerHTML += html;
+        else pGrid.innerHTML += html;
       });
     }
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'ar' ? 'en' : 'ar';
-      const htmlEl = document.getElementById('htmlRoot');
-      htmlEl.lang = currentLang;
-      htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('langToggleBtn').textContent = currentLang === 'ar' ? 'English 🌐' : 'عربي 🌐';
-
+    function toggleLang() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.getElementById('htmlRoot').lang = lang;
+      document.getElementById('htmlRoot').dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = lang === 'ar' ? 'English 🌐' : 'عربي 🌐';
       document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k];
+        const key = el.getAttribute('data-i18n');
+        if (TXT[lang][key]) el.textContent = TXT[lang][key];
       });
-
-      renderPackages();
-      if (document.getElementById('builderModal').style.display === 'block') {
-        openBuilder(currentPkgKey);
-      }
+      renderCards();
+      if (document.getElementById('builderModal').style.display === 'block') openBuilder(activePkg);
     }
 
-    // Builder Modal & Feature Mode
     function openBuilder(pkgKey) {
-      currentPkgKey = pkgKey;
-      const pkg = PACKAGES[pkgKey];
-      document.getElementById('modalPkgTitle').textContent =
-        (currentLang === 'ar' ? 'معاينة وتجهيز: ' : 'Preview & Build: ') + pkg.name[currentLang];
-      document.getElementById('modalPkgPrice').textContent =
-        ${pkg.egp} (${pkg.usd}) — ${currentLang === 'ar' ? 'المعاينة مجانية قبل الدفع' : 'Free live preview before payment'};
+      activePkg = pkgKey;
+      const p = PKGS[pkgKey];
+      document.getElementById('mTitle').textContent = (lang === 'ar' ? 'معاينة وتجهيز: ' : 'Preview & Build: ') + p.name[lang];
+      document.getElementById('mPrice').textContent = ${p.egp} (${p.usd});
+      document.getElementById('advSpecWrap').style.display = (pkgKey === 'advanced_web' || pkgKey === 'advanced_platform') ? 'block' : 'none';
 
-      // Show extra custom feature input ONLY for Advanced Web / Advanced Platform
-      const advGroup = document.getElementById('advancedCustomSpecGroup');
-      advGroup.style.display = (pkgKey === 'advanced_web' || pkgKey === 'advanced_platform') ? 'block' : 'none';
-
-      // Populate individual feature checkboxes from the selected package
-      const chkContainer = document.getElementById('customCheckboxes');
-      chkContainer.innerHTML = pkg.features[currentLang].map((feat, idx) => `
-        <label class="chk-item">
-          <input type="checkbox" checked value="${feat}" onchange="updateLivePreview()" />
-          <span>${feat}</span>
-        </label>
+      document.getElementById('chkBoxList').innerHTML = p.feat[lang].map(f => `
+        <label class="chk-row"><input type="checkbox" checked value="${f}" onchange="renderPreview()" /><span>${f}</span></label>
       `).join('');
 
-      setFeatureMode('all');
-      document.getElementById('featureWarningBox').style.display = 'none';
-      document.getElementById('timerBox').style.display = 'none';
+      setMode('all');
+      document.getElementById('timerCard').style.display = 'none';
       document.getElementById('builderModal').style.display = 'block';
-      checkExtraInstructions();
-      updateLivePreview();
+      validateExtraNotes();
+      renderPreview();
     }
 
     function closeBuilder() {
       document.getElementById('builderModal').style.display = 'none';
     }
 
-    function setFeatureMode(mode) {
-      featureMode = mode;
-      document.getElementById('modeAllBtn').classList.toggle('active', mode === 'all');
-      document.getElementById('modeCustomBtn').classList.toggle('active', mode === 'custom');
-      document.getElementById('customCheckboxes').style.display = mode === 'custom' ? 'grid' : 'none';
-      updateLivePreview();
+    function setMode(m) {
+      mode = m;
+      document.getElementById('btnModeAll').classList.toggle('active', m === 'all');
+      document.getElementById('btnModeCustom').classList.toggle('active', m === 'custom');
+      document.getElementById('chkBoxList').style.display = m === 'custom' ? 'grid' : 'none';
+      renderPreview();
     }
 
-    // Smart Checker: Warns ONLY if user asks for a feature not included in their chosen package
-    function checkExtraInstructions() {
-      const text = (document.getElementById('bExtraNotes').value || '').toLowerCase();
-      const warnBox = document.getElementById('featureWarningBox');
-      if (!text.trim()) {
-        warnBox.style.display = 'none';
-        return;
-      }
+    function validateExtraNotes() {
+      const raw = (document.getElementById('inpExtra').value || '').toLowerCase();
+      const box = document.getElementById('warnBox');
+      if (!raw.trim()) { box.style.display = 'none'; return; }
 
-      const pkg = PACKAGES[currentPkgKey];
-      const wantsIntro = /(انترو|إنترو|intro|مقدمة متحركة|بداية متحركة|انيميشن|أنيميشن|animation|حركات)/.test(text);
-      const wants3D = /(3d|ثري دي|ثلاثي الأبعاد|مجسم|خلفية متحركة|سينمائي|cinematic)/.test(text);
-      const wantsAdvCustom = /(مميزات خاصة|برمجة خاصة|مخصص بالكامل|متقدم|advanced|صفحات متعددة|سيستم خاص)/.test(text);
+      const p = PKGS[activePkg];
+      const has3D = /(3d|ثري دي|ثلاثي الأبعاد|مجسم|سينمائي|cinematic)/.test(raw);
+      const hasIntro = /(انترو|إنترو|intro|مقدمة|انيميشن|أنيميشن|animation|حركات)/.test(raw);
+      const hasAdv = /(مميزات خاصة|برمجة خاصة|مخصص بالكامل|متقدم|advanced|سيستم خاص)/.test(raw);
 
-      let missingMessages = [];
-
-      if (pkg.category === 'web') {
-        if (pkg.tier === 1) { // Starter Web
-          if (wants3D) missingMessages.push(currentLang === 'ar'
-            ? '• ميزة الـ 3D والإنترو السينمائي غير متاحة في باقة Starter Web، ومتاحة في باقة Premium Web (8,000 ج.م / $160) أو Advanced Web.'
-            : '• 3D & cinematic intro are not included in Starter Web; available in Premium Web (8,000 EGP / $160) or Advanced Web.');
-          else if (wantsIntro) missingMessages.push(currentLang === 'ar'
-            ? '• ميزة الإنترو والأنيميشن غير متاحة في باقة Starter Web، ومتاحة بداية من باقة Pro Web (5,000 ج.م / $100).'
-            : '• Intro & animations are not included in Starter Web; available starting from Pro Web (5,000 EGP / $100).');
-          if (wantsAdvCustom) missingMessages.push(currentLang === 'ar'
-            ? '• المميزات المتقدمة المخصصة متاحة في باقة Advanced Web (9,000 ج.م / $180).'
-            : '• Custom advanced specs are available in Advanced Web (9,000 EGP / $180).');
-        } else if (pkg.tier === 2) { // Pro Web
-          if (wants3D) missingMessages.push(currentLang === 'ar'
-            ? '• عناصر وخلفية الـ 3D التفاعلية غير متاحة في باقة Pro Web، ومتاحة في باقة Premium Web (8,000 ج.م / $160) أو Advanced Web.'
-            : '• Interactive 3D elements/background are not in Pro Web; available in Premium Web (8,000 EGP / $160) or Advanced Web.');
-          if (wantsAdvCustom) missingMessages.push(currentLang === 'ar'
-            ? '• المميزات المتقدمة الإضافية المخصصة متاحة في باقة Advanced Web (9,000 ج.م / $180).'
-            : '• Custom advanced specs are available in Advanced Web (9,000 EGP / $180).');
-        } else if (pkg.tier === 3) { // Premium Web
-          if (wantsAdvCustom) missingMessages.push(currentLang === 'ar'
-            ? '• طلب مميزات متقدمة إضافية خارج الباقة متاح في باقة Advanced Web (9,000 ج.م / $180).'
-            : '• Requesting extra custom advanced specs is available in Advanced Web (9,000 EGP / $180).');
+      const notes = [];
+      if (p.cat === 'web') {
+        if (p.tier === 1) {
+          if (has3D) notes.push(lang === 'ar' ? '• الـ 3D والإنترو السينمائي غير متاحين في Starter Web، ومتاحين في Premium Web (8,000 ج.م / $160) أو Advanced Web.' : '• 3D & cinematic intro are not in Starter Web; available in Premium Web (8,000 EGP / $160) or Advanced Web.');
+          else if (hasIntro) notes.push(lang === 'ar' ? '• الإنترو والأنيميشن غير متاحين في Starter Web، ومتاحين بداية من Pro Web (5,000 ج.م / $100).' : '• Intro & animations are not in Starter Web; available starting from Pro Web (5,000 EGP / $100).');
+          if (hasAdv) notes.push(lang === 'ar' ? '• المميزات المتقدمة المخصصة متاحة في Advanced Web (9,000 ج.م / $180).' : '• Custom advanced specs are available in Advanced Web (9,000 EGP / $180).');
+        } else if (p.tier === 2) {
+          if (has3D) notes.push(lang === 'ar' ? '• عناصر وخلفية الـ 3D غير متاحة في Pro Web، ومتاحة في Premium Web (8,000 ج.م / $160) أو Advanced Web.' : '• Interactive 3D is not in Pro Web; available in Premium Web (8,000 EGP / $160) or Advanced Web.');
+          if (hasAdv) notes.push(lang === 'ar' ? '• المميزات المتقدمة الإضافية متاحة في Advanced Web (9,000 ج.م / $180).' : '• Extra advanced specs are available in Advanced Web (9,000 EGP / $180).');
+        } else if (p.tier === 3 && hasAdv) {
+          notes.push(lang === 'ar' ? '• طلب مميزات متقدمة إضافية خارج الباقة متاح في Advanced Web (9,000 ج.م / $180).' : '• Extra custom advanced specs are available in Advanced Web (9,000 EGP / $180).');
         }
-      } else { // Platform tiers
-        if (pkg.tier === 1) { // Starter Platform
-          if (wants3D) missingMessages.push(currentLang === 'ar'
-            ? '• واجهة الـ 3D والإنترو السينمائي غير متاحة في Starter Platform، ومتاحة في Advanced Platform (7,000 ج.م / $140).'
-            : '• 3D UI & cinematic intro are not in Starter Platform; available in Advanced Platform (7,000 EGP / $140).');
-          else if (wantsIntro) missingMessages.push(currentLang === 'ar'
-            ? '• الإنترو والأنيميشن غير متاحة في Starter Platform، ومتاحة في Premium Platform (5,000 ج.م / $100).'
-            : '• Intro & animations are not in Starter Platform; available in Premium Platform (5,000 EGP / $100).');
-        } else if (pkg.tier === 2) { // Premium Platform
-          if (wants3D || wantsAdvCustom) missingMessages.push(currentLang === 'ar'
-            ? '• واجهة الـ 3D التفاعلية والتخصيص المتقدم متاحة في باقة Advanced Platform (7,000 ج.م / $140).'
-            : '• Interactive 3D UI & custom advanced features are available in Advanced Platform (7,000 EGP / $140).');
-        }
-      }
-
-      if (missingMessages.length > 0) {
-        warnBox.style.display = 'block';
-        warnBox.innerHTML = (currentLang === 'ar'
-          ? '⚠️ تنبيه بخصوص التعليمات الإضافية:<br/>'
-          : '⚠️ Note regarding your extra instructions:<br/>') + missingMessages.join('<br/>');
       } else {
-        warnBox.style.display = 'none';
+        if (p.tier === 1) {
+          if (has3D) notes.push(lang === 'ar' ? '• واجهة الـ 3D والإنترو السينمائي غير متاحين في Starter Platform، ومتاحين في Advanced Platform (7,000 ج.م / $140).' : '• 3D UI & cinematic intro are not in Starter Platform; available in Advanced Platform (7,000 EGP / $140).');
+          else if (hasIntro) notes.push(lang === 'ar' ? '• الإنترو والأنيميشن غير متاحين في Starter Platform، ومتاحين في Premium Platform (5,000 ج.م / $100).' : '• Intro & animations are not in Starter Platform; available in Premium Platform (5,000 EGP / $100).');
+        } else if (p.tier === 2 && (has3D || hasAdv)) {
+          notes.push(lang === 'ar' ? '• واجهة الـ 3D والتخصيص المتقدم متاحين في Advanced Platform (7,000 ج.م / $140).' : '• 3D UI & custom advanced features are available in Advanced Platform (7,000 EGP / $140).');
+        }
+      }
+
+      if (notes.length) {
+        box.style.display = 'block';
+        box.innerHTML = (lang === 'ar' ? '⚠️ تنبيه بخصوص التعليمات الإضافية:<br/>' : '⚠️ Extra instructions note:<br/>') + notes.join('<br/>');
+      } else {
+        box.style.display = 'none';
       }
     }
 
-    function getSelectedFeaturesList() {
-      const pkg = PACKAGES[currentPkgKey];
-      if (featureMode === 'all') {
-        return currentLang === 'ar' ? ['جميع مميزات الباقة بالكامل'] : ['All package features included'];
-      }
-      const checked = Array.from(document.querySelectorAll('#customCheckboxes input:checked')).map(c => c.value);
-      return checked.length ? checked : [currentLang === 'ar' ? 'لم يتم تحديد ميزة منفردة بعد' : 'No individual feature selected yet'];
+    function activeFeatures() {
+      if (mode === 'all') return [lang === 'ar' ? 'جميع مميزات الباقة بالكامل' : 'All package features'];
+      const sel = Array.from(document.querySelectorAll('#chkBoxList input:checked')).map(i => i.value);
+      return sel.length ? sel : [lang === 'ar' ? 'لم يتم اختيار ميزة بعد' : 'No feature selected'];
     }
 
-    function updateLivePreview() {
-      const pkg = PACKAGES[currentPkgKey];
-      const brand = document.getElementById('bBrand').value.trim() || (currentLang === 'ar' ? 'اسم مشروعك هنا' : 'Your Brand Name');
-      const field = document.getElementById('bField').value.trim() || (currentLang === 'ar' ? 'مجال نشاطك' : 'Business Field');
-      const desc = document.getElementById('bDesc').value.trim() || (currentLang === 'ar'
-        ? 'هنا يظهر وصف مشروعك وتفاصيله بشكل احترافي أمام الزوار.'
-        : 'Your project description appears here with clean modern styling.');
-      const services = document.getElementById('bServices').value.trim() || (currentLang === 'ar' ? 'قسم 1 • قسم 2 • قسم 3' : 'Section 1 • Section 2 • Section 3');
-      const color = document.getElementById('bTheme').value;
-      const phone = document.getElementById('bPhone').value.trim() || '01xxxxxxxxx';
-      const chosenFeats = getSelectedFeaturesList();
+    function renderPreview() {
+      const p = PKGS[activePkg];
+      const brand = document.getElementById('inpBrand').value.trim() || (lang === 'ar' ? 'اسم مشروعك' : 'Your Brand');
+      const field = document.getElementById('inpField').value.trim() || (lang === 'ar' ? 'مجال النشاط' : 'Industry');
+      const desc = document.getElementById('inpDesc').value.trim() || (lang === 'ar' ? 'وصف مختصر يبرز قيمة مشروعك للعملاء.' : 'Short description highlighting your value.');
+      const serv = document.getElementById('inpServices').value.trim() || (lang === 'ar' ? 'قسم 1 • قسم 2 • قسم 3' : 'Section 1 • Section 2 • Section 3');
+      const col = document.getElementById('inpColor').value;
+      const ph = document.getElementById('inpPhone').value.trim() || '01xxxxxxxxx';
+      const feats = activeFeatures();
 
       const slug = brand.replace(/\s+/g, '').toLowerCase().slice(0, 14) || 'yourbrand';
-      document.getElementById('previewUrlTag').textContent = https://${slug}.7odaa.site;
+      document.getElementById('prevSlug').textContent = https://${slug}.7odaa.site;
 
-      const visualBadge = pkg.tier >= 3
-        ? (currentLang === 'ar' ? '✨ وضع 3D + إنترو سينمائي مفعّل' : '✨ 3D + Cinematic Intro Active')
-        : pkg.tier === 2
-          ? (currentLang === 'ar' ? '⚡ وضع الإنترو والأنيميشن مفعّل' : '⚡ Animated Intro Active')
-          : (currentLang === 'ar' ? '🎯 تصميم كلاسيكي نظيف بدون إنترو' : '🎯 Clean Static Layout (No Intro)');
-
-      document.getElementById('livePreviewBox').innerHTML = `
-        <div style="border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-          <strong style="color:${color};font-size:18px;">${brand}</strong>
-          <span style="font-size:11px;padding:3px 10px;border-radius:999px;background:${color}22;color:${color};border:1px solid ${color};">
-            ${pkg.name[currentLang]} • ${pkg.usd}
-          </span>
+      document.getElementById('prevBody').innerHTML = `
+        <div style="border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="color:${col};font-size:18px;">${brand}</strong>
+          <span style="font-size:11px;padding:3px 10px;border-radius:999px;background:${col}22;color:${col};border:1px solid ${col};">${p.name[lang]} • ${p.usd}</span>
         </div>
-        <div style="font-size:11px;color:#38bdf8;margin-bottom:10px;">${visualBadge}</div>
-        <div style="text-align:center;padding:14px 8px;">
-          <span style="font-size:12px;color:#94a3b8;">${field}</span>
+        <div style="text-align:center;padding:12px 6px;">
+          <div style="font-size:12px;color:#94a3b8;">${field}</div>
           <h3 style="font-size:22px;margin:6px 0;color:#fff;">${brand}</h3>
           <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">${desc}</p>
-          <div style="background:rgba(255,255,255,0.04);padding:10px;border-radius:10px;font-size:12px;color:${color};margin-bottom:12px;">
-            ${services}
+          <div style="background:rgba(255,255,255,0.04);padding:10px;border-radius:10px;font-size:12px;color:${col};margin-bottom:12px;">${serv}</div>
+          <div style="text-align:${lang === 'ar' ? 'right' : 'left'};background:rgba(0,0,0,0.35);padding:10px;border-radius:10px;font-size:11px;color:#cbd5e1;margin-bottom:14px;">
+            ${feats.map(x => • ${x}).join('<br/>')}
           </div>
-          <div style="text-align:${currentLang === 'ar' ? 'right' : 'left'};background:rgba(0,0,0,0.35);padding:10px;border-radius:10px;font-size:11px;color:#94a3b8;margin-bottom:14px;">
-            <strong style="color:#fff;">${currentLang === 'ar' ? 'المميزات المفعلة:' : 'Active Features:'}</strong><br/>
-            ${chosenFeats.map(f => • ${f}).join('<br/>')}
-          </div>
-          <span style="display:inline-block;background:${color};color:#030712;padding:8px 18px;border-radius:10px;font-weight:800;font-size:12px;">
-            ${currentLang === 'ar' ? 'تواصل مباشر' : 'Contact Now'}: ${phone}
-          </span>
+          <span style="display:inline-block;background:${col};color:#040711;padding:8px 18px;border-radius:10px;font-weight:800;font-size:12px;">${ph}</span>
         </div>
       `;
     }
 
-    function confirmAndStartTimer() {
-      const brand = document.getElementById('bBrand').value.trim();
-      const field = document.getElementById('bField').value.trim();
-      const phone = document.getElementById('bPhone').value.trim();
+    function startBuildTimer() {
+      const brand = document.getElementById('inpBrand').value.trim();
+      const field = document.getElementById('inpField').value.trim();
+      const phone = document.getElementById('inpPhone').value.trim();
       if (!brand || !field || !phone) {
-        alert(currentLang === 'ar'
-          ? 'من فضلك اكتب اسم البراند والمجال ورقم الواتساب الأول!'
-          : 'Please fill in Brand Name, Field, and WhatsApp number first!');
+        alert(lang === 'ar' ? 'من فضلك اكتب اسم البراند والمجال ورقم الواتساب!' : 'Please enter Brand, Field, and WhatsApp number!');
         return;
       }
 
-      const pkg = PACKAGES[currentPkgKey];
-      const promo = document.getElementById('bPromo').value;
-      const desc = document.getElementById('bDesc').value.trim();
-      const services = document.getElementById('bServices').value.trim();
-      const extraNotes = document.getElementById('bExtraNotes').value.trim();
-      const advSpec = document.getElementById('bAdvSpec').value.trim();
-      const chosenFeats = getSelectedFeaturesList().join(' | ');
+      const p = PKGS[activePkg];
+      const offer = document.getElementById('inpOffer').value;
+      const desc = document.getElementById('inpDesc').value.trim();
+      const serv = document.getElementById('inpServices').value.trim();
+      const adv = document.getElementById('inpAdvSpec').value.trim();
+      const extra = document.getElementById('inpExtra').value.trim();
+      const feats = activeFeatures().join(' | ');
 
-      const msg = encodeURIComponent(
-        طلب تجهيز موقع/منصة جديد:\n +
-        • الباقة: ${pkg.name.en} (${pkg.egp} / ${pkg.usd})\n +
-        • نظام المميزات: ${chosenFeats}\n +
-        • الاشتراك: ${promo}\n +
-        • اسم البراند: ${brand}\n +
+      const txt = encodeURIComponent(
+        طلب تجهيز جديد:\n +
+        • الباقة: ${p.name.en} (${p.egp} / ${p.usd})\n +
+        • المميزات: ${feats}\n +
+        • الاشتراك: ${offer}\n +
+        • البراند: ${brand}\n +
         • المجال: ${field}\n +
-        • الأقسام/الخدمات: ${services}\n +
+        • الأقسام: ${serv}\n +
         • الوصف: ${desc}\n +
-        (advSpec ? • مميزات متقدمة مطلوبة: ${advSpec}\n : '') +
-        (extraNotes ? • تعليمات إضافية: ${extraNotes}\n : '') +
-        • واتساب العميل: ${phone}
+        (adv ? • مميزات متقدمة: ${adv}\n : '') +
+        (extra ? • تعليمات إضافية: ${extra}\n : '') +
+        • واتساب: ${phone}
       );
-      document.getElementById('confirmWaLink').href = https://wa.me/201280805489?text=${msg};
+      document.getElementById('waOrderLink').href = https://wa.me/201280805489?text=${txt};
 
-      document.getElementById('timerBox').style.display = 'block';
-      if (timerInterval) clearInterval(timerInterval);
-      let seconds = 600;
-      timerInterval = setInterval(() => {
-        seconds--;
-        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
-        const s = String(seconds % 60).padStart(2, '0');
-        document.getElementById('countdownDisplay').textContent = ${m}:${s};
-        if (seconds <= 0) {
-          clearInterval(timerInterval);
-          document.getElementById('countdownDisplay').textContent = 'READY ✅';
+      document.getElementById('timerCard').style.display = 'block';
+      if (clockIv) clearInterval(clockIv);
+      let rem = 600;
+      clockIv = setInterval(() => {
+        rem--;
+        const m = String(Math.floor(rem / 60)).padStart(2, '0');
+        const s = String(rem % 60).padStart(2, '0');
+        document.getElementById('timerClock').textContent = ${m}:${s};
+        if (rem <= 0) {
+          clearInterval(clockIv);
+          document.getElementById('timerClock').textContent = 'READY ✅';
         }
       }, 1000);
     }
 
-    // Intro Typing
-    const introLines = [
-      "> Booting 7ODAA_3D_WEB_ENGINE v5.0...",
-      "> Loading WebGL Particle Matrix & Motion Shaders... [OK]",
-      "> Initializing Bilingual Core (AR / EN)... [OK]",
-      "> Ready. Welcome to Egypt's #1 Web & Platform Factory."
-    ];
-    let lIdx = 0, cIdx = 0;
-    function runIntro() {
-      const el = document.getElementById('terminalText');
-      if (lIdx < introLines.length) {
-        if (cIdx < introLines[lIdx].length) {
-          el.innerHTML += introLines[lIdx].charAt(cIdx++);
-          setTimeout(runIntro, 18);
-        } else {
-          el.innerHTML += "<br/>";
-          lIdx++; cIdx = 0;
-          setTimeout(runIntro, 180);
+    // Smooth 3D Scene (safely starts when THREE is ready)
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+      const start3D = setInterval(() => {
+        if (!window.THREE) return;
+        clearInterval(start3D);
+
+        const canvas = document.getElementById('bg3d');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        const octa = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(8.5, 1),
+          new THREE.MeshBasicMaterial({ color: 0x00f0ff, wireframe: true, transparent: true, opacity: 0.13 })
+        );
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(12.5, 0.12, 12, 90),
+          new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.25 })
+        );
+        ring.rotation.x = Math.PI / 3;
+        scene.add(octa, ring);
+
+        const count = 750;
+        const arr = new Float32Array(count * 3);
+        for (let i = 0; i < count * 3; i++) arr[i] = (Math.random() - 0.5) * 90;
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+        const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x10b981, size: 0.2 }));
+        scene.add(pts);
+
+        camera.position.z = 26;
+        let tx = 0, ty = 0;
+        document.addEventListener('mousemove', e => {
+          tx = (e.clientX / window.innerWidth - 0.5) * 3.5;
+          ty = (e.clientY / window.innerHeight - 0.5) * 3.5;
+        });
+
+        function loop() {
+          requestAnimationFrame(loop);
+          octa.rotation.y += 0.0035;
+          octa.rotation.x += 0.0015;
+          ring.rotation.z -= 0.0025;
+          pts.rotation.y += 0.0008;
+          camera.position.x += (tx - camera.position.x) * 0.04;
+          camera.position.y += (-ty - camera.position.y) * 0.04;
+          camera.lookAt(scene.position);
+          renderer.render(scene, camera);
         }
-      } else {
-        el.innerHTML += '<span class="cursor"></span>';
-        setTimeout(closeIntro, 850);
-      }
-    }
-    function closeIntro() { document.getElementById('hackerIntro').classList.add('hidden'); }
+        loop();
 
-    // Scroll Reveal Observer
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Three.js 3D Background
-    const canvas = document.getElementById('bg3d');
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    const knotGeo = new THREE.TorusKnotGeometry(9.5, 2.3, 130, 18);
-    const knotMat = new THREE.MeshBasicMaterial({ color: 0x00ff88, wireframe: true, transparent: true, opacity: 0.14 });
-    const knot = new THREE.Mesh(knotGeo, knotMat);
-    scene.add(knot);
-
-    const pGeo = new THREE.BufferGeometry();
-    const pCount = 1000;
-    const pos = new Float32Array(pCount * 3);
-    for (let i = 0; i < pCount * 3; i++) pos[i] = (Math.random() - 0.5) * 95;
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    const pMat = new THREE.PointsMaterial({ color: 0x00d4ff, size: 0.22 });
-    const particles = new THREE.Points(pGeo, pMat);
-    scene.add(particles);
-
-    camera.position.z = 26;
-    let mx = 0, my = 0;
-    document.addEventListener('mousemove', e => {
-      mx = (e.clientX / window.innerWidth - 0.5) * 2;
-      my = (e.clientY / window.innerHeight - 0.5) * 2;
-    });
-
-    function animate() {
-      requestAnimationFrame(animate);
-      knot.rotation.x += 0.003;
-      knot.rotation.y += 0.005;
-      particles.rotation.y -= 0.0012;
-      camera.position.x += (mx * 4.5 - camera.position.x) * 0.05;
-      camera.position.y += (-my * 4.5 - camera.position.y) * 0.05;
-      camera.lookAt(scene.position);
-      renderer.render(scene, camera);
-    }
-    animate();
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    window.addEventListener('load', () => {
-      renderPackages();
-      runIntro();
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+      }, 80);
     });
   </script>
 </body>
